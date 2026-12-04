@@ -3,25 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0d12">
+<meta name="theme-color" content="#0a0a12">
 <title>伴星不摸鱼</title>
 <link rel="icon" href="./favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="./avatar.jpg">
 <style>
   :root{
-    --bg:#0b0d12;
-    --bg-soft:#12151d;
+    --bg:#0a0a12;
+    --bg-2:#12102a;
     --card:rgba(255,255,255,.045);
-    --card-hover:rgba(255,255,255,.085);
+    --card-hover:rgba(255,255,255,.09);
     --border:rgba(255,255,255,.09);
-    --border-hover:rgba(120,170,255,.45);
-    --text:#e8ecf4;
-    --text-dim:#98a2b8;
-    --text-faint:#5d677d;
-    --accent:#6ea8ff;
-    --accent-2:#a37bff;
+    --border-hover:rgba(245,215,110,.5);
+    --text:#eef1f8;
+    --text-dim:#9aa4bd;
+    --text-faint:#5d6580;
+    --gold:#f5d76e;
+    --gold-soft:#ffe9a8;
+    --star:#9db4ff;
+    --violet:#a37bff;
     --radius:16px;
-    --shadow:0 8px 32px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -34,130 +35,228 @@
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  /* 背景光斑 */
-  body::before,body::after{
-    content:"";position:fixed;border-radius:50%;filter:blur(120px);opacity:.35;pointer-events:none;z-index:0;
+
+  /* ---------- 星空背景 ---------- */
+  .sky{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 80% 55% at 15% 0%, rgba(120,140,255,.20), transparent 60%),
+      radial-gradient(ellipse 70% 55% at 85% 10%, rgba(200,160,255,.16), transparent 62%),
+      radial-gradient(ellipse 90% 60% at 50% 100%, rgba(90,60,160,.20), transparent 65%),
+      linear-gradient(180deg,#0a0a12 0%,#0d0b1c 45%,#0a0a12 100%);
   }
-  body::before{width:520px;height:520px;background:var(--accent);top:-180px;left:-120px;animation:float1 18s ease-in-out infinite}
-  body::after{width:460px;height:460px;background:var(--accent-2);bottom:-160px;right:-100px;animation:float2 22s ease-in-out infinite}
-  @keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
-  @keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,-30px)}}
-
-  .wrap{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:64px 20px 48px}
-
-  /* ---------- 顶部个人信息 ---------- */
-  .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;margin-bottom:56px}
-
-  .avatar{
-    width:112px;height:112px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-size:42px;font-weight:700;letter-spacing:1px;
-    background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    color:#fff;overflow:hidden;user-select:none;
-    box-shadow:0 10px 40px rgba(110,168,255,.4),
-               0 0 0 3px rgba(11,13,18,.95),
-               0 0 0 5px rgba(140,170,255,.4);
+  .sky::before,.sky::after{
+    content:"";position:absolute;inset:-50%;
+    background-image:
+      radial-gradient(1.6px 1.6px at 20% 30%, #fff, transparent),
+      radial-gradient(1.4px 1.4px at 65% 12%, #ffe9a8, transparent),
+      radial-gradient(1.8px 1.8px at 82% 47%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 35% 72%, #cfe0ff, transparent),
+      radial-gradient(1.5px 1.5px at 8% 55%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 92% 78%, #ffe9a8, transparent),
+      radial-gradient(1.7px 1.7px at 48% 88%, #fff, transparent),
+      radial-gradient(1.3px 1.3px at 73% 62%, #dfe8ff, transparent),
+      radial-gradient(1.4px 1.4px at 26% 8%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 58% 40%, #fff, transparent);
+    background-size:340px 340px,420px 420px,300px 300px,380px 380px,460px 460px,360px 360px,420px 420px,340px 340px,500px 500px,400px 400px;
+    animation:twinkle 7s ease-in-out infinite alternate;
+    opacity:.85;
   }
-  .avatar img{width:100%;height:100%;object-fit:cover}
+  .sky::after{
+    background-size:520px 520px,600px 600px,480px 480px,560px 560px,640px 640px,540px 540px,600px 600px,520px 520px,700px 700px,580px 580px;
+    animation-delay:-3.5s;opacity:.5;
+  }
+  @keyframes twinkle{from{opacity:.4}to{opacity:.95}}
+
+  .wrap{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:0 22px 52px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr minmax(320px,46%);
+    align-items:center;
+    gap:24px;
+    min-height:min(72vh,620px);
+    padding:34px 0 16px;
+  }
+
+  .hero-text{position:relative;z-index:3;padding-left:6px}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;letter-spacing:2.4px;text-transform:uppercase;
+    color:var(--gold);opacity:.9;margin-bottom:14px;
+  }
+  .eyebrow::before,.eyebrow::after{content:"✦";font-size:11px;opacity:.8}
 
   .name{
-    font-size:clamp(26px,5vw,36px);font-weight:700;letter-spacing:-.5px;
-    background:linear-gradient(120deg,#fff,#b9cbe8);
+    font-size:clamp(34px,5.2vw,54px);
+    font-weight:800;letter-spacing:-1px;line-height:1.1;
+    background:linear-gradient(112deg,#fff 10%,var(--gold-soft) 48%,#c9b3ff 92%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 22px rgba(245,215,110,.22));
   }
-  .bio{color:var(--text-dim);font-size:15.5px;max-width:520px}
+  .en{
+    margin-top:6px;font-size:13px;letter-spacing:3.5px;color:var(--text-faint);
+    text-transform:uppercase;
+  }
 
-  .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .bio{
+    margin:18px 0 18px;color:var(--text-dim);font-size:15.5px;max-width:440px;
+  }
+  .bio b{color:var(--gold-soft);font-weight:600}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
   .tag{
-    font-size:12.5px;padding:5px 12px;border-radius:999px;
-    background:rgba(110,168,255,.1);border:1px solid rgba(110,168,255,.22);
-    color:#a9c6ff;
+    font-size:12.5px;padding:5px 13px;border-radius:999px;
+    background:rgba(245,215,110,.08);border:1px solid rgba(245,215,110,.25);
+    color:var(--gold-soft);
   }
 
-  .socials{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
+  .socials{display:flex;flex-wrap:wrap;gap:10px}
   .social{
     display:inline-flex;align-items:center;gap:7px;
-    padding:9px 17px;border-radius:11px;font-size:14px;font-weight:500;
+    padding:10px 18px;border-radius:12px;font-size:14px;font-weight:500;
     color:var(--text);text-decoration:none;
     background:var(--card);border:1px solid var(--border);
-    transition:.22s cubic-bezier(.4,0,.2,1);
+    transition:.24s cubic-bezier(.4,0,.2,1);
     backdrop-filter:blur(12px);
   }
   .social:hover{
-    background:var(--card-hover);border-color:var(--border-hover);
-    transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.3);
+    background:rgba(245,215,110,.1);border-color:rgba(245,215,110,.5);
+    transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 18px rgba(245,215,110,.1);
   }
 
-  /* ---------- 分组标题 ---------- */
-  .group{margin-bottom:38px;animation:rise .5s cubic-bezier(.4,0,.2,1) both}
-  .group:nth-child(2){animation-delay:.05s}
-  .group:nth-child(3){animation-delay:.1s}
-  .group:nth-child(4){animation-delay:.15s}
-  .group:nth-child(5){animation-delay:.2s}
-  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  /* ---------- 角色区 ---------- */
+  .art{position:relative;height:100%;min-height:480px;display:flex;align-items:flex-end;justify-content:center}
 
+  /* 荧妹背后光晕 */
+  .glow{
+    position:absolute;left:50%;bottom:6%;transform:translateX(-50%);
+    width:78%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(245,215,110,.22),rgba(163,123,255,.12) 45%,transparent 70%);
+    filter:blur(28px);z-index:0;
+  }
+
+  .lumine{
+    position:relative;z-index:2;
+    height:min(80vh,690px);width:auto;max-width:100%;
+    object-fit:contain;object-position:bottom;
+    filter:drop-shadow(0 18px 46px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(245,215,110,.16));
+    animation:breathe 6s ease-in-out infinite;
+  }
+  @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+  /* 派蒙徽章 */
+  .paimon{
+    position:absolute;z-index:3;
+    left:0;top:9%;
+    width:clamp(84px,12vw,124px);height:auto;
+    filter:drop-shadow(0 10px 26px rgba(0,0,0,.55)) drop-shadow(0 0 20px rgba(245,215,110,.28));
+    animation:float 5.5s ease-in-out infinite;
+    cursor:default;
+  }
+  @keyframes float{
+    0%,100%{transform:translate(0,0) rotate(-3deg)}
+    50%{transform:translate(-6px,-16px) rotate(3deg)}
+  }
+
+  /* 派蒙说话气泡 */
+  .bubble{
+    position:absolute;z-index:4;left:4%;top:calc(9% + clamp(84px,12vw,124px) + 10px);
+    max-width:180px;padding:10px 14px;border-radius:14px;
+    background:rgba(20,18,38,.92);border:1px solid rgba(245,215,110,.4);
+    font-size:12.5px;color:var(--gold-soft);line-height:1.5;
+    box-shadow:0 8px 26px rgba(0,0,0,.45);
+    opacity:0;transform:translateY(6px);transition:.3s;pointer-events:none;
+    backdrop-filter:blur(10px);
+  }
+  .bubble::before{
+    content:"";position:absolute;top:-5px;left:20px;
+    width:8px;height:8px;background:rgba(20,18,38,.92);
+    border-left:1px solid rgba(245,215,110,.4);border-top:1px solid rgba(245,215,110,.4);
+    transform:rotate(45deg);
+  }
+  .paimon:hover + .bubble,.bubble.show{opacity:1;transform:none}
+
+  /* ---------- 导航区 ---------- */
+  .group{margin-bottom:36px}
   .group-title{
-    display:flex;align-items:center;gap:10px;
-    font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;
+    display:flex;align-items:center;gap:11px;
+    font-size:12.5px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;
     color:var(--text-faint);margin-bottom:14px;padding-left:2px;
   }
-  .group-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+  .group-title svg{width:13px;height:13px;fill:var(--gold);opacity:.8;flex:none}
+  .group-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(245,215,110,.22),transparent)}
 
-  /* ---------- 链接卡片 ---------- */
   .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-
   .link{
     display:flex;align-items:flex-start;gap:13px;
     padding:15px 17px;border-radius:var(--radius);
     background:var(--card);border:1px solid var(--border);
     text-decoration:none;color:inherit;
-    transition:.22s cubic-bezier(.4,0,.2,1);
+    transition:.24s cubic-bezier(.4,0,.2,1);
     backdrop-filter:blur(12px);
   }
   .link:hover{
     background:var(--card-hover);border-color:var(--border-hover);
-    transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.32);
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 20px rgba(245,215,110,.07);
   }
   .link-icon{
     flex:0 0 38px;height:38px;border-radius:10px;
     display:flex;align-items:center;justify-content:center;
-    font-size:18px;background:rgba(255,255,255,.06);border:1px solid var(--border);
+    font-size:17px;background:rgba(255,255,255,.06);border:1px solid var(--border);
   }
   .link-body{min-width:0;flex:1}
   .link-name{font-size:14.5px;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .link-desc{font-size:12.5px;color:var(--text-faint);line-height:1.45}
-  .link-arrow{color:var(--text-faint);font-size:13px;margin-top:2px;opacity:0;transform:translateX(-4px);transition:.22s}
-  .link:hover .link-arrow{opacity:1;transform:none;color:var(--accent)}
+  .link-arrow{color:var(--text-faint);font-size:13px;margin-top:2px;opacity:0;transform:translateX(-4px);transition:.24s}
+  .link:hover .link-arrow{opacity:1;transform:none;color:var(--gold)}
 
   /* ---------- 页脚 ---------- */
   footer{
-    margin-top:72px;padding-top:26px;border-top:1px solid var(--border);
-    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
     font-size:12.5px;color:var(--text-faint);
   }
   footer a{color:var(--text-dim);text-decoration:none;transition:.2s}
-  footer a:hover{color:var(--accent)}
+  footer a:hover{color:var(--gold)}
 
-  /* ---------- 回到顶部 ---------- */
   #top{
     position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    background:var(--card);border:1px solid var(--border);color:var(--text-dim);
-    cursor:pointer;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(12px);
-    font-size:16px;
+    display:flex;align-items:center;justify-content:center;z-index:9;
+    background:rgba(20,18,38,.9);border:1px solid rgba(245,215,110,.3);color:var(--gold);
+    cursor:pointer;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(12px);font-size:15px;
   }
   #top.show{opacity:1;pointer-events:auto}
-  #top:hover{border-color:var(--border-hover);color:var(--accent);transform:translateY(-2px)}
+  #top:hover{border-color:var(--gold);transform:translateY(-2px)}
 
-  /* ---------- 移动端 ---------- */
+  /* ---------- 响应式 ---------- */
+  @media (max-width:900px){
+    .hero{
+      grid-template-columns:1fr;
+      min-height:auto;
+      padding:36px 0 8px;
+      text-align:center;
+    }
+    .hero-text{padding-left:0;order:2}
+    .art{order:1;min-height:300px;height:44vh;margin-bottom:6px}
+    .lumine{height:min(46vh,340px)}
+    .eyebrow{justify-content:center}
+    .bio{margin-left:auto;margin-right:auto}
+    .tags,.socials{justify-content:center}
+    .paimon{left:auto;right:4%;top:10%;width:68px}
+    .bubble{display:none}
+  }
   @media (max-width:640px){
-    .wrap{padding:44px 16px 36px}
-    .hero{margin-bottom:42px;gap:15px}
-    .avatar{width:92px;height:92px;font-size:34px}
+    .wrap{padding:0 16px 40px}
     .links{grid-template-columns:1fr}
     .bio{font-size:14.5px}
+    .lumine{height:min(40vh,290px)}
+    .paimon{width:60px;top:12%;right:5%}
   }
-
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
   }
@@ -165,28 +264,42 @@
 </head>
 <body>
 
+<div class="sky" aria-hidden="true"></div>
+
 <div class="wrap">
 
-  <!-- ========== 个人信息（改这里） ========== -->
+  <!-- ==================== Hero ==================== -->
   <header class="hero">
-    <div class="avatar" id="avatar"></div>
-    <h1 class="name" id="name"></h1>
-    <p class="bio" id="bio"></p>
-    <div class="tags" id="tags"></div>
-    <nav class="socials" id="socials"></nav>
+
+    <div class="hero-text">
+      <div class="eyebrow">Traveler</div>
+      <h1 class="name" id="name"></h1>
+      <div class="en" id="en"></div>
+      <p class="bio" id="bio"></p>
+      <div class="tags" id="tags"></div>
+      <nav class="socials" id="socials"></nav>
+    </div>
+
+    <div class="art">
+      <div class="glow" aria-hidden="true"></div>
+      <img class="lumine" src="./assets/lumine.webp" alt="荧" loading="eager">
+      <img class="paimon" id="paimon" src="./assets/paimon-badge.webp" alt="派蒙" loading="eager">
+      <div class="bubble" id="bubble"></div>
+    </div>
+
   </header>
 
-  <!-- ========== 导航分组（自动渲染） ========== -->
+  <!-- ==================== 导航 ==================== -->
   <main id="groups"></main>
 
   <footer>
     <span id="footerLeft"></span>
-    <span><a href="https://github.com/" target="_blank" rel="noopener" id="footerRight"></a></span>
+    <span><a href="https://github.com/Aprilfade" target="_blank" rel="noopener">GitHub</a></span>
   </footer>
 
 </div>
 
-<button id="top" title="回到顶部" aria-label="回到顶部">↑</button>
+<button id="top" title="回到顶部" aria-label="回到顶部">✦</button>
 
 <script>
 /* =========================================================================
@@ -194,44 +307,45 @@
    ========================================================================= */
 const CONFIG = {
 
-  /* 昵称 */
   name: "伴星不摸鱼",
+  en:   "Paimon & Lumine",
 
-  /* 头像图片 URL，留空则用昵称首字母生成渐变头像
-     例："./avatar.png" 或 "https://example.com/a.jpg" */
-  avatar: "./avatar.jpg",
+  bio:  'B站主播 · 经常摸鱼 · 牛群 <b>902146376</b>',
 
-  /* 一句话简介 */
-  bio: "B站主播 · 经常摸鱼 · 牛群 902146376",
-
-  /* 标签，可增删 */
   tags: ["B站主播", "直播摸鱼", "牛群 902146376"],
 
-  /* 顶部社交按钮 */
   socials: [
     { icon: "📺", name: "B站空间", url: "https://space.bilibili.com/277755428" },
     { icon: "🔴", name: "直播间",   url: "https://live.bilibili.com/186817201" },
     { icon: "🐙", name: "GitHub",   url: "https://github.com/Aprilfade" }
   ],
 
-  /* 导航分组：title 是分组名，items 是链接 */
+  /* 派蒙点击时说的话（彩蛋，可改） */
+  paimonLines: [
+    "应急食品参见！",
+    "派蒙才不是应急食品！",
+    "旅行者，今天也在摸鱼吗？",
+    "牛群在等你哦～",
+    "派蒙觉得这个网站很不错！"
+  ],
+
   groups: [
     {
       title: "我的",
       items: [
-        { icon: "📺", name: "B站空间", desc: "UID 277755428",       url: "https://space.bilibili.com/277755428" },
-        { icon: "🔴", name: "直播间",  desc: "186817201",           url: "https://live.bilibili.com/186817201" },
-        { icon: "🐙", name: "GitHub", desc: "代码与项目",           url: "https://github.com/Aprilfade" },
-        { icon: "💬", name: "牛群",    desc: "QQ 902146376",        url: "https://im.qq.com/" }
+        { icon: "📺", name: "B站空间", desc: "UID 277755428", url: "https://space.bilibili.com/277755428" },
+        { icon: "🔴", name: "直播间",  desc: "186817201",      url: "https://live.bilibili.com/186817201" },
+        { icon: "🐙", name: "GitHub", desc: "代码与项目",      url: "https://github.com/Aprilfade" },
+        { icon: "💬", name: "牛群",    desc: "QQ 902146376",   url: "https://im.qq.com/" }
       ]
     },
     {
       title: "常用",
       items: [
-        { icon: "🎬", name: "B站直播",  desc: "首页与推荐",        url: "https://live.bilibili.com/" },
-        { icon: "📺", name: "B站首页",  desc: "视频与动态",        url: "https://www.bilibili.com/" },
-        { icon: "💬", name: "弹幕记录", desc: "matsuri.icu",       url: "https://matsuri.icu/" },
-        { icon: "🤖", name: "DeepSeek", desc: "对话与工具",        url: "https://chat.deepseek.com/" }
+        { icon: "🎬", name: "B站直播",  desc: "首页与推荐",  url: "https://live.bilibili.com/" },
+        { icon: "📺", name: "B站首页",  desc: "视频与动态",  url: "https://www.bilibili.com/" },
+        { icon: "💬", name: "弹幕记录", desc: "matsuri.icu", url: "https://matsuri.icu/" },
+        { icon: "🤖", name: "DeepSeek", desc: "对话与工具",  url: "https://chat.deepseek.com/" }
       ]
     },
     {
@@ -245,32 +359,19 @@ const CONFIG = {
     }
   ],
 
-  /* 页脚 */
-  footerLeft: "© " + new Date().getFullYear() + " 伴星不摸鱼",
-  footerRight: "GitHub"
+  footerLeft: "© " + new Date().getFullYear() + " 伴星不摸鱼 · 派蒙与荧"
 };
 
 /* =========================================================================
-   以下为渲染逻辑，一般不用改
+   渲染逻辑
    ========================================================================= */
 (function () {
   const $ = (id) => document.getElementById(id);
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>';
 
-  /* 头像 */
-  const avatarEl = $("avatar");
-  if (CONFIG.avatar) {
-    const img = document.createElement("img");
-    img.src = CONFIG.avatar;
-    img.alt = CONFIG.name;
-    img.onerror = () => { avatarEl.textContent = (CONFIG.name || "?").slice(0, 1); };
-    avatarEl.appendChild(img);
-  } else {
-    avatarEl.textContent = (CONFIG.name || "?").slice(0, 1);
-  }
-
-  /* 名字 / 简介 / 标签 */
   $("name").textContent = CONFIG.name;
-  if (CONFIG.bio) { $("bio").textContent = CONFIG.bio; } else { $("bio").remove(); }
+  $("en").textContent = CONFIG.en || "";
+  $("bio").innerHTML = CONFIG.bio || "";
 
   const tagsEl = $("tags");
   (CONFIG.tags || []).forEach(t => {
@@ -280,7 +381,6 @@ const CONFIG = {
     tagsEl.appendChild(s);
   });
 
-  /* 社交按钮 */
   const socialsEl = $("socials");
   (CONFIG.socials || []).forEach(s => {
     const a = document.createElement("a");
@@ -292,7 +392,6 @@ const CONFIG = {
     socialsEl.appendChild(a);
   });
 
-  /* 导航分组 */
   const groupsEl = $("groups");
   (CONFIG.groups || []).forEach(g => {
     const section = document.createElement("section");
@@ -300,7 +399,7 @@ const CONFIG = {
 
     const h = document.createElement("h2");
     h.className = "group-title";
-    h.textContent = g.title;
+    h.innerHTML = STAR + `<span>${escapeHtml(g.title)}</span>`;
     section.appendChild(h);
 
     const grid = document.createElement("div");
@@ -326,14 +425,26 @@ const CONFIG = {
     groupsEl.appendChild(section);
   });
 
-  /* 页脚 */
   $("footerLeft").textContent = CONFIG.footerLeft || "";
-  $("footerRight").textContent = CONFIG.footerRight || "GitHub";
+
+  /* 派蒙彩蛋：点击换一句 */
+  const paimon = $("paimon");
+  const bubble = $("bubble");
+  let idx = 0, hideTimer = null;
+  paimon.addEventListener("click", () => {
+    const lines = CONFIG.paimonLines || [];
+    if (!lines.length) return;
+    bubble.textContent = lines[idx % lines.length];
+    idx++;
+    bubble.classList.add("show");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => bubble.classList.remove("show"), 3000);
+  });
 
   /* 回到顶部 */
   const topBtn = $("top");
   window.addEventListener("scroll", () => {
-    topBtn.classList.toggle("show", window.scrollY > 400);
+    topBtn.classList.toggle("show", window.scrollY > 420);
   }, { passive: true });
   topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
