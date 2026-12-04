@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0d12">
+<title>个人主页</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+<style>
+  :root{
+    --bg:#0b0d12;
+    --bg-soft:#12151d;
+    --card:rgba(255,255,255,.045);
+    --card-hover:rgba(255,255,255,.085);
+    --border:rgba(255,255,255,.09);
+    --border-hover:rgba(120,170,255,.45);
+    --text:#e8ecf4;
+    --text-dim:#98a2b8;
+    --text-faint:#5d677d;
+    --accent:#6ea8ff;
+    --accent-2:#a37bff;
+    --radius:16px;
+    --shadow:0 8px 32px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* 背景光斑 */
+  body::before,body::after{
+    content:"";position:fixed;border-radius:50%;filter:blur(120px);opacity:.35;pointer-events:none;z-index:0;
+  }
+  body::before{width:520px;height:520px;background:var(--accent);top:-180px;left:-120px;animation:float1 18s ease-in-out infinite}
+  body::after{width:460px;height:460px;background:var(--accent-2);bottom:-160px;right:-100px;animation:float2 22s ease-in-out infinite}
+  @keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+  @keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,-30px)}}
+
+  .wrap{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:64px 20px 48px}
+
+  /* ---------- 顶部个人信息 ---------- */
+  .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;margin-bottom:56px}
+
+  .avatar{
+    width:112px;height:112px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:42px;font-weight:700;letter-spacing:1px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;box-shadow:0 10px 40px rgba(110,168,255,.35),0 0 0 4px rgba(255,255,255,.06);
+    overflow:hidden;user-select:none;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover}
+
+  .name{
+    font-size:clamp(26px,5vw,36px);font-weight:700;letter-spacing:-.5px;
+    background:linear-gradient(120deg,#fff,#b9cbe8);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .bio{color:var(--text-dim);font-size:15.5px;max-width:520px}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .tag{
+    font-size:12.5px;padding:5px 12px;border-radius:999px;
+    background:rgba(110,168,255,.1);border:1px solid rgba(110,168,255,.22);
+    color:#a9c6ff;
+  }
+
+  .socials{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
+  .social{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:9px 17px;border-radius:11px;font-size:14px;font-weight:500;
+    color:var(--text);text-decoration:none;
+    background:var(--card);border:1px solid var(--border);
+    transition:.22s cubic-bezier(.4,0,.2,1);
+    backdrop-filter:blur(12px);
+  }
+  .social:hover{
+    background:var(--card-hover);border-color:var(--border-hover);
+    transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.3);
+  }
+
+  /* ---------- 分组标题 ---------- */
+  .group{margin-bottom:38px;animation:rise .5s cubic-bezier(.4,0,.2,1) both}
+  .group:nth-child(2){animation-delay:.05s}
+  .group:nth-child(3){animation-delay:.1s}
+  .group:nth-child(4){animation-delay:.15s}
+  .group:nth-child(5){animation-delay:.2s}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  .group-title{
+    display:flex;align-items:center;gap:10px;
+    font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;
+    color:var(--text-faint);margin-bottom:14px;padding-left:2px;
+  }
+  .group-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+
+  /* ---------- 链接卡片 ---------- */
+  .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+
+  .link{
+    display:flex;align-items:flex-start;gap:13px;
+    padding:15px 17px;border-radius:var(--radius);
+    background:var(--card);border:1px solid var(--border);
+    text-decoration:none;color:inherit;
+    transition:.22s cubic-bezier(.4,0,.2,1);
+    backdrop-filter:blur(12px);
+  }
+  .link:hover{
+    background:var(--card-hover);border-color:var(--border-hover);
+    transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.32);
+  }
+  .link-icon{
+    flex:0 0 38px;height:38px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;background:rgba(255,255,255,.06);border:1px solid var(--border);
+  }
+  .link-body{min-width:0;flex:1}
+  .link-name{font-size:14.5px;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .link-desc{font-size:12.5px;color:var(--text-faint);line-height:1.45}
+  .link-arrow{color:var(--text-faint);font-size:13px;margin-top:2px;opacity:0;transform:translateX(-4px);transition:.22s}
+  .link:hover .link-arrow{opacity:1;transform:none;color:var(--accent)}
+
+  /* ---------- 页脚 ---------- */
+  footer{
+    margin-top:72px;padding-top:26px;border-top:1px solid var(--border);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    font-size:12.5px;color:var(--text-faint);
+  }
+  footer a{color:var(--text-dim);text-decoration:none;transition:.2s}
+  footer a:hover{color:var(--accent)}
+
+  /* ---------- 回到顶部 ---------- */
+  #top{
+    position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--card);border:1px solid var(--border);color:var(--text-dim);
+    cursor:pointer;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(12px);
+    font-size:16px;
+  }
+  #top.show{opacity:1;pointer-events:auto}
+  #top:hover{border-color:var(--border-hover);color:var(--accent);transform:translateY(-2px)}
+
+  /* ---------- 移动端 ---------- */
+  @media (max-width:640px){
+    .wrap{padding:44px 16px 36px}
+    .hero{margin-bottom:42px;gap:15px}
+    .avatar{width:92px;height:92px;font-size:34px}
+    .links{grid-template-columns:1fr}
+    .bio{font-size:14.5px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ========== 个人信息（改这里） ========== -->
+  <header class="hero">
+    <div class="avatar" id="avatar"></div>
+    <h1 class="name" id="name"></h1>
+    <p class="bio" id="bio"></p>
+    <div class="tags" id="tags"></div>
+    <nav class="socials" id="socials"></nav>
+  </header>
+
+  <!-- ========== 导航分组（自动渲染） ========== -->
+  <main id="groups"></main>
+
+  <footer>
+    <span id="footerLeft"></span>
+    <span><a href="https://github.com/" target="_blank" rel="noopener" id="footerRight"></a></span>
+  </footer>
+
+</div>
+
+<button id="top" title="回到顶部" aria-label="回到顶部">↑</button>
+
+<script>
+/* =========================================================================
+   配置区 —— 只需要改这一段
+   ========================================================================= */
+const CONFIG = {
+
+  /* 昵称 */
+  name: "你的昵称",
+
+  /* 头像图片 URL，留空则用昵称首字母生成渐变头像
+     例："./avatar.png" 或 "https://example.com/a.jpg" */
+  avatar: "",
+
+  /* 一句话简介 */
+  bio: "这里是个人主页，下面是我常用的一些站点和工具。",
+
+  /* 标签，可增删 */
+  tags: ["标签一", "标签二", "标签三"],
+
+  /* 顶部社交按钮 */
+  socials: [
+    { icon: "📺", name: "Bilibili", url: "https://space.bilibili.com/" },
+    { icon: "🐙", name: "GitHub",   url: "https://github.com/" },
+    { icon: "✉️", name: "邮箱",     url: "mailto:you@example.com" }
+  ],
+
+  /* 导航分组：title 是分组名，items 是链接 */
+  groups: [
+    {
+      title: "常用",
+      items: [
+        { icon: "🎬", name: "B站直播",  desc: "直播间 / 数据查询", url: "https://live.bilibili.com/" },
+        { icon: "📺", name: "B站首页",  desc: "视频与动态",        url: "https://www.bilibili.com/" },
+        { icon: "💬", name: "弹幕记录", desc: "matsuri.icu",       url: "https://matsuri.icu/" },
+        { icon: "🤖", name: "DeepSeek", desc: "对话与工具",        url: "https://chat.deepseek.com/" }
+      ]
+    },
+    {
+      title: "工具",
+      items: [
+        { icon: "🎞️", name: "biliLive-tools", desc: "录播与切片", url: "https://github.com/renmu123/biliLive-tools" },
+        { icon: "🔧", name: "FFmpeg",          desc: "音视频处理", url: "https://ffmpeg.org/" },
+        { icon: "🌐", name: "GitHub Pages",    desc: "静态站点文档", url: "https://docs.github.com/pages" },
+        { icon: "📊", name: "资源监视器",      desc: "本机网络排查", url: "https://learn.microsoft.com/sysinternals/" }
+      ]
+    },
+    {
+      title: "收藏",
+      items: [
+        { icon: "📚", name: "MDN",        desc: "Web 开发文档",   url: "https://developer.mozilla.org/" },
+        { icon: "🎨", name: "Figma",      desc: "设计协作",       url: "https://www.figma.com/" },
+        { icon: "📝", name: "Notion",     desc: "笔记与整理",     url: "https://www.notion.so/" },
+        { icon: "🍃", name: "Vercel",     desc: "前端部署",       url: "https://vercel.com/" }
+      ]
+    }
+  ],
+
+  /* 页脚 */
+  footerLeft: "© " + new Date().getFullYear() + " 你的昵称",
+  footerRight: "GitHub"
+};
+
+/* =========================================================================
+   以下为渲染逻辑，一般不用改
+   ========================================================================= */
+(function () {
+  const $ = (id) => document.getElementById(id);
+
+  /* 头像 */
+  const avatarEl = $("avatar");
+  if (CONFIG.avatar) {
+    const img = document.createElement("img");
+    img.src = CONFIG.avatar;
+    img.alt = CONFIG.name;
+    img.onerror = () => { avatarEl.textContent = (CONFIG.name || "?").slice(0, 1); };
+    avatarEl.appendChild(img);
+  } else {
+    avatarEl.textContent = (CONFIG.name || "?").slice(0, 1);
+  }
+
+  /* 名字 / 简介 / 标签 */
+  $("name").textContent = CONFIG.name;
+  if (CONFIG.bio) { $("bio").textContent = CONFIG.bio; } else { $("bio").remove(); }
+
+  const tagsEl = $("tags");
+  (CONFIG.tags || []).forEach(t => {
+    const s = document.createElement("span");
+    s.className = "tag";
+    s.textContent = t;
+    tagsEl.appendChild(s);
+  });
+
+  /* 社交按钮 */
+  const socialsEl = $("socials");
+  (CONFIG.socials || []).forEach(s => {
+    const a = document.createElement("a");
+    a.className = "social";
+    a.href = s.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.innerHTML = `<span>${s.icon || ""}</span><span>${s.name}</span>`;
+    socialsEl.appendChild(a);
+  });
+
+  /* 导航分组 */
+  const groupsEl = $("groups");
+  (CONFIG.groups || []).forEach(g => {
+    const section = document.createElement("section");
+    section.className = "group";
+
+    const h = document.createElement("h2");
+    h.className = "group-title";
+    h.textContent = g.title;
+    section.appendChild(h);
+
+    const grid = document.createElement("div");
+    grid.className = "links";
+
+    (g.items || []).forEach(it => {
+      const a = document.createElement("a");
+      a.className = "link";
+      a.href = it.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.innerHTML = `
+        <div class="link-icon">${it.icon || "🔗"}</div>
+        <div class="link-body">
+          <div class="link-name">${escapeHtml(it.name)}</div>
+          <div class="link-desc">${escapeHtml(it.desc || "")}</div>
+        </div>
+        <div class="link-arrow">↗</div>`;
+      grid.appendChild(a);
+    });
+
+    section.appendChild(grid);
+    groupsEl.appendChild(section);
+  });
+
+  /* 页脚 */
+  $("footerLeft").textContent = CONFIG.footerLeft || "";
+  $("footerRight").textContent = CONFIG.footerRight || "GitHub";
+
+  /* 回到顶部 */
+  const topBtn = $("top");
+  window.addEventListener("scroll", () => {
+    topBtn.classList.toggle("show", window.scrollY > 400);
+  }, { passive: true });
+  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+})();
+</script>
+</body>
+</html>
