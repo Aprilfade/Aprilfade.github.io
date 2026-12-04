@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0d12">
-<title>个人主页</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+<title>伴星不摸鱼</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
 <style>
   :root{
     --bg:#0b0d12;
@@ -192,31 +192,40 @@
 const CONFIG = {
 
   /* 昵称 */
-  name: "你的昵称",
+  name: "伴星不摸鱼",
 
   /* 头像图片 URL，留空则用昵称首字母生成渐变头像
      例："./avatar.png" 或 "https://example.com/a.jpg" */
   avatar: "",
 
   /* 一句话简介 */
-  bio: "这里是个人主页，下面是我常用的一些站点和工具。",
+  bio: "B站主播 · 经常摸鱼 · 牛群 902146376",
 
   /* 标签，可增删 */
-  tags: ["标签一", "标签二", "标签三"],
+  tags: ["B站主播", "直播摸鱼", "牛群 902146376"],
 
   /* 顶部社交按钮 */
   socials: [
-    { icon: "📺", name: "Bilibili", url: "https://space.bilibili.com/" },
-    { icon: "🐙", name: "GitHub",   url: "https://github.com/" },
-    { icon: "✉️", name: "邮箱",     url: "mailto:you@example.com" }
+    { icon: "📺", name: "B站空间", url: "https://space.bilibili.com/277755428" },
+    { icon: "🔴", name: "直播间",   url: "https://live.bilibili.com/186817201" },
+    { icon: "🐙", name: "GitHub",   url: "https://github.com/Aprilfade" }
   ],
 
   /* 导航分组：title 是分组名，items 是链接 */
   groups: [
     {
+      title: "我的",
+      items: [
+        { icon: "📺", name: "B站空间", desc: "UID 277755428",       url: "https://space.bilibili.com/277755428" },
+        { icon: "🔴", name: "直播间",  desc: "186817201",           url: "https://live.bilibili.com/186817201" },
+        { icon: "🐙", name: "GitHub", desc: "代码与项目",           url: "https://github.com/Aprilfade" },
+        { icon: "💬", name: "牛群",    desc: "QQ 902146376",        url: "https://im.qq.com/" }
+      ]
+    },
+    {
       title: "常用",
       items: [
-        { icon: "🎬", name: "B站直播",  desc: "直播间 / 数据查询", url: "https://live.bilibili.com/" },
+        { icon: "🎬", name: "B站直播",  desc: "首页与推荐",        url: "https://live.bilibili.com/" },
         { icon: "📺", name: "B站首页",  desc: "视频与动态",        url: "https://www.bilibili.com/" },
         { icon: "💬", name: "弹幕记录", desc: "matsuri.icu",       url: "https://matsuri.icu/" },
         { icon: "🤖", name: "DeepSeek", desc: "对话与工具",        url: "https://chat.deepseek.com/" }
@@ -225,25 +234,16 @@ const CONFIG = {
     {
       title: "工具",
       items: [
-        { icon: "🎞️", name: "biliLive-tools", desc: "录播与切片", url: "https://github.com/renmu123/biliLive-tools" },
-        { icon: "🔧", name: "FFmpeg",          desc: "音视频处理", url: "https://ffmpeg.org/" },
-        { icon: "🌐", name: "GitHub Pages",    desc: "静态站点文档", url: "https://docs.github.com/pages" },
-        { icon: "📊", name: "资源监视器",      desc: "本机网络排查", url: "https://learn.microsoft.com/sysinternals/" }
-      ]
-    },
-    {
-      title: "收藏",
-      items: [
-        { icon: "📚", name: "MDN",        desc: "Web 开发文档",   url: "https://developer.mozilla.org/" },
-        { icon: "🎨", name: "Figma",      desc: "设计协作",       url: "https://www.figma.com/" },
-        { icon: "📝", name: "Notion",     desc: "笔记与整理",     url: "https://www.notion.so/" },
-        { icon: "🍃", name: "Vercel",     desc: "前端部署",       url: "https://vercel.com/" }
+        { icon: "🎞️", name: "biliLive-tools", desc: "录播与切片",     url: "https://github.com/renmu123/biliLive-tools" },
+        { icon: "🔧", name: "OBS Studio",     desc: "推流软件",       url: "https://obsproject.com/" },
+        { icon: "🖥️", name: "Sunshine",       desc: "游戏串流服务端", url: "https://github.com/LizardByte/Sunshine" },
+        { icon: "🌐", name: "GitHub Pages",   desc: "本页托管",       url: "https://docs.github.com/pages" }
       ]
     }
   ],
 
   /* 页脚 */
-  footerLeft: "© " + new Date().getFullYear() + " 你的昵称",
+  footerLeft: "© " + new Date().getFullYear() + " 伴星不摸鱼",
   footerRight: "GitHub"
 };
 
