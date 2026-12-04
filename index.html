@@ -3,26 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0a0a12">
+<meta name="theme-color" content="#12151f">
 <title>伴星不摸鱼</title>
 <link rel="icon" href="./favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="./avatar.jpg">
 <style>
   :root{
-    --bg:#0a0a12;
-    --bg-2:#12102a;
-    --card:rgba(255,255,255,.045);
-    --card-hover:rgba(255,255,255,.09);
-    --border:rgba(255,255,255,.09);
-    --border-hover:rgba(245,215,110,.5);
-    --text:#eef1f8;
-    --text-dim:#9aa4bd;
-    --text-faint:#5d6580;
-    --gold:#f5d76e;
-    --gold-soft:#ffe9a8;
-    --star:#9db4ff;
-    --violet:#a37bff;
-    --radius:16px;
+    /* 原神配色 */
+    --bg:#12151f;
+    --bg-2:#1a1e2b;
+    --ivory:#ece5d8;
+    --ivory-dim:#c9c3b6;
+    --text:#ece5d8;
+    --text-dim:#a9a49a;
+    --text-faint:#6f6b63;
+    --gold:#d3bc8e;
+    --gold-bright:#e8d5a8;
+    --gold-deep:#a98a4e;
+    --panel:rgba(236,229,216,.045);
+    --panel-hover:rgba(211,188,142,.10);
+    --border:rgba(211,188,142,.26);
+    --border-hover:rgba(232,213,168,.8);
+    --radius:8px;
+    --font-serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -30,43 +33,44 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
     background:var(--bg);
     color:var(--text);
-    line-height:1.65;
+    line-height:1.7;
     min-height:100vh;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
 
-  /* ---------- 星空背景 ---------- */
+  /* ---------- 背景：深藏青 + 星穹微光 ---------- */
   .sky{
     position:fixed;inset:0;z-index:0;pointer-events:none;
     background:
-      radial-gradient(ellipse 80% 55% at 15% 0%, rgba(120,140,255,.20), transparent 60%),
-      radial-gradient(ellipse 70% 55% at 85% 10%, rgba(200,160,255,.16), transparent 62%),
-      radial-gradient(ellipse 90% 60% at 50% 100%, rgba(90,60,160,.20), transparent 65%),
-      linear-gradient(180deg,#0a0a12 0%,#0d0b1c 45%,#0a0a12 100%);
+      radial-gradient(ellipse 70% 46% at 50% -8%, rgba(211,188,142,.13), transparent 62%),
+      radial-gradient(ellipse 60% 40% at 12% 22%, rgba(90,110,170,.16), transparent 65%),
+      radial-gradient(ellipse 65% 45% at 88% 75%, rgba(150,110,190,.13), transparent 68%),
+      radial-gradient(ellipse 90% 60% at 50% 108%, rgba(211,188,142,.09), transparent 65%),
+      linear-gradient(180deg,#10131c 0%,#151a26 42%,#10131c 100%);
   }
   .sky::before,.sky::after{
     content:"";position:absolute;inset:-50%;
     background-image:
-      radial-gradient(1.6px 1.6px at 20% 30%, #fff, transparent),
-      radial-gradient(1.4px 1.4px at 65% 12%, #ffe9a8, transparent),
-      radial-gradient(1.8px 1.8px at 82% 47%, #fff, transparent),
-      radial-gradient(1.2px 1.2px at 35% 72%, #cfe0ff, transparent),
-      radial-gradient(1.5px 1.5px at 8% 55%, #fff, transparent),
-      radial-gradient(1.2px 1.2px at 92% 78%, #ffe9a8, transparent),
-      radial-gradient(1.7px 1.7px at 48% 88%, #fff, transparent),
-      radial-gradient(1.3px 1.3px at 73% 62%, #dfe8ff, transparent),
-      radial-gradient(1.4px 1.4px at 26% 8%, #fff, transparent),
-      radial-gradient(1.2px 1.2px at 58% 40%, #fff, transparent);
+      radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent),
+      radial-gradient(1.3px 1.3px at 65% 12%, #e8d5a8, transparent),
+      radial-gradient(1.7px 1.7px at 82% 47%, #fff, transparent),
+      radial-gradient(1.1px 1.1px at 35% 72%, #cfe0ff, transparent),
+      radial-gradient(1.4px 1.4px at 8% 55%, #fff, transparent),
+      radial-gradient(1.1px 1.1px at 92% 78%, #e8d5a8, transparent),
+      radial-gradient(1.6px 1.6px at 48% 88%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 73% 62%, #dfe8ff, transparent),
+      radial-gradient(1.3px 1.3px at 26% 8%, #fff, transparent),
+      radial-gradient(1.1px 1.1px at 58% 40%, #fff, transparent);
     background-size:340px 340px,420px 420px,300px 300px,380px 380px,460px 460px,360px 360px,420px 420px,340px 340px,500px 500px,400px 400px;
-    animation:twinkle 7s ease-in-out infinite alternate;
-    opacity:.85;
+    animation:twinkle 8s ease-in-out infinite alternate;
+    opacity:.8;
   }
   .sky::after{
     background-size:520px 520px,600px 600px,480px 480px,560px 560px,640px 640px,540px 540px,600px 600px,520px 520px,700px 700px,580px 580px;
-    animation-delay:-3.5s;opacity:.5;
+    animation-delay:-4s;opacity:.45;
   }
-  @keyframes twinkle{from{opacity:.4}to{opacity:.95}}
+  @keyframes twinkle{from{opacity:.35}to{opacity:.9}}
 
   .wrap{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:0 22px 52px}
 
@@ -80,171 +84,233 @@
     min-height:min(72vh,620px);
     padding:34px 0 16px;
   }
+  .hero-text{position:relative;z-index:3;padding-left:4px}
 
-  .hero-text{position:relative;z-index:3;padding-left:6px}
-
+  /* 顶部小标题：菱形 + 金字 */
   .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:12.5px;letter-spacing:2.4px;text-transform:uppercase;
-    color:var(--gold);opacity:.9;margin-bottom:14px;
+    display:inline-flex;align-items:center;gap:12px;
+    font-family:var(--font-serif);
+    font-size:12px;letter-spacing:4px;
+    color:var(--gold);margin-bottom:16px;
   }
-  .eyebrow::before,.eyebrow::after{content:"✦";font-size:11px;opacity:.8}
+  .eyebrow i{
+    display:block;width:6px;height:6px;background:var(--gold);
+    transform:rotate(45deg);opacity:.85;
+    box-shadow:0 0 8px rgba(211,188,142,.6);
+  }
 
+  /* 标题：金色衬线 */
   .name{
-    font-size:clamp(34px,5.2vw,54px);
-    font-weight:800;letter-spacing:-1px;line-height:1.1;
-    background:linear-gradient(112deg,#fff 10%,var(--gold-soft) 48%,#c9b3ff 92%);
+    font-family:var(--font-serif);
+    font-size:clamp(36px,5.4vw,56px);
+    font-weight:700;letter-spacing:4px;line-height:1.18;
+    background:linear-gradient(180deg,#fbf3dd 0%,var(--gold-bright) 42%,var(--gold-deep) 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 4px 22px rgba(245,215,110,.22));
+    filter:drop-shadow(0 2px 18px rgba(211,188,142,.28));
   }
   .en{
-    margin-top:6px;font-size:13px;letter-spacing:3.5px;color:var(--text-faint);
-    text-transform:uppercase;
+    margin-top:8px;
+    font-family:var(--font-serif);
+    font-size:12px;letter-spacing:5px;color:var(--text-faint);
+  }
+  /* 标题下金色细线 */
+  .divider{
+    width:88px;height:1px;margin:16px 0 0;
+    background:linear-gradient(90deg,var(--gold),transparent);
+    position:relative;
+  }
+  .divider::before{
+    content:"";position:absolute;left:0;top:-2.5px;
+    width:6px;height:6px;background:var(--gold);transform:rotate(45deg);
+    box-shadow:0 0 8px rgba(211,188,142,.7);
   }
 
   .bio{
     margin:18px 0 18px;color:var(--text-dim);font-size:15.5px;max-width:440px;
   }
-  .bio b{color:var(--gold-soft);font-weight:600}
+  .bio b{color:var(--gold-bright);font-weight:600}
 
+  /* 标签：金边小牌 */
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
   .tag{
-    font-size:12.5px;padding:5px 13px;border-radius:999px;
-    background:rgba(245,215,110,.08);border:1px solid rgba(245,215,110,.25);
-    color:var(--gold-soft);
+    font-size:12.5px;padding:4px 13px;border-radius:3px;
+    background:rgba(211,188,142,.07);
+    border:1px solid rgba(211,188,142,.32);
+    color:var(--gold-bright);
+    font-family:var(--font-serif);
+    letter-spacing:.5px;
   }
 
+  /* 按钮：原神式米金描边 */
   .socials{display:flex;flex-wrap:wrap;gap:10px}
   .social{
-    display:inline-flex;align-items:center;gap:7px;
-    padding:10px 18px;border-radius:12px;font-size:14px;font-weight:500;
-    color:var(--text);text-decoration:none;
-    background:var(--card);border:1px solid var(--border);
-    transition:.24s cubic-bezier(.4,0,.2,1);
-    backdrop-filter:blur(12px);
+    position:relative;
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 18px;border-radius:4px;
+    font-size:14px;font-weight:500;letter-spacing:.5px;
+    color:var(--ivory);text-decoration:none;
+    background:linear-gradient(180deg,rgba(236,229,216,.07),rgba(236,229,216,.02));
+    border:1px solid rgba(211,188,142,.36);
+    transition:.25s cubic-bezier(.4,0,.2,1);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
   }
   .social:hover{
-    background:rgba(245,215,110,.1);border-color:rgba(245,215,110,.5);
-    transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 18px rgba(245,215,110,.1);
+    color:var(--gold-bright);
+    border-color:var(--border-hover);
+    background:linear-gradient(180deg,rgba(211,188,142,.17),rgba(211,188,142,.05));
+    box-shadow:0 0 18px rgba(211,188,142,.22),inset 0 1px 0 rgba(255,255,255,.08);
+    transform:translateY(-1px);
   }
 
   /* ---------- 角色区 ---------- */
   .art{position:relative;height:100%;min-height:480px;display:flex;align-items:flex-end;justify-content:center}
-
-  /* 荧妹背后光晕 */
   .glow{
-    position:absolute;left:50%;bottom:6%;transform:translateX(-50%);
-    width:78%;aspect-ratio:1;border-radius:50%;
-    background:radial-gradient(circle,rgba(245,215,110,.22),rgba(163,123,255,.12) 45%,transparent 70%);
-    filter:blur(28px);z-index:0;
+    position:absolute;left:50%;bottom:5%;transform:translateX(-50%);
+    width:76%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(211,188,142,.20),rgba(150,120,200,.10) 45%,transparent 70%);
+    filter:blur(30px);z-index:0;
   }
-
   .lumine{
     position:relative;z-index:2;
     height:min(80vh,690px);width:auto;max-width:100%;
     object-fit:contain;object-position:bottom;
-    filter:drop-shadow(0 18px 46px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(245,215,110,.16));
+    filter:drop-shadow(0 16px 40px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(211,188,142,.13));
     animation:breathe 6s ease-in-out infinite;
   }
-  @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
-  /* 派蒙徽章 */
+  /* 派蒙徽章：金环 */
   .paimon{
     position:absolute;z-index:3;
     left:0;top:9%;
     width:clamp(84px,12vw,124px);height:auto;
-    filter:drop-shadow(0 10px 26px rgba(0,0,0,.55)) drop-shadow(0 0 20px rgba(245,215,110,.28));
+    filter:drop-shadow(0 8px 22px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(211,188,142,.35));
     animation:float 5.5s ease-in-out infinite;
-    cursor:default;
+    cursor:pointer;
   }
   @keyframes float{
     0%,100%{transform:translate(0,0) rotate(-3deg)}
-    50%{transform:translate(-6px,-16px) rotate(3deg)}
+    50%{transform:translate(-6px,-15px) rotate(3deg)}
   }
 
-  /* 派蒙说话气泡 */
+  /* 派蒙气泡：原神对话框风 */
   .bubble{
     position:absolute;z-index:4;left:4%;top:calc(9% + clamp(84px,12vw,124px) + 10px);
-    max-width:180px;padding:10px 14px;border-radius:14px;
-    background:rgba(20,18,38,.92);border:1px solid rgba(245,215,110,.4);
-    font-size:12.5px;color:var(--gold-soft);line-height:1.5;
-    box-shadow:0 8px 26px rgba(0,0,0,.45);
+    max-width:180px;padding:10px 14px;border-radius:6px;
+    background:linear-gradient(180deg,rgba(24,27,38,.96),rgba(18,21,31,.96));
+    border:1px solid rgba(211,188,142,.5);
+    font-size:12.5px;color:var(--gold-bright);line-height:1.55;
+    box-shadow:0 8px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05);
     opacity:0;transform:translateY(6px);transition:.3s;pointer-events:none;
     backdrop-filter:blur(10px);
   }
   .bubble::before{
     content:"";position:absolute;top:-5px;left:20px;
-    width:8px;height:8px;background:rgba(20,18,38,.92);
-    border-left:1px solid rgba(245,215,110,.4);border-top:1px solid rgba(245,215,110,.4);
+    width:8px;height:8px;background:rgba(24,27,38,.96);
+    border-left:1px solid rgba(211,188,142,.5);border-top:1px solid rgba(211,188,142,.5);
     transform:rotate(45deg);
   }
   .paimon:hover + .bubble,.bubble.show{opacity:1;transform:none}
 
-  /* ---------- 导航区 ---------- */
-  .group{margin-bottom:36px}
+  /* ---------- 分组标题：菱形 + 金线 ---------- */
+  .group{margin-bottom:38px}
   .group-title{
-    display:flex;align-items:center;gap:11px;
-    font-size:12.5px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;
-    color:var(--text-faint);margin-bottom:14px;padding-left:2px;
+    display:flex;align-items:center;gap:12px;
+    font-family:var(--font-serif);
+    font-size:13.5px;font-weight:600;letter-spacing:4px;
+    color:var(--gold);margin-bottom:16px;padding-left:2px;
   }
-  .group-title svg{width:13px;height:13px;fill:var(--gold);opacity:.8;flex:none}
-  .group-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(245,215,110,.22),transparent)}
+  .group-title i{
+    display:block;width:7px;height:7px;background:var(--gold);
+    transform:rotate(45deg);flex:none;
+    box-shadow:0 0 9px rgba(211,188,142,.65);
+  }
+  .group-title::after{
+    content:"";flex:1;height:1px;
+    background:linear-gradient(90deg,rgba(211,188,142,.45),rgba(211,188,142,.08) 40%,transparent);
+  }
 
+  /* ---------- 卡片：原神面板 ---------- */
   .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
   .link{
+    position:relative;
     display:flex;align-items:flex-start;gap:13px;
-    padding:15px 17px;border-radius:var(--radius);
-    background:var(--card);border:1px solid var(--border);
+    padding:16px 19px;
+    background:linear-gradient(160deg,rgba(236,229,216,.075),rgba(236,229,216,.022));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
     text-decoration:none;color:inherit;
-    transition:.24s cubic-bezier(.4,0,.2,1);
-    backdrop-filter:blur(12px);
+    transition:.25s cubic-bezier(.4,0,.2,1);
+    backdrop-filter:blur(10px);
   }
+  /* 四角菱形装饰 */
+  .link::before,.link::after{
+    content:"";position:absolute;width:5px;height:5px;
+    background:var(--gold);transform:rotate(45deg);
+    opacity:.4;transition:.25s;
+  }
+  .link::before{left:-3px;top:-3px}
+  .link::after{right:-3px;bottom:-3px}
   .link:hover{
-    background:var(--card-hover);border-color:var(--border-hover);
+    border-color:var(--border-hover);
+    background:linear-gradient(160deg,rgba(211,188,142,.13),rgba(211,188,142,.03));
     transform:translateY(-3px);
-    box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 20px rgba(245,215,110,.07);
+    box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 22px rgba(211,188,142,.14),inset 0 0 18px rgba(211,188,142,.05);
   }
+  .link:hover::before,.link:hover::after{opacity:1;box-shadow:0 0 9px rgba(211,188,142,.9)}
+
   .link-icon{
-    flex:0 0 38px;height:38px;border-radius:10px;
+    flex:0 0 38px;height:38px;border-radius:5px;
     display:flex;align-items:center;justify-content:center;
-    font-size:17px;background:rgba(255,255,255,.06);border:1px solid var(--border);
+    font-size:17px;
+    background:rgba(236,229,216,.06);
+    border:1px solid rgba(211,188,142,.34);
+    box-shadow:inset 0 0 10px rgba(211,188,142,.07);
   }
   .link-body{min-width:0;flex:1}
-  .link-name{font-size:14.5px;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .link-desc{font-size:12.5px;color:var(--text-faint);line-height:1.45}
-  .link-arrow{color:var(--text-faint);font-size:13px;margin-top:2px;opacity:0;transform:translateX(-4px);transition:.24s}
-  .link:hover .link-arrow{opacity:1;transform:none;color:var(--gold)}
+  .link-name{
+    font-size:14.5px;font-weight:600;letter-spacing:.5px;
+    color:var(--ivory);margin-bottom:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .link-desc{font-size:12.5px;color:#8a857c;line-height:1.5}
+  .link-arrow{color:var(--gold-deep);font-size:12px;margin-top:2px;opacity:0;transform:translateX(-4px);transition:.25s}
+  .link:hover .link-arrow{opacity:1;transform:none;color:var(--gold-bright)}
+  .link:hover .link-name{color:var(--gold-bright)}
 
   /* ---------- 页脚 ---------- */
   footer{
-    margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07);
+    margin-top:56px;padding-top:22px;
+    border-top:1px solid rgba(211,188,142,.16);
     display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
     font-size:12.5px;color:var(--text-faint);
+    font-family:var(--font-serif);letter-spacing:1px;
   }
-  footer a{color:var(--text-dim);text-decoration:none;transition:.2s}
-  footer a:hover{color:var(--gold)}
+  footer a{color:var(--gold-deep);text-decoration:none;transition:.2s}
+  footer a:hover{color:var(--gold-bright)}
 
   #top{
-    position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
+    position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:4px;
     display:flex;align-items:center;justify-content:center;z-index:9;
-    background:rgba(20,18,38,.9);border:1px solid rgba(245,215,110,.3);color:var(--gold);
-    cursor:pointer;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(12px);font-size:15px;
+    background:linear-gradient(180deg,rgba(24,27,38,.94),rgba(18,21,31,.94));
+    border:1px solid rgba(211,188,142,.34);color:var(--gold);
+    cursor:pointer;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(12px);
+    font-size:14px;
   }
   #top.show{opacity:1;pointer-events:auto}
-  #top:hover{border-color:var(--gold);transform:translateY(-2px)}
+  #top:hover{border-color:var(--gold-bright);color:var(--gold-bright);box-shadow:0 0 16px rgba(211,188,142,.3)}
 
   /* ---------- 响应式 ---------- */
   @media (max-width:900px){
     .hero{
       grid-template-columns:1fr;
-      min-height:auto;
-      padding:36px 0 8px;
-      text-align:center;
+      min-height:auto;padding:36px 0 8px;text-align:center;
     }
     .hero-text{padding-left:0;order:2}
     .art{order:1;min-height:300px;height:44vh;margin-bottom:6px}
     .lumine{height:min(46vh,340px)}
     .eyebrow{justify-content:center}
+    .divider{margin-left:auto;margin-right:auto}
     .bio{margin-left:auto;margin-right:auto}
     .tags,.socials{justify-content:center}
     .paimon{left:auto;right:4%;top:10%;width:68px}
@@ -272,9 +338,10 @@
   <header class="hero">
 
     <div class="hero-text">
-      <div class="eyebrow">Traveler</div>
+      <div class="eyebrow"><i></i>TRAVELER<i></i></div>
       <h1 class="name" id="name"></h1>
       <div class="en" id="en"></div>
+      <div class="divider"></div>
       <p class="bio" id="bio"></p>
       <div class="tags" id="tags"></div>
       <nav class="socials" id="socials"></nav>
@@ -294,7 +361,7 @@
 
   <footer>
     <span id="footerLeft"></span>
-    <span><a href="https://github.com/Aprilfade" target="_blank" rel="noopener">GitHub</a></span>
+    <span><a href="https://github.com/Aprilfade" target="_blank" rel="noopener">GITHUB</a></span>
   </footer>
 
 </div>
@@ -308,7 +375,7 @@
 const CONFIG = {
 
   name: "伴星不摸鱼",
-  en:   "Paimon & Lumine",
+  en:   "PAIMON & LUMINE",
 
   bio:  'B站主播 · 经常摸鱼 · 牛群 <b>902146376</b>',
 
@@ -367,7 +434,6 @@ const CONFIG = {
    ========================================================================= */
 (function () {
   const $ = (id) => document.getElementById(id);
-  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>';
 
   $("name").textContent = CONFIG.name;
   $("en").textContent = CONFIG.en || "";
@@ -399,7 +465,7 @@ const CONFIG = {
 
     const h = document.createElement("h2");
     h.className = "group-title";
-    h.innerHTML = STAR + `<span>${escapeHtml(g.title)}</span>`;
+    h.innerHTML = `<i></i><span>${escapeHtml(g.title)}</span>`;
     section.appendChild(h);
 
     const grid = document.createElement("div");
@@ -417,7 +483,7 @@ const CONFIG = {
           <div class="link-name">${escapeHtml(it.name)}</div>
           <div class="link-desc">${escapeHtml(it.desc || "")}</div>
         </div>
-        <div class="link-arrow">↗</div>`;
+        <div class="link-arrow">✧</div>`;
       grid.appendChild(a);
     });
 
@@ -427,7 +493,7 @@ const CONFIG = {
 
   $("footerLeft").textContent = CONFIG.footerLeft || "";
 
-  /* 派蒙彩蛋：点击换一句 */
+  /* 派蒙彩蛋 */
   const paimon = $("paimon");
   const bubble = $("bubble");
   let idx = 0, hideTimer = null;
