@@ -32,6 +32,9 @@ const assert = require('node:assert/strict');
       if (testCase.mobile) {
         assert.equal(await page.locator('#optionalSerifFont').count(), 0, 'narrow screens should not create the remote stylesheet');
         assert.deepEqual(fontRequests, [], 'mobile should not request remote font CSS or subsets');
+      } else {
+        await page.waitForFunction(() => document.querySelector('#optionalSerifFont') !== null, { timeout: 5000 });
+        assert.equal(await page.locator('#optionalSerifFont').getAttribute('media'), '(min-width: 641px)', 'optional serif font should load only on wider screens');
       }
 
       const allImages = page.locator('img');
