@@ -195,6 +195,12 @@ const assert = require('node:assert/strict');
       assert.equal(await projectModal.getAttribute('aria-hidden'), 'false', 'project dossier should open');
       assert.equal(await projectModal.locator('[role="dialog"]').getAttribute('aria-modal'), 'true');
       assert.ok((await page.locator('#codexTitle').textContent()).trim().length > 0, 'project dossier should have a title');
+      const dossier = page.locator('#codexContent');
+      for (const heading of ['Phase 索引 · 已整理的研究节点', '证据等级与使用规则', '尚未解决的问题', '下一步研究路线']) {
+        assert.equal(await dossier.getByText(heading, { exact: true }).count(), 1, 'research dossier should include ' + heading);
+      }
+      assert.equal(await dossier.locator('.codex-phase-index > div').count(), 8, 'research dossier should index eight documented Phase checkpoints');
+      assert.ok(await dossier.getByText('PAK / PCM.cxe 资源定位已闭环', { exact: false }).count(), 'dossier should prevent repeated PAK unpacking work');
       await page.keyboard.press('Escape');
       assert.equal(await projectModal.getAttribute('aria-hidden'), 'true', 'Escape should close the project dossier');
       await page.waitForFunction(() => {
