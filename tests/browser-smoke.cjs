@@ -109,6 +109,21 @@ const assert = require('node:assert/strict');
       console.log('PASS:', testCase.name, 'layout and interactions');
       await context.close();
     }
+
+    // Exercise the real-motion welcome path separately from reduced-motion device coverage.
+    const introContext = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      reducedMotion: 'no-preference',
+    });
+    const introPage = await introContext.newPage();
+    await introPage.goto('http://127.0.0.1:8765/', { waitUntil: 'domcontentloaded' });
+    const intro = introPage.locator('#introScreen');
+    await intro.waitFor({ state: 'visible' });
+    await introPage.locator('.skip-to-content').focus();
+    await introPage.keyboard.press('Enter');
+    await intro.waitFor({ state: 'detached', timeout: 1200 });
+    console.log('PASS: animated intro can be bypassed immediately by keyboard');
+    await introContext.close();
   } finally {
     await browser.close();
   }
