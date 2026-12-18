@@ -4,8 +4,10 @@ const assert = require('node:assert/strict');
 (async () => {
   const browser = await chromium.launch({ headless: true });
   const cases = [
-    { name: 'desktop', viewport: { width: 1440, height: 900 }, mobile: false },
-    { name: 'mobile', viewport: { width: 390, height: 844 }, mobile: true },
+    { name: 'desktop', viewport: { width: 1440, height: 900 }, mobile: false, touch: false },
+    { name: 'tablet', viewport: { width: 768, height: 1024 }, mobile: false, touch: true },
+    { name: 'mobile', viewport: { width: 390, height: 844 }, mobile: true, touch: true },
+    { name: 'compact-mobile', viewport: { width: 320, height: 700 }, mobile: true, touch: true },
   ];
 
   try {
@@ -13,7 +15,7 @@ const assert = require('node:assert/strict');
       const context = await browser.newContext({
         viewport: testCase.viewport,
         isMobile: testCase.mobile,
-        hasTouch: testCase.mobile,
+        hasTouch: testCase.touch,
         reducedMotion: 'reduce',
       });
       const page = await context.newPage();
@@ -53,11 +55,13 @@ const assert = require('node:assert/strict');
       assert.equal(await paimon.getAttribute('aria-expanded'), 'true', 'keyboard activation should announce expanded state');
       assert.equal(await page.locator('#bubble').evaluate(element => getComputedStyle(element).display !== 'none'), true);
 
-      if (testCase.mobile) {
+      if (testCase.viewport.width <= 900) {
         const bubbleBox = await page.locator('#bubble').boundingBox();
-        assert.ok(bubbleBox && bubbleBox.width <= testCase.viewport.width, 'mobile Paimon speech card should fit viewport width');
-        assert.ok(await page.locator('#bubble').evaluate(element => Number.parseFloat(getComputedStyle(element).maxHeight) > 0), 'mobile speech card should have a height cap');
+        assert.ok(bubbleBox && bubbleBox.width <= testCase.viewport.width, 'responsive Paimon speech card should fit viewport width');
+        assert.ok(await page.locator('#bubble').evaluate(element => Number.parseFloat(getComputedStyle(element).maxHeight) > 0), 'responsive speech card should have a height cap');
+      }
 
+      if (testCase.mobile) {
         const navToggle = page.locator('#navMenuToggle');
         await navToggle.click();
         assert.equal(await navToggle.getAttribute('aria-expanded'), 'true', 'mobile navigation should expand');
