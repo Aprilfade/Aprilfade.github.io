@@ -1931,10 +1931,26 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   if(status)status.textContent=(announce?'已切换至：':'当前国度氛围：')+(names[region]||region);
  };
  apply(current);
- buttons.forEach(b=>b.addEventListener('click',()=>{
-  current=b.dataset.regionChoice;apply(current,true);
+ const selectRegion=region=>{
+  if(!valid.includes(region))return;
+  current=region;apply(current,true);
   try{localStorage.setItem('teyvat-region',current)}catch(e){}
- }));
+ };
+ buttons.forEach((b,index)=>{
+  b.addEventListener('click',()=>selectRegion(b.dataset.regionChoice));
+  b.addEventListener('keydown',event=>{
+   const moves={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};
+   let nextIndex=index;
+   if(event.key in moves)nextIndex=(index+moves[event.key]+buttons.length)%buttons.length;
+   else if(event.key==='Home')nextIndex=0;
+   else if(event.key==='End')nextIndex=buttons.length-1;
+   else return;
+   event.preventDefault();
+   const target=buttons[nextIndex];
+   target.focus();
+   target.click();
+  });
+ });
  window.addEventListener('storage',event=>{
   if(event.key!=='teyvat-region'||!valid.includes(event.newValue))return;
   current=event.newValue;apply(current);
