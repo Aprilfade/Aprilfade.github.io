@@ -43,8 +43,10 @@ const assert = require('node:assert/strict');
       const lumine = page.locator('img.lumine');
       assert.equal(await lumine.evaluate(image => image.naturalWidth > 0), true, 'Lumine hero image should load');
 
-      await page.locator('#modeToggle').click();
+      const themeButton = page.getByRole('button', { name: '切换夜晚' });
+      await themeButton.click();
       assert.equal(await page.locator('body').getAttribute('data-mode'), 'night', 'night mode should activate');
+      assert.equal(await page.getByRole('button', { name: '切换白昼' }).count(), 1, 'theme button accessible name should track its visible label');
 
       await page.locator('.element-btn[data-theme="hydro"]').click();
       assert.equal(await page.locator('body').getAttribute('data-element'), 'hydro');
