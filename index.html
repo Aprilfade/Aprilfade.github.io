@@ -17,6 +17,7 @@
 <link rel="canonical" href="https://aprilfade.github.io/">
 <title>伴星不摸鱼 · 提瓦特旅者档案</title>
 <link rel="icon" href="./favicon.png" type="image/png">
+<link rel="preload" as="image" href="./assets/lumine.webp" fetchpriority="high">
 <link rel="apple-touch-icon" href="./avatar.jpg">
 <link rel="preconnect" href="https://fonts.loli.net">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -973,8 +974,8 @@
       </div>
 
       <div class="art">
-        <img class="lumine" src="./assets/lumine.webp" alt="荧" loading="eager">
-        <img class="paimon" id="paimon" src="./assets/paimon-badge.webp" alt="派蒙，点击听她说话" role="button" tabindex="0" aria-label="点击派蒙听她说话" aria-controls="bubble" aria-expanded="false" loading="eager">
+        <img class="lumine" src="./assets/lumine.webp" alt="荧" loading="eager" fetchpriority="high" decoding="async">
+        <img class="paimon" id="paimon" src="./assets/paimon-badge.webp" alt="派蒙，点击听她说话" role="button" tabindex="0" aria-label="点击派蒙听她说话" aria-controls="bubble" aria-expanded="false" loading="eager" decoding="async">
         <div class="paimon-hint">CLICK PAIMON · 派蒙有话说</div>
         <div class="traveler-seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.8 6.1L21 11l-6.2 2.9L12 20l-2.8-6.1L3 11l6.2-2.9L12 2z"/><path d="M18.5 16.5l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1 1.1-2.4z"/></svg><span>TRAVELER · 提瓦特旅者</span></div>
         <div class="bubble" id="bubble"></div>
