@@ -521,6 +521,49 @@
     .paimon-hint{display:none}
   }
 
+
+  /* ===== Phase 3: richer project archive + persistent themes ===== */
+  :root{--theme-transition:background .45s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease}
+  body,.frame,.link,.archive-card,.dossier,.social,.element-btn,.site-nav{transition:var(--theme-transition)}
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  .mode-toggle{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(157,183,157,.48);border-radius:3px;background:rgba(255,255,255,.62);color:#718d79;font:11px var(--serif);letter-spacing:1px;cursor:pointer}
+  .mode-toggle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5}
+  .mode-toggle:hover{border-color:#9dbfa7;background:#fff}
+  .archive-card{min-height:225px}
+  .archive-card .archive-desc{margin-bottom:12px}
+  .archive-card details{margin-top:auto;padding-top:12px;border-top:1px solid rgba(157,183,157,.25);position:relative;z-index:2}
+  .archive-card summary:focus-visible,.mode-toggle:focus-visible,.element-btn:focus-visible{outline:2px solid #85b79a;outline-offset:3px}
+  .project-meta{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 12px}
+  .project-chip{padding:3px 7px;border:1px solid rgba(157,183,157,.35);border-radius:2px;color:#819783;font:9px var(--serif);letter-spacing:.7px}
+  .project-link{display:inline-flex;align-items:center;gap:6px;margin-top:9px;color:#71977d;text-decoration:none;font:10px var(--serif);letter-spacing:1px}
+  .project-link:hover{color:#a58b58}
+  body[data-mode="night"]{color:#e3e7dc;background:radial-gradient(ellipse 58% 42% at 75% 7%,rgba(68,111,112,.24),transparent 68%),radial-gradient(ellipse 48% 38% at 12% 80%,rgba(100,81,121,.17),transparent 70%),linear-gradient(145deg,#172724 0%,#1d302d 48%,#282b35 100%)}
+  body[data-mode="night"]::after{box-shadow:inset 0 0 160px rgba(0,0,0,.32),inset 0 0 40px rgba(0,0,0,.18)}
+  body[data-mode="night"]::before{opacity:.12}
+  body[data-mode="night"] .frame{background:linear-gradient(155deg,rgba(35,53,48,.94),rgba(31,43,43,.92));border-color:rgba(164,184,148,.58);box-shadow:0 0 0 1px rgba(255,255,255,.05) inset,0 0 0 7px rgba(17,30,27,.48),0 0 0 8px rgba(142,166,139,.32),0 24px 70px rgba(0,0,0,.34)}
+  body[data-mode="night"] .frame::before{border-color:rgba(164,184,148,.22)}
+  body[data-mode="night"] .nav-brand,body[data-mode="night"] .nav-links a{color:#a6c4ae}
+  body[data-mode="night"] .nav-links a:hover{color:#e0c58b}
+  body[data-mode="night"] .name,body[data-mode="night"] .section-heading,body[data-mode="night"] .dossier-name,body[data-mode="night"] .archive-title,body[data-mode="night"] .link-name{color:#e0e9dc;text-shadow:none}
+  body[data-mode="night"] .en,body[data-mode="night"] .bio,body[data-mode="night"] .archive-desc,body[data-mode="night"] .dossier-copy,body[data-mode="night"] .dossier-stat span,body[data-mode="night"] .link-desc,body[data-mode="night"] footer{color:#a9b8aa}
+  body[data-mode="night"] .eyebrow,body[data-mode="night"] .group-title,body[data-mode="night"] .section-kicker{color:#a7c6ac}
+  body[data-mode="night"] .tag,body[data-mode="night"] .social,body[data-mode="night"] .link,body[data-mode="night"] .archive-card,body[data-mode="night"] .dossier,body[data-mode="night"] .dossier-stat,body[data-mode="night"] .element-btn,body[data-mode="night"] .mode-toggle{background:linear-gradient(145deg,rgba(48,68,60,.94),rgba(38,54,52,.94));border-color:rgba(154,183,151,.32);color:#c5d4c4}
+  body[data-mode="night"] .link:hover,body[data-mode="night"] .social:hover,body[data-mode="night"] .element-btn:hover{background:linear-gradient(145deg,#405c50,#344b47);border-color:#a1c5a5}
+  body[data-mode="night"] .link-icon{background:rgba(255,255,255,.06);border-color:rgba(154,183,151,.28)}
+  body[data-mode="night"] .archive-type,body[data-mode="night"] .archive-foot{color:#b4a477}
+  body[data-mode="night"] .project-chip{color:#b3c9b2;border-color:rgba(154,183,151,.28)}
+  body[data-mode="night"] .project-link{color:#a9c9ae}
+  body[data-mode="night"] .bubble{background:#30463d;color:#e0e9dc;border-color:#809f85}
+  body[data-mode="night"] .bubble::before{background:#30463d;border-color:#809f85}
+  body[data-mode="night"] .traveler-seal{background:rgba(40,59,51,.85);color:#bad0b7;border-color:#718e77}
+  body[data-mode="night"] .mode-toggle{color:#d4c18e}
+  body[data-mode="night"] footer{border-color:rgba(154,183,151,.25)}
+  body[data-mode="night"] footer a{color:#b5cda9}
+  body[data-mode="night"] #top{background:#30463d;color:#c4d5bd;border-color:#78977e}
+  @media(max-width:900px){.nav-actions{width:100%;justify-content:center}}
+  @media(max-width:640px){.mode-toggle{padding:6px 9px}}
+  @media(prefers-reduced-motion:reduce){body,.frame,.link,.archive-card,.dossier,.social,.element-btn,.site-nav{transition:none}}
+
 </style>
 </head>
 <body>
@@ -566,10 +609,9 @@
 
     <nav class="site-nav" aria-label="主导航">
       <div class="nav-brand"><span class="nav-brand-mark"><span>✦</span></span><span>TEYVAT · TRAVELER ARCHIVE</span></div>
-      <div class="nav-links">
+      <div class="nav-actions"><div class="nav-links">
         <a href="#home">首页</a><a href="#groups">传送锚点</a><a href="#archive">冒险记录</a><a href="#elements">元素共鸣</a>
-      </div>
-    </nav>
+      </div><button class="mode-toggle" id="modeToggle" type="button" aria-label="切换昼夜主题" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>切换夜晚</span></button></div></nav>
     <div class="starfield" id="starfield" aria-hidden="true"></div>
 
     <!-- ==================== Hero ==================== -->
@@ -624,24 +666,27 @@
       <p class="section-sub">每一次探索，都是通往未知的传送锚点</p>
       <div class="archive-grid">
         <article class="archive-card" data-mark="風">
-          <div class="archive-type">RESEARCH · 01</div>
-          <h3 class="archive-title">PCM26 逆向研究</h3>
-          <p class="archive-desc">深入探索游戏底层机制、数据库结构、脚本虚拟机与原生 GUI。</p>
-          <div class="archive-foot">REVERSE ENGINEERING / C++</div>
+          <div class="archive-type">RESEARCH · 01 / GAME SYSTEMS</div><h3 class="archive-title">PCM26 逆向研究</h3>
+          <p class="archive-desc">从符号、调用链与运行时数据出发，逐步还原游戏核心系统与脚本执行机制。</p>
+          <div class="project-meta"><span class="project-chip">PDB / DLL</span><span class="project-chip">C++ RE</span><span class="project-chip">SCRIPT VM</span></div>
+          <details><summary>展开研究方向</summary><div class="archive-more">研究覆盖 Staff / Contract 业务链、数据库表与字段关系、脚本虚拟机外部函数注册，以及 GUI 数据绑定路径。以可验证证据理解原生机制。</div></details>
+          <a class="project-link" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer">查看开发者主页 ↗</a>
         </article>
         <article class="archive-card" data-mark="✧">
-          <div class="archive-type">DEVELOPMENT · 02</div>
-          <h3 class="archive-title">PCM26 新机制 Mod</h3>
-          <p class="archive-desc">以原生游戏体验为目标，研究员工招聘、能力、合同与管理系统。</p>
-          <div class="archive-foot">GAME MODDING / UNREAL ENGINE</div>
+          <div class="archive-type">DEVELOPMENT · 02 / MODDING</div><h3 class="archive-title">PCM26 新机制 Mod</h3>
+          <p class="archive-desc">以原生游戏体验为目标，探索员工招聘、能力成长与合同管理等机制扩展。</p>
+          <div class="project-meta"><span class="project-chip">UNREAL ENGINE 5.6</span><span class="project-chip">GAMEPLAY</span><span class="project-chip">NATIVE UI</span></div>
+          <details><summary>展开项目目标</summary><div class="archive-more">优先研究员工招聘、员工能力与合同系统；尽可能融入游戏原生界面，先验证原生扩展路径，再考虑辅助式方案。</div></details>
+          <a class="project-link" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer">查看开发者主页 ↗</a>
         </article>
         <article class="archive-card" data-mark="星">
-          <div class="archive-type">EXPLORATION · 03</div>
-          <h3 class="archive-title">AI 工具与自动化</h3>
-          <p class="archive-desc">探索 AI、开发工作流与自动化工具，让想法更快成为现实。</p>
-          <div class="archive-foot">AI / TOOLING / AUTOMATION</div>
+          <div class="archive-type">EXPLORATION · 03 / AI WORKFLOW</div><h3 class="archive-title">AI 工具与自动化</h3>
+          <p class="archive-desc">把 AI 融入日常开发与研究流程，让重复工作更少，让探索更高效。</p>
+          <div class="project-meta"><span class="project-chip">CODEX</span><span class="project-chip">DEEPSEEK API</span><span class="project-chip">AUTOMATION</span></div>
+          <details><summary>展开探索方向</summary><div class="archive-more">关注模型协作、代码研究、自动化工作流与工具链整合，并持续比较不同方案的效率与成本。</div></details>
+          <a class="project-link" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer">查看开发者主页 ↗</a>
         </article>
-      </div>
+      </div>      </div>
     </section>
 
     <section class="premium-section reveal" id="elements">
@@ -791,19 +836,7 @@ const CONFIG = {
 
   $("footerLeft").textContent = CONFIG.footerLeft || "";
 
-  /* 派蒙彩蛋 */
-  const paimon = $("paimon");
-  const bubble = $("bubble");
-  let idx = 0, hideTimer = null;
-  paimon.addEventListener("click", () => {
-    const lines = CONFIG.paimonLines || [];
-    if (!lines.length) return;
-    bubble.textContent = lines[idx % lines.length];
-    idx++;
-    bubble.classList.add("show");
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => bubble.classList.remove("show"), 3000);
-  });
+  /* 派蒙交互统一由增强脚本处理 */
 
   /* 回到顶部 */
   const topBtn = $("top");
@@ -853,14 +886,14 @@ const CONFIG = {
   const paimon=document.getElementById('paimon');
   const bubble=document.getElementById('bubble');
   if(!paimon||!bubble)return;
+  let lineIndex=0;
+  const lines=window.CONFIG?.paimonLines||['旅行者，今天也要继续冒险哦！','派蒙才不是应急食品！','要不要去下一个传送锚点？'];
   const speak=()=>{
+    if(lines.length)bubble.textContent=lines[lineIndex++%lines.length];
     bubble.classList.add('show');
     paimon.setAttribute('aria-expanded','true');
     clearTimeout(window.paimonHideTimer);
-    window.paimonHideTimer=setTimeout(()=>{
-      bubble.classList.remove('show');
-      paimon.setAttribute('aria-expanded','false');
-    },4200);
+    window.paimonHideTimer=setTimeout(()=>{bubble.classList.remove('show');paimon.setAttribute('aria-expanded','false')},4200);
   };
   paimon.addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===' '){e.preventDefault();paimon.click();}
@@ -869,5 +902,18 @@ const CONFIG = {
 })();
 </script>
 
+<script>
+(function(){
+ const btn=document.getElementById('modeToggle');if(!btn)return;
+ let mode='day';try{mode=localStorage.getItem('teyvat-mode')||'day'}catch(e){}
+ const apply=m=>{
+  document.body.dataset.mode=m==='night'?'night':'day';
+  btn.setAttribute('aria-pressed',String(m==='night'));
+  const label=btn.querySelector('span');if(label)label.textContent=m==='night'?'切换白昼':'切换夜晚';
+  const icon=btn.querySelector('svg');if(icon)icon.innerHTML=m==='night'?'<path d="M20.5 14.5A8.5 8.5 0 019.5 3.5 8.5 8.5 0 1020.5 14.5z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+ };
+ apply(mode);btn.addEventListener('click',()=>{mode=document.body.dataset.mode==='night'?'day':'night';apply(mode);try{localStorage.setItem('teyvat-mode',mode)}catch(e){}});
+})();
+</script>
 </body>
 </html>
