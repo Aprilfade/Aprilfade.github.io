@@ -65,6 +65,13 @@ const assert = require('node:assert/strict');
       assert.equal(await progress.evaluate(element => element.style.transform.startsWith('scaleX(')), true, 'scroll progress should use compositor transform rather than layout width');
       assert.equal(await progress.evaluate(element => element.style.width), '', 'scroll progress should not mutate layout width on scroll');
       await page.evaluate(() => window.scrollTo(0, 0));
+      const topButton = page.locator('#top');
+      await page.evaluate(() => window.scrollTo(0, 600));
+      await page.waitForFunction(() => document.querySelector('#top')?.classList.contains('show'));
+      assert.equal(await topButton.isVisible(), true, 'back-to-top control should appear after scrolling');
+      await topButton.click();
+      await page.waitForFunction(() => window.scrollY < 2);
+      assert.equal(await topButton.evaluate(element => element.classList.contains('show')), false, 'back-to-top control should hide after returning to the top');
 
       const visualToggle = page.locator('#visualModeToggle');
       assert.equal(await visualToggle.getAttribute('aria-label'), '极致视觉', 'ultra toggle should keep a stable accessible name');
