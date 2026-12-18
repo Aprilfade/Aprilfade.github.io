@@ -1208,7 +1208,7 @@ const CONFIG = {
       title: "我的",
       items: [
         { icon: "📺", name: "B站空间", desc: "UID 277755428", url: "https://space.bilibili.com/277755428" },
-        { icon: "🔴", name: "直播间",  desc: "186817201",      url: "https://live.bilibili.com/1868172701?broadcast_type=0&is_room_feed=1&spm_id_from=333.1387.to_liveroom.0.click&live_from=86002" },
+        { icon: "🔴", name: "直播间",  desc: "1868172701",      url: "https://live.bilibili.com/1868172701?broadcast_type=0&is_room_feed=1&spm_id_from=333.1387.to_liveroom.0.click&live_from=86002" },
         { icon: "🐙", name: "GitHub", desc: "代码与项目",      url: "https://github.com/Aprilfade" },
         { icon: "💬", name: "牛群",    desc: "QQ 902146376",   url: "https://qm.qq.com/q/OmrpWdLpey" }
       ]
@@ -1347,7 +1347,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   const profileElement=document.getElementById('profileElement');
   let activeElement='anemo';
   try{activeElement=localStorage.getItem('teyvat-element')||'anemo'}catch(e){}
-  if(!elementNames[activeElement])activeElement='anemo';
+  if(!Object.prototype.hasOwnProperty.call(elementNames,activeElement))activeElement='anemo';
   const applyElement=()=>{
     document.body.dataset.element=activeElement;
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===activeElement)));
