@@ -8,11 +8,8 @@
   aspect-ratio:1;
   border:1px solid var(--region-accent,#82a98c);
   border-radius:50%;
-  background:
-    radial-gradient(circle at 50% 50%,rgba(130,169,140,.13),transparent 66%),
-    radial-gradient(circle at 50% 50%,transparent 0 56%,rgba(130,169,140,.18) 56.2% 56.45%,transparent 56.7%),
-    radial-gradient(circle at 50% 50%,transparent 0 72%,rgba(191,156,99,.20) 72.2% 72.45%,transparent 72.7%);
-  box-shadow:0 0 0 10px rgba(130,169,140,.045),0 0 32px rgba(130,169,140,.10);
+  background:radial-gradient(circle at 50% 50%,rgba(130,169,140,.12),transparent 68%);
+  box-shadow:0 0 0 10px rgba(130,169,140,.04),0 0 24px rgba(130,169,140,.08);
   filter:none;
   opacity:.42;
   animation:none;
