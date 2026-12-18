@@ -28,15 +28,20 @@
 
 ```
 .
-├── index.html          # 页面结构、样式、交互与站点内容配置
-├── README.md           # 项目说明
-├── avatar.jpg          # 社交分享图与 Apple Touch 图标
-├── favicon.png         # 浏览器图标
-├── robots.txt          # 搜索引擎爬虫规则
-├── sitemap.xml         # 站点地图
+├── index.html                    # 页面结构、站点内容与 SEO 元数据
+├── README.md                     # 项目说明
+├── robots.txt                    # 搜索引擎爬虫规则
+├── sitemap.xml                   # 站点地图
+├── .github/workflows/
+│   ├── browser-smoke.yml          # Chromium 桌面/移动端交互测试
+│   ├── lighthouse.yml             # Lighthouse 移动端性能审计
+│   └── site-quality.yml           # HTML/CSS/JS 与无障碍静态检查
 └── assets/
-    ├── lumine.webp     # 荧的主视觉
-    └── paimon-badge.webp # 派蒙互动形象
+    ├── site.css                  # 独立样式表
+    ├── site.js                   # 首屏核心交互
+    ├── site-enhancements.js      # 空闲时加载的次级交互
+    ├── lumine.webp               # 荧的主视觉
+    └── paimon-badge.webp         # 派蒙互动形象
 ```
 
 ## 修改个人资料
@@ -72,13 +77,23 @@ Pull Request 指向 `main` 或向 `main`、`design/teyvat-premium` 推送时，�
 
 ## GitHub Pages 部署
 
-仓库使用 GitHub Pages 托管。开发中的改动先提交到 `design/teyvat-premium` 分支，通过 Pull Request 审阅后再决定是否发布；不要直接把未验收的改动推送到 `main`。
+仓库使用 GitHub Pages 的 GitHub Actions 工作流部署。开发中的改动先提交到独立分支，通过 Pull Request 审阅和自动化检查后再合并到 `main`；不要直接把未验收的改动推送到生产分支。
 
-如需配置 Pages，请在仓库 **Settings → Pages** 中确认发布来源和目标分支。发布后可通过：
+每次合并到 `main` 后，检查仓库 Actions 中的 `pages build and deployment` 工作流，确认 build 与 deploy 两个阶段均成功。发布后检查：
 
 https://aprilfade.github.io/
 
-检查线上版本。
+同时确认 `robots.txt`、`sitemap.xml`、canonical 地址与静态资源加载正常。
+
+## v0.1.0 发布记录
+
+- 发布主题：Teyvat Premium 个人主页视觉升级。
+- 正式合并提交：`eb79f176511fbe4e413c9ed1a6e4e243be0199ae`。
+- Lighthouse Mobile：Performance 94、Accessibility 100、Best Practices 100、SEO 100；LCP 2851 ms、CLS 0、TBT 120 ms。
+- Chromium 桌面、平板、手机与紧凑屏幕测试通过。
+- GitHub Pages 的 build 与 deploy 工作流均已成功。
+
+GitHub Release / Git tag 需要在仓库发布页面单独创建；不要仅凭 Actions 部署成功就认为 Release 标签已经存在。
 
 ## 许可与素材
 
