@@ -28,6 +28,8 @@ jobs:
           const fs = require('node:fs');
           const vm = require('node:vm');
           const html = fs.readFileSync('index.html', 'utf8');
+          const css = fs.readFileSync('assets/site.css', 'utf8') + '\n' +
+            [...html.matchAll(/<style\\b[^>]*>([\\s\\S]*?)<\\/style>/gi)].map(match => match[1]).join('\n');
           const fail = [];
           const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
           const idSet = new Set(ids);
@@ -88,7 +90,7 @@ jobs:
           }
 
           // Touch-first layouts must keep primary controls comfortably tappable.
-          const coarsePointerRules = [...html.matchAll(/@media\s*\(pointer:\s*coarse\)[\s\S]*?\n\s*}/gi)].map(m => m[0]).join(' ');
+          const coarsePointerRules = [...css.matchAll(/@media\s*\(pointer:\s*coarse\)[\s\S]*?\n\s*}/gi)].map(m => m[0]).join(' ');
           for (const selector of ['.element-btn', '.mode-toggle', '.nav-menu-toggle', '.waypoint-trigger', '.project-open', '.nav-links a', '.codex-close', '#top']) {
             if (!coarsePointerRules.includes(selector)) fail.push('Missing coarse-pointer touch target rule: ' + selector);
           }
@@ -100,14 +102,14 @@ jobs:
           const elementThemes = ['anemo', 'hydro', 'electro', 'pyro', 'geo', 'dendro', 'cryo'];
           for (const theme of elementThemes) {
             const selector = 'body[data-mode="night"] .element-btn[data-theme="' + theme + '"][aria-pressed="true"]';
-            if (!html.includes(selector)) fail.push('Missing night-mode selected state for element: ' + theme);
+            if (!css.includes(selector)) fail.push('Missing night-mode selected state for element: ' + theme);
           }
 
           // All seven nation selectors need a distinct selected treatment in night mode.
           const regions = ['mondstadt', 'liyue', 'inazuma', 'sumeru', 'fontaine', 'natlan', 'snezhnaya'];
           for (const region of regions) {
             const selector = 'body[data-mode="night"] .region-choice[data-region-choice="' + region + '"][aria-pressed="true"]';
-            if (!html.includes(selector)) fail.push('Missing night-mode selected state for region: ' + region);
+            if (!css.includes(selector)) fail.push('Missing night-mode selected state for region: ' + region);
           }
           if (!/\.nav-links a,\.codex-close,#top,\.region-choice\s*\{\s*min-height:\s*44px/.test(html)) {
             fail.push('Region selectors must have 44px touch height on coarse pointers');
