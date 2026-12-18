@@ -46,14 +46,32 @@ jobs:
           const fs = require('node:fs');
           const report = JSON.parse(fs.readFileSync('./lighthouse-report.report.json', 'utf8'));
           const categories = report.categories;
-          for (const key of ['performance', 'accessibility', 'best-practices', 'seo']) {
-            const category = categories[key];
-            console.log(key + ': ' + Math.round(category.score * 100) + '/100');
+          const minimumScores = { performance: 85, accessibility: 95, 'best-practices': 95, seo: 95 };
+          let failed = false;
+          for (const [key, minimum] of Object.entries(minimumScores)) {
+            const score = Math.round(categories[key].score * 100);
+            console.log(key + ': ' + score + '/100 (minimum ' + minimum + ')');
+            if (score < minimum) {
+              console.error('QUALITY GATE FAILED: ' + key + ' is below ' + minimum);
+              failed = true;
+            }
           }
-          for (const key of ['largest-contentful-paint', 'cumulative-layout-shift', 'total-blocking-time', 'speed-index']) {
-            const audit = report.audits[key];
-            if (audit) console.log(audit.title + ': ' + audit.displayValue);
+          const budgets = {
+            'largest-contentful-paint': { maximum: 3000, label: 'LCP', unit: 'ms' },
+            'cumulative-layout-shift': { maximum: 0.1, label: 'CLS', unit: '' },
+            'total-blocking-time': { maximum: 350, label: 'TBT', unit: 'ms' },
+          };
+          for (const [key, budget] of Object.entries(budgets)) {
+            const value = report.audits[key].numericValue;
+            console.log(budget.label + ': ' + value + budget.unit + ' (maximum ' + budget.maximum + budget.unit + ')');
+            if (value > budget.maximum) {
+              console.error('QUALITY GATE FAILED: ' + budget.label + ' exceeds its budget');
+              failed = true;
+            }
           }
+          const speedIndex = report.audits['speed-index'];
+          console.log(speedIndex.title + ': ' + speedIndex.displayValue);
+          if (failed) process.exit(1);
           NODE
       - name: Upload Lighthouse reports
         uses: actions/upload-artifact@v4
