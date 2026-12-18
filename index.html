@@ -1385,6 +1385,13 @@ window.PAIMON_LINES = CONFIG.paimonLines;
     applyElement();
     try{localStorage.setItem('teyvat-element',activeElement)}catch(e){}
   }));
+  window.addEventListener('storage',event=>{
+    if(event.key!=='teyvat-element'||!event.newValue)return;
+    if(Object.prototype.hasOwnProperty.call(elementNames,event.newValue)){
+      activeElement=event.newValue;
+      applyElement();
+    }
+  });
 })();
 </script>
 
@@ -1442,6 +1449,10 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   const icon=btn.querySelector('svg');if(icon)icon.innerHTML=m==='night'?'<path d="M20.5 14.5A8.5 8.5 0 019.5 3.5 8.5 8.5 0 1020.5 14.5z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
  };
  apply(mode);btn.addEventListener('click',()=>{mode=document.body.dataset.mode==='night'?'day':'night';apply(mode);try{localStorage.setItem('teyvat-mode',mode)}catch(e){}});
+ window.addEventListener('storage',event=>{
+  if(event.key!=='teyvat-mode'||!['day','night'].includes(event.newValue))return;
+  mode=event.newValue;apply(mode);
+ });
 })();
 </script>
 <script>
@@ -1635,6 +1646,10 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   current=b.dataset.regionChoice;apply(current,true);
   try{localStorage.setItem('teyvat-region',current)}catch(e){}
  }));
+ window.addEventListener('storage',event=>{
+  if(event.key!=='teyvat-region'||!valid.includes(event.newValue))return;
+  current=event.newValue;apply(current);
+ });
 })();
 </script>
 <script>
