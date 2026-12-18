@@ -1042,6 +1042,36 @@
   @media(max-width:640px){
     .timeline-card p,.timeline-more p,.archive-more{font-size:12px;line-height:1.75}
   }
+
+  /* Opt-in ultra visual mode: deliberately GPU/paint intensive, never enabled by default. */
+  .visual-mode-toggle[aria-pressed="true"]{border-color:#c5a15d;background:linear-gradient(135deg,#fff7dc,#e9d7a6);color:#795b26;box-shadow:0 0 0 2px rgba(197,161,93,.18),0 0 18px rgba(197,161,93,.24)}
+  body[data-visual-mode="ultra"] .starfield::before,
+  body[data-visual-mode="ultra"] .starfield::after{content:"";position:absolute;inset:-18%;pointer-events:none;mix-blend-mode:screen;filter:blur(28px);will-change:transform,opacity}
+  body[data-visual-mode="ultra"] .starfield::before{background:conic-gradient(from 0deg at 50% 48%,transparent 0 12%,rgba(105,181,158,.16) 18%,transparent 27% 42%,rgba(195,158,91,.17) 50%,transparent 61% 78%,rgba(133,146,205,.14) 86%,transparent);animation:ultra-nebula-a 13s linear infinite}
+  body[data-visual-mode="ultra"] .starfield::after{background:radial-gradient(ellipse at 28% 36%,rgba(114,183,157,.2),transparent 38%),radial-gradient(ellipse at 76% 64%,rgba(197,154,93,.19),transparent 34%),radial-gradient(ellipse at 54% 18%,rgba(143,150,210,.17),transparent 40%);animation:ultra-nebula-b 8s ease-in-out infinite alternate}
+  body[data-visual-mode="ultra"] .starfield .star{width:3px;height:3px;filter:blur(.7px) brightness(1.7);box-shadow:0 0 8px 3px rgba(198,222,194,.7),0 0 22px 7px rgba(132,181,174,.35);will-change:transform,opacity}
+  body[data-visual-mode="ultra"] .starfield .star:nth-child(3n){width:5px;height:5px;filter:blur(1.4px) brightness(1.9);box-shadow:0 0 15px 6px rgba(222,198,137,.75),0 0 34px 12px rgba(194,157,92,.36)}
+  body[data-visual-mode="ultra"] .starfield .star:nth-child(5n){animation-duration:3.5s!important}
+  body[data-visual-mode="ultra"] .art::before{animation:ultra-orbit 5s ease-in-out infinite,orbitBreath 9s ease-in-out infinite;filter:blur(1.2px);box-shadow:0 0 0 16px rgba(255,255,255,.11),0 0 34px 12px rgba(135,197,164,.26),0 0 90px 28px rgba(137,164,208,.2),inset 0 0 38px rgba(205,180,119,.2)}
+  body[data-visual-mode="ultra"] .art::after{animation:ultra-arch 11s linear infinite;box-shadow:0 0 0 10px rgba(255,255,255,.12),0 0 46px rgba(142,190,165,.28),0 0 95px rgba(139,157,210,.18)}
+  body[data-visual-mode="ultra"] .art .lumine{filter:drop-shadow(0 8px 18px rgba(78,125,104,.42)) drop-shadow(0 18px 38px rgba(95,139,127,.34)) drop-shadow(0 0 28px rgba(204,181,120,.22));will-change:transform,filter}
+  body[data-visual-mode="ultra"] .paimon{filter:drop-shadow(0 5px 13px rgba(90,68,35,.45)) drop-shadow(0 0 18px rgba(210,194,132,.5));will-change:transform,filter}
+  body[data-visual-mode="ultra"] .frame{box-shadow:0 0 0 1px rgba(255,255,255,.7) inset,0 0 0 8px rgba(255,255,255,.13),0 0 42px rgba(125,174,146,.2),0 0 95px rgba(173,148,207,.16),0 24px 80px rgba(70,82,65,.2)}
+  body[data-mode="night"][data-visual-mode="ultra"] .frame{box-shadow:0 0 0 1px rgba(205,226,207,.16) inset,0 0 0 8px rgba(125,158,145,.1),0 0 52px rgba(90,157,163,.25),0 0 110px rgba(144,117,190,.2),0 24px 90px rgba(0,0,0,.42)}
+  @keyframes ultra-nebula-a{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}
+  @keyframes ultra-nebula-b{0%{transform:translate3d(-2%,1%,0) scale(.92);opacity:.55}100%{transform:translate3d(3%,-2%,0) scale(1.14);opacity:1}}
+  @keyframes ultra-orbit{0%,100%{filter:hue-rotate(0deg) brightness(1)}50%{filter:hue-rotate(42deg) brightness(1.35)}}
+  @keyframes ultra-arch{0%{transform:translateX(-50%) rotate(0deg);border-radius:48% 48% 8px 8px}50%{transform:translateX(-50%) rotate(1.8deg);border-radius:44% 52% 12px 12px}100%{transform:translateX(-50%) rotate(0deg);border-radius:48% 48% 8px 8px}}
+  @media(prefers-reduced-motion:reduce){
+    body[data-visual-mode="ultra"] .starfield::before,
+    body[data-visual-mode="ultra"] .starfield::after,
+    body[data-visual-mode="ultra"] .art::before,
+    body[data-visual-mode="ultra"] .art::after{animation:none!important;filter:none!important}
+    body[data-visual-mode="ultra"] .starfield .star,
+    body[data-visual-mode="ultra"] .art .lumine,
+    body[data-visual-mode="ultra"] .paimon{animation:none!important;filter:none!important;will-change:auto}
+  }
+  @media(max-width:640px){.visual-mode-toggle{font-size:10px;padding:6px 8px}}
 </style>
 </head>
 <body>
@@ -1095,7 +1125,7 @@
       <div class="nav-brand"><span class="nav-brand-mark"><span>✦</span></span><span>TEYVAT · TRAVELER ARCHIVE</span></div>
       <div class="nav-actions"><button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNavLinks"><span class="nav-menu-icon" aria-hidden="true">☰</span><span class="nav-menu-label">探索目录</span></button><div class="nav-links" id="primaryNavLinks">
         <a href="#home">首页</a><a href="#profile">角色档案</a><a href="#groups">传送锚点</a><a href="#archive">冒险记录</a><a href="#chronicle">研究年表</a><a href="#elements">元素共鸣</a>
-      </div><button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>切换夜晚</span></button></div></nav>
+      </div><button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>切换夜晚</span></button><button class="mode-toggle visual-mode-toggle" id="visualModeToggle" type="button" aria-pressed="false" title="高负载视觉效果：可能增加设备发热、耗电与掉帧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 16l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z"/></svg><span>极致视觉：关闭</span></button></div></nav>
     <div class="starfield" id="starfield" aria-hidden="true"></div>
 
 <div class="waypoint-bar">
@@ -1456,12 +1486,34 @@ window.PAIMON_LINES = CONFIG.paimonLines;
 
 <script>
 (function(){
+  const button=document.getElementById('visualModeToggle');
+  if(!button)return;
+  const storageKey='teyvat-visual-mode';
+  const label=button.querySelector('span');
+  const apply=enabled=>{
+    document.body.dataset.visualMode=enabled?'ultra':'standard';
+    button.setAttribute('aria-pressed',String(enabled));
+    button.setAttribute('aria-label',enabled?'关闭极致视觉模式':'开启极致视觉模式（高负载效果）');
+    label.textContent=enabled?'极致视觉：开启':'极致视觉：关闭';
+    try{localStorage.setItem(storageKey,enabled?'ultra':'standard')}catch(error){}
+    document.dispatchEvent(new CustomEvent('teyvat:visual-mode-change',{detail:{enabled}}));
+  };
+  let enabled=false;
+  try{enabled=localStorage.getItem(storageKey)==='ultra'}catch(error){}
+  apply(enabled);
+  button.addEventListener('click',()=>apply(button.getAttribute('aria-pressed')!=='true'));
+})();
+</script>
+
+<script>
+(function(){
   const field=document.getElementById('starfield');
   if(field && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     const createStars=()=>{
       if(document.hidden||!field.isConnected)return;
       const fragment=document.createDocumentFragment();
-      for(let i=0;i<24;i++){
+      const total=document.body.dataset.visualMode==='ultra'?88:24;
+      for(let i=0;i<total;i++){
         const s=document.createElement('i');s.className='star';
         s.style.left=(Math.random()*100)+'%';
         s.style.top=(35+Math.random()*65)+'%';
@@ -1474,6 +1526,10 @@ window.PAIMON_LINES = CONFIG.paimonLines;
     };
     if('requestIdleCallback' in window)requestIdleCallback(createStars,{timeout:1200});
     else setTimeout(createStars,120);
+    document.addEventListener('teyvat:visual-mode-change',()=>{
+      field.replaceChildren();
+      createStars();
+    });
   }
   document.querySelectorAll('.premium-section,.group').forEach(el=>el.classList.add('reveal'));
   const revealItems=[...document.querySelectorAll('.reveal')];
