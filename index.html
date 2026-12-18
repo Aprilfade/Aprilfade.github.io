@@ -1067,7 +1067,7 @@
           <button class="chronicle-filter" type="button" data-filter="vm" aria-pressed="false">虚拟机</button>
           <button class="chronicle-filter" type="button" data-filter="gui" aria-pressed="false">GUI</button>
           <button class="chronicle-filter" type="button" data-filter="checkpoint" aria-pressed="false">交接节点</button>
-        </div><div class="chronicle-count" id="chronicleCount" aria-live="polite">显示 8 条研究记录</div>
+        </div><div class="chronicle-count" id="chronicleCount" aria-live="polite">显示 8 / 8 条研究记录</div>
       </div>
       <div class="timeline">
         <article class="timeline-item" data-categories="database staff" data-search="phase 25 26 convert to staff coach firstname lastname birthdate fkIDteam fkIDregion dyn coach 数据库 员工 转职"><div class="timeline-phase">PHASE 25–26</div><div class="timeline-card"><span class="timeline-status">直接验证 · 字段与关系</span><h3>员工数据写入与数据库关系</h3><p>通过 ConvertToStaff 的字段读写序列，厘清教练姓名来源，并验证 coach 表关键字段与关联关系。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>直接证据包括 coach firstname/lastname 写入来源、birthdate、fkIDteam 与 fkIDregion 的字段编号，以及 CheckRelation 对应的 DYN_team、STA_region 关系。Phase 25 还修正了 Access 参数中行 ID 与列选择子的理解。</p></div></div><div class="timeline-tags"><span>STAFF</span><span>DATABASE</span><span>CONVERTTOSTAFF</span></div></div></article>
@@ -1319,6 +1319,10 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   };
   let currentSection='home';
   window.setPaimonSection=id=>{currentSection=id;lineIndex=0};
+  document.addEventListener('teyvat:section',event=>{
+    const id=event.detail&&event.detail.id;
+    if(id&&Object.prototype.hasOwnProperty.call(contextual,id))window.setPaimonSection(id);
+  });
   window.getPaimonReply=()=>{const lines=linesForSection();return lines.length?lines[lineIndex++%lines.length]:defaultLines[0]};
   const linesForSection=()=>contextual[currentSection]||defaultLines;
   const speak=()=>{
