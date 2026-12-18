@@ -1444,15 +1444,22 @@ window.PAIMON_LINES = CONFIG.paimonLines;
 (function(){
   const field=document.getElementById('starfield');
   if(field && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    for(let i=0;i<24;i++){
-      const s=document.createElement('i');s.className='star';
-      s.style.left=(Math.random()*100)+'%';
-      s.style.top=(35+Math.random()*65)+'%';
-      s.style.setProperty('--duration',(9+Math.random()*12)+'s');
-      s.style.setProperty('--delay',(-Math.random()*18)+'s');
-      s.style.setProperty('--drift',((Math.random()-.5)*90)+'px');
-      field.appendChild(s);
-    }
+    const createStars=()=>{
+      if(document.hidden||!field.isConnected)return;
+      const fragment=document.createDocumentFragment();
+      for(let i=0;i<24;i++){
+        const s=document.createElement('i');s.className='star';
+        s.style.left=(Math.random()*100)+'%';
+        s.style.top=(35+Math.random()*65)+'%';
+        s.style.setProperty('--duration',(9+Math.random()*12)+'s');
+        s.style.setProperty('--delay',(-Math.random()*18)+'s');
+        s.style.setProperty('--drift',((Math.random()-.5)*90)+'px');
+        fragment.appendChild(s);
+      }
+      field.appendChild(fragment);
+    };
+    if('requestIdleCallback' in window)requestIdleCallback(createStars,{timeout:1200});
+    else setTimeout(createStars,120);
   }
   document.querySelectorAll('.premium-section,.group').forEach(el=>el.classList.add('reveal'));
   const revealItems=[...document.querySelectorAll('.reveal')];
