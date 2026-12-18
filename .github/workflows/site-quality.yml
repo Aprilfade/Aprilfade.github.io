@@ -70,19 +70,19 @@ jobs:
           }
 
           // Keep the hero artwork as the only high-priority image request.
-          const imagePreloads = [...html.matchAll(/<link\\b(?=[^>]*\\brel=["']preload["'])(?=[^>]*\\bas=["']image["'])[^>]*>/gi)];
-          if (imagePreloads.length !== 1 || !/href=["']\\.\\/assets\\/lumine\\.webp["']/.test(imagePreloads[0]?.[0] || '')) {
+          const imagePreloads = [...html.matchAll(/<link\b(?=[^>]*\brel=["']preload["'])(?=[^>]*\bas=["']image["'])[^>]*>/gi)];
+          if (imagePreloads.length !== 1 || !/href=["']\.\/assets\/lumine\.webp["']/.test(imagePreloads[0]?.[0] || '')) {
             fail.push('Only the Lumine hero artwork should be preloaded as a high-priority image');
           }
-          const heroArtwork = html.match(/<img\\b(?=[^>]*\\bclass=["']lumine["'])[^>]*>/i)?.[0] || '';
+          const heroArtwork = html.match(/<img\b(?=[^>]*\bclass=["']lumine["'])[^>]*>/i)?.[0] || '';
           if (!/fetchpriority=["']high["']/i.test(heroArtwork) || !/loading=["']eager["']/i.test(heroArtwork)) {
             fail.push('Lumine hero artwork must remain eager and high priority');
           }
-          const heroPaimon = html.match(/<img\\b(?=[^>]*\\bid=["']paimon["'])[^>]*>/i)?.[0] || '';
+          const heroPaimon = html.match(/<img\b(?=[^>]*\bid=["']paimon["'])[^>]*>/i)?.[0] || '';
           if (!/fetchpriority=["']low["']/i.test(heroPaimon)) {
             fail.push('Decorative hero Paimon image must not compete with the LCP artwork');
           }
-          const floatingCompanion = html.match(/<button\\b(?=[^>]*\\bid=["']paimonCompanion["'])[^>]*>[\\s\\S]*?<img\\b[^>]*>/i)?.[0] || '';
+          const floatingCompanion = html.match(/<button\b(?=[^>]*\bid=["']paimonCompanion["'])[^>]*>[\s\S]*?<img\b[^>]*>/i)?.[0] || '';
           if (!/loading=["']lazy["']/i.test(floatingCompanion)) {
             fail.push('Off-screen floating Paimon image must load lazily');
           }
