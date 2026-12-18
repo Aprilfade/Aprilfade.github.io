@@ -1082,11 +1082,14 @@
     body[data-visual-mode="ultra"] .art .lumine,
     body[data-visual-mode="ultra"] .paimon{animation:none!important;filter:none!important;will-change:auto}
   }
-  /* Pause expensive decorative layers when the hero is outside the viewport. */
-  body[data-visual-mode="ultra"] .hero[data-offscreen] .starfield::before,
-  body[data-visual-mode="ultra"] .hero[data-offscreen] .starfield::after,
-  body[data-visual-mode="ultra"] .hero[data-offscreen] .art::before,
-  body[data-visual-mode="ultra"] .hero[data-offscreen] .art::after{animation-play-state:paused}
+  /* Pause decorative motion whenever the hero is outside the viewport.
+     Resume automatically when it re-enters; visual-mode settings remain unchanged. */
+  .hero[data-offscreen] .starfield .star,
+  .hero[data-offscreen] .starfield::before,
+  .hero[data-offscreen] .starfield::after,
+  .hero[data-offscreen] .art::before,
+  .hero[data-offscreen] .art::after,
+  .hero[data-offscreen] .paimon-companion img{animation-play-state:paused!important}
   @media(max-width:640px){.visual-mode-toggle{font-size:10px;padding:6px 8px}}
 </style>
 </head>
