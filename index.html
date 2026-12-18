@@ -933,6 +933,16 @@
     }
   }
 .chronicle-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+  /* Comfortable hit areas for touch-first devices; desktop styling stays unchanged. */
+  @media (pointer:coarse){
+    .element-btn,.mode-toggle,.nav-menu-toggle,.waypoint-trigger,.project-open,
+    .nav-links a,.codex-close,#top{
+      min-height:44px;
+    }
+    .codex-close,#top{
+      min-width:44px;
+    }
+  }
   /* Reduce off-screen decorative rendering without changing the desktop composition. */
   .hero[data-offscreen] .lumine,
   .hero[data-offscreen] .paimon,
