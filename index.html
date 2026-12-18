@@ -1624,7 +1624,23 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   navLinks.forEach(link=>{if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
   document.dispatchEvent(new CustomEvent('teyvat:section',{detail:{id}}));
  };
- if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{const current=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(current)mark(current.target.id)},{rootMargin:'-18% 0px -68% 0px',threshold:[0,.1,.25,.5]});sections.forEach(section=>observer.observe(section))}
+ mark('home');
+ if('IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>{
+   const current=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+   if(current)mark(current.target.id);
+  },{rootMargin:'-18% 0px -68% 0px',threshold:[0,.1,.25,.5]});
+  sections.forEach(section=>observer.observe(section));
+ }else{
+  const updateSection=()=>{
+   const marker=window.innerHeight*.28;
+   const current=sections.filter(section=>{const rect=section.getBoundingClientRect();return rect.top<=marker&&rect.bottom>marker}).pop();
+   if(current)mark(current.id);
+  };
+  window.addEventListener('scroll',updateSection,{passive:true});
+  window.addEventListener('resize',updateSection,{passive:true});
+  updateSection();
+ }
 })();
 </script>
 <script>
