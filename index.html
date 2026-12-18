@@ -1726,8 +1726,15 @@ window.PAIMON_LINES = CONFIG.paimonLines;
 <li><strong>脚本虚拟机：</strong>已解析 PAK v11 中 PCM.cxe 的加载与解压路径，确认 VM 初始化、外部函数链接及 GUI 脚本调用约定。</li>
 <li><strong>GUI 数据绑定：</strong>已确认 GetThis / GetData 的组件数据路径，AddInterface 的双数组扩容职责，以及 FireStaff / HireStaff 外部函数入口。</li>
 </ul>
+<h4>关键证据索引</h4>
+<ul>
+<li><strong>运行时对象链：</strong><code>s_poGame</code> 指向 <code>Game_Cycling</code>；游戏对象偏移 <code>+0xB08</code> 可达 Career / ProCyclist GameManager；管理器 <code>+0x1FE0</code> 为 Staff process，<code>+0x2000</code> 为 Contract process。该布局来自当前研究版本的运行时验证。</li>
+<li><strong>数据库表标识：</strong><code>0x8FF</code> = <code>DYN_coach</code>、<code>0x24FF</code> = <code>DYN_scout</code>、<code>0x9FF</code> = <code>DYN_contract_cyclist</code>、<code>0xAFF</code> = <code>contract_offer</code>。字段 ID 按表索引与列索引编码，不应脱离对应版本解释。</li>
+<li><strong>员工流程职责：</strong><code>HireStaff</code> 执行招聘写入与财务流程；<code>FireStaff</code> 更新员工归属并清理车手 trainer 关联；合同到期管理的调用方另行处理财务操作与新闻通知；<code>ConvertToStaff</code> 创建教练或侦察员记录并复制相关车手资料。</li>
+<li><strong>脚本外部函数：</strong>当前 <code>PCM.cxe</code> 样本中，外部函数索引 <code>1055</code> 对应 <code>GameManager_FireStaff</code>，<code>1056</code> 对应 <code>GameManager_HireStaff</code>；GUI API 中已确认 <code>GetThis</code>、<code>GetData</code>、<code>AddInterface</code> 的注册索引分别为 <code>482</code>、<code>366</code>、<code>351</code>。</li>
+</ul>
 <h4>研究边界</h4>
-<p>以上为静态分析与运行时观察已支持的结论；尚未闭合的字段语义、玩家主动解约入口及原生 GUI 扩展可行性，仍作为待验证事项，不将推测写成事实。</p>`,tags:['PDB / DLL','C++ RE','SCRIPT VM','DATABASE','GUI']},
+<p>上述偏移、表 ID 与外部函数索引均绑定当前研究的 PCM26 构建及脚本资源版本，不应视为跨版本稳定 ABI。尚未闭合的字段语义、玩家主动解约入口及原生 GUI 扩展可行性，仍作为待验证事项；静态线索、运行时观察与推断继续分开记录。</p>`,tags:['PDB / DLL','C++ RE','SCRIPT VM','DATABASE','GUI']},
   mod:{title:'PCM26 新机制 Mod',kicker:'DEVELOPMENT ARCHIVE · MODDING',lead:'以尽可能贴近原生游戏的方式，扩展车队管理与员工管理体验。',html:'<h4>首发目标</h4><ul><li>员工招聘与候选人管理。</li><li>员工能力与岗位系统。</li><li>员工合同、续约与终止流程。</li><li>优先探索原生 GUI 扩展，保留辅助方案作为备选。</li></ul><h4>技术路线</h4><p>基于 Unreal Engine 5.6 官方 Mod Template 研究资源打包与游戏接入，同时结合逆向结果验证原生机制可扩展性。</p>',tags:['UNREAL ENGINE 5.6','GAME MODDING','NATIVE UI','STAFF / CONTRACT']},
   ai:{title:'AI 工具与自动化',kicker:'EXPLORATION ARCHIVE · AI WORKFLOW',lead:'围绕代码研究与开发工作流，组合不同模型和工具提升探索效率。',html:'<h4>关注方向</h4><ul><li>Codex 辅助代码分析、修改与验证。</li><li>DeepSeek API 在长上下文研究中的协作。</li><li>重复性研究步骤的自动化与结果整理。</li><li>关注成本、效率与可复现性之间的平衡。</li></ul><h4>工作原则</h4><p>保留证据来源，区分已验证结论与待验证假设，让研究过程可以持续交接和复查。</p>',tags:['CODEX','DEEPSEEK API','AUTOMATION','RESEARCH WORKFLOW']}
  };
