@@ -97,16 +97,16 @@ jobs:
           }
 
           // Preserve visible keyboard focus and reduced-motion support as release invariants.
-          if (!/:where\\(button,a,input,summary,\\[role=["']button["']\\]\\):focus-visible/.test(html)) {
+          if (!/:where\(button,a,input,summary,\[role=["']button["']\]\):focus-visible/.test(html)) {
             fail.push('Missing shared visible keyboard-focus treatment');
           }
-          if (!/body\\[data-mode=["']night["']\\].*:focus-visible/.test(html)) {
+          if (!/body\[data-mode=["']night["']\].*:focus-visible/.test(html)) {
             fail.push('Night mode must retain a visible keyboard-focus treatment');
           }
-          if (!/@media\\s*\\(prefers-reduced-motion:\\s*reduce\\)/i.test(html)) {
+          if (!/@media\s*\(prefers-reduced-motion:\s*reduce\)/i.test(html)) {
             fail.push('Missing prefers-reduced-motion support');
           }
-          if (!/prefers-reduced-motion:\\s*reduce[\\s\\S]{0,260}animation:\\s*none/i.test(html)) {
+          if (!/prefers-reduced-motion:\s*reduce[\s\S]{0,260}animation:\s*none/i.test(html)) {
             fail.push('Reduced-motion mode must disable non-essential animation');
           }
 
