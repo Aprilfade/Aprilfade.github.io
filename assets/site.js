@@ -422,9 +422,56 @@ window.PAIMON_LINES = CONFIG.paimonLines;
 <li><strong>员工流程职责：</strong><code>HireStaff</code> 执行招聘写入与财务流程；<code>FireStaff</code> 更新员工归属并清理车手 trainer 关联；合同到期管理函数 <code>ManageContractEnding</code> 的相关调用路径另行处理财务操作与新闻通知；<code>ConvertToStaff</code> 创建教练或侦察员记录并复制相关车手资料。</li>
 <li><strong>脚本外部函数：</strong>当前 <code>PCM.cxe</code> 样本中，外部函数索引 <code>1055</code> 对应 <code>GameManager_FireStaff</code>，<code>1056</code> 对应 <code>GameManager_HireStaff</code>；GUI API 中已确认 <code>GetThis</code>、<code>GetData</code>、<code>AddInterface</code> 的注册索引分别为 <code>482</code>、<code>366</code>、<code>351</code>。</li>
 </ul>
+<h4>Phase 索引 · 已整理的研究节点</h4>
+<div class="codex-phase-index">
+ <div><strong>25–26</strong><span>员工转换写入、coach 字段与关系验证</span><em>数据库 / Staff</em></div>
+ <div><strong>40</strong><span>PAK v11 索引、PCM.cxe 与数据库资源定位</span><em>资源 / VM</em></div>
+ <div><strong>53</strong><span>VM 根结构与 0x20 / 0x30 / 0x40 chunk 加载路径</span><em>虚拟机</em></div>
+ <div><strong>91</strong><span>AddInterface 双数组扩容，确认其不是对象工厂</span><em>GUI 容器</em></div>
+ <div><strong>110</strong><span>方法表访问特征扫描阴性，保留有界结论</span><em>静态分析</em></div>
+ <div><strong>130</strong><span>栈槽类型分支与 count 写入位置；指针身份未闭环</span><em>VM 栈</em></div>
+ <div><strong>135</strong><span>Join / Join_iListFind / Join_iGet 注册点与实现入口</span><em>数据库 API</em></div>
+ <div><strong>157</strong><span>研究交接断点；仅作为交接标记，不作为新发现</span><em>交接节点</em></div>
+</div>
+<h4>证据等级与使用规则</h4>
+<ul>
+ <li><strong>直接验证：</strong>有反汇编、PDB、数据库结构或已记录运行时观察支持，可描述为当前样本中的已确认事实。</li>
+ <li><strong>交叉印证：</strong>由多个独立路径互相支持；仍需注明适用的游戏构建、脚本或数据版本。</li>
+ <li><strong>待验证：</strong>仅有线索、尚未闭环的指针身份、字段语义或调用入口，不升级为确定结论。</li>
+ <li><strong>阴性结果：</strong>必须同时写明扫描特征与范围；未命中不等于目标机制不存在。</li>
+</ul>
+<h4>尚未解决的问题</h4>
+<ul>
+ <li>玩家主动终止员工合同的脚本触发点与完整原生调用链。</li>
+ <li>FireStaff 包装函数第二参数在各调用场景中的业务语义，以及调用方如何决定该值。</li>
+ <li>Phase 130 栈槽中 type 5 解引用后的对象身份与完整类型流转。</li>
+ <li>coach 表中尚未命名的 0x805 / 0x806 字段语义。</li>
+ <li>原生 GUI 扩展的实际可行边界，以及能否安全承载新增员工管理流程。</li>
+</ul>
+<h4>下一步研究路线</h4>
+<ol>
+ <li>沿脚本与 GUI 事件向上追踪玩家主动解约入口，闭合触发条件、参数来源与原生包装函数。</li>
+ <li>继续恢复合同流程与 FireStaff 参数语义，区分主动操作、到期处理和其他调用方。</li>
+ <li>回到 Phase 130 的类型流转，补齐栈槽指针身份；对 0x805 / 0x806 做字段交叉验证。</li>
+ <li>在证据闭环后再评估原生 GUI 扩展方案，并独立验证 Mod 构建与游戏内加载。</li>
+</ol>
 <h4>研究边界</h4>
-<p>上述偏移、表 ID 与外部函数索引均绑定当前研究的 PCM26 构建及脚本资源版本，不应视为跨版本稳定 ABI。尚未闭合的字段语义、玩家主动解约入口及原生 GUI 扩展可行性，仍作为待验证事项；静态线索、运行时观察与推断继续分开记录。</p>`,tags:['PDB / DLL','C++ RE','SCRIPT VM','DATABASE','GUI']},
-  mod:{title:'PCM26 新机制 Mod',kicker:'DEVELOPMENT ARCHIVE · MODDING',lead:'以尽可能贴近原生游戏的方式，扩展车队管理与员工管理体验。',html:'<h4>首发目标</h4><ul><li>员工招聘与候选人管理。</li><li>员工能力与岗位系统。</li><li>员工合同、续约与终止流程。</li><li>优先探索原生 GUI 扩展，保留辅助方案作为备选。</li></ul><h4>技术路线</h4><p>基于 Unreal Engine 5.6 官方 Mod Template 研究资源打包与游戏接入，同时结合逆向结果验证原生机制可扩展性。</p>',tags:['UNREAL ENGINE 5.6','GAME MODDING','NATIVE UI','STAFF / CONTRACT']},
+<p>上述偏移、表 ID 与外部函数索引均绑定当前研究的 PCM26 构建及脚本资源版本，不应视为跨版本稳定 ABI。静态研究与游戏内 Mod 实现是不同阶段：已定位机制不代表已经实现功能。PAK / PCM.cxe 资源定位已闭环，无需重复解包；后续研究应从现有证据和最新交接报告继续。所有分析遵循只读研究边界，不修改游戏存档或原始数据库。</p>`,tags:['PDB / DLL','C++ RE','SCRIPT VM','DATABASE','GUI']},
+  mod:{title:'PCM26 新机制 Mod',kicker:'DEVELOPMENT ARCHIVE · MODDING',lead:'以尽可能贴近原生游戏的方式，扩展车队管理与员工管理体验。',html:'<h4>首发目标</h4><ul><li>员工招聘与候选人管理。</li><li>员工能力与岗位系统。</li><li>员工合同、续约与终止流程。</li><li>优先探索原生 GUI 扩展，保留辅助方案作为备选。</li></ul><h4>开发阶段与验收顺序</h4>
+<ol>
+ <li><strong>机制闭环：</strong>确认招聘、解雇、合同到期与玩家主动解约的完整业务链及数据约束。</li>
+ <li><strong>数据模型：</strong>定义员工档案、能力、岗位、合同状态与财务记录之间的关系。</li>
+ <li><strong>界面验证：</strong>优先验证原生 GUI 能否安全扩展；无法满足时再评估辅助界面。</li>
+ <li><strong>构建接入：</strong>确认官方 Mod Template、Cook / PAK 产物与 PCM26 实际加载链路。</li>
+ <li><strong>游戏内验收：</strong>使用独立测试存档验证招聘、能力编辑、续约、解约与数据一致性。</li>
+</ol>
+<h4>当前明确边界</h4>
+<ul>
+ <li>逆向已确认若干员工机制入口，但尚不等于已交付可运行 Mod。</li>
+ <li>UE 5.6 模板已接入编辑器；此前 DLC Cook 遇到未 Cook 的 Interchange Engine 资源引用，PAK 成功打包仍需解决。</li>
+ <li>任何员工报价或合同草案，在没有游戏内提交链路前都只能作为外部草案，不得宣称已经写回游戏。</li>
+</ul>
+<h4>技术路线</h4><p>基于 Unreal Engine 5.6 官方 Mod Template 研究资源打包与游戏接入，同时结合逆向结果验证原生机制可扩展性。优先推进只读证据闭环，再逐步进入独立测试存档验证。</p>',tags:['UNREAL ENGINE 5.6','GAME MODDING','NATIVE UI','STAFF / CONTRACT']},
   ai:{title:'AI 工具与自动化',kicker:'EXPLORATION ARCHIVE · AI WORKFLOW',lead:'围绕代码研究与开发工作流，组合不同模型和工具提升探索效率。',html:'<h4>关注方向</h4><ul><li>Codex 辅助代码分析、修改与验证。</li><li>DeepSeek API 在长上下文研究中的协作。</li><li>重复性研究步骤的自动化与结果整理。</li><li>关注成本、效率与可复现性之间的平衡。</li></ul><h4>工作原则</h4><p>保留证据来源，区分已验证结论与待验证假设，让研究过程可以持续交接和复查。</p>',tags:['CODEX','DEEPSEEK API','AUTOMATION','RESEARCH WORKFLOW']}
  };
  let previous=null;
