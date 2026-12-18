@@ -1587,25 +1587,14 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  const targets=[...document.querySelectorAll('[data-waypoint]')].map(link=>({link,el:document.getElementById(link.dataset.waypoint)})).filter(x=>x.el);
  const setActive=id=>{
   targets.forEach(({link})=>{if(link.dataset.waypoint===id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
-  window.currentTeyvatSection=id;
-  document.dispatchEvent(new CustomEvent('teyvat:section',{detail:{id}}));
  };
- if('IntersectionObserver'in window){
-  const observer=new IntersectionObserver(entries=>{
-   const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-   if(visible)setActive(visible.target.id);
-  },{rootMargin:'-22% 0px -55% 0px',threshold:[0,.1,.25,.5]});
-  targets.forEach(({el})=>observer.observe(el));
- }else if(targets.length){
-  const updateActive=()=>{
-   const marker=window.innerHeight*.3;
-   const current=targets.filter(({el})=>{const r=el.getBoundingClientRect();return r.top<=marker&&r.bottom>marker}).pop();
-   if(current)setActive(current.el.id);
-  };
-  window.addEventListener('scroll',updateActive,{passive:true});
-  window.addEventListener('resize',updateActive,{passive:true});
-  updateActive();
- }
+ // The page's primary section tracker is the single source of truth.
+ // This avoids two observers racing and giving Paimon/navigation different sections.
+ document.addEventListener('teyvat:section',event=>{
+  const id=event.detail&&event.detail.id;
+  if(id&&targets.some(({el})=>el.id===id))setActive(id);
+ });
+ if(window.currentTeyvatSection)setActive(window.currentTeyvatSection);
  panel.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setActive(link.dataset.waypoint)));
 })();
 </script>
