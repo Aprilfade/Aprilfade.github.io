@@ -1102,7 +1102,7 @@
     </section>
 
 <div class="codex-modal" id="codexModal" aria-hidden="true">
-  <section class="codex-panel" role="dialog" aria-modal="true" aria-labelledby="codexTitle" tabindex="-1">
+  <section class="codex-panel" role="dialog" aria-modal="true" aria-labelledby="codexTitle" aria-describedby="codexLead" tabindex="-1">
     <button class="codex-close" type="button" aria-label="关闭项目档案">×</button>
     <div class="codex-kicker" id="codexKicker">ADVENTURE CODEX · PROJECT ARCHIVE</div>
     <h2 class="codex-title" id="codexTitle">项目档案</h2>
@@ -1409,32 +1409,49 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   ai:{title:'AI 工具与自动化',kicker:'EXPLORATION ARCHIVE · AI WORKFLOW',lead:'围绕代码研究与开发工作流，组合不同模型和工具提升探索效率。',html:'<h4>关注方向</h4><ul><li>Codex 辅助代码分析、修改与验证。</li><li>DeepSeek API 在长上下文研究中的协作。</li><li>重复性研究步骤的自动化与结果整理。</li><li>关注成本、效率与可复现性之间的平衡。</li></ul><h4>工作原则</h4><p>保留证据来源，区分已验证结论与待验证假设，让研究过程可以持续交接和复查。</p>',tags:['CODEX','DEEPSEEK API','AUTOMATION','RESEARCH WORKFLOW']}
  };
  let previous=null;
+ let backgroundState=[];
+ const isOpen=()=>modal.classList.contains('is-open');
+ const focusables=()=>[...modal.querySelectorAll('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')]
+  .filter(el=>!el.disabled&&el.getClientRects().length);
  const open=key=>{
   const data=projects[key];if(!data)return;
-  previous=document.activeElement;
+  if(!isOpen())previous=document.activeElement;
   title.textContent=data.title;lead.textContent=data.lead;kicker.textContent=data.kicker;
   content.innerHTML=data.html;
   tags.replaceChildren(...data.tags.map(t=>{const s=document.createElement('span');s.textContent=t;return s}));
+  if(!isOpen()){
+   backgroundState=[...modal.parentElement.children].filter(el=>el!==modal).map(el=>({
+    el,inert:el.inert,ariaHidden:el.getAttribute('aria-hidden')
+   }));
+   backgroundState.forEach(({el})=>{el.inert=true;el.setAttribute('aria-hidden','true')});
+  }
   modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');
   document.body.classList.add('modal-open');closeButton.focus();
  };
  const close=()=>{
+  if(!isOpen())return;
   modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');
   document.body.classList.remove('modal-open');
-  if(previous&&previous.focus)previous.focus();
+  backgroundState.forEach(({el,inert,ariaHidden})=>{
+   el.inert=inert;
+   if(ariaHidden===null)el.removeAttribute('aria-hidden');else el.setAttribute('aria-hidden',ariaHidden);
+  });
+  backgroundState=[];
+  if(previous&&previous.isConnected&&typeof previous.focus==='function')previous.focus();
  };
  document.querySelectorAll('[data-project]').forEach(btn=>btn.addEventListener('click',()=>open(btn.dataset.project)));
  closeButton.addEventListener('click',close);
  modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ modal.addEventListener('focusin',e=>{if(isOpen()&&!modal.contains(e.target))closeButton.focus()});
  document.addEventListener('keydown',e=>{
-  if(!modal.classList.contains('is-open'))return;
-  if(e.key==='Escape'){close();return}
+  if(!isOpen())return;
+  if(e.key==='Escape'){e.preventDefault();close();return}
   if(e.key==='Tab'){
-   const focusables=[...modal.querySelectorAll('button,[href],[tabindex]:not([tabindex="-1"])')].filter(el=>!el.disabled);
-   if(!focusables.length)return;
-   const first=focusables[0],last=focusables[focusables.length-1];
-   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+   const items=focusables();
+   if(!items.length){e.preventDefault();panel.focus();return}
+   const first=items[0],last=items[items.length-1];
+   if(e.shiftKey&&(document.activeElement===first||!modal.contains(document.activeElement))){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&(document.activeElement===last||!modal.contains(document.activeElement))){e.preventDefault();first.focus()}
   }
  });
 })();
