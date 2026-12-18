@@ -800,6 +800,15 @@
   .region-choice:hover,.region-choice[aria-pressed="true"]{border-color:var(--swatch);color:var(--swatch);background:rgba(255,255,255,.82);transform:translateY(-1px)}
   body[data-mode="night"] .region-choice{background:rgba(255,255,255,.035);border-color:rgba(154,183,151,.25);color:#b9c8b5}
   body[data-mode="night"] .region-choice[aria-pressed="true"]{border-color:var(--swatch);color:#e0d2a8;background:rgba(255,255,255,.07)}
+  /* Distinguish the selected nation at night without relying on hue alone. */
+  body[data-mode="night"] .region-choice[data-region-choice="mondstadt"][aria-pressed="true"]{background:#30463b;color:#c2dfc5;border-color:#82a98c}
+  body[data-mode="night"] .region-choice[data-region-choice="liyue"][aria-pressed="true"]{background:#4a4030;color:#f0d5a1;border-color:#c69b58}
+  body[data-mode="night"] .region-choice[data-region-choice="inazuma"][aria-pressed="true"]{background:#40384e;color:#d8c8f1;border-color:#9a83bd}
+  body[data-mode="night"] .region-choice[data-region-choice="sumeru"][aria-pressed="true"]{background:#354333;color:#cde0b5;border-color:#8da96f}
+  body[data-mode="night"] .region-choice[data-region-choice="fontaine"][aria-pressed="true"]{background:#30454b;color:#c2e0e8;border-color:#78a9bb}
+  body[data-mode="night"] .region-choice[data-region-choice="natlan"][aria-pressed="true"]{background:#503a32;color:#f2c6ad;border-color:#c77c59}
+  body[data-mode="night"] .region-choice[data-region-choice="snezhnaya"][aria-pressed="true"]{background:#34434d;color:#cbe1f0;border-color:#8caec6}
+
   body[data-region="mondstadt"]{--region-accent:#82a98c}
   body[data-region="liyue"]{--region-accent:#c69b58}
   body[data-region="inazuma"]{--region-accent:#9a83bd}
@@ -969,7 +978,7 @@
   /* Comfortable hit areas for touch-first devices; desktop styling stays unchanged. */
   @media (pointer:coarse){
     .element-btn,.mode-toggle,.nav-menu-toggle,.waypoint-trigger,.project-open,
-    .nav-links a,.codex-close,#top{
+    .nav-links a,.codex-close,#top,.region-choice{
       min-height:44px;
     }
     .codex-close,#top{
