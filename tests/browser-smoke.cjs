@@ -25,8 +25,22 @@ const assert = require('node:assert/strict');
       const response = await page.goto('http://127.0.0.1:8765/', { waitUntil: 'networkidle' });
       assert.equal(response && response.ok(), true, 'homepage should return HTTP 200');
 
+      const allImages = page.locator('img');
+      const imageCount = await allImages.count();
+      for (let index = 0; index < imageCount; index += 1) {
+        const image = allImages.nth(index);
+        await image.evaluate(element => { element.loading = 'eager'; });
+        await image.evaluate(element => element.decode());
+        assert.equal(await image.evaluate(element => element.naturalWidth > 0), true, 'every page image should decode');
+      }
+
+      const overflow = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth,
+      }));
+      assert.ok(overflow.content <= overflow.viewport, 'page should not overflow horizontally at ' + testCase.name);
+
       const lumine = page.locator('img.lumine');
-      await lumine.evaluate(image => image.decode());
       assert.equal(await lumine.evaluate(image => image.naturalWidth > 0), true, 'Lumine hero image should load');
 
       await page.locator('#modeToggle').click();
