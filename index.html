@@ -829,6 +829,7 @@
   .skip-to-content{position:fixed;z-index:140;left:14px;top:12px;padding:10px 14px;transform:translateY(-160%);border:1px solid #b69a62;background:#fffdf5;color:#526d59;font:12px var(--serif);box-shadow:0 5px 20px rgba(0,0,0,.12);transition:transform .2s}
   .skip-to-content:focus{transform:translateY(0)}
   #groups:focus{outline:2px solid #91b39a;outline-offset:7px}
+  #main-content:focus{outline:2px solid #91b39a;outline-offset:7px}
   .nav-menu-toggle{display:none;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(157,183,157,.48);border-radius:3px;background:rgba(255,255,255,.62);color:#718d79;font:11px var(--serif);letter-spacing:1px;cursor:pointer}
   .nav-menu-toggle:focus-visible,.mode-toggle:focus-visible,.nav-links a:focus-visible,.skip-to-content:focus-visible{outline:2px solid #85b79a;outline-offset:3px}
   .nav-menu-icon{font-size:13px;line-height:1}
@@ -923,7 +924,7 @@
 </style>
 </head>
 <body>
-<a class="skip-to-content" href="#groups">跳至主要内容</a>
+<a class="skip-to-content" href="#main-content">跳至主要内容</a>
 <div class="intro-screen" id="introScreen" aria-hidden="true"><div class="intro-inner"><div class="intro-sigil"><span>✦</span></div><div class="intro-title">提瓦特旅者档案</div><div class="intro-sub">TEYVAT · TRAVELER ARCHIVE</div><div class="intro-progress"></div></div></div>
 
 
@@ -1004,6 +1005,7 @@
 </div>
 
     <!-- ==================== Hero ==================== -->
+    <main id="main-content" tabindex="-1" aria-label="主要内容">
     <header class="hero" id="home">
 
       <div class="hero-text">
@@ -1070,7 +1072,7 @@
 </section>
 
     <!-- ==================== 导航 ==================== -->
-    <main id="groups" tabindex="-1" aria-label="常用链接与传送锚点"></main>
+    <div id="groups" tabindex="-1" aria-label="常用链接与传送锚点"></div>
 
 
     <section class="premium-section reveal" id="archive">
@@ -1143,6 +1145,8 @@
 
       </div>
     </section>
+
+</main>
 
 <div class="codex-modal" id="codexModal" aria-hidden="true">
   <section class="codex-panel" role="dialog" aria-modal="true" aria-labelledby="codexTitle" aria-describedby="codexLead" tabindex="-1">
