@@ -52,10 +52,32 @@
 <link rel="icon" href="./favicon.png" type="image/png">
 <link rel="preload" as="image" href="./assets/lumine.webp" fetchpriority="high">
 <link rel="apple-touch-icon" href="./avatar.jpg">
-<link rel="preconnect" href="https://fonts.loli.net">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://fonts.loli.net" media="not all" id="serifFontPreconnect">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin media="not all" id="serifFontAssetPreconnect">
+<link id="optionalSerifFont" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="not all">
+<script>
+(function(){
+  const fontLink=document.getElementById('optionalSerifFont');
+  const fontOrigin=document.getElementById('serifFontPreconnect');
+  const assetOrigin=document.getElementById('serifFontAssetPreconnect');
+  if(!fontLink)return;
+  const desktop=window.matchMedia('(min-width: 641px)');
+  let requested=false;
+  const loadOptionalSerif=()=>{
+    if(!desktop.matches||requested)return;
+    requested=true;
+    if(fontOrigin)fontOrigin.media='all';
+    if(assetOrigin)assetOrigin.media='all';
+    fontLink.media='all';
+  };
+  if(desktop.matches){
+    if('requestIdleCallback' in window)requestIdleCallback(loadOptionalSerif,{timeout:1800});
+    else window.addEventListener('load',loadOptionalSerif,{once:true});
+  }
+  desktop.addEventListener('change',event=>{if(event.matches)loadOptionalSerif()});
+})();
+</script>
+<noscript><link href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="(min-width: 641px)"></noscript>
 <style>
   :root{
     /* 羊皮纸 */
