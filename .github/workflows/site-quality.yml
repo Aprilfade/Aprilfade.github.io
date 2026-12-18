@@ -148,6 +148,30 @@ jobs:
             }
           }
 
+          // Parse JSON-LD rather than trusting a presence-only metadata check.
+          const jsonLdBlocks = [...html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          if (jsonLdBlocks.length !== 1) {
+            fail.push('Expected exactly one JSON-LD structured data block');
+          } else {
+            try {
+              const structured = JSON.parse(jsonLdBlocks[0][1]);
+              const graph = Array.isArray(structured['@graph']) ? structured['@graph'] : [structured];
+              const person = graph.find(item => item['@type'] === 'Person');
+              const website = graph.find(item => item['@type'] === 'WebSite');
+              if (!person || person.name !== '伴星不摸鱼' || person.url !== 'https://aprilfade.github.io/') {
+                fail.push('JSON-LD Person metadata is missing or inconsistent with the site identity');
+              }
+              if (!website || website.url !== 'https://aprilfade.github.io/' || website.inLanguage !== 'zh-CN') {
+                fail.push('JSON-LD WebSite metadata is missing or inconsistent with the canonical site');
+              }
+              if (website && website.publisher?.['@id'] !== 'https://aprilfade.github.io/#person') {
+                fail.push('JSON-LD WebSite publisher must reference the Person entity');
+              }
+            } catch (error) {
+              fail.push('Invalid JSON-LD structured data: ' + error.message);
+            }
+          }
+
           if (!/<title>[^<]+<\/title>/i.test(html)) fail.push('Missing document title');
           if (!/<meta\s+name=["']description["']\s+content=["'][^"']+["']/i.test(html)) {
             fail.push('Missing meta description');
