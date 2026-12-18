@@ -1569,7 +1569,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  const tags=document.getElementById('codexTags');
  const kicker=document.getElementById('codexKicker');
  const projects={
-  research:{title:'PCM26 逆向研究',kicker:'RESEARCH ARCHIVE · GAME SYSTEMS',lead:'以可验证的静态与运行时证据，逐步还原 Pro Cycling Manager 2026 的底层机制。',html:'<h4>研究范围</h4><ul><li>PDB 符号、C++ 类结构与关键调用链。</li><li>Staff / Contract 业务流程与数据库字段关系。</li><li>PCM.cxe 脚本虚拟机、外部函数注册与 GUI 数据绑定。</li><li>PAK 资源索引、数据库文件与脚本加载路径。</li></ul><h4>已验证的技术成果</h4>
+  research:{title:'PCM26 逆向研究',kicker:'RESEARCH ARCHIVE · GAME SYSTEMS',lead:'以可验证的静态与运行时证据，逐步还原 Pro Cycling Manager 2026 的底层机制。',html:`研究范围</h4><ul><li>PDB 符号、C++ 类结构与关键调用链。</li><li>Staff / Contract 业务流程与数据库字段关系。</li><li>PCM.cxe 脚本虚拟机、外部函数注册与 GUI 数据绑定。</li><li>PAK 资源索引、数据库文件与脚本加载路径。</li></ul><h4>已验证的技术成果</h4>
 <ul>
 <li><strong>符号与类型：</strong>已匹配游戏 DLL / PDB，确认 PDB 含 84,132 个符号与 267,037 个类型记录。</li>
 <li><strong>员工业务链：</strong>已定位 Staff.Process 的 HireStaff、FireStaff、ConvertToStaff 与合同到期处理路径；区分员工数据写入、财务操作及新闻通知的调用职责。</li>
@@ -1578,7 +1578,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
 <li><strong>GUI 数据绑定：</strong>已确认 GetThis / GetData 的组件数据路径，AddInterface 的双数组扩容职责，以及 FireStaff / HireStaff 外部函数入口。</li>
 </ul>
 <h4>研究边界</h4>
-<p>以上为静态分析与运行时观察已支持的结论；尚未闭合的字段语义、玩家主动解约入口及原生 GUI 扩展可行性，仍作为待验证事项，不将推测写成事实。</p>',tags:['PDB / DLL','C++ RE','SCRIPT VM','DATABASE','GUI']},
+<p>以上为静态分析与运行时观察已支持的结论；尚未闭合的字段语义、玩家主动解约入口及原生 GUI 扩展可行性，仍作为待验证事项，不将推测写成事实。</p>`,tags:['PDB / DLL','C++ RE','SCRIPT VM','DATABASE','GUI']},
   mod:{title:'PCM26 新机制 Mod',kicker:'DEVELOPMENT ARCHIVE · MODDING',lead:'以尽可能贴近原生游戏的方式，扩展车队管理与员工管理体验。',html:'<h4>首发目标</h4><ul><li>员工招聘与候选人管理。</li><li>员工能力与岗位系统。</li><li>员工合同、续约与终止流程。</li><li>优先探索原生 GUI 扩展，保留辅助方案作为备选。</li></ul><h4>技术路线</h4><p>基于 Unreal Engine 5.6 官方 Mod Template 研究资源打包与游戏接入，同时结合逆向结果验证原生机制可扩展性。</p>',tags:['UNREAL ENGINE 5.6','GAME MODDING','NATIVE UI','STAFF / CONTRACT']},
   ai:{title:'AI 工具与自动化',kicker:'EXPLORATION ARCHIVE · AI WORKFLOW',lead:'围绕代码研究与开发工作流，组合不同模型和工具提升探索效率。',html:'<h4>关注方向</h4><ul><li>Codex 辅助代码分析、修改与验证。</li><li>DeepSeek API 在长上下文研究中的协作。</li><li>重复性研究步骤的自动化与结果整理。</li><li>关注成本、效率与可复现性之间的平衡。</li></ul><h4>工作原则</h4><p>保留证据来源，区分已验证结论与待验证假设，让研究过程可以持续交接和复查。</p>',tags:['CODEX','DEEPSEEK API','AUTOMATION','RESEARCH WORKFLOW']}
  };
