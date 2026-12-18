@@ -29,7 +29,7 @@ jobs:
           const vm = require('node:vm');
           const html = fs.readFileSync('index.html', 'utf8');
           const css = fs.readFileSync('assets/site.css', 'utf8') + '\n' +
-            [...html.matchAll(/<style\\b[^>]*>([\\s\\S]*?)<\\/style>/gi)].map(match => match[1]).join('\n');
+            [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(match => match[1]).join('\n');
           const fail = [];
           const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
           const idSet = new Set(ids);
@@ -41,17 +41,16 @@ jobs:
             try { new vm.Script(match[2]); }
             catch (error) { fail.push('Inline JavaScript: ' + error.message); }
           }
+          try { new vm.Script(fs.readFileSync('assets/site.js', 'utf8')); }
+          catch (error) { fail.push('External JavaScript: ' + error.message); }
 
-          for (const match of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
-            const css = match[1];
-            let depth = 0, minimum = 0;
-            for (const char of css) {
-              if (char === '{') depth++;
-              if (char === '}') depth--;
-              minimum = Math.min(minimum, depth);
-            }
-            if (depth !== 0 || minimum < 0) fail.push('Unbalanced CSS braces');
+          let depth = 0, minimum = 0;
+          for (const char of css) {
+            if (char === '{') depth++;
+            if (char === '}') depth--;
+            minimum = Math.min(minimum, depth);
           }
+          if (depth !== 0 || minimum < 0) fail.push('Unbalanced CSS braces');
 
           for (const match of html.matchAll(/<a\b[^>]*href=["']#([^"'\s]+)["'][^>]*>/gi)) {
             if (!idSet.has(match[1])) fail.push('Broken fragment link: #' + match[1]);
@@ -94,7 +93,7 @@ jobs:
           for (const selector of ['.element-btn', '.mode-toggle', '.nav-menu-toggle', '.waypoint-trigger', '.project-open', '.nav-links a', '.codex-close', '#top']) {
             if (!coarsePointerRules.includes(selector)) fail.push('Missing coarse-pointer touch target rule: ' + selector);
           }
-          if (!/min-height:\s*44px/.test(coarsePointerRules) || !/\.codex-close,#top\s*\{\s*min-width:\s*44px/.test(html)) {
+          if (!/min-height:\s*44px/.test(coarsePointerRules) || !/\.codex-close,#top\s*\{\s*min-width:\s*44px/.test(css)) {
             fail.push('Coarse-pointer controls must preserve 44px height and 44px width for compact icon buttons');
           }
 
@@ -111,37 +110,37 @@ jobs:
             const selector = 'body[data-mode="night"] .region-choice[data-region-choice="' + region + '"][aria-pressed="true"]';
             if (!css.includes(selector)) fail.push('Missing night-mode selected state for region: ' + region);
           }
-          if (!/\.nav-links a,\.codex-close,#top,\.region-choice\s*\{\s*min-height:\s*44px/.test(html)) {
+          if (!/\.nav-links a,\.codex-close,#top,\.region-choice\s*\{\s*min-height:\s*44px/.test(css)) {
             fail.push('Region selectors must have 44px touch height on coarse pointers');
           }
 
           // Paimon's contextual speech must remain visible after activation on touch layouts.
-          if (!/@media\s*\(max-width:\s*900px\)[\s\S]*?\.bubble\s*\{[^}]*display:\s*block/i.test(html)) {
+          if (!/@media\s*\(max-width:\s*900px\)[\s\S]*?\.bubble\s*\{[^}]*display:\s*block/i.test(css)) {
             fail.push('Paimon speech bubble must remain available on tablet and mobile layouts');
           }
-          if (!/@media\s*\(max-width:\s*640px\)[\s\S]*?\.bubble\s*\{[^}]*right:[^;}]+[^}]*top:/i.test(html)) {
+          if (!/@media\s*\(max-width:\s*640px\)[\s\S]*?\.bubble\s*\{[^}]*right:[^;}]+[^}]*top:/i.test(css)) {
             fail.push('Paimon speech bubble must be repositioned for narrow screens');
           }
 
           // Compact Paimon speech cards must stay within short mobile viewports.
-          if (!/@media\s*\(max-width:\s*900px\)[\s\S]*?\.art\s+\.bubble\s*\{[^}]*max-height:[^;}]+[^}]*overflow-y:\s*auto/i.test(html)) {
+          if (!/@media\s*\(max-width:\s*900px\)[\s\S]*?\.art\s+\.bubble\s*\{[^}]*max-height:[^;}]+[^}]*overflow-y:\s*auto/i.test(css)) {
             fail.push('Paimon speech card must be height-limited and scrollable on compact layouts');
           }
-          if (!/@media\s*\(max-width:\s*640px\)[\s\S]*?\.art\s+\.bubble\s*\{[^}]*width:\s*min\(/i.test(html)) {
+          if (!/@media\s*\(max-width:\s*640px\)[\s\S]*?\.art\s+\.bubble\s*\{[^}]*width:\s*min\(/i.test(css)) {
             fail.push('Paimon speech card must use a viewport-relative width on narrow screens');
           }
 
           // Preserve visible keyboard focus and reduced-motion support as release invariants.
-          if (!/:where\(button,a,input,summary,\[role=["']button["']\]\):focus-visible/.test(html)) {
+          if (!/:where\(button,a,input,summary,\[role=["']button["']\]\):focus-visible/.test(css)) {
             fail.push('Missing shared visible keyboard-focus treatment');
           }
-          if (!/body\[data-mode=["']night["']\].*:focus-visible/.test(html)) {
+          if (!/body\[data-mode=["']night["']\].*:focus-visible/.test(css)) {
             fail.push('Night mode must retain a visible keyboard-focus treatment');
           }
-          if (!/@media\s*\(prefers-reduced-motion:\s*reduce\)/i.test(html)) {
+          if (!/@media\s*\(prefers-reduced-motion:\s*reduce\)/i.test(css)) {
             fail.push('Missing prefers-reduced-motion support');
           }
-          if (!/prefers-reduced-motion:\s*reduce[\s\S]{0,260}animation:\s*none/i.test(html)) {
+          if (!/prefers-reduced-motion:\s*reduce[\s\S]{0,260}animation:\s*none/i.test(css)) {
             fail.push('Reduced-motion mode must disable non-essential animation');
           }
 
