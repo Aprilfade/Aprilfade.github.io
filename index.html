@@ -1412,7 +1412,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
    elements:['风、水、雷、火、岩、草、冰！这次派蒙记全啦！','旅行者现在和哪种元素最有共鸣呢？']
   };
   let currentSection='home';
-  window.setPaimonSection=id=>{currentSection=id;lineIndex=0};
+  window.setPaimonSection=id=>{if(id===currentSection||!Object.prototype.hasOwnProperty.call(contextual,id))return;currentSection=id;lineIndex=0};
   document.addEventListener('teyvat:section',event=>{
     const id=event.detail&&event.detail.id;
     if(id&&Object.prototype.hasOwnProperty.call(contextual,id))window.setPaimonSection(id);
