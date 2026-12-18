@@ -895,6 +895,15 @@
   }
 
 
+
+  /* Regional character showcase: restrained celestial ornament */
+  .art .traveler-seal{border-color:var(--region-accent,#82a98c)}
+  @supports (color:color-mix(in srgb,red,white)){
+    .art::after{border-color:color-mix(in srgb,var(--region-accent,#82a98c) 48%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--region-accent,#82a98c) 9%,transparent),0 0 48px color-mix(in srgb,var(--region-accent,#82a98c) 22%,transparent)}
+    .art::before{border-color:color-mix(in srgb,var(--region-accent,#82a98c) 60%,transparent);box-shadow:0 0 0 12px color-mix(in srgb,var(--region-accent,#82a98c) 8%,transparent),0 0 55px color-mix(in srgb,var(--region-accent,#82a98c) 20%,transparent)}
+    .hero::after{color:var(--region-accent,#82a98c)}
+  }
+
 </style>
 </head>
 <body>
