@@ -165,7 +165,7 @@ const assert = require('node:assert/strict');
       await page.reload({ waitUntil: 'networkidle' });
       assert.equal(await page.locator('body').getAttribute('data-mode'), 'night', 'night mode should persist after reload');
       assert.equal(await page.locator('body').getAttribute('data-element'), 'hydro', 'element selection should persist after reload');
-      assert.equal(await page.locator('body').getAttribute('data-region'), 'liyue', 'nation ambience should persist after reload');
+      assert.equal(await page.locator('body').getAttribute('data-region'), 'mondstadt', 'the final keyboard-selected nation should persist after reload');
 
       if (testCase.mobile) assert.deepEqual(fontRequests, [], 'mobile interactions and reload should not request remote fonts');
       assert.deepEqual(pageErrors, [], 'page should not emit uncaught JavaScript errors');
