@@ -1449,7 +1449,9 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  try{sessionStorage.setItem('teyvat-intro-seen','1')}catch(e){}
  const skip=document.querySelector('.skip-to-content');
  if(skip)skip.addEventListener('click',dismiss,{once:true});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!dismissed)dismiss()});
+ // Any keyboard or pointer interaction can bypass the decorative intro immediately.
+ document.addEventListener('keydown',()=>{if(!dismissed)dismiss()},{once:true});
+ screen.addEventListener('pointerdown',dismiss,{once:true});
  window.addEventListener('load',()=>setTimeout(dismiss,850),{once:true});
  setTimeout(dismiss,2200);
 })();
