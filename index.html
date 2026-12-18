@@ -1338,17 +1338,21 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   }else{
     revealItems.forEach(el=>el.classList.add('visible'));
   }
-  const buttons=document.querySelectorAll('.element-btn');
+  const buttons=[...document.querySelectorAll('.element-btn')];
+  const elementNames={anemo:'风 · ANEMO',hydro:'水 · HYDRO',electro:'雷 · ELECTRO',pyro:'火 · PYRO',geo:'岩 · GEO',dendro:'草 · DENDRO',cryo:'冰 · CRYO'};
+  const profileElement=document.getElementById('profileElement');
   let activeElement='anemo';
   try{activeElement=localStorage.getItem('teyvat-element')||'anemo'}catch(e){}
-  if(document.querySelector('.element-btn[data-theme="'+activeElement+'"]')){
+  if(!elementNames[activeElement])activeElement='anemo';
+  const applyElement=()=>{
     document.body.dataset.element=activeElement;
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===activeElement)));
-  }
+    if(profileElement)profileElement.textContent=elementNames[activeElement];
+  };
+  applyElement();
   buttons.forEach(btn=>btn.addEventListener('click',()=>{
     activeElement=btn.dataset.theme;
-    document.body.dataset.element=activeElement;
-    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    applyElement();
     try{localStorage.setItem('teyvat-element',activeElement)}catch(e){}
   }));
 })();
