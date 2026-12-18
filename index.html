@@ -1313,8 +1313,10 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
   function isSafeExternalUrl(value) {
-    try { return new URL(value).protocol === "https:"; }
-    catch (e) { return false; }
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password;
+    } catch (e) { return false; }
   }
 
   function escapeHtml(str) {
