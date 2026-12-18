@@ -59,6 +59,13 @@ const assert = require('node:assert/strict');
         assert.equal(await section.isVisible(), true, sectionId + ' should render when brought into view');
       }
 
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(80);
+      const progress = page.locator('#scrollProgressFill');
+      assert.equal(await progress.evaluate(element => element.style.transform.startsWith('scaleX(')), true, 'scroll progress should use compositor transform rather than layout width');
+      assert.equal(await progress.evaluate(element => element.style.width), '', 'scroll progress should not mutate layout width on scroll');
+      await page.evaluate(() => window.scrollTo(0, 0));
+
       const visualToggle = page.locator('#visualModeToggle');
       assert.equal(await visualToggle.getAttribute('aria-label'), '极致视觉', 'ultra toggle should keep a stable accessible name');
       assert.equal(await visualToggle.getAttribute('aria-describedby'), 'visualModeWarning', 'ultra toggle should reference its device-load warning');
