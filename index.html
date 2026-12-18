@@ -996,6 +996,11 @@
   @media (max-width:640px), (pointer:coarse){
     body{background-attachment:scroll}
     .starfield .star:nth-child(n+13){display:none}
+    /* Keep the celestial ornament, but avoid continuous shadow repaint on touch devices. */
+    .art::before{animation:none;box-shadow:0 0 0 8px rgba(151,183,153,.10)}
+    .art .traveler-seal{backdrop-filter:none}
+    .starfield .star:nth-child(3n){filter:none}
+    .starfield .star:nth-child(4n){box-shadow:0 0 5px rgba(220,202,148,.4)}
   }
   
   /* Final responsive placement: keep the speech card attached to Paimon,
