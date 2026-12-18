@@ -60,6 +60,9 @@ const assert = require('node:assert/strict');
       }
 
       const visualToggle = page.locator('#visualModeToggle');
+      assert.equal(await visualToggle.getAttribute('aria-label'), '极致视觉', 'ultra toggle should keep a stable accessible name');
+      assert.equal(await visualToggle.getAttribute('aria-describedby'), 'visualModeWarning', 'ultra toggle should reference its device-load warning');
+      assert.match(await page.locator('#visualModeWarning').textContent(), /发热.*耗电.*掉帧/, 'the warning should explain the main device trade-offs');
       await visualToggle.click();
       assert.equal(await page.locator('body').getAttribute('data-visual-mode'), 'ultra', 'ultra visual mode should activate on request');
       assert.equal(await visualToggle.getAttribute('aria-pressed'), 'true', 'ultra visual toggle should expose its pressed state');
