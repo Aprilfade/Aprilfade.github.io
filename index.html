@@ -994,7 +994,7 @@
   .hero[data-offscreen] .art::before{animation-play-state:paused}
   @media (max-width:640px), (pointer:coarse){
     body{background-attachment:scroll}
-    .starfield .star:nth-child(n+13){display:none}
+    body:not([data-visual-mode="ultra"]) .starfield .star:nth-child(n+13){display:none}
     /* Keep the celestial ornament, but avoid continuous shadow repaint on touch devices. */
     .art::before{animation:none;box-shadow:0 0 0 8px rgba(151,183,153,.10)}
     .art .traveler-seal{backdrop-filter:none}
@@ -1079,6 +1079,11 @@
     body[data-visual-mode="ultra"] .art .lumine,
     body[data-visual-mode="ultra"] .paimon{animation:none!important;filter:none!important;will-change:auto}
   }
+  /* Pause expensive decorative layers when the hero is outside the viewport. */
+  body[data-visual-mode="ultra"] .hero[data-offscreen] .starfield::before,
+  body[data-visual-mode="ultra"] .hero[data-offscreen] .starfield::after,
+  body[data-visual-mode="ultra"] .hero[data-offscreen] .art::before,
+  body[data-visual-mode="ultra"] .hero[data-offscreen] .art::after{animation-play-state:paused}
   @media(max-width:640px){.visual-mode-toggle{font-size:10px;padding:6px 8px}}
 </style>
 </head>
