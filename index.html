@@ -3,8 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f6f0e1">
-<title>伴星不摸鱼</title>
+<meta name="theme-color" content="#f6f0e1" id="themeColorMeta">
+<meta name="description" content="伴星不摸鱼的提瓦特旅者档案：原神风格个人主页，记录 PCM26 逆向研究、游戏 Mod 开发、技术探索与旅途足迹。">
+<meta name="author" content="Aprilfade">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:description" content="穿行于游戏世界与代码深处。以好奇心为罗盘，以证据为路标。">
+<meta property="og:url" content="https://aprilfade.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta name="twitter:description" content="原神风格个人空间 · PCM26 逆向研究 · 游戏机制探索">
+<link rel="canonical" href="https://aprilfade.github.io/">
+<title>伴星不摸鱼 · 提瓦特旅者档案</title>
 <link rel="icon" href="./favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="./avatar.jpg">
 <link rel="preconnect" href="https://fonts.loli.net">
@@ -846,6 +857,21 @@
   body[data-mode="night"] .chronicle-shortcut{color:#a9b8aa}
   body[data-mode="night"] .chronicle-shortcut kbd{background:rgba(255,255,255,.05);border-color:rgba(154,183,151,.3);color:#c4d4bf}
 
+
+  /* ===== Phase 13: finishing details, focus clarity & responsive polish ===== */
+  html{scroll-padding-top:22px}
+  section[id],header[id],main[id]{scroll-margin-top:22px}
+  :where(button,a,input,summary,[role="button"]):focus-visible{outline:2px solid #8eb49a;outline-offset:3px}
+  body[data-mode="night"] :where(button,a,input,summary,[role="button"]):focus-visible{outline-color:#d1b779}
+  .site-nav{isolation:isolate}
+  .nav-links a{padding:4px 1px}
+  .nav-links a[aria-current="page"]{text-shadow:0 0 14px rgba(181,153,97,.18)}
+  .chronicle-search:focus-within{border-color:#9bb89b;box-shadow:0 0 0 3px rgba(139,174,145,.12)}
+  body[data-mode="night"] .chronicle-search:focus-within{border-color:#a6c29d;box-shadow:0 0 0 3px rgba(139,174,145,.16)}
+  .archive-card:focus-within{border-color:rgba(181,154,99,.65);box-shadow:0 10px 30px rgba(70,100,78,.09)}
+  @media(max-width:640px){html{scroll-padding-top:12px}.site-nav{gap:12px}.nav-actions{padding-bottom:2px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -1498,7 +1524,10 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  const paint=()=>{const root=document.documentElement;const max=root.scrollHeight-window.innerHeight;const progress=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;if(fill)fill.style.width=(progress*100).toFixed(2)+'%';ticking=false};
  const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(paint)}};
  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',paint,{passive:true});paint();
- const mark=id=>navLinks.forEach(link=>{if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
+ const mark=id=>{
+  navLinks.forEach(link=>{if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
+  document.dispatchEvent(new CustomEvent('teyvat:section',{detail:{id}}));
+ };
  if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{const current=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(current)mark(current.target.id)},{rootMargin:'-18% 0px -68% 0px',threshold:[0,.1,.25,.5]});sections.forEach(section=>observer.observe(section))}
 })();
 </script>
@@ -1545,6 +1574,17 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('is-open'))close(true)});
  document.addEventListener('click',event=>{if(mobile.matches&&nav.classList.contains('is-open')&&!nav.contains(event.target)&&!toggle.contains(event.target))close(false)});
  mobile.addEventListener('change',()=>close(false));
+})();
+</script>
+<script>
+(function(){
+ const meta=document.getElementById('themeColorMeta');
+ if(!meta)return;
+ const colors={day:'#f6f0e1',night:'#263b35'};
+ const update=()=>{const night=document.body.dataset.mode==='night';meta.setAttribute('content',night?colors.night:colors.day)};
+ update();
+ const observer=new MutationObserver(update);
+ observer.observe(document.body,{attributes:true,attributeFilter:['data-mode']});
 })();
 </script>
 </body>
