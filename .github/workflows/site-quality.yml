@@ -87,6 +87,15 @@ jobs:
             fail.push('Off-screen floating Paimon image must load lazily');
           }
 
+          // Touch-first layouts must keep primary controls comfortably tappable.
+          const coarsePointerRules = [...html.matchAll(/@media\\s*\\(pointer:\\s*coarse\\)[\\s\\S]*?\\n\\s*}/gi)].map(m => m[0]).join(' ');
+          for (const selector of ['.element-btn', '.mode-toggle', '.nav-menu-toggle', '.waypoint-trigger', '.project-open', '.nav-links a', '.codex-close', '#top']) {
+            if (!coarsePointerRules.includes(selector)) fail.push('Missing coarse-pointer touch target rule: ' + selector);
+          }
+          if (!/min-height:\\s*44px/.test(coarsePointerRules) || !/min-width:\\s*44px/.test(coarsePointerRules)) {
+            fail.push('Coarse-pointer controls must preserve a 44px minimum hit area');
+          }
+
           // Require accessible names on interactive controls, not just visual icons.
           for (const match of html.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/gi)) {
             const opening = match[0].slice(0, match[0].indexOf('>') + 1);
