@@ -52,6 +52,8 @@ const assert = require('node:assert/strict');
       await visualToggle.click();
       assert.equal(await page.locator('body').getAttribute('data-visual-mode'), 'ultra', 'ultra visual mode should activate on request');
       assert.equal(await visualToggle.getAttribute('aria-pressed'), 'true', 'ultra visual toggle should expose its pressed state');
+      assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), true);
+      assert.equal(await page.locator('#starfield .star').count(), 0, 'reduced-motion preference should suppress animated particles even in ultra mode');
       assert.equal(await visualToggle.locator('span').textContent(), '极致视觉：开启');
       assert.equal(await page.evaluate(() => localStorage.getItem('teyvat-visual-mode')), 'ultra', 'ultra visual preference should persist');
       await visualToggle.click();
