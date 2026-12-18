@@ -1022,6 +1022,20 @@
     }
   }
 
+  /* Regional seal: a quiet, static enamel accent matching the selected nation. */
+  @supports (color:color-mix(in srgb,red,white)){
+    body[data-region] .art .traveler-seal{
+      border-color:color-mix(in srgb,var(--region-accent) 76%,#b49a62);
+      background:linear-gradient(115deg,color-mix(in srgb,var(--region-accent) 15%,#fcf8ee),#fcf8ee 78%);
+    }
+    body[data-region] .art .traveler-seal svg{stroke:color-mix(in srgb,var(--region-accent) 65%,#6b5734)}
+    body[data-mode="night"][data-region] .art .traveler-seal{
+      background:linear-gradient(115deg,color-mix(in srgb,var(--region-accent) 19%,#263b35),#263b35 78%);
+      color:#e4e7d8;
+    }
+    body[data-mode="night"][data-region] .art .traveler-seal svg{stroke:color-mix(in srgb,var(--region-accent) 70%,#f4e5bd)}
+  }
+
   /* Readability pass informed by the first mobile Lighthouse report. */
   .timeline-card p,.timeline-more p,.archive-more{font-size:12px}
   .archive-type{font-size:11px}
