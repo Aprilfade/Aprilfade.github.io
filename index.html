@@ -1184,7 +1184,7 @@ const CONFIG = {
   name: "伴星不摸鱼",
   en:   "PAIMON & LUMINE",
 
-  bio:  'B站主播 · 经常摸鱼 · 牛群 <b>902146376</b>',
+  bio:  "B站主播 · 经常摸鱼 · 牛群 902146376",
 
   tags: ["B站主播", "直播摸鱼", "牛群 902146376"],
 
@@ -1245,7 +1245,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
 
   $("name").textContent = CONFIG.name;
   $("en").textContent = CONFIG.en || "";
-  $("bio").innerHTML = CONFIG.bio || "";
+  $("bio").textContent = CONFIG.bio || "";
 
   const tagsEl = $("tags");
   (CONFIG.tags || []).forEach(t => {
@@ -1257,12 +1257,13 @@ window.PAIMON_LINES = CONFIG.paimonLines;
 
   const socialsEl = $("socials");
   (CONFIG.socials || []).forEach(s => {
+    if (!isSafeExternalUrl(s.url)) return;
     const a = document.createElement("a");
     a.className = "social";
     a.href = s.url;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.innerHTML = `<span>${s.icon || ""}</span><span>${s.name}</span>`;
+    a.innerHTML = `<span>${escapeHtml(s.icon || "")}</span><span>${escapeHtml(s.name || "")}</span>`;
     socialsEl.appendChild(a);
   });
 
@@ -1280,13 +1281,14 @@ window.PAIMON_LINES = CONFIG.paimonLines;
     grid.className = "links";
 
     (g.items || []).forEach(it => {
+      if (!isSafeExternalUrl(it.url)) return;
       const a = document.createElement("a");
       a.className = "link";
       a.href = it.url;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       a.innerHTML = `
-        <div class="link-icon">${it.icon || "🔗"}</div>
+        <div class="link-icon">${escapeHtml(it.icon || "🔗")}</div>
         <div class="link-body">
           <div class="link-name">${escapeHtml(it.name)}</div>
           <div class="link-desc">${escapeHtml(it.desc || "")}</div>
@@ -1309,6 +1311,11 @@ window.PAIMON_LINES = CONFIG.paimonLines;
     topBtn.classList.toggle("show", window.scrollY > 420);
   }, { passive: true });
   topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  function isSafeExternalUrl(value) {
+    try { return new URL(value).protocol === "https:"; }
+    catch (e) { return false; }
+  }
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, c => ({
