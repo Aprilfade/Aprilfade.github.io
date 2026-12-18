@@ -372,7 +372,8 @@
     .bio{margin-left:auto;margin-right:auto}
     .tags,.socials{justify-content:center}
     .paimon{left:auto;right:4%;top:9%;width:66px}
-    .bubble{display:none}
+    /* Keep Paimon's spoken line available on touch layouts instead of hiding it. */
+    .bubble{display:block;left:auto;right:4%;top:calc(9% + 66px + 10px);max-width:min(210px,72%);text-align:left}
     .wing{width:52px;top:10px}
     .wing.left{left:14px}.wing.right{right:14px}
   }
@@ -383,6 +384,7 @@
     .bio{font-size:14px}
     .lumine{height:min(38vh,270px)}
     .paimon{width:58px;top:10%;right:5%}
+    .bubble{right:5%;top:calc(10% + 58px + 10px);max-width:min(200px,76%);font-size:12px}
     .corner{width:18px;height:18px}
     .wing{width:42px}
   }
