@@ -53,31 +53,7 @@
 <link rel="preload" as="image" href="./assets/lumine.webp" fetchpriority="high">
 <link rel="apple-touch-icon" href="./avatar.jpg">
 
-<link id="optionalSerifFont" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="not all">
-<script>
-(function(){
-  const fontLink=document.getElementById('optionalSerifFont');
-  if(!fontLink)return;
-  const desktop=window.matchMedia('(min-width: 641px)');
-  let requested=false;
-  const loadOptionalSerif=()=>{
-    if(!desktop.matches||requested)return;
-    requested=true;
-    const origin=document.createElement('link');
-    origin.rel='preconnect';origin.href='https://fonts.loli.net';
-    document.head.appendChild(origin);
-    const assets=document.createElement('link');
-    assets.rel='preconnect';assets.href='https://fonts.gstatic.com';assets.crossOrigin='anonymous';
-    document.head.appendChild(assets);
-    fontLink.media='all';
-  };
-  if(desktop.matches){
-    if('requestIdleCallback' in window)requestIdleCallback(loadOptionalSerif,{timeout:1800});
-    else window.addEventListener('load',loadOptionalSerif,{once:true});
-  }
-  desktop.addEventListener('change',event=>{if(event.matches)loadOptionalSerif()});
-})();
-</script>
+<link id="optionalSerifFont" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="(min-width: 641px)">
 <noscript><link href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="(min-width: 641px)"></noscript>
 <style>
   :root{
