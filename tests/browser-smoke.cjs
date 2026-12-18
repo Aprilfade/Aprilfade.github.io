@@ -62,6 +62,13 @@ const assert = require('node:assert/strict');
 
       const lumine = page.locator('img.lumine');
       assert.equal(await lumine.evaluate(image => image.naturalWidth > 0), true, 'Lumine hero image should load');
+      const halo = await page.locator('.art').evaluate(element => {
+        const style = getComputedStyle(element, '::before');
+        return { borderRadius: style.borderRadius, borderStyle: style.borderTopStyle, width: style.width, aspectRatio: style.aspectRatio };
+      });
+      assert.equal(halo.borderRadius, '50%', 'hero constellation halo should remain circular');
+      assert.equal(halo.borderStyle, 'solid', 'hero halo should retain its ornamental border');
+      assert.ok(Number.parseFloat(halo.width) > 0, 'hero halo should have a rendered size');
 
       const themeButton = page.getByRole('button', { name: '切换夜晚' });
       await themeButton.click();
