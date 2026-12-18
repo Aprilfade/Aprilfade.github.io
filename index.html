@@ -1586,19 +1586,36 @@ window.PAIMON_LINES = CONFIG.paimonLines;
 <script>
 (function(){
  const art=document.querySelector('.art');
- if(!art||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
- let frame=0;
+ if(!art)return;
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const pointer=window.matchMedia('(hover:hover) and (pointer:fine)');
+ let frame=0,latest=null;
+ const enabled=()=>!motion.matches&&pointer.matches&&!document.hidden;
+ const reset=()=>{
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;latest=null;
+  art.style.removeProperty('--parallax-x');
+  art.style.removeProperty('--parallax-y');
+ };
  art.addEventListener('pointermove',e=>{
-  const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  cancelAnimationFrame(frame);
+  if(!enabled()||e.pointerType==='touch')return;
+  latest={x:e.clientX,y:e.clientY};
+  if(frame)return;
   frame=requestAnimationFrame(()=>{
+   frame=0;
+   if(!enabled()||!latest)return;
+   const r=art.getBoundingClientRect();
+   if(!r.width||!r.height)return;
+   const x=Math.max(-.5,Math.min(.5,(latest.x-r.left)/r.width-.5));
+   const y=Math.max(-.5,Math.min(.5,(latest.y-r.top)/r.height-.5));
    art.style.setProperty('--parallax-x',(x*9).toFixed(1)+'px');
    art.style.setProperty('--parallax-y',(y*7).toFixed(1)+'px');
   });
- });
- art.addEventListener('pointerleave',()=>{
-  art.style.setProperty('--parallax-x','0px');art.style.setProperty('--parallax-y','0px');
- });
+ },{passive:true});
+ ['pointerleave','pointercancel'].forEach(event=>art.addEventListener(event,reset));
+ [motion,pointer].forEach(query=>query.addEventListener('change',reset));
+ document.addEventListener('visibilitychange',reset);
+ window.addEventListener('pagehide',reset);
 })();
 </script>
 <script>
