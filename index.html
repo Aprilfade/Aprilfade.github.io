@@ -734,6 +734,54 @@
   @media(max-width:600px){.waypoint-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.waypoint-panel{padding:13px}.waypoint-link{padding:9px}}
   @media(prefers-reduced-motion:reduce){.waypoint-panel.is-open{animation:none}.waypoint-link,.waypoint-trigger{transition:none}}
 
+
+  /* ===== Phase 8: searchable research codex & seven-nation ambience ===== */
+  .region-selector{margin-top:16px;padding-top:14px;border-top:1px solid rgba(176,151,99,.25)}
+  .region-title{text-align:center;margin-bottom:10px;color:#a48b59;font:9px var(--serif);letter-spacing:2px}
+  .region-options{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+  .region-choice{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid rgba(157,183,157,.34);background:rgba(255,255,255,.42);color:#778c78;font:9px var(--serif);letter-spacing:.5px;cursor:pointer;transition:.2s}
+  .region-choice i{width:7px;height:7px;border-radius:50%;background:var(--swatch);box-shadow:0 0 8px var(--swatch)}
+  .region-choice:hover,.region-choice[aria-pressed="true"]{border-color:var(--swatch);color:var(--swatch);background:rgba(255,255,255,.82);transform:translateY(-1px)}
+  body[data-mode="night"] .region-choice{background:rgba(255,255,255,.035);border-color:rgba(154,183,151,.25);color:#b9c8b5}
+  body[data-mode="night"] .region-choice[aria-pressed="true"]{border-color:var(--swatch);color:#e0d2a8;background:rgba(255,255,255,.07)}
+  body[data-region="mondstadt"]{--region-accent:#82a98c}
+  body[data-region="liyue"]{--region-accent:#c69b58}
+  body[data-region="inazuma"]{--region-accent:#9a83bd}
+  body[data-region="sumeru"]{--region-accent:#8da96f}
+  body[data-region="fontaine"]{--region-accent:#78a9bb}
+  body[data-region="natlan"]{--region-accent:#c77c59}
+  body[data-region="snezhnaya"]{--region-accent:#8caec6}
+  body[data-region] .frame{border-color:color-mix(in srgb,var(--region-accent) 60%,var(--frame))}
+  body[data-region] .nav-brand-mark,body[data-region] .traveler-seal{border-color:color-mix(in srgb,var(--region-accent) 65%,transparent)}
+  body[data-region] .section-kicker,body[data-region] .eyebrow{color:var(--region-accent)}
+  body[data-region] .timeline::before{background:linear-gradient(180deg,transparent,var(--region-accent),rgba(191,156,99,.25))}
+  body[data-region] .profile-field{border-left-color:var(--region-accent)}
+  .chronicle-tools{max-width:820px;margin:20px auto 18px;display:grid;gap:11px}
+  .chronicle-search{display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid rgba(157,183,157,.42);background:rgba(255,255,255,.58)}
+  .chronicle-search svg{width:15px;height:15px;flex:none;fill:none;stroke:#9aab94;stroke-width:1.6}
+  .chronicle-search input{width:100%;border:0;outline:0;background:transparent;color:#657c68;font:12px var(--serif)}
+  .chronicle-search input::placeholder{color:#a3ad9e}
+  .chronicle-filters{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+  .chronicle-filter{padding:5px 10px;border:1px solid rgba(157,183,157,.34);background:rgba(255,255,255,.36);color:#879984;font:9px var(--serif);letter-spacing:1px;cursor:pointer}
+  .chronicle-filter[aria-pressed="true"],.chronicle-filter:hover{background:#edf3e9;border-color:#9bb89b;color:#617e65}
+  .chronicle-count{text-align:center;color:#9ba895;font:10px var(--serif);letter-spacing:1px}
+  .timeline-item[hidden]{display:none!important}
+  .chronicle-empty{display:none;padding:24px;text-align:center;border:1px dashed rgba(157,183,157,.4);color:#99a794;font:11px var(--serif)}
+  .chronicle-empty.is-visible{display:block}
+  .timeline-status{display:inline-flex;align-items:center;gap:5px;margin:0 0 7px;padding:2px 6px;border:1px solid rgba(157,183,157,.3);color:#8b9b84;font:8px var(--serif);letter-spacing:1px}
+  .timeline-status::before{content:"";width:5px;height:5px;border-radius:50%;background:#9eb78d}
+  .timeline-status.is-checkpoint::before{background:#c3a36b}
+  .timeline-status.is-checkpoint{color:#a68b5c;border-color:rgba(195,163,107,.38)}
+  body[data-mode="night"] .chronicle-search{background:rgba(255,255,255,.035);border-color:rgba(154,183,151,.28)}
+  body[data-mode="night"] .chronicle-search input{color:#d1dfcb}
+  body[data-mode="night"] .chronicle-filter{background:rgba(255,255,255,.035);border-color:rgba(154,183,151,.25);color:#afc0aa}
+  body[data-mode="night"] .chronicle-filter[aria-pressed="true"],body[data-mode="night"] .chronicle-filter:hover{background:#3b5245;border-color:#a6c29d;color:#e0e9dc}
+  body[data-mode="night"] .chronicle-count,body[data-mode="night"] .chronicle-empty{color:#a9b8aa}
+  body[data-mode="night"] .timeline-status{color:#b8c8ae;border-color:rgba(154,183,151,.25)}
+  body[data-mode="night"] .timeline-status.is-checkpoint{color:#d1ba84;border-color:rgba(195,163,107,.3)}
+  @media(max-width:600px){.region-options{gap:5px}.region-choice{padding:6px 7px}.chronicle-filters{gap:5px}.chronicle-filter{padding:6px 8px}}
+  @media(prefers-reduced-motion:reduce){.region-choice,.chronicle-filter{transition:none}}
+
 </style>
 </head>
 <body>
@@ -802,7 +850,15 @@
     <a class="waypoint-link" href="#groups" data-waypoint="groups"><span class="waypoint-glyph">水</span><span class="waypoint-copy"><b>枫丹 · 枢纽之城</b><small>常用链接 / 外部世界</small></span></a>
     <a class="waypoint-link" href="#elements" data-waypoint="elements"><span class="waypoint-glyph">火</span><span class="waypoint-copy"><b>纳塔 · 元素共鸣</b><small>七元素 / 主题切换</small></span></a>
   </div>
-  <p class="waypoint-note">选择一个锚点，即刻抵达对应档案区域</p>
+  <div class="region-selector"><div class="region-title">NATION ATMOSPHERE · 选择国度氛围</div><div class="region-options" role="group" aria-label="切换提瓦特国度氛围">
+<button class="region-choice" type="button" data-region-choice="mondstadt" aria-pressed="true" style="--swatch:#82a98c"><i></i>蒙德</button>
+<button class="region-choice" type="button" data-region-choice="liyue" aria-pressed="false" style="--swatch:#c69b58"><i></i>璃月</button>
+<button class="region-choice" type="button" data-region-choice="inazuma" aria-pressed="false" style="--swatch:#9a83bd"><i></i>稻妻</button>
+<button class="region-choice" type="button" data-region-choice="sumeru" aria-pressed="false" style="--swatch:#8da96f"><i></i>须弥</button>
+<button class="region-choice" type="button" data-region-choice="fontaine" aria-pressed="false" style="--swatch:#78a9bb"><i></i>枫丹</button>
+<button class="region-choice" type="button" data-region-choice="natlan" aria-pressed="false" style="--swatch:#c77c59"><i></i>纳塔</button>
+<button class="region-choice" type="button" data-region-choice="snezhnaya" aria-pressed="false" style="--swatch:#8caec6"><i></i>至冬</button>
+</div></div><p class="waypoint-note">选择一个锚点，即刻抵达对应档案区域</p>
 </div>
 
     <!-- ==================== Hero ==================== -->
@@ -908,12 +964,23 @@
       <div class="section-kicker">RESEARCH CHRONICLE · 探索纪事</div>
       <h2 class="section-heading">逆向研究足迹</h2>
       <p class="section-sub">以证据为路标，把复杂机制一点点照亮</p>
+      <div class="chronicle-tools" aria-label="研究档案筛选">
+        <label class="chronicle-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="chronicleSearch" type="search" placeholder="搜索 Phase、技术关键词或研究内容…" autocomplete="off"></label>
+        <div class="chronicle-filters" role="group" aria-label="按研究领域筛选">
+          <button class="chronicle-filter" type="button" data-filter="all" aria-pressed="true">全部记录</button>
+          <button class="chronicle-filter" type="button" data-filter="database" aria-pressed="false">数据库</button>
+          <button class="chronicle-filter" type="button" data-filter="staff" aria-pressed="false">员工系统</button>
+          <button class="chronicle-filter" type="button" data-filter="vm" aria-pressed="false">虚拟机</button>
+          <button class="chronicle-filter" type="button" data-filter="gui" aria-pressed="false">GUI</button>
+          <button class="chronicle-filter" type="button" data-filter="checkpoint" aria-pressed="false">交接节点</button>
+        </div><div class="chronicle-count" id="chronicleCount" aria-live="polite">显示 6 条研究记录</div>
+      </div>
       <div class="timeline">
-        <article class="timeline-item"><div class="timeline-phase">PHASE 25–26</div><div class="timeline-card"><h3>员工数据写入与数据库关系</h3><p>通过 ConvertToStaff 的字段读写序列，厘清教练姓名来源，并验证 coach 表关键字段与关联关系。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>直接证据包括 coach firstname/lastname 写入来源、birthdate、fkIDteam 与 fkIDregion 的字段编号，以及 CheckRelation 对应的 DYN_team、STA_region 关系。Phase 25 还修正了 Access 参数中行 ID 与列选择子的理解。</p></div></div><div class="timeline-tags"><span>STAFF</span><span>DATABASE</span><span>CONVERTTOSTAFF</span></div></div></article>
-        <article class="timeline-item"><div class="timeline-phase">PHASE 40</div><div class="timeline-card"><h3>PAK 与脚本资源定位</h3><p>解析 PAK v11 索引与挂载路径，定位 PCM.cxe 及数据库资源，为脚本虚拟机研究建立入口。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>确认 MountPoint 为 ../../../PCM/，索引包含 Content/Scripts/PCM.cxe，以及 DatabaseTemp.cdb、Local.cdb、OfficialRelease.cdb 等数据库资源记录。</p></div></div><div class="timeline-tags"><span>PAK V11</span><span>PCM.CXE</span><span>CDB</span></div></div></article>
-        <article class="timeline-item"><div class="timeline-phase">PHASE 53</div><div class="timeline-card"><h3>虚拟机加载结构梳理</h3><p>确认根、VM 元素、接口条目与外部函数条目的关键 chunk 类型，修正早期结构假设。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>确认加载流程使用 chunk 类型 0x02、0x20、0x30、0x40；LoadInterface 读取接口数量并构建接口对象链，纠正此前对 0x47EA98 的误判。</p></div></div><div class="timeline-tags"><span>VM LOADER</span><span>CHUNK</span><span>INTERFACE</span></div></div></article>
-        <article class="timeline-item"><div class="timeline-phase">PHASE 91</div><div class="timeline-card"><h3>AddInterface 容器机制还原</h3><p>通过扩容与数组迁移代码确认 AddInterface 是容器扩容和接口数据登记流程，而非对象工厂。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>恢复 A/B 两组数组的扩容、realloc、旧数组释放与元素迁移过程，明确 AddInterface 的职责边界，避免把容器管理误认为业务对象创建。</p></div></div><div class="timeline-tags"><span>GUI</span><span>MEMORY</span><span>ADDINTERFACE</span></div></div></article>
-        <article class="timeline-item"><div class="timeline-phase">PHASE 135</div><div class="timeline-card"><h3>数据库 Join 注册入口定位</h3><p>定位 Join、Join_iListFind 与 Join_iGet 的注册点和实现地址，为数据库访问语义研究补齐关键证据。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>定位 LinkExternalFunction 注册路径，取得 Join、Join_iListFind、Join_iGet 的注册点与实现 RVA，为后续追踪 VM 外部函数调用建立可复用入口。</p></div></div><div class="timeline-tags"><span>JOIN</span><span>EXTERNAL API</span><span>PDB</span></div></div></article>
+        <article class="timeline-item" data-categories="database staff" data-search="phase 25 26 convert to staff coach firstname lastname birthdate fkIDteam fkIDregion dyn coach 数据库 员工 转职"><div class="timeline-phase">PHASE 25–26</div><div class="timeline-card"><span class="timeline-status">直接验证 · 字段与关系</span><h3>员工数据写入与数据库关系</h3><p>通过 ConvertToStaff 的字段读写序列，厘清教练姓名来源，并验证 coach 表关键字段与关联关系。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>直接证据包括 coach firstname/lastname 写入来源、birthdate、fkIDteam 与 fkIDregion 的字段编号，以及 CheckRelation 对应的 DYN_team、STA_region 关系。Phase 25 还修正了 Access 参数中行 ID 与列选择子的理解。</p></div></div><div class="timeline-tags"><span>STAFF</span><span>DATABASE</span><span>CONVERTTOSTAFF</span></div></div></article>
+        <article class="timeline-item" data-categories="vm" data-search="phase 40 pak v11 pcm cxe mountpoint database temp local officialrelease 脚本资源"><div class="timeline-phase">PHASE 40</div><div class="timeline-card"><span class="timeline-status">直接验证 · 资源索引</span><h3>PAK 与脚本资源定位</h3><p>解析 PAK v11 索引与挂载路径，定位 PCM.cxe 及数据库资源，为脚本虚拟机研究建立入口。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>确认 MountPoint 为 ../../../PCM/，索引包含 Content/Scripts/PCM.cxe，以及 DatabaseTemp.cdb、Local.cdb、OfficialRelease.cdb 等数据库资源记录。</p></div></div><div class="timeline-tags"><span>PAK V11</span><span>PCM.CXE</span><span>CDB</span></div></div></article>
+        <article class="timeline-item" data-categories="vm gui" data-search="phase 53 virtual machine loader chunk 02 20 30 40 loadinterface interface 虚拟机加载"><div class="timeline-phase">PHASE 53</div><div class="timeline-card"><span class="timeline-status">直接验证 · 加载结构</span><h3>虚拟机加载结构梳理</h3><p>确认根、VM 元素、接口条目与外部函数条目的关键 chunk 类型，修正早期结构假设。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>确认加载流程使用 chunk 类型 0x02、0x20、0x30、0x40；LoadInterface 读取接口数量并构建接口对象链，纠正此前对 0x47EA98 的误判。</p></div></div><div class="timeline-tags"><span>VM LOADER</span><span>CHUNK</span><span>INTERFACE</span></div></div></article>
+        <article class="timeline-item" data-categories="gui" data-search="phase 91 addinterface realloc array container gui memory interface 扩容"><div class="timeline-phase">PHASE 91</div><div class="timeline-card"><span class="timeline-status">直接验证 · 容器机制</span><h3>AddInterface 容器机制还原</h3><p>通过扩容与数组迁移代码确认 AddInterface 是容器扩容和接口数据登记流程，而非对象工厂。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>恢复 A/B 两组数组的扩容、realloc、旧数组释放与元素迁移过程，明确 AddInterface 的职责边界，避免把容器管理误认为业务对象创建。</p></div></div><div class="timeline-tags"><span>GUI</span><span>MEMORY</span><span>ADDINTERFACE</span></div></div></article>
+        <article class="timeline-item" data-categories="database vm" data-search="phase 135 join join ilistfind iget external function registration pdb 数据库注册"><div class="timeline-phase">PHASE 135</div><div class="timeline-card"><span class="timeline-status">直接定位 · 注册入口</span><h3>数据库 Join 注册入口定位</h3><p>定位 Join、Join_iListFind 与 Join_iGet 的注册点和实现地址，为数据库访问语义研究补齐关键证据。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>定位 LinkExternalFunction 注册路径，取得 Join、Join_iListFind、Join_iGet 的注册点与实现 RVA，为后续追踪 VM 外部函数调用建立可复用入口。</p></div></div><div class="timeline-tags"><span>JOIN</span><span>EXTERNAL API</span><span>PDB</span></div></div></article>
       </div>    </section>
 
     <section class="premium-section reveal" id="elements">
@@ -928,6 +995,7 @@
         <button class="element-btn" data-theme="geo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 5v10l-8 5-8-5V7z"/><path d="M12 2v20M4 7l16 10M20 7L4 17"/></svg>岩</button>
         <button class="element-btn" data-theme="dendro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9m0 5C5 15 3 10 4 5c5 0 9 2 8 9zm0-3c0-6 4-9 9-9 1 6-2 10-9 11"/></svg>草</button>
         <button class="element-btn" data-theme="cryo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M8 4l4 3 4-3M8 20l4-3 4 3M3 12l4-1-1-4m15 10-4 1 1 4M3 12l4 1-1 4m15-10-4-1 1-4"/></svg>冰</button>
+        <article class="timeline-item" data-categories="checkpoint" data-search="phase 157 checkpoint handoff 交接 研究断点 证据索引"><div class="timeline-phase">PHASE 157</div><div class="timeline-card"><span class="timeline-status is-checkpoint">当前交接节点 · 非研究结论</span><h3>研究交接与断点确认</h3><p>将 Phase 157 作为后续研究的衔接位置。此条仅记录交接节点，不代表该阶段已有新的技术发现。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看记录说明</button><div class="timeline-more"><div><p>后续更新应以实际研究报告、静态分析结果或运行时验证为依据，再补充具体结论。未取得直接证据前，不推断函数行为、字段语义或调用关系。</p></div></div><div class="timeline-tags"><span>HANDOFF</span><span>EVIDENCE FIRST</span><span>PHASE TRACKING</span></div></div></article>
       </div>
     </section>
 
@@ -1309,6 +1377,35 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  document.addEventListener('teyvat:section',e=>{
   if(typeof window.setPaimonSection==='function')window.setPaimonSection(e.detail.id);
  });
+})();
+</script>
+<script>
+(function(){
+ const buttons=[...document.querySelectorAll('[data-region-choice]')];
+ if(!buttons.length)return;
+ const valid=buttons.map(b=>b.dataset.regionChoice);
+ let current='mondstadt';try{current=localStorage.getItem('teyvat-region')||'mondstadt'}catch(e){}
+ if(!valid.includes(current))current='mondstadt';
+ const apply=region=>{document.body.dataset.region=region;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.regionChoice===region)))};
+ apply(current);
+ buttons.forEach(b=>b.addEventListener('click',()=>{current=b.dataset.regionChoice;apply(current);try{localStorage.setItem('teyvat-region',current)}catch(e){}}));
+})();
+</script>
+<script>
+(function(){
+ const search=document.getElementById('chronicleSearch');
+ const filters=[...document.querySelectorAll('[data-filter]')];
+ const items=[...document.querySelectorAll('.timeline-item')];
+ const count=document.getElementById('chronicleCount');
+ const empty=document.createElement('div');empty.className='chronicle-empty';empty.textContent='没有找到符合条件的研究记录。试试其他关键词或切换筛选分类。';
+ const timeline=document.querySelector('#chronicle .timeline');if(!search||!timeline)return;timeline.after(empty);
+ let category='all';
+ const update=()=>{const query=search.value.trim().toLocaleLowerCase();let visible=0;
+  items.forEach(item=>{const cats=(item.dataset.categories||'').split(/\s+/);const hay=((item.dataset.search||'')+' '+item.textContent).toLocaleLowerCase();const show=(category==='all'||cats.includes(category))&&(!query||hay.includes(query));item.hidden=!show;if(show)visible++});
+  count.textContent='显示 '+visible+' / '+items.length+' 条研究记录';empty.classList.toggle('is-visible',visible===0);
+ };
+ filters.forEach(button=>button.addEventListener('click',()=>{category=button.dataset.filter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));update()}));
+ search.addEventListener('input',update);update();
 })();
 </script>
 </body>
