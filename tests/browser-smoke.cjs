@@ -57,7 +57,29 @@ const assert = require('node:assert/strict');
         const bubbleBox = await page.locator('#bubble').boundingBox();
         assert.ok(bubbleBox && bubbleBox.width <= testCase.viewport.width, 'mobile Paimon speech card should fit viewport width');
         assert.ok(await page.locator('#bubble').evaluate(element => Number.parseFloat(getComputedStyle(element).maxHeight) > 0), 'mobile speech card should have a height cap');
+
+        const navToggle = page.locator('#navMenuToggle');
+        await navToggle.click();
+        assert.equal(await navToggle.getAttribute('aria-expanded'), 'true', 'mobile navigation should expand');
+        await page.locator('#primaryNavLinks').waitFor({ state: 'visible' });
+        await page.locator('#primaryNavLinks a[href="#profile"]').click();
+        assert.equal(await navToggle.getAttribute('aria-expanded'), 'false', 'mobile navigation should close after choosing a destination');
       }
+
+      const projectButton = page.locator('[data-project="research"]');
+      await projectButton.click();
+      const projectModal = page.locator('#codexModal');
+      assert.equal(await projectModal.getAttribute('aria-hidden'), 'false', 'project dossier should open');
+      assert.equal(await projectModal.locator('[role="dialog"]').getAttribute('aria-modal'), 'true');
+      assert.ok((await page.locator('#codexTitle').textContent()).trim().length > 0, 'project dossier should have a title');
+      await page.keyboard.press('Escape');
+      assert.equal(await projectModal.getAttribute('aria-hidden'), 'true', 'Escape should close the project dossier');
+      assert.equal(await projectButton.evaluate(button => button === document.activeElement), true, 'closing dossier should restore focus to its trigger');
+
+      await page.reload({ waitUntil: 'networkidle' });
+      assert.equal(await page.locator('body').getAttribute('data-mode'), 'night', 'night mode should persist after reload');
+      assert.equal(await page.locator('body').getAttribute('data-element'), 'hydro', 'element selection should persist after reload');
+      assert.equal(await page.locator('body').getAttribute('data-region'), 'liyue', 'nation ambience should persist after reload');
 
       assert.deepEqual(pageErrors, [], 'page should not emit uncaught JavaScript errors');
       console.log('PASS:', testCase.name, 'layout and interactions');
