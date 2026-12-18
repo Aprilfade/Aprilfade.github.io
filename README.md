@@ -85,7 +85,7 @@ https://aprilfade.github.io/
 
 同时确认 `robots.txt`、`sitemap.xml`、canonical 地址与静态资源加载正常。
 
-## v0.1.0 发布记录
+## 版本发布流程\n\n正式版本通过 GitHub Actions 手动发布，避免普通代码提交意外创建版本。进入仓库 Actions → Publish GitHub Release → Run workflow，填写符合 `vMAJOR.MINOR.PATCH` 格式的 Tag、版本标题、目标分支或提交，以及 Markdown 发布说明。工作流会校验输入，并在同名 Release 已存在时拒绝覆盖。发布前应先确保目标提交已通过质量门禁、浏览器测试和部署验收。\n\n## v0.1.0 发布记录
 
 - 发布主题：Teyvat Premium 个人主页视觉升级。
 - 正式合并提交：`eb79f176511fbe4e413c9ed1a6e4e243be0199ae`。
@@ -93,7 +93,7 @@ https://aprilfade.github.io/
 - Chromium 桌面、平板、手机与紧凑屏幕测试通过。
 - GitHub Pages 的 build 与 deploy 工作流均已成功。
 
-GitHub Release / Git tag 需要在仓库发布页面单独创建；不要仅凭 Actions 部署成功就认为 Release 标签已经存在。
+v0.1.0 的 Git tag 与 GitHub Release 已发布。后续版本使用上述手动工作流创建，不要仅凭 Pages 部署成功就认为 Release 已发布。
 
 ## 许可与素材
 

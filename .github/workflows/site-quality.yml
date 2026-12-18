@@ -28,9 +28,22 @@ jobs:
           const fs = require('node:fs');
           const vm = require('node:vm');
           const html = fs.readFileSync('index.html', 'utf8');
+          const fail = [];
+          const releaseWorkflow = fs.readFileSync('.github/workflows/publish-release.yml', 'utf8');
+          if (!releaseWorkflow.includes('on:\n  workflow_dispatch:')) {
+            fail.push('Release workflow must require a manual workflow_dispatch trigger');
+          }
+          if (!releaseWorkflow.includes('  contents: write')) {
+            fail.push('Release workflow must declare the minimum contents: write permission');
+          }
+          if (!releaseWorkflow.includes('if [[ ! "$TAG_NAME" =~ ^v[0-9]+')) {
+            fail.push('Release workflow must validate semantic version tags');
+          }
+          if (!/refusing to overwrite|already exists/i.test(releaseWorkflow)) {
+            fail.push('Release workflow must refuse to overwrite an existing release');
+          }
           const css = fs.readFileSync('assets/site.css', 'utf8') + '\n' +
             [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(match => match[1]).join('\n');
-          const fail = [];
           const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
           const idSet = new Set(ids);
           const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
