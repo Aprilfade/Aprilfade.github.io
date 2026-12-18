@@ -113,6 +113,14 @@ jobs:
             fail.push('Region selectors must have 44px touch height on coarse pointers');
           }
 
+          // Paimon's contextual speech must remain visible after activation on touch layouts.
+          if (!/@media\\s*\\(max-width:\\s*900px\\)[\\s\\S]*?\\.bubble\\s*\\{[^}]*display:\\s*block/i.test(html)) {
+            fail.push('Paimon speech bubble must remain available on tablet and mobile layouts');
+          }
+          if (!/@media\\s*\\(max-width:\\s*640px\\)[\\s\\S]*?\\.bubble\\s*\\{[^}]*right:[^;}]+[^}]*top:/i.test(html)) {
+            fail.push('Paimon speech bubble must be repositioned for narrow screens');
+          }
+
           // Preserve visible keyboard focus and reduced-motion support as release invariants.
           if (!/:where\(button,a,input,summary,\[role=["']button["']\]\):focus-visible/.test(html)) {
             fail.push('Missing shared visible keyboard-focus treatment');
