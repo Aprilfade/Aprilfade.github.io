@@ -801,6 +801,23 @@
   body[data-mode="night"] .nav-links a[aria-current="page"]::after{background:linear-gradient(90deg,transparent,#d0b77c,transparent)}
   @media(prefers-reduced-motion:reduce){.region-atmosphere{transition:none}.scroll-progress span{transition:none}}
 
+
+  /* ===== Phase 10: Paimon companion follows the traveler ===== */
+  .paimon-companion{position:fixed;right:clamp(14px,3vw,34px);bottom:clamp(14px,3vw,30px);z-index:115;width:68px;height:68px;padding:5px;border:1px solid rgba(180,151,94,.55);border-radius:50%;background:rgba(250,248,235,.84);box-shadow:0 8px 28px rgba(55,72,56,.2),inset 0 0 0 4px rgba(255,255,255,.45);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px) scale(.92);transition:opacity .28s,transform .28s,visibility .28s}
+  .paimon-companion.is-visible{opacity:1;visibility:visible;transform:none}
+  .paimon-companion img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(80,65,42,.2));animation:companionFloat 4.5s ease-in-out infinite}
+  .paimon-companion:hover{border-color:#c4a66b;box-shadow:0 10px 32px rgba(55,72,56,.26),0 0 0 5px rgba(188,164,112,.12)}
+  .paimon-companion:focus-visible{outline:2px solid #89aa8d;outline-offset:4px}
+  .companion-bubble{position:fixed;right:clamp(14px,3vw,34px);bottom:clamp(92px,10vw,112px);z-index:115;width:min(270px,calc(100vw - 32px));padding:13px 15px;border:1px solid rgba(180,151,94,.58);background:rgba(253,250,239,.96);color:#647b65;font:12px/1.8 var(--serif);box-shadow:0 10px 30px rgba(55,72,56,.17);opacity:0;visibility:hidden;transform:translateY(7px);transition:.22s;pointer-events:none}
+  .companion-bubble.is-visible{opacity:1;visibility:visible;transform:none}
+  .companion-bubble::after{content:"";position:absolute;right:25px;bottom:-6px;width:10px;height:10px;background:#fdfaf0;border-right:1px solid rgba(180,151,94,.58);border-bottom:1px solid rgba(180,151,94,.58);transform:rotate(45deg)}
+  body[data-mode="night"] .paimon-companion{background:rgba(39,58,51,.92);border-color:rgba(164,184,148,.5);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+  body[data-mode="night"] .companion-bubble{background:rgba(39,58,51,.97);border-color:rgba(164,184,148,.5);color:#d0ddca}
+  body[data-mode="night"] .companion-bubble::after{background:#30463d;border-color:rgba(164,184,148,.5)}
+  @keyframes companionFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+  @media(max-width:600px){.paimon-companion{width:58px;height:58px}.companion-bubble{bottom:82px}}
+  @media(prefers-reduced-motion:reduce){.paimon-companion,.companion-bubble{transition:none}.paimon-companion img{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1041,6 +1058,11 @@
   </div>
 </div>
 
+<button class="paimon-companion" id="paimonCompanion" type="button" aria-label="呼唤派蒙" aria-expanded="false" aria-controls="companionBubble">
+  <img src="./assets/paimon-badge.webp" alt="" loading="lazy">
+</button>
+<div class="companion-bubble" id="companionBubble" role="status" aria-live="polite"></div>
+
 <button id="top" title="回到顶部" aria-label="回到顶部">✦</button>
 
 <script>
@@ -1239,6 +1261,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   };
   let currentSection='home';
   window.setPaimonSection=id=>{currentSection=id;lineIndex=0};
+  window.getPaimonReply=()=>{const lines=linesForSection();return lines.length?lines[lineIndex++%lines.length]:defaultLines[0]};
   const linesForSection=()=>contextual[currentSection]||defaultLines;
   const speak=()=>{
     const lines=linesForSection();
@@ -1441,6 +1464,28 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',paint,{passive:true});paint();
  const mark=id=>navLinks.forEach(link=>{if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
  if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{const current=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(current)mark(current.target.id)},{rootMargin:'-18% 0px -68% 0px',threshold:[0,.1,.25,.5]});sections.forEach(section=>observer.observe(section))}
+})();
+</script>
+<script>
+(function(){
+ const button=document.getElementById('paimonCompanion');
+ const bubble=document.getElementById('companionBubble');
+ const hero=document.getElementById('home');
+ if(!button||!bubble||!hero)return;
+ let hideTimer=0;
+ const reveal=visible=>button.classList.toggle('is-visible',visible);
+ if('IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>{const entry=entries[0];reveal(!entry.isIntersecting&&window.scrollY>260)},{threshold:.08});
+  observer.observe(hero);
+ }else{window.addEventListener('scroll',()=>reveal(window.scrollY>520),{passive:true})}
+ const close=()=>{bubble.classList.remove('is-visible');button.setAttribute('aria-expanded','false')};
+ button.addEventListener('click',()=>{
+  const opening=!bubble.classList.contains('is-visible');
+  if(opening){bubble.textContent=typeof window.getPaimonReply==='function'?window.getPaimonReply():'旅行者，派蒙一直都在哦！';bubble.classList.add('is-visible');button.setAttribute('aria-expanded','true');clearTimeout(hideTimer);hideTimer=setTimeout(close,4800)}
+  else{clearTimeout(hideTimer);close()}
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bubble.classList.contains('is-visible')){close();button.focus()}});
+ document.addEventListener('click',e=>{if(!button.contains(e.target)&&!bubble.contains(e.target))close()});
 })();
 </script>
 </body>
