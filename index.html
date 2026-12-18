@@ -610,6 +610,61 @@
   @media(max-width:640px){.timeline::before{left:78px}.timeline-item{grid-template-columns:58px 1fr;gap:36px}.timeline-item::before{left:73px}.timeline-card{padding:10px 12px}.timeline-phase{font-size:10px}}
   @media(prefers-reduced-motion:reduce){.intro-screen,.intro-sigil{animation:none!important;transition:none!important}.intro-progress::after{animation:none!important;width:100%}}
 
+
+  /* ===== Phase 5: Traveler character dossier & interactive constellation ===== */
+  .traveler-profile{display:grid;grid-template-columns:minmax(220px,.82fr) 1.5fr;gap:24px;margin:36px 0 10px;padding:24px;position:relative;overflow:hidden;border:1px solid rgba(177,151,98,.48);background:linear-gradient(135deg,rgba(255,253,246,.92),rgba(235,243,231,.82));box-shadow:0 10px 30px rgba(105,123,91,.09)}
+  .traveler-profile::before{content:"";position:absolute;inset:7px;border:1px solid rgba(177,151,98,.2);pointer-events:none}
+  .profile-identity,.profile-details{position:relative;z-index:1}
+  .profile-rarity{display:flex;align-items:center;gap:7px;color:#aa8b52;font:10px var(--serif);letter-spacing:2px}
+  .profile-rarity::before,.profile-rarity::after{content:"";height:1px;width:22px;background:linear-gradient(90deg,transparent,#c4a66e)}
+  .profile-rarity::after{transform:scaleX(-1)}
+  .profile-name{margin:9px 0 3px;color:#526d59;font:600 25px var(--serif);letter-spacing:4px}
+  .profile-title{color:#a28b60;font:10px var(--serif);letter-spacing:2px}
+  .profile-desc{max-width:300px;margin-top:13px;color:#879486;font-size:12px;line-height:1.9}
+  .profile-details{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;align-content:center}
+  .profile-field{padding:10px 12px;border-left:2px solid rgba(170,190,150,.7);background:rgba(255,255,255,.43)}
+  .profile-field small{display:block;color:#a18e68;font:9px var(--serif);letter-spacing:1.7px}
+  .profile-field strong{display:block;margin-top:4px;color:#607b63;font:600 13px var(--serif);letter-spacing:.6px}
+  .profile-field span{display:block;margin-top:2px;color:#9aa596;font-size:10px}
+  .constellation{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px);padding-top:14px;border-top:1px solid rgba(177,151,98,.22)}
+  .constellation-node{width:31px;height:31px;display:grid;place-items:center;border:1px solid rgba(177,151,98,.5);background:rgba(255,255,255,.55);color:#a88d58;transform:rotate(45deg);cursor:pointer;transition:.25s}
+  .constellation-node span{transform:rotate(-45deg);font:12px var(--serif)}
+  .constellation-node:hover,.constellation-node[aria-pressed="true"]{background:#eaf2e7;border-color:#8eaf8e;box-shadow:0 0 0 4px rgba(155,190,154,.15),0 0 18px rgba(155,190,154,.22);transform:rotate(45deg) scale(1.1)}
+  .constellation-caption{grid-column:1/-1;text-align:center;min-height:20px;color:#8b9a88;font:10px var(--serif);letter-spacing:1px}
+  .profile-details .profile-field{transition:background .25s,border-color .25s}
+  .profile-details .profile-field:hover{background:rgba(255,255,255,.78);border-left-color:#b79b62}
+  .timeline-item{cursor:pointer}
+  .timeline-card{transition:transform .22s,border-color .22s,box-shadow .22s}
+  .timeline-item:hover .timeline-card{transform:translateX(3px);border-color:rgba(167,187,143,.7);box-shadow:0 5px 18px rgba(91,119,91,.09)}
+  .timeline-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+  .timeline-more>div{overflow:hidden}
+  .timeline-item.is-open .timeline-more{grid-template-rows:1fr}
+  .timeline-more p{padding-top:9px;border-top:1px solid rgba(157,183,157,.25);margin-top:9px;font-size:11px;line-height:1.85;color:#829184}
+  .timeline-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:0;border:0;background:none;color:#a48b59;font:10px var(--serif);letter-spacing:1px;cursor:pointer}
+  .timeline-toggle::after{content:"＋";font-size:12px}
+  .timeline-item.is-open .timeline-toggle::after{content:"－"}
+  .timeline-toggle:focus-visible,.constellation-node:focus-visible{outline:2px solid #86ad91;outline-offset:4px}
+  .archive-card{position:relative}
+  .archive-card .project-link{position:relative;z-index:3}
+  body[data-mode="night"] .traveler-profile{background:linear-gradient(135deg,rgba(39,58,51,.96),rgba(32,48,46,.94));border-color:rgba(164,184,148,.42)}
+  body[data-mode="night"] .traveler-profile::before{border-color:rgba(164,184,148,.17)}
+  body[data-mode="night"] .profile-name{color:#e0e9dc}
+  body[data-mode="night"] .profile-title,body[data-mode="night"] .profile-rarity,body[data-mode="night"] .profile-field small{color:#c4ad79}
+  body[data-mode="night"] .profile-desc,body[data-mode="night"] .profile-field span,body[data-mode="night"] .constellation-caption,body[data-mode="night"] .timeline-more p{color:#a9b8aa}
+  body[data-mode="night"] .profile-field{background:rgba(255,255,255,.035);border-left-color:#819b7d}
+  body[data-mode="night"] .profile-field strong{color:#c6d9c3}
+  body[data-mode="night"] .constellation{border-color:rgba(164,184,148,.2)}
+  body[data-mode="night"] .constellation-node{background:rgba(255,255,255,.04);border-color:#8a9f7e;color:#d1bd86}
+  body[data-mode="night"] .constellation-node:hover,body[data-mode="night"] .constellation-node[aria-pressed="true"]{background:#3c5547}
+  body[data-mode="night"] .timeline-more p{border-color:rgba(154,183,151,.2)}
+  @media(max-width:700px){
+    .traveler-profile{grid-template-columns:1fr;padding:19px;gap:16px}
+    .profile-identity{text-align:center}.profile-desc{margin-left:auto;margin-right:auto}
+    .profile-details{gap:8px}.constellation{gap:clamp(9px,4vw,20px)}
+    .constellation-node{width:28px;height:28px}
+  }
+  @media(prefers-reduced-motion:reduce){.timeline-card,.constellation-node,.profile-details .profile-field{transition:none}}
+
 </style>
 </head>
 <body>
@@ -658,7 +713,7 @@
     <nav class="site-nav" aria-label="主导航">
       <div class="nav-brand"><span class="nav-brand-mark"><span>✦</span></span><span>TEYVAT · TRAVELER ARCHIVE</span></div>
       <div class="nav-actions"><div class="nav-links">
-        <a href="#home">首页</a><a href="#groups">传送锚点</a><a href="#archive">冒险记录</a><a href="#chronicle">研究年表</a><a href="#elements">元素共鸣</a>
+        <a href="#home">首页</a><a href="#profile">角色档案</a><a href="#groups">传送锚点</a><a href="#archive">冒险记录</a><a href="#chronicle">研究年表</a><a href="#elements">元素共鸣</a>
       </div><button class="mode-toggle" id="modeToggle" type="button" aria-label="切换昼夜主题" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>切换夜晚</span></button></div></nav>
     <div class="starfield" id="starfield" aria-hidden="true"></div>
 
@@ -704,6 +759,30 @@
       </div>
     </section>
 
+<section class="traveler-profile reveal" id="profile" aria-label="旅行者角色档案">
+  <div class="profile-identity">
+    <div class="profile-rarity">✦ TRAVELER DOSSIER ✦</div>
+    <h2 class="profile-name">伴星不摸鱼</h2>
+    <div class="profile-title">星海旅者 · Teyvat Explorer</div>
+    <p class="profile-desc">穿行于游戏世界与代码深处。以好奇心为罗盘，以证据为路标，记录每一次值得留下的探索。</p>
+  </div>
+  <div class="profile-details">
+    <div class="profile-field"><small>ELEMENTAL AFFINITY</small><strong id="profileElement">风 · ANEMO</strong><span>当前共鸣元素</span></div>
+    <div class="profile-field"><small>ADVENTURE PATH</small><strong>逆向研究</strong><span>主要探索方向</span></div>
+    <div class="profile-field"><small>CRAFT</small><strong>GAME SYSTEMS</strong><span>游戏机制与底层结构</span></div>
+    <div class="profile-field"><small>COMPANION</small><strong>派蒙 & 荧</strong><span>旅途同行者</span></div>
+  </div>
+  <div class="constellation" role="group" aria-label="命之座式探索方向">
+    <button class="constellation-node" type="button" data-caption="数据库结构与关系" aria-label="数据库结构与关系"><span>Ⅰ</span></button>
+    <button class="constellation-node" type="button" data-caption="C++ 与原生调用链" aria-label="C++ 与原生调用链"><span>Ⅱ</span></button>
+    <button class="constellation-node" type="button" data-caption="脚本虚拟机与字节码" aria-label="脚本虚拟机与字节码"><span>Ⅲ</span></button>
+    <button class="constellation-node" type="button" data-caption="原生 GUI 与数据绑定" aria-label="原生 GUI 与数据绑定"><span>Ⅳ</span></button>
+    <button class="constellation-node" type="button" data-caption="游戏 Mod 与机制扩展" aria-label="游戏 Mod 与机制扩展"><span>Ⅴ</span></button>
+    <button class="constellation-node" type="button" data-caption="AI 工具链与自动化" aria-label="AI 工具链与自动化"><span>Ⅵ</span></button>
+  </div>
+  <div class="constellation-caption" id="constellationCaption" aria-live="polite">点亮一枚星座，查看探索方向</div>
+</section>
+
     <!-- ==================== 导航 ==================== -->
     <main id="groups"></main>
 
@@ -742,13 +821,12 @@
       <h2 class="section-heading">逆向研究足迹</h2>
       <p class="section-sub">以证据为路标，把复杂机制一点点照亮</p>
       <div class="timeline">
-        <article class="timeline-item"><div class="timeline-phase">PHASE 26</div><div class="timeline-card"><h3>数据库结构与关系验证</h3><p>确认 DYN_coach 等员工表的关键字段，并通过关系校验与代码写入路径交叉验证字段含义。</p><div class="timeline-tags"><span>DATABASE</span><span>SCHEMA</span><span>RELATIONS</span></div></div></article>
-        <article class="timeline-item"><div class="timeline-phase">PHASE 40</div><div class="timeline-card"><h3>PAK 与脚本资源定位</h3><p>解析 PAK 索引与挂载路径，定位 PCM.cxe 及数据库资源，为脚本虚拟机研究建立入口。</p><div class="timeline-tags"><span>PAK</span><span>PCM.CXE</span><span>ASSETS</span></div></div></article>
-        <article class="timeline-item"><div class="timeline-phase">PHASE 53</div><div class="timeline-card"><h3>虚拟机加载结构梳理</h3><p>确认根、VM 元素、接口条目与外部函数条目的关键 chunk 类型，修正早期结构假设。</p><div class="timeline-tags"><span>VM</span><span>CHUNK</span><span>LOADER</span></div></div></article>
-        <article class="timeline-item"><div class="timeline-phase">PHASE 91</div><div class="timeline-card"><h3>AddInterface 容器机制还原</h3><p>通过扩容与数组迁移代码确认 AddInterface 是容器扩容和接口数据登记流程，而非对象工厂。</p><div class="timeline-tags"><span>GUI</span><span>ADDINTERFACE</span><span>MEMORY</span></div></div></article>
-        <article class="timeline-item"><div class="timeline-phase">PHASE 135</div><div class="timeline-card"><h3>数据库 Join 注册入口定位</h3><p>定位 Join、Join_iListFind 与 Join_iGet 的注册点和实现地址，为数据库访问语义研究补齐关键证据。</p><div class="timeline-tags"><span>JOIN</span><span>EXTERNAL API</span><span>PDB</span></div></div></article>
-      </div>
-    </section>
+        <article class="timeline-item"><div class="timeline-phase">PHASE 25–26</div><div class="timeline-card"><h3>员工数据写入与数据库关系</h3><p>通过 ConvertToStaff 的字段读写序列，厘清教练姓名来源，并验证 coach 表关键字段与关联关系。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>直接证据包括 coach firstname/lastname 写入来源、birthdate、fkIDteam 与 fkIDregion 的字段编号，以及 CheckRelation 对应的 DYN_team、STA_region 关系。Phase 25 还修正了 Access 参数中行 ID 与列选择子的理解。</p></div></div><div class="timeline-tags"><span>STAFF</span><span>DATABASE</span><span>CONVERTTOSTAFF</span></div></div></article>
+        <article class="timeline-item"><div class="timeline-phase">PHASE 40</div><div class="timeline-card"><h3>PAK 与脚本资源定位</h3><p>解析 PAK v11 索引与挂载路径，定位 PCM.cxe 及数据库资源，为脚本虚拟机研究建立入口。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>确认 MountPoint 为 ../../../PCM/，索引包含 Content/Scripts/PCM.cxe，以及 DatabaseTemp.cdb、Local.cdb、OfficialRelease.cdb 等数据库资源记录。</p></div></div><div class="timeline-tags"><span>PAK V11</span><span>PCM.CXE</span><span>CDB</span></div></div></article>
+        <article class="timeline-item"><div class="timeline-phase">PHASE 53</div><div class="timeline-card"><h3>虚拟机加载结构梳理</h3><p>确认根、VM 元素、接口条目与外部函数条目的关键 chunk 类型，修正早期结构假设。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>确认加载流程使用 chunk 类型 0x02、0x20、0x30、0x40；LoadInterface 读取接口数量并构建接口对象链，纠正此前对 0x47EA98 的误判。</p></div></div><div class="timeline-tags"><span>VM LOADER</span><span>CHUNK</span><span>INTERFACE</span></div></div></article>
+        <article class="timeline-item"><div class="timeline-phase">PHASE 91</div><div class="timeline-card"><h3>AddInterface 容器机制还原</h3><p>通过扩容与数组迁移代码确认 AddInterface 是容器扩容和接口数据登记流程，而非对象工厂。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>恢复 A/B 两组数组的扩容、realloc、旧数组释放与元素迁移过程，明确 AddInterface 的职责边界，避免把容器管理误认为业务对象创建。</p></div></div><div class="timeline-tags"><span>GUI</span><span>MEMORY</span><span>ADDINTERFACE</span></div></div></article>
+        <article class="timeline-item"><div class="timeline-phase">PHASE 135</div><div class="timeline-card"><h3>数据库 Join 注册入口定位</h3><p>定位 Join、Join_iListFind 与 Join_iGet 的注册点和实现地址，为数据库访问语义研究补齐关键证据。</p><button class="timeline-toggle" type="button" aria-expanded="false">查看研究细节</button><div class="timeline-more"><div><p>定位 LinkExternalFunction 注册路径，取得 Join、Join_iListFind、Join_iGet 的注册点与实现 RVA，为后续追踪 VM 外部函数调用建立可复用入口。</p></div></div><div class="timeline-tags"><span>JOIN</span><span>EXTERNAL API</span><span>PDB</span></div></div></article>
+      </div>    </section>
 
     <section class="premium-section reveal" id="elements">
       <div class="section-kicker">ELEMENTAL RESONANCE · 元素共鸣</div>
@@ -998,6 +1076,27 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  try{sessionStorage.setItem('teyvat-intro-seen','1')}catch(e){}
  window.addEventListener('load',()=>setTimeout(dismiss,850),{once:true});
  setTimeout(dismiss,2200);
+})();
+</script>
+<script>
+(function(){
+ const nodes=[...document.querySelectorAll('.constellation-node')];
+ const caption=document.getElementById('constellationCaption');
+ nodes.forEach(node=>node.addEventListener('click',()=>{
+   nodes.forEach(n=>n.setAttribute('aria-pressed',String(n===node)));
+   if(caption)caption.textContent=node.dataset.caption||'';
+ }));
+ document.querySelectorAll('.timeline-toggle').forEach(button=>button.addEventListener('click',()=>{
+   const item=button.closest('.timeline-item');if(!item)return;
+   const open=item.classList.toggle('is-open');
+   button.setAttribute('aria-expanded',String(open));
+   button.textContent=open?'收起研究细节':'查看研究细节';
+ }));
+ const names={anemo:'风 · ANEMO',hydro:'水 · HYDRO',electro:'雷 · ELECTRO',pyro:'火 · PYRO',geo:'岩 · GEO',dendro:'草 · DENDRO',cryo:'冰 · CRYO'};
+ const output=document.getElementById('profileElement');
+ const sync=()=>{const key=document.body.dataset.element||'anemo';if(output)output.textContent=names[key]||names.anemo};
+ document.querySelectorAll('.element-btn').forEach(btn=>btn.addEventListener('click',sync));
+ sync();
 })();
 </script>
 </body>
