@@ -1511,6 +1511,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   if(field && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     const createStars=()=>{
       if(document.hidden||!field.isConnected)return;
+      field.replaceChildren();
       const fragment=document.createDocumentFragment();
       const total=document.body.dataset.visualMode==='ultra'?88:24;
       for(let i=0;i<total;i++){
