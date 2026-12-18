@@ -1016,6 +1016,13 @@
       max-height:min(26vh,132px);
     }
   }
+
+  /* Readability pass informed by the first mobile Lighthouse report. */
+  .timeline-card p,.timeline-more p,.archive-more{font-size:12px}
+  .archive-type{font-size:11px}
+  @media(max-width:640px){
+    .timeline-card p,.timeline-more p,.archive-more{font-size:12px;line-height:1.75}
+  }
 </style>
 </head>
 <body>
@@ -1069,7 +1076,7 @@
       <div class="nav-brand"><span class="nav-brand-mark"><span>✦</span></span><span>TEYVAT · TRAVELER ARCHIVE</span></div>
       <div class="nav-actions"><button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNavLinks"><span class="nav-menu-icon" aria-hidden="true">☰</span><span class="nav-menu-label">探索目录</span></button><div class="nav-links" id="primaryNavLinks">
         <a href="#home">首页</a><a href="#profile">角色档案</a><a href="#groups">传送锚点</a><a href="#archive">冒险记录</a><a href="#chronicle">研究年表</a><a href="#elements">元素共鸣</a>
-      </div><button class="mode-toggle" id="modeToggle" type="button" aria-label="切换昼夜主题" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>切换夜晚</span></button></div></nav>
+      </div><button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>切换夜晚</span></button></div></nav>
     <div class="starfield" id="starfield" aria-hidden="true"></div>
 
 <div class="waypoint-bar">
