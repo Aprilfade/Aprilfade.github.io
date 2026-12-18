@@ -44,3 +44,26 @@ body[data-mode="night"] .art::after{
   .art::before{animation:none!important}
   .paimon{transition:none!important}
 }
+
+
+/* Project archive: evidence-led status board */
+.project-status-board{margin:clamp(28px,5vw,58px) 0 8px;padding:clamp(20px,3.5vw,34px);border:1px solid rgba(164,143,101,.24);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(245,241,229,.48));box-shadow:0 14px 42px rgba(71,64,43,.055)}
+.project-status-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.project-status-heading h3{margin:7px 0 0;font-family:var(--font-display,inherit);font-size:clamp(1.35rem,2.5vw,1.85rem);color:var(--ink,#39463f)}
+.project-status-heading>p{max-width:420px;margin:0;color:var(--muted,#77796f);font-size:.9rem;line-height:1.8}
+.project-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.status-entry{min-width:0;padding:18px;border:1px solid rgba(164,143,101,.18);border-radius:16px;background:rgba(255,255,255,.62)}
+.status-label{display:inline-flex;align-items:center;gap:6px;font-size:.66rem;font-weight:800;letter-spacing:.09em;color:#557b60}
+.status-entry h4{margin:12px 0 8px;font-size:1rem;color:var(--ink,#39463f)}
+.status-entry p{margin:0;color:var(--muted,#77796f);font-size:.84rem;line-height:1.85}
+.status-evidence{display:block;margin-top:13px;padding-top:10px;border-top:1px solid rgba(164,143,101,.16);font-size:.68rem;letter-spacing:.035em;color:#8a7858;overflow-wrap:anywhere}
+.status-entry.is-partial .status-label{color:#9a7840}
+.status-entry.is-next .status-label{color:#687d9b}
+.project-status-footnote{display:flex;align-items:center;gap:9px;margin-top:17px;color:var(--muted,#77796f);font-size:.78rem}
+.project-status-footnote span{color:#b49a65;font-size:1rem}
+body[data-mode="night"] .project-status-board{background:linear-gradient(145deg,rgba(31,43,39,.88),rgba(38,43,39,.72));border-color:rgba(189,169,123,.22)}
+body[data-mode="night"] .status-entry{background:rgba(255,255,255,.035);border-color:rgba(189,169,123,.16)}
+body[data-mode="night"] .project-status-heading h3,body[data-mode="night"] .status-entry h4{color:var(--ink,#e8e4d8)}
+body[data-mode="night"] .status-entry p,body[data-mode="night"] .project-status-heading>p,body[data-mode="night"] .project-status-footnote{color:var(--muted,#b5b6aa)}
+@media(max-width:900px){.project-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-status-heading{align-items:start;flex-direction:column;gap:8px}}
+@media(max-width:520px){.project-status-board{padding:17px;border-radius:18px}.project-status-grid{grid-template-columns:1fr;gap:10px}.status-entry{padding:15px}}
