@@ -48,6 +48,17 @@ const assert = require('node:assert/strict');
       assert.equal(await page.locator('body').getAttribute('data-mode'), 'night', 'night mode should activate');
       assert.equal(await page.getByRole('button', { name: '切换白昼' }).count(), 1, 'theme button accessible name should track its visible label');
 
+      const visualToggle = page.locator('#visualModeToggle');
+      await visualToggle.click();
+      assert.equal(await page.locator('body').getAttribute('data-visual-mode'), 'ultra', 'ultra visual mode should activate on request');
+      assert.equal(await visualToggle.getAttribute('aria-pressed'), 'true', 'ultra visual toggle should expose its pressed state');
+      assert.equal(await visualToggle.locator('span').textContent(), '极致视觉：开启');
+      assert.equal(await page.evaluate(() => localStorage.getItem('teyvat-visual-mode')), 'ultra', 'ultra visual preference should persist');
+      await visualToggle.click();
+      assert.equal(await page.locator('body').getAttribute('data-visual-mode'), 'standard', 'ultra visual mode should be switchable off');
+      assert.equal(await visualToggle.getAttribute('aria-pressed'), 'false');
+      assert.equal(await page.evaluate(() => localStorage.getItem('teyvat-visual-mode')), 'standard');
+
       await page.locator('.element-btn[data-theme="hydro"]').click();
       assert.equal(await page.locator('body').getAttribute('data-element'), 'hydro');
       assert.equal(await page.locator('.element-btn[data-theme="hydro"]').getAttribute('aria-pressed'), 'true');
@@ -123,6 +134,13 @@ const assert = require('node:assert/strict');
     await introPage.keyboard.press('Enter');
     await intro.waitFor({ state: 'detached', timeout: 1200 });
     console.log('PASS: animated intro can be bypassed immediately by keyboard');
+    const ultraToggle = introPage.locator('#visualModeToggle');
+    await ultraToggle.click();
+    assert.equal(await introPage.locator('body').getAttribute('data-visual-mode'), 'ultra', 'ultra mode should activate with normal motion enabled');
+    await introPage.waitForFunction(() => document.querySelectorAll('#starfield .star').length === 88, null, { timeout: 2500 });
+    await ultraToggle.click();
+    await introPage.waitForFunction(() => document.querySelectorAll('#starfield .star').length === 24, null, { timeout: 2500 });
+    console.log('PASS: ultra visual mode increases ambient particles and restores standard count when disabled');
     await introContext.close();
   } finally {
     await browser.close();
