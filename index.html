@@ -1710,24 +1710,31 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  const bubble=document.getElementById('companionBubble');
  const hero=document.getElementById('home');
  if(!button||!bubble||!hero)return;
- let hideTimer=0;
- const reveal=visible=>button.classList.toggle('is-visible',visible);
- const updateVisibility=()=>reveal(hero.getBoundingClientRect().bottom<=0&&window.scrollY>260);
- if('IntersectionObserver'in window){
-  const observer=new IntersectionObserver(entries=>{const entry=entries[0];reveal(!entry.isIntersecting&&window.scrollY>260)},{threshold:.08});
-  observer.observe(hero);
- }else{
-  window.addEventListener('scroll',updateVisibility,{passive:true});
-  window.addEventListener('resize',updateVisibility,{passive:true});
-  updateVisibility();
- }
+ let hideTimer=0,ticking=false;
  const close=()=>{clearTimeout(hideTimer);hideTimer=0;bubble.classList.remove('is-visible');button.setAttribute('aria-expanded','false')};
+ const updateVisibility=()=>{
+  ticking=false;
+  const visible=hero.getBoundingClientRect().bottom<=0&&window.scrollY>260;
+  if(!visible){
+   close();
+   if(document.activeElement===button){
+    const main=document.getElementById('main-content');
+    if(main)main.focus({preventScroll:true});
+   }
+  }
+  button.classList.toggle('is-visible',visible);
+ };
+ const schedule=()=>{if(!ticking){ticking=true;requestAnimationFrame(updateVisibility)}};
+ ['scroll','resize','pageshow','load'].forEach(event=>window.addEventListener(event,schedule,{passive:true}));
+ updateVisibility();
  button.addEventListener('click',()=>{
-  const opening=!bubble.classList.contains('is-visible');
-  if(opening){bubble.textContent=typeof window.getPaimonReply==='function'?window.getPaimonReply():'旅行者，派蒙一直都在哦！';bubble.classList.add('is-visible');button.setAttribute('aria-expanded','true');clearTimeout(hideTimer);hideTimer=setTimeout(close,4800)}
-  else{clearTimeout(hideTimer);close()}
+  if(!button.classList.contains('is-visible'))return;
+  if(bubble.classList.contains('is-visible')){close();return}
+  bubble.textContent=typeof window.getPaimonReply==='function'?window.getPaimonReply():'旅行者，派蒙一直都在哦！';
+  bubble.classList.add('is-visible');button.setAttribute('aria-expanded','true');
+  clearTimeout(hideTimer);hideTimer=setTimeout(close,4800);
  });
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bubble.classList.contains('is-visible')){close();button.focus()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bubble.classList.contains('is-visible')){close();if(button.classList.contains('is-visible'))button.focus()}});
  document.addEventListener('click',e=>{if(!button.contains(e.target)&&!bubble.contains(e.target))close()});
 })();
 </script>
