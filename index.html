@@ -746,6 +746,9 @@
   .codex-content{position:relative;color:#718173;font-size:12px;line-height:2}
   .codex-content h4{margin:13px 0 4px;color:#607b63;font:600 13px var(--serif);letter-spacing:1px}
   .codex-content ul{padding-left:18px;margin:5px 0}
+  .codex-content li{margin-block:5px;overflow-wrap:anywhere}
+  .codex-content code{font-size:.92em;overflow-wrap:anywhere;white-space:normal;padding:.08em .28em;border-radius:3px;background:rgba(112,135,112,.10);color:inherit}
+  body[data-mode="night"] .codex-content code{background:rgba(196,216,189,.12)}
   .codex-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}
   .codex-tags span{padding:4px 8px;border:1px solid rgba(157,183,157,.42);color:#829780;font:9px var(--serif);letter-spacing:1px}
   body[data-mode="night"] .codex-panel{background:linear-gradient(145deg,#263c34,#1e302e);border-color:rgba(164,184,148,.58);box-shadow:0 24px 90px rgba(0,0,0,.5),inset 0 0 0 7px rgba(255,255,255,.025)}
@@ -1608,7 +1611,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
    profile:['这就是旅行者的档案！派蒙觉得六枚星星都很厉害。','要不要点亮一枚命之座，看看新的探索方向？'],
    groups:['这里有好多传送锚点！派蒙已经帮你标记好啦。','准备好去外面的世界看看了吗？'],
    archive:['这些都是正在进行的冒险委托！','PCM26 听起来很复杂，不过派蒙会努力看懂的！'],
-   chronicle:['哇，已经留下这么多研究足迹了！','每一个 Phase 都是一次新的发现呢。'],
+   chronicle:['哇，已经留下这么多研究足迹了！','每一个 Phase 都留下了可供复查的研究记录呢。'],
    elements:['风、水、雷、火、岩、草、冰！这次派蒙记全啦！','旅行者现在和哪种元素最有共鸣呢？']
   };
   let currentSection='home';
@@ -1725,7 +1728,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   research:{title:'PCM26 逆向研究',kicker:'RESEARCH ARCHIVE · GAME SYSTEMS',lead:'以可验证的静态与运行时证据，逐步还原 Pro Cycling Manager 2026 的底层机制。',html:`<h4>研究范围</h4><ul><li>PDB 符号、C++ 类结构与关键调用链。</li><li>Staff / Contract 业务流程与数据库字段关系。</li><li>PCM.cxe 脚本虚拟机、外部函数注册与 GUI 数据绑定。</li><li>PAK 资源索引、数据库文件与脚本加载路径。</li></ul><h4>已验证的技术成果</h4>
 <ul>
 <li><strong>符号与类型：</strong>已匹配游戏 DLL / PDB，确认 PDB 含 84,132 个符号与 267,037 个类型记录。</li>
-<li><strong>员工业务链：</strong>已定位 Staff.Process 的 HireStaff、FireStaff、ConvertToStaff 与合同到期处理路径；区分员工数据写入、财务操作及新闻通知的调用职责。</li>
+<li><strong>员工业务链：</strong>已定位 <code>GM2_CGameProcess_Staff</code> 的 <code>HireStaff</code>、<code>FireStaff</code>、<code>ConvertToStaff</code> 与合同到期处理路径；区分员工数据写入、财务操作及新闻通知的调用职责。</li>
 <li><strong>数据库关系：</strong>已确认 DYN_coach、DYN_scout、DYN_contract_cyclist、contract_offer 等表，并追踪教练与车手 trainer 外键关系。</li>
 <li><strong>脚本虚拟机：</strong>已解析 PAK v11 中 PCM.cxe 的加载与解压路径，确认 VM 初始化、外部函数链接及 GUI 脚本调用约定。</li>
 <li><strong>GUI 数据绑定：</strong>已确认 GetThis / GetData 的组件数据路径，AddInterface 的双数组扩容职责，以及 FireStaff / HireStaff 外部函数入口。</li>
@@ -1734,7 +1737,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
 <ul>
 <li><strong>运行时对象链：</strong><code>s_poGame</code> 指向 <code>Game_Cycling</code>；游戏对象偏移 <code>+0xB08</code> 可达 Career / ProCyclist GameManager；管理器 <code>+0x1FE0</code> 为 Staff process，<code>+0x2000</code> 为 Contract process。该布局来自当前研究版本的运行时验证。</li>
 <li><strong>数据库表标识：</strong><code>0x8FF</code> = <code>DYN_coach</code>、<code>0x24FF</code> = <code>DYN_scout</code>、<code>0x9FF</code> = <code>DYN_contract_cyclist</code>、<code>0xAFF</code> = <code>contract_offer</code>。字段 ID 按表索引与列索引编码，不应脱离对应版本解释。</li>
-<li><strong>员工流程职责：</strong><code>HireStaff</code> 执行招聘写入与财务流程；<code>FireStaff</code> 更新员工归属并清理车手 trainer 关联；合同到期管理的调用方另行处理财务操作与新闻通知；<code>ConvertToStaff</code> 创建教练或侦察员记录并复制相关车手资料。</li>
+<li><strong>员工流程职责：</strong><code>HireStaff</code> 执行招聘写入与财务流程；<code>FireStaff</code> 更新员工归属并清理车手 trainer 关联；合同到期管理函数 <code>ManageContractEnding</code> 的相关调用路径另行处理财务操作与新闻通知；<code>ConvertToStaff</code> 创建教练或侦察员记录并复制相关车手资料。</li>
 <li><strong>脚本外部函数：</strong>当前 <code>PCM.cxe</code> 样本中，外部函数索引 <code>1055</code> 对应 <code>GameManager_FireStaff</code>，<code>1056</code> 对应 <code>GameManager_HireStaff</code>；GUI API 中已确认 <code>GetThis</code>、<code>GetData</code>、<code>AddInterface</code> 的注册索引分别为 <code>482</code>、<code>366</code>、<code>351</code>。</li>
 </ul>
 <h4>研究边界</h4>
