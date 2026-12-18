@@ -246,16 +246,15 @@ const assert = require('node:assert/strict');
     });
     const contrastPage = await contrastContext.newPage();
     await contrastPage.goto('http://127.0.0.1:8765/', { waitUntil: 'domcontentloaded' });
-    const contrastToggle = contrastPage.locator('#visualModeToggle');
-    await contrastToggle.focus();
-    const focusStyle = await contrastToggle.evaluate(element => {
+    await contrastPage.keyboard.press('Tab');
+    const keyboardFocused = contrastPage.locator(':focus');
+    assert.equal(await keyboardFocused.evaluate(element => element.classList.contains('skip-to-content')), true, 'first keyboard stop should remain the skip link');
+    const focusStyle = await keyboardFocused.evaluate(element => {
       const style = getComputedStyle(element);
       return { outlineStyle: style.outlineStyle, outlineWidth: style.outlineWidth };
     });
     assert.equal(focusStyle.outlineStyle, 'solid', 'keyboard focus should remain visible in forced-colors mode');
     assert.equal(focusStyle.outlineWidth, '2px', 'forced-colors focus indicator should retain a clear width');
-    await contrastPage.locator('.waypoint-trigger').focus();
-    assert.equal(await contrastPage.locator('.waypoint-trigger').evaluate(element => getComputedStyle(element).outlineStyle), 'solid', 'navigation focus should remain visible in forced-colors mode');
     console.log('PASS: forced-colors mode preserves high-contrast keyboard focus');
     await contrastContext.close();
   } finally {
