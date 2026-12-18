@@ -449,6 +449,78 @@
   }
   @media(prefers-reduced-motion:reduce){.star,.hero::after{animation:none!important}.reveal{opacity:1;transform:none}}
 
+
+  /* ===== Phase 2: character dossier & refined interactions ===== */
+  .art{isolation:isolate}
+  .art::after{
+    content:"";position:absolute;z-index:1;left:50%;bottom:5%;width:min(78%,390px);height:72%;
+    transform:translateX(-50%);border:1px solid rgba(173,190,153,.38);border-radius:48% 48% 8px 8px;
+    background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(202,222,201,.12));
+    box-shadow:0 0 0 8px rgba(255,255,255,.10),0 0 42px rgba(149,190,164,.16);
+    pointer-events:none;
+  }
+  .lumine{z-index:2;filter:drop-shadow(0 10px 14px rgba(65,91,76,.20)) drop-shadow(0 24px 38px rgba(65,91,76,.20))}
+  .paimon{z-index:5;cursor:pointer;outline-offset:5px}
+  .paimon:focus-visible{outline:2px solid #8eb7a1;border-radius:50%}
+  .bubble{
+    z-index:6;left:2%;top:calc(8% + clamp(78px,11vw,116px) + 12px);
+    max-width:210px;padding:11px 15px;background:rgba(255,255,250,.96);
+    border-color:rgba(145,181,154,.65);color:#506d5a;
+    box-shadow:0 10px 28px rgba(76,112,87,.18);
+  }
+  .bubble::before{background:#fffefa;border-color:rgba(145,181,154,.65)}
+  .traveler-seal{
+    position:absolute;z-index:4;right:3%;bottom:5%;display:flex;align-items:center;gap:9px;
+    padding:8px 12px;border:1px solid rgba(169,187,151,.6);border-radius:3px;
+    background:rgba(255,255,248,.78);backdrop-filter:blur(8px);
+    color:#718d75;font:10px var(--serif);letter-spacing:2px;
+    box-shadow:0 5px 18px rgba(76,112,87,.10)
+  }
+  .traveler-seal svg{width:17px;height:17px;fill:none;stroke:#b49a62;stroke-width:1.4}
+  .dossier{
+    display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:stretch;
+    margin:34px 0 8px;padding:22px;border:1px solid rgba(157,183,157,.48);
+    background:linear-gradient(135deg,rgba(255,255,251,.84),rgba(237,245,235,.78));
+    box-shadow:0 8px 28px rgba(83,117,93,.07);position:relative;overflow:hidden
+  }
+  .dossier::before{content:"✧";position:absolute;right:16px;top:-18px;font-size:100px;color:rgba(169,190,157,.12)}
+  .dossier-label{font:10px var(--serif);letter-spacing:3px;color:#a58b58}
+  .dossier-name{font:600 22px var(--serif);letter-spacing:3px;color:#506b5c;margin:7px 0}
+  .dossier-copy{font-size:12px;line-height:1.9;color:#879687;max-width:380px}
+  .dossier-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;position:relative;z-index:1}
+  .dossier-stat{padding:12px;border-left:2px solid rgba(169,190,157,.7);background:rgba(255,255,255,.48)}
+  .dossier-stat b{display:block;font:600 13px var(--serif);letter-spacing:1px;color:#617f6a}
+  .dossier-stat span{display:block;font-size:10px;color:#9ba99a;margin-top:3px}
+  .archive-card{display:flex;flex-direction:column}
+  .archive-card details{margin-top:auto;padding-top:12px;position:relative;z-index:2}
+  .archive-card summary{list-style:none;cursor:pointer;font:11px var(--serif);letter-spacing:1px;color:#72967d;outline-offset:4px}
+  .archive-card summary::-webkit-details-marker{display:none}
+  .archive-card summary::after{content:"＋";margin-left:8px;color:#b39a66}
+  .archive-card details[open] summary::after{content:"－"}
+  .archive-more{padding-top:9px;font-size:11px;line-height:1.8;color:#839286}
+  .element-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5}
+  .element-btn[aria-pressed="true"]{transform:translateY(-2px)}
+  .element-btn[data-theme="anemo"][aria-pressed="true"]{color:#548c70;border-color:#9dc6a9}
+  .element-btn[data-theme="hydro"][aria-pressed="true"]{color:#5e91b3;border-color:#9fc5dc;background:#eff7fb}
+  .element-btn[data-theme="electro"][aria-pressed="true"]{color:#8374b0;border-color:#b8add8;background:#f5f1fb}
+  .element-btn[data-theme="pyro"][aria-pressed="true"]{color:#b87559;border-color:#dfb39c;background:#fcf1eb}
+  body[data-element="hydro"] .section-heading{color:#5e819b}
+  body[data-element="electro"] .section-heading{color:#7c6d9f}
+  body[data-element="pyro"] .section-heading{color:#a96f57}
+  .paimon-hint{position:absolute;z-index:4;left:2%;top:4%;font:9px var(--serif);letter-spacing:2px;color:#91a58e;opacity:.8}
+  @media(max-width:900px){
+    .traveler-seal{right:5%;bottom:4%;font-size:9px}
+    .dossier{grid-template-columns:1fr}
+    .bubble{display:block;left:4%;top:calc(9% + 72px);max-width:170px}
+  }
+  @media(max-width:640px){
+    .dossier{padding:17px;gap:14px}
+    .dossier-name{font-size:19px}
+    .traveler-seal{bottom:1%;right:3%;padding:6px 8px}
+    .bubble{left:2%;top:calc(10% + 60px);max-width:150px;font-size:11px}
+    .paimon-hint{display:none}
+  }
+
 </style>
 </head>
 <body>
@@ -519,11 +591,28 @@
 
       <div class="art">
         <img class="lumine" src="./assets/lumine.webp" alt="荧" loading="eager">
-        <img class="paimon" id="paimon" src="./assets/paimon-badge.webp" alt="派蒙" loading="eager">
+        <img class="paimon" id="paimon" src="./assets/paimon-badge.webp" alt="派蒙，点击听她说话" role="button" tabindex="0" aria-label="点击派蒙听她说话" aria-controls="bubble" aria-expanded="false" loading="eager">
+        <div class="paimon-hint">CLICK PAIMON · 派蒙有话说</div>
+        <div class="traveler-seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.8 6.1L21 11l-6.2 2.9L12 20l-2.8-6.1L3 11l6.2-2.9L12 2z"/><path d="M18.5 16.5l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1 1.1-2.4z"/></svg><span>TRAVELER · 提瓦特旅者</span></div>
         <div class="bubble" id="bubble"></div>
       </div>
 
     </header>
+
+
+    <section class="dossier reveal" aria-label="旅者档案">
+      <div>
+        <div class="dossier-label">TRAVELER PROFILE · 旅者档案</div>
+        <h2 class="dossier-name">伴星不摸鱼</h2>
+        <p class="dossier-copy">在提瓦特留下足迹，也在现实世界探索代码、游戏机制与新工具。这里收录正在进行的研究与冒险。</p>
+      </div>
+      <div class="dossier-stats">
+        <div class="dossier-stat"><b>PCM26</b><span>核心研究领域</span></div>
+        <div class="dossier-stat"><b>RESEARCH</b><span>持续探索与记录</span></div>
+        <div class="dossier-stat"><b>AI TOOLING</b><span>开发与自动化</span></div>
+        <div class="dossier-stat"><b>TEYVAT</b><span>旅程仍在继续</span></div>
+      </div>
+    </section>
 
     <!-- ==================== 导航 ==================== -->
     <main id="groups"></main>
@@ -560,10 +649,10 @@
       <h2 class="section-heading">选择你的元素</h2>
       <p class="section-sub">切换页面的元素氛围 · 旅程由你决定</p>
       <div class="element-dock" role="group" aria-label="切换元素主题">
-        <button class="element-btn" data-theme="anemo" aria-pressed="true"><i class="element-dot" style="--element:#83bca0"></i>风</button>
-        <button class="element-btn" data-theme="hydro" aria-pressed="false"><i class="element-dot" style="--element:#82b8d5"></i>水</button>
-        <button class="element-btn" data-theme="electro" aria-pressed="false"><i class="element-dot" style="--element:#a99bd0"></i>雷</button>
-        <button class="element-btn" data-theme="pyro" aria-pressed="false"><i class="element-dot" style="--element:#d69a79"></i>火</button>
+        <button class="element-btn" data-theme="anemo" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c5-6 9 2 14-2 2-2 3-4 4-5M2 15c5-5 8 3 13-1 3-2 4-4 6-6M7 21c3-3 6 0 9-3"/></svg>风</button>
+        <button class="element-btn" data-theme="hydro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 7 5 11 5 15a7 7 0 0014 0c0-4-4-8-7-13z"/><path d="M9 16a3 3 0 003 3"/></svg>水</button>
+        <button class="element-btn" data-theme="electro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 9-13h-6l0-7z"/></svg>雷</button>
+        <button class="element-btn" data-theme="pyro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c1 5-4 6-2 11 1-2 3-3 4-5 4 4 5 7 3 11a7 7 0 01-14-2c0-4 3-8 9-15z"/><path d="M11 14c-2 3-1 6 2 7 3-2 2-5 0-7"/></svg>火</button>
       </div>
     </section>
 
@@ -755,6 +844,28 @@ const CONFIG = {
     document.body.dataset.element=btn.dataset.theme==='anemo'?'anemo':btn.dataset.theme;
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
   }));
+})();
+</script>
+
+
+<script>
+(function(){
+  const paimon=document.getElementById('paimon');
+  const bubble=document.getElementById('bubble');
+  if(!paimon||!bubble)return;
+  const speak=()=>{
+    bubble.classList.add('show');
+    paimon.setAttribute('aria-expanded','true');
+    clearTimeout(window.paimonHideTimer);
+    window.paimonHideTimer=setTimeout(()=>{
+      bubble.classList.remove('show');
+      paimon.setAttribute('aria-expanded','false');
+    },4200);
+  };
+  paimon.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();paimon.click();}
+  });
+  paimon.addEventListener('click',speak);
 })();
 </script>
 
