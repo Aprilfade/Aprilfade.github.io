@@ -457,7 +457,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
 </ol>
 <h4>研究边界</h4>
 <p>上述偏移、表 ID 与外部函数索引均绑定当前研究的 PCM26 构建及脚本资源版本，不应视为跨版本稳定 ABI。静态研究与游戏内 Mod 实现是不同阶段：已定位机制不代表已经实现功能。PAK / PCM.cxe 资源定位已闭环，无需重复解包；后续研究应从现有证据和最新交接报告继续。所有分析遵循只读研究边界，不修改游戏存档或原始数据库。</p>`,tags:['PDB / DLL','C++ RE','SCRIPT VM','DATABASE','GUI']},
-  mod:{title:'PCM26 新机制 Mod',kicker:'DEVELOPMENT ARCHIVE · MODDING',lead:'以尽可能贴近原生游戏的方式，扩展车队管理与员工管理体验。',html:'<h4>首发目标</h4><ul><li>员工招聘与候选人管理。</li><li>员工能力与岗位系统。</li><li>员工合同、续约与终止流程。</li><li>优先探索原生 GUI 扩展，保留辅助方案作为备选。</li></ul><h4>开发阶段与验收顺序</h4>
+  mod:{title:'PCM26 新机制 Mod',kicker:'DEVELOPMENT ARCHIVE · MODDING',lead:'以尽可能贴近原生游戏的方式，扩展车队管理与员工管理体验。',html:`<h4>首发目标</h4><ul><li>员工招聘与候选人管理。</li><li>员工能力与岗位系统。</li><li>员工合同、续约与终止流程。</li><li>优先探索原生 GUI 扩展，保留辅助方案作为备选。</li></ul><h4>开发阶段与验收顺序</h4>
 <ol>
  <li><strong>机制闭环：</strong>确认招聘、解雇、合同到期与玩家主动解约的完整业务链及数据约束。</li>
  <li><strong>数据模型：</strong>定义员工档案、能力、岗位、合同状态与财务记录之间的关系。</li>
@@ -471,7 +471,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  <li>UE 5.6 模板已接入编辑器；此前 DLC Cook 遇到未 Cook 的 Interchange Engine 资源引用，PAK 成功打包仍需解决。</li>
  <li>任何员工报价或合同草案，在没有游戏内提交链路前都只能作为外部草案，不得宣称已经写回游戏。</li>
 </ul>
-<h4>技术路线</h4><p>基于 Unreal Engine 5.6 官方 Mod Template 研究资源打包与游戏接入，同时结合逆向结果验证原生机制可扩展性。优先推进只读证据闭环，再逐步进入独立测试存档验证。</p>',tags:['UNREAL ENGINE 5.6','GAME MODDING','NATIVE UI','STAFF / CONTRACT']},
+<h4>技术路线</h4><p>基于 Unreal Engine 5.6 官方 Mod Template 研究资源打包与游戏接入，同时结合逆向结果验证原生机制可扩展性。优先推进只读证据闭环，再逐步进入独立测试存档验证。</p>`,tags:['UNREAL ENGINE 5.6','GAME MODDING','NATIVE UI','STAFF / CONTRACT']},
   ai:{title:'AI 工具与自动化',kicker:'EXPLORATION ARCHIVE · AI WORKFLOW',lead:'围绕代码研究与开发工作流，组合不同模型和工具提升探索效率。',html:'<h4>关注方向</h4><ul><li>Codex 辅助代码分析、修改与验证。</li><li>DeepSeek API 在长上下文研究中的协作。</li><li>重复性研究步骤的自动化与结果整理。</li><li>关注成本、效率与可复现性之间的平衡。</li></ul><h4>工作原则</h4><p>保留证据来源，区分已验证结论与待验证假设，让研究过程可以持续交接和复查。</p>',tags:['CODEX','DEEPSEEK API','AUTOMATION','RESEARCH WORKFLOW']}
  };
  let previous=null;
