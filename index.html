@@ -863,7 +863,7 @@
   body[data-region="snezhnaya"] .region-atmosphere{background:radial-gradient(ellipse 55% 45% at 82% 12%,rgba(129,173,203,.25),transparent 72%),radial-gradient(ellipse 40% 35% at 12% 85%,rgba(181,207,220,.17),transparent 70%)}
   body[data-mode="night"] .region-atmosphere{opacity:.62;mix-blend-mode:screen}
   .scroll-progress{position:fixed;z-index:121;left:0;top:0;width:100%;height:3px;background:rgba(157,183,157,.12);pointer-events:none}
-  .scroll-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#8eaf92,#c5a66b,#8baec1);box-shadow:0 0 9px rgba(160,190,157,.42);transform-origin:left center}
+  .scroll-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#8eaf92,#c5a66b,#8baec1);box-shadow:0 0 9px rgba(160,190,157,.42);transform:scaleX(0);transform-origin:left center;will-change:transform}
   .nav-links a[aria-current="location"]{color:#a58b58;position:relative}
   .nav-links a[aria-current="location"]::after{content:"";position:absolute;left:15%;right:15%;bottom:-6px;height:1px;background:linear-gradient(90deg,transparent,#b89b63,transparent)}
   body[data-mode="night"] .nav-links a[aria-current="location"]{color:#e0c58b}
@@ -1965,7 +1965,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   ticking=false;
   const max=document.documentElement.scrollHeight-window.innerHeight;
   const progress=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
-  if(fill)fill.style.width=(progress*100).toFixed(2)+'%';
+  if(fill)fill.style.transform='scaleX('+progress.toFixed(4)+')';
   const marker=window.innerHeight*.28;
   const current=max>0&&window.scrollY>=max-2?sections[sections.length-1]:sections.filter(section=>section.getBoundingClientRect().top<=marker).pop()||sections[0];
   if(current)mark(current.id);
