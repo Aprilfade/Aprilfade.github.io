@@ -53,8 +53,23 @@
 <link rel="preload" as="image" href="./assets/lumine.webp" fetchpriority="high">
 <link rel="apple-touch-icon" href="./avatar.jpg">
 
-<link id="optionalSerifFont" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="(min-width: 641px)">
-<noscript><link href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="(min-width: 641px)"></noscript>
+<script>
+(function(){
+ const desktop=matchMedia('(min-width: 641px)');
+ const loadFont=()=>{
+  if(!desktop.matches||document.getElementById('optionalSerifFont'))return;
+  const link=document.createElement('link');
+  link.id='optionalSerifFont';
+  link.rel='stylesheet';
+  link.media='(min-width: 641px)';
+  link.href='https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap';
+  document.head.appendChild(link);
+ };
+ loadFont();
+ if(desktop.addEventListener)desktop.addEventListener('change',loadFont);
+ else if(desktop.addListener)desktop.addListener(loadFont);
+})();
+</script>
 <style>
   :root{
     /* 羊皮纸 */
