@@ -1624,9 +1624,9 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  const focusables=()=>[...modal.querySelectorAll('a[href],area[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),iframe,[tabindex]:not([tabindex="-1"]),[contenteditable="true"]')]
   .filter(el=>!el.disabled&&!el.inert&&el.getAttribute('aria-hidden')!=='true'&&el.getClientRects().length);
  modal.inert=true;
- const open=key=>{
+ const open=(key,trigger)=>{
   const data=projects[key];if(!data)return;
-  if(!isOpen())previous=document.activeElement;
+  if(!isOpen())previous=trigger&&trigger.isConnected?trigger:document.activeElement;
   title.textContent=data.title;lead.textContent=data.lead;kicker.textContent=data.kicker;
   content.innerHTML=data.html;
   tags.replaceChildren(...data.tags.map(t=>{const s=document.createElement('span');s.textContent=t;return s}));
@@ -1656,7 +1656,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   backgroundState=[];
   if(previous&&previous.isConnected&&typeof previous.focus==='function')previous.focus();
  };
- document.querySelectorAll('[data-project]').forEach(btn=>btn.addEventListener('click',()=>open(btn.dataset.project)));
+ document.querySelectorAll('[data-project]').forEach(btn=>btn.addEventListener('click',()=>open(btn.dataset.project,btn)));
  closeButton.addEventListener('click',close);
  modal.addEventListener('click',e=>{if(e.target===modal)close()});
  document.addEventListener('focusin',e=>{
