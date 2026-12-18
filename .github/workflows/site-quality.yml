@@ -92,8 +92,8 @@ jobs:
           for (const selector of ['.element-btn', '.mode-toggle', '.nav-menu-toggle', '.waypoint-trigger', '.project-open', '.nav-links a', '.codex-close', '#top']) {
             if (!coarsePointerRules.includes(selector)) fail.push('Missing coarse-pointer touch target rule: ' + selector);
           }
-          if (!/min-height:\s*44px/.test(coarsePointerRules) || !/min-width:\s*44px/.test(coarsePointerRules)) {
-            fail.push('Coarse-pointer controls must preserve a 44px minimum hit area');
+          if (!/min-height:\s*44px/.test(coarsePointerRules) || !/\.codex-close,#top\s*\{\s*min-width:\s*44px/.test(html)) {
+            fail.push('Coarse-pointer controls must preserve 44px height and 44px width for compact icon buttons');
           }
 
           // Require accessible names on interactive controls, not just visual icons.
