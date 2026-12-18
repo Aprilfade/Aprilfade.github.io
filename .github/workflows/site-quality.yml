@@ -103,6 +103,16 @@ jobs:
             if (!html.includes(selector)) fail.push('Missing night-mode selected state for element: ' + theme);
           }
 
+          // All seven nation selectors need a distinct selected treatment in night mode.
+          const regions = ['mondstadt', 'liyue', 'inazuma', 'sumeru', 'fontaine', 'natlan', 'snezhnaya'];
+          for (const region of regions) {
+            const selector = 'body[data-mode="night"] .region-choice[data-region-choice="' + region + '"][aria-pressed="true"]';
+            if (!html.includes(selector)) fail.push('Missing night-mode selected state for region: ' + region);
+          }
+          if (!/\.nav-links a,\.codex-close,#top,\.region-choice\s*\{\s*min-height:\s*44px/.test(html)) {
+            fail.push('Region selectors must have 44px touch height on coarse pointers');
+          }
+
           // Preserve visible keyboard focus and reduced-motion support as release invariants.
           if (!/:where\(button,a,input,summary,\[role=["']button["']\]\):focus-visible/.test(html)) {
             fail.push('Missing shared visible keyboard-focus treatment');
