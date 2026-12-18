@@ -71,7 +71,8 @@ const assert = require('node:assert/strict');
       assert.equal(await topButton.isVisible(), true, 'back-to-top control should appear after scrolling');
       await topButton.click();
       await page.waitForFunction(() => window.scrollY < 2);
-      assert.equal(await topButton.evaluate(element => element.classList.contains('show')), false, 'back-to-top control should hide after returning to the top');
+      await page.waitForFunction(() => !document.querySelector('#top')?.classList.contains('show'));
+      assert.equal(await topButton.isVisible(), false, 'back-to-top control should hide after its animation-frame update completes');
 
       const visualToggle = page.locator('#visualModeToggle');
       assert.equal(await visualToggle.getAttribute('aria-label'), '极致视觉', 'ultra toggle should keep a stable accessible name');
