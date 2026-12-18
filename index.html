@@ -1286,10 +1286,15 @@ window.PAIMON_LINES = CONFIG.paimonLines;
     }
   }
   document.querySelectorAll('.premium-section,.group').forEach(el=>el.classList.add('reveal'));
-  const io=new IntersectionObserver(entries=>entries.forEach(e=>{
-    if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
-  }),{threshold:.08});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const revealItems=[...document.querySelectorAll('.reveal')];
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
+    }),{threshold:.08});
+    revealItems.forEach(el=>io.observe(el));
+  }else{
+    revealItems.forEach(el=>el.classList.add('visible'));
+  }
   const buttons=document.querySelectorAll('.element-btn');
   let activeElement='anemo';
   try{activeElement=localStorage.getItem('teyvat-element')||'anemo'}catch(e){}
@@ -1476,6 +1481,15 @@ window.PAIMON_LINES = CONFIG.paimonLines;
    if(visible)setActive(visible.target.id);
   },{rootMargin:'-22% 0px -55% 0px',threshold:[0,.1,.25,.5]});
   targets.forEach(({el})=>observer.observe(el));
+ }else if(targets.length){
+  const updateActive=()=>{
+   const marker=window.innerHeight*.3;
+   const current=targets.filter(({el})=>{const r=el.getBoundingClientRect();return r.top<=marker&&r.bottom>marker}).pop();
+   if(current)setActive(current.el.id);
+  };
+  window.addEventListener('scroll',updateActive,{passive:true});
+  window.addEventListener('resize',updateActive,{passive:true});
+  updateActive();
  }
  panel.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setActive(link.dataset.waypoint)));
 })();
