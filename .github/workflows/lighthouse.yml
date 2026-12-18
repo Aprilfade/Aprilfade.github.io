@@ -71,9 +71,14 @@ jobs:
           }
           const speedIndex = report.audits['speed-index'];
           console.log(speedIndex.title + ': ' + speedIndex.displayValue);
+          for (const key of ['mainthread-work-breakdown', 'bootup-time', 'long-tasks', 'third-party-summary', 'unused-javascript', 'render-blocking-resources', 'font-display', 'largest-contentful-paint-element']) {
+            const audit = report.audits[key];
+            if (audit && audit.score !== 1) console.log('DIAGNOSTIC ' + key + ': ' + (audit.displayValue || audit.title));
+          }
           if (failed) process.exit(1);
           NODE
       - name: Upload Lighthouse reports
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: lighthouse-mobile-report
