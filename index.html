@@ -1654,7 +1654,15 @@ window.PAIMON_LINES = CONFIG.paimonLines;
    if(ariaHidden===null)el.removeAttribute('aria-hidden');else el.setAttribute('aria-hidden',ariaHidden);
   });
   backgroundState=[];
-  if(previous&&previous.isConnected&&typeof previous.focus==='function')previous.focus();
+  const restoreTarget=previous;
+  previous=null;
+  if(restoreTarget&&restoreTarget.isConnected&&typeof restoreTarget.focus==='function'){
+   requestAnimationFrame(()=>{
+    if(restoreTarget.isConnected&&!restoreTarget.closest('[inert]')&&restoreTarget.getAttribute('aria-hidden')!=='true'){
+     restoreTarget.focus({preventScroll:true});
+    }
+   });
+  }
  };
  document.querySelectorAll('[data-project]').forEach(btn=>btn.addEventListener('click',()=>open(btn.dataset.project,btn)));
  closeButton.addEventListener('click',close);
