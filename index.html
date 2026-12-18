@@ -1660,10 +1660,15 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  if(!button||!bubble||!hero)return;
  let hideTimer=0;
  const reveal=visible=>button.classList.toggle('is-visible',visible);
+ const updateVisibility=()=>reveal(hero.getBoundingClientRect().bottom<=0&&window.scrollY>260);
  if('IntersectionObserver'in window){
   const observer=new IntersectionObserver(entries=>{const entry=entries[0];reveal(!entry.isIntersecting&&window.scrollY>260)},{threshold:.08});
   observer.observe(hero);
- }else{window.addEventListener('scroll',()=>reveal(window.scrollY>520),{passive:true})}
+ }else{
+  window.addEventListener('scroll',updateVisibility,{passive:true});
+  window.addEventListener('resize',updateVisibility,{passive:true});
+  updateVisibility();
+ }
  const close=()=>{bubble.classList.remove('is-visible');button.setAttribute('aria-expanded','false')};
  button.addEventListener('click',()=>{
   const opening=!bubble.classList.contains('is-visible');
