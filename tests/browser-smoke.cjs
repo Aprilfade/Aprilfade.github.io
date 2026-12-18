@@ -78,6 +78,10 @@ const assert = require('node:assert/strict');
       assert.ok((await page.locator('#codexTitle').textContent()).trim().length > 0, 'project dossier should have a title');
       await page.keyboard.press('Escape');
       assert.equal(await projectModal.getAttribute('aria-hidden'), 'true', 'Escape should close the project dossier');
+      await page.waitForFunction(() => {
+        const trigger = document.querySelector('[data-project="research"]');
+        return trigger && trigger === document.activeElement;
+      }, null, { timeout: 1500 });
       assert.equal(await projectButton.evaluate(button => button === document.activeElement), true, 'closing dossier should restore focus to its trigger');
 
       await page.reload({ waitUntil: 'networkidle' });
