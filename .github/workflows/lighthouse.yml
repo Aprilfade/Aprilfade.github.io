@@ -35,7 +35,6 @@ jobs:
       - name: Run Lighthouse mobile audit
         run: |
           npx lighthouse http://127.0.0.1:8765/ \
-            --preset=desktop \
             --form-factor=mobile \
             --screenEmulation.mobile \
             --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
