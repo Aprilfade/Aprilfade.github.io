@@ -19,14 +19,19 @@ const assert = require('node:assert/strict');
         reducedMotion: 'reduce',
       });
       const page = await context.newPage();
+      const fontRequests = [];
+      page.on('request', request => {
+        const host = new URL(request.url()).hostname;
+        if (['fonts.loli.net', 'gstatic.loli.net', 'fonts.gstatic.com'].includes(host)) fontRequests.push(request.url());
+      });
       const pageErrors = [];
       page.on('pageerror', error => pageErrors.push(error.message));
 
       const response = await page.goto('http://127.0.0.1:8765/', { waitUntil: 'networkidle' });
       assert.equal(response && response.ok(), true, 'homepage should return HTTP 200');
       if (testCase.mobile) {
-        const remoteFontRequests = await page.evaluate(() => performance.getEntriesByType('resource').filter(entry => /fonts\\.(loli|gstatic)\\.net/.test(entry.name)).map(entry => entry.name));
-        assert.deepEqual(remoteFontRequests, [], 'mobile should use local system serif fallbacks without downloading optional webfont subsets');
+        assert.equal(await page.locator('#optionalSerifFont').count(), 0, 'narrow screens should not create the remote stylesheet');
+        assert.deepEqual(fontRequests, [], 'mobile should not request remote font CSS or subsets');
       }
 
       const allImages = page.locator('img');
@@ -150,6 +155,7 @@ const assert = require('node:assert/strict');
       assert.equal(await page.locator('body').getAttribute('data-element'), 'hydro', 'element selection should persist after reload');
       assert.equal(await page.locator('body').getAttribute('data-region'), 'liyue', 'nation ambience should persist after reload');
 
+      if (testCase.mobile) assert.deepEqual(fontRequests, [], 'mobile interactions and reload should not request remote fonts');
       assert.deepEqual(pageErrors, [], 'page should not emit uncaught JavaScript errors');
       console.log('PASS:', testCase.name, 'layout and interactions');
       await context.close();
