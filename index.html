@@ -782,11 +782,33 @@
   @media(max-width:600px){.region-options{gap:5px}.region-choice{padding:6px 7px}.chronicle-filters{gap:5px}.chronicle-filter{padding:6px 8px}}
   @media(prefers-reduced-motion:reduce){.region-choice,.chronicle-filter{transition:none}}
 
+
+  /* ===== Phase 9: living nation atmosphere, route awareness & scroll progress ===== */
+  .region-atmosphere{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.42;transition:background .8s ease,opacity .8s ease}
+  body[data-region="mondstadt"] .region-atmosphere{background:radial-gradient(ellipse 55% 45% at 12% 18%,rgba(119,174,139,.24),transparent 72%),radial-gradient(ellipse 35% 30% at 90% 80%,rgba(174,205,178,.17),transparent 70%)}
+  body[data-region="liyue"] .region-atmosphere{background:radial-gradient(ellipse 55% 45% at 82% 12%,rgba(210,164,91,.24),transparent 72%),radial-gradient(ellipse 40% 35% at 10% 85%,rgba(192,146,78,.15),transparent 70%)}
+  body[data-region="inazuma"] .region-atmosphere{background:radial-gradient(ellipse 55% 45% at 78% 20%,rgba(147,119,190,.25),transparent 72%),radial-gradient(ellipse 40% 35% at 12% 82%,rgba(190,144,183,.16),transparent 70%)}
+  body[data-region="sumeru"] .region-atmosphere{background:radial-gradient(ellipse 55% 45% at 18% 16%,rgba(138,171,103,.23),transparent 72%),radial-gradient(ellipse 40% 35% at 88% 85%,rgba(199,179,112,.15),transparent 70%)}
+  body[data-region="fontaine"] .region-atmosphere{background:radial-gradient(ellipse 55% 45% at 82% 15%,rgba(108,169,193,.24),transparent 72%),radial-gradient(ellipse 40% 35% at 12% 82%,rgba(154,192,213,.16),transparent 70%)}
+  body[data-region="natlan"] .region-atmosphere{background:radial-gradient(ellipse 55% 45% at 18% 15%,rgba(207,119,79,.23),transparent 72%),radial-gradient(ellipse 40% 35% at 88% 84%,rgba(224,165,100,.16),transparent 70%)}
+  body[data-region="snezhnaya"] .region-atmosphere{background:radial-gradient(ellipse 55% 45% at 82% 12%,rgba(129,173,203,.25),transparent 72%),radial-gradient(ellipse 40% 35% at 12% 85%,rgba(181,207,220,.17),transparent 70%)}
+  body[data-mode="night"] .region-atmosphere{opacity:.62;mix-blend-mode:screen}
+  .scroll-progress{position:fixed;z-index:121;left:0;top:0;width:100%;height:3px;background:rgba(157,183,157,.12);pointer-events:none}
+  .scroll-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#8eaf92,#c5a66b,#8baec1);box-shadow:0 0 9px rgba(160,190,157,.42);transform-origin:left center}
+  .nav-links a[aria-current="page"]{color:#a58b58;position:relative}
+  .nav-links a[aria-current="page"]::after{content:"";position:absolute;left:15%;right:15%;bottom:-6px;height:1px;background:linear-gradient(90deg,transparent,#b89b63,transparent)}
+  body[data-mode="night"] .nav-links a[aria-current="page"]{color:#e0c58b}
+  body[data-mode="night"] .nav-links a[aria-current="page"]::after{background:linear-gradient(90deg,transparent,#d0b77c,transparent)}
+  @media(prefers-reduced-motion:reduce){.region-atmosphere{transition:none}.scroll-progress span{transition:none}}
+
 </style>
 </head>
 <body>
 <div class="intro-screen" id="introScreen" aria-hidden="true"><div class="intro-inner"><div class="intro-sigil"><span>✦</span></div><div class="intro-title">提瓦特旅者档案</div><div class="intro-sub">TEYVAT · TRAVELER ARCHIVE</div><div class="intro-progress"></div></div></div>
 
+
+<div class="region-atmosphere" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgressFill"></span></div>
 
 <!-- SVG 精灵 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1406,6 +1428,19 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  };
  filters.forEach(button=>button.addEventListener('click',()=>{category=button.dataset.filter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));update()}));
  search.addEventListener('input',update);update();
+})();
+</script>
+<script>
+(function(){
+ const fill=document.getElementById('scrollProgressFill');
+ const sections=['home','profile','groups','archive','chronicle','elements'].map(id=>document.getElementById(id)).filter(Boolean);
+ const navLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')];
+ let ticking=false;
+ const paint=()=>{const root=document.documentElement;const max=root.scrollHeight-window.innerHeight;const progress=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;if(fill)fill.style.width=(progress*100).toFixed(2)+'%';ticking=false};
+ const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(paint)}};
+ window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',paint,{passive:true});paint();
+ const mark=id=>navLinks.forEach(link=>{if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
+ if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{const current=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(current)mark(current.target.id)},{rootMargin:'-18% 0px -68% 0px',threshold:[0,.1,.25,.5]});sections.forEach(section=>observer.observe(section))}
 })();
 </script>
 </body>
