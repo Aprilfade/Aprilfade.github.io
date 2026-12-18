@@ -921,6 +921,17 @@
   body[data-mode="night"] .constellation-caption,body[data-mode="night"] .profile-desc,body[data-mode="night"] .profile-field span{color:#bacbbb}
   @media(max-width:480px){.constellation{gap:clamp(8px,3vw,15px);padding-inline:0}.constellation-node{width:30px;height:30px}.profile-field{padding:10px 8px}.profile-field small{letter-spacing:.7px}}
 
+
+  /* Phase 46: comprehensive reduced-motion support */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
