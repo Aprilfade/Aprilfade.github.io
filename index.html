@@ -1138,7 +1138,7 @@
       <div class="nav-brand"><span class="nav-brand-mark"><span>✦</span></span><span>TEYVAT · TRAVELER ARCHIVE</span></div>
       <div class="nav-actions"><button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNavLinks"><span class="nav-menu-icon" aria-hidden="true">☰</span><span class="nav-menu-label">探索目录</span></button><div class="nav-links" id="primaryNavLinks">
         <a href="#home">首页</a><a href="#profile">角色档案</a><a href="#groups">传送锚点</a><a href="#archive">冒险记录</a><a href="#chronicle">研究年表</a><a href="#elements">元素共鸣</a>
-      </div><button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>切换夜晚</span></button><button class="mode-toggle visual-mode-toggle" id="visualModeToggle" type="button" aria-pressed="false" title="高负载视觉效果：可能增加设备发热、耗电与掉帧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 16l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z"/></svg><span>极致视觉：关闭</span></button></div></nav>
+      </div><button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>切换夜晚</span></button><button class="mode-toggle visual-mode-toggle" id="visualModeToggle" type="button" aria-pressed="false" aria-label="极致视觉" aria-describedby="visualModeWarning" title="高负载视觉效果：可能增加设备发热、耗电与掉帧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 16l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z"/></svg><span>极致视觉：关闭</span></button><span id="visualModeWarning" hidden>高负载视觉效果，可能增加设备发热、耗电与掉帧。再次按下可关闭。</span></div></nav>
     <div class="starfield" id="starfield" aria-hidden="true"></div>
 
 <div class="waypoint-bar">
@@ -1506,7 +1506,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   const apply=enabled=>{
     document.body.dataset.visualMode=enabled?'ultra':'standard';
     button.setAttribute('aria-pressed',String(enabled));
-    button.setAttribute('aria-label',enabled?'关闭极致视觉模式':'开启极致视觉模式（高负载效果）');
+
     label.textContent=enabled?'极致视觉：开启':'极致视觉：关闭';
     try{localStorage.setItem(storageKey,enabled?'ultra':'standard')}catch(error){}
     document.dispatchEvent(new CustomEvent('teyvat:visual-mode-change',{detail:{enabled}}));
