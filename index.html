@@ -933,6 +933,16 @@
     }
   }
 .chronicle-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+  /* Reduce off-screen decorative rendering without changing the desktop composition. */
+  .hero[data-offscreen] .lumine,
+  .hero[data-offscreen] .paimon,
+  .hero[data-offscreen] .star,
+  .hero[data-offscreen]::after,
+  .hero[data-offscreen] .art::before{animation-play-state:paused}
+  @media (max-width:640px), (pointer:coarse){
+    body{background-attachment:scroll}
+    .starfield .star:nth-child(n+13){display:none}
+  }
   </style>
 </head>
 <body>
@@ -1843,6 +1853,16 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  update();
  const observer=new MutationObserver(update);
  observer.observe(document.body,{attributes:true,attributeFilter:['data-mode']});
+})();
+</script>
+<script>
+(function(){
+ const hero=document.querySelector('.hero');
+ if(!hero||!('IntersectionObserver' in window))return;
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)hero.toggleAttribute('data-offscreen',!entry.isIntersecting);
+ },{rootMargin:'80px'});
+ observer.observe(hero);
 })();
 </script>
 </body>
