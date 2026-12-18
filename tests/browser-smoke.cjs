@@ -149,7 +149,17 @@ const assert = require('node:assert/strict');
     await introPage.waitForFunction(() => document.querySelectorAll('#starfield .star').length === 88, null, { timeout: 2500 });
     await ultraToggle.click();
     await introPage.waitForFunction(() => document.querySelectorAll('#starfield .star').length === 24, null, { timeout: 2500 });
-    console.log('PASS: ultra visual mode increases ambient particles and restores standard count when disabled');
+    await ultraToggle.click();
+    await introPage.waitForFunction(() => document.querySelectorAll('#starfield .star').length === 88, null, { timeout: 2500 });
+    await introPage.reload({ waitUntil: 'domcontentloaded' });
+    assert.equal(await introPage.locator('body').getAttribute('data-visual-mode'), 'ultra', 'the explicit ultra-mode choice should survive a reload');
+    await introPage.waitForFunction(() => document.querySelectorAll('#starfield .star').length === 88, null, { timeout: 2500 });
+    const restoredToggle = introPage.locator('#visualModeToggle');
+    await restoredToggle.focus();
+    await introPage.keyboard.press('Space');
+    assert.equal(await introPage.locator('body').getAttribute('data-visual-mode'), 'standard', 'keyboard users should be able to disable the persisted ultra mode');
+    assert.equal(await restoredToggle.getAttribute('aria-pressed'), 'false');
+    console.log('PASS: ultra visual mode scales particles, persists explicit choice, and remains keyboard reversible');
     await introContext.close();
   } finally {
     await browser.close();
