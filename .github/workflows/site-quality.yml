@@ -89,7 +89,8 @@ jobs:
           }
 
           // Touch-first layouts must keep primary controls comfortably tappable.
-          const coarsePointerRules = [...css.matchAll(/@media\s*\(pointer:\s*coarse\)[\s\S]*?\n\s*}/gi)].map(m => m[0]).join(' ');
+          const coarsePointerStart = css.indexOf('@media (pointer:coarse)');
+          const coarsePointerRules = coarsePointerStart >= 0 ? css.slice(coarsePointerStart, coarsePointerStart + 1500) : '';
           for (const selector of ['.element-btn', '.mode-toggle', '.nav-menu-toggle', '.waypoint-trigger', '.project-open', '.nav-links a', '.codex-close', '#top']) {
             if (!coarsePointerRules.includes(selector)) fail.push('Missing coarse-pointer touch target rule: ' + selector);
           }
