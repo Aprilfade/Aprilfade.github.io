@@ -3,349 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f6f0e1">
-<title>伴星不摸鱼</title>
+<meta name="theme-color" content="#f6f0e1" id="themeColorMeta">
+<meta name="description" content="伴星不摸鱼的提瓦特旅者档案：原神风格个人主页，记录 PCM26 逆向研究、游戏 Mod 开发、技术探索与旅途足迹。">
+<meta name="author" content="Aprilfade">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:description" content="穿行于游戏世界与代码深处。以好奇心为罗盘，以证据为路标。">
+<meta property="og:url" content="https://aprilfade.github.io/">
+<meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+<meta name="twitter:title" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta name="twitter:description" content="原神风格个人空间 · PCM26 逆向研究 · 游戏机制探索">
+<link rel="canonical" href="https://aprilfade.github.io/">
+<title>伴星不摸鱼 · 提瓦特旅者档案</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://aprilfade.github.io/#person",
+      "name": "伴星不摸鱼",
+      "alternateName": "Aprilfade",
+      "url": "https://aprilfade.github.io/",
+      "image": "https://aprilfade.github.io/avatar.jpg",
+      "description": "记录 PCM26 逆向研究、游戏 Mod 开发与技术探索的个人档案。"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://aprilfade.github.io/#website",
+      "url": "https://aprilfade.github.io/",
+      "name": "伴星不摸鱼 · 提瓦特旅者档案",
+      "inLanguage": "zh-CN",
+      "description": "原神风格个人主页，记录 PCM26 逆向研究、游戏 Mod 开发与技术探索。",
+      "publisher": {
+        "@id": "https://aprilfade.github.io/#person"
+      }
+    }
+  ]
+}
+</script>
 <link rel="icon" href="./favicon.png" type="image/png">
+<link rel="preload" as="image" href="./assets/lumine.webp" fetchpriority="high">
 <link rel="apple-touch-icon" href="./avatar.jpg">
-<link rel="preconnect" href="https://fonts.loli.net">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    /* 羊皮纸 */
-    --paper:#f6f0e1;
-    --paper-2:#efe7d4;
-    --paper-card:#fcf8ee;
-    /* 墨色 */
-    --ink:#3b3326;
-    --ink-2:#6d6353;
-    --ink-3:#968b77;
-    /* 金 */
-    --gold:#a5854a;
-    --gold-2:#c9a86a;
-    --gold-3:#e2cb96;
-    --frame:#bf9c63;
-    --border:rgba(168,137,78,.30);
-    --border-hover:rgba(165,133,74,.85);
-    --radius:6px;
-    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    color:var(--ink);
-    line-height:1.75;
-    min-height:100vh;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-    background:
-      radial-gradient(ellipse 60% 40% at 15% 5%, rgba(210,180,120,.16), transparent 60%),
-      radial-gradient(ellipse 55% 40% at 88% 88%, rgba(190,160,105,.14), transparent 62%),
-      radial-gradient(ellipse 80% 50% at 50% 50%, rgba(255,252,244,.6), transparent 70%),
-      linear-gradient(158deg,#f8f3e6 0%,#f1e9d7 38%,#f5eee0 68%,#eee5d1 100%);
-    background-attachment:fixed;
-  }
-  /* 纸纹: 细密斜线 + 噪点感 */
-  /* 四周泛黄做旧 */
-  body::after{
-    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
-    box-shadow:inset 0 0 160px rgba(150,118,66,.20),inset 0 0 40px rgba(150,118,66,.10);
-  }
-  body::before{
-    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
-    background-image:
-      repeating-linear-gradient(102deg, rgba(160,135,95,.035) 0 1px, transparent 1px 4px),
-      repeating-linear-gradient(12deg, rgba(160,135,95,.025) 0 1px, transparent 1px 6px);
-  }
 
-  /* ================= 金色画框 ================= */
-  .frame{
-    position:relative;z-index:2;
-    max-width:1120px;margin:26px auto 40px;
-    padding:0;
-    border:1.5px solid var(--frame);
-    box-shadow:
-      0 0 0 1px rgba(255,252,244,.9) inset,
-      0 0 0 7px rgba(252,248,238,.55),
-      0 0 0 8px rgba(191,156,99,.45),
-      0 18px 50px rgba(120,95,55,.14);
-    background:linear-gradient(170deg,rgba(255,253,246,.72),rgba(246,240,225,.55));
-  }
-  /* 画框内细线 */
-  .frame::before{
-    content:"";position:absolute;inset:9px;
-    border:1px solid rgba(191,156,99,.4);
-    pointer-events:none;
-  }
-
-  /* 四角装饰 */
-  .corner{position:absolute;width:26px;height:26px;pointer-events:none;z-index:3}
-  .corner::before,.corner::after{content:"";position:absolute;background:var(--frame)}
-  .corner::before{width:100%;height:1.5px}
-  .corner::after{width:1.5px;height:100%}
-  .corner.tl{left:-4px;top:-4px}
-  .corner.tr{right:-4px;top:-4px}
-  .corner.tr::before{right:0}
-  .corner.tr::after{right:0}
-  .corner.bl{left:-4px;bottom:-4px}
-  .corner.bl::after{bottom:0}
-  .corner.br{right:-4px;bottom:-4px}
-  .corner.br::before{right:0}
-  .corner.br::after{right:0;bottom:0}
-
-  /* 顶部风之翼装饰 */
-  .wing{
-    position:absolute;top:16px;z-index:3;pointer-events:none;
-    width:clamp(86px,11vw,132px);height:auto;opacity:.5;
-  }
-  .wing.left{left:22px}
-  .wing.right{right:22px;transform:scaleX(-1)}
-
-  .wrap{position:relative;z-index:2;padding:44px 40px 40px}
-
-  /* ================= Hero ================= */
-  .hero{
-    position:relative;
-    display:grid;
-    grid-template-columns:1fr minmax(300px,45%);
-    align-items:center;gap:22px;
-    min-height:min(60vh,500px);
-  }
-  .hero-text{position:relative;z-index:3;padding-left:4px}
-
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:12px;
-    font-family:var(--serif);font-size:12px;letter-spacing:5px;
-    color:var(--gold);margin-bottom:14px;
-  }
-  .eyebrow svg{width:13px;height:19px;flex:none}
-
-  .name{
-    font-family:var(--serif);
-    font-size:clamp(34px,5vw,52px);
-    font-weight:700;letter-spacing:5px;line-height:1.2;
-    color:#4a3d26;
-    text-shadow:0 1px 0 rgba(255,255,255,.85),0 2px 12px rgba(168,137,78,.18);
-  }
-  .en{
-    margin-top:6px;
-    font-family:var(--serif);
-    font-size:11.5px;letter-spacing:5.5px;color:var(--ink-3);
-  }
-  /* 金色分隔线 + 菱形 */
-  .divider{
-    width:96px;height:1px;margin:18px 0 0;position:relative;
-    background:linear-gradient(90deg,var(--gold-2),rgba(201,168,106,0));
-  }
-  .divider::before{
-    content:"";position:absolute;left:-3px;top:-3px;
-    width:7px;height:7px;background:var(--gold-2);transform:rotate(45deg);
-    box-shadow:0 0 6px rgba(201,168,106,.7);
-  }
-
-  .bio{margin:18px 0 18px;color:var(--ink-2);font-size:15px;max-width:430px}
-  .bio b{color:var(--gold);font-weight:600}
-
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-  .tag{
-    font-family:var(--serif);font-size:12.5px;letter-spacing:.5px;
-    padding:4px 13px;border-radius:3px;
-    background:rgba(255,253,246,.7);
-    border:1px solid rgba(168,137,78,.35);
-    color:var(--gold);
-  }
-
-  /* 按钮 */
-  .socials{display:flex;flex-wrap:wrap;gap:10px}
-  .social{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:9px 17px;border-radius:4px;
-    font-size:13.5px;letter-spacing:.5px;text-decoration:none;
-    color:#4a3d26;
-    background:linear-gradient(180deg,#fdfaf2,#f2e9d6);
-    border:1px solid rgba(168,137,78,.45);
-    box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 6px rgba(140,110,65,.10);
-    transition:.22s cubic-bezier(.4,0,.2,1);
-  }
-  .social:hover{
-    color:#3b3222;
-    border-color:var(--border-hover);
-    background:linear-gradient(180deg,#fffdf6,#f7eeda);
-    box-shadow:0 1px 0 rgba(255,255,255,1) inset,0 5px 16px rgba(140,110,65,.20),0 0 0 2px rgba(226,203,150,.45);
-    transform:translateY(-1px);
-  }
-
-  /* ================= 角色区 ================= */
-  .art{position:relative;height:100%;min-height:440px;display:flex;align-items:flex-end;justify-content:center}
-
-  /* 角色背后的暖色阴影, 让白色角色在纸上不糊 */
-  .art::before{
-    content:"";position:absolute;left:50%;top:50%;
-    transform:translate(-50%,-50%);
-    width:78%;height:96%;border-radius:50%;
-    background:radial-gradient(ellipse at 50% 55%,rgba(140,110,60,.22),rgba(140,110,60,.07) 45%,transparent 68%);
-    filter:blur(26px);z-index:0;
-  }
-  .lumine{
-    position:relative;z-index:2;
-    height:min(66vh,560px);width:auto;max-width:100%;
-    object-fit:contain;object-position:bottom;
-    filter:
-      drop-shadow(0 6px 14px rgba(90,68,35,.35))
-      drop-shadow(0 16px 34px rgba(90,68,35,.22));
-    animation:breathe 6s ease-in-out infinite;
-  }
-  @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-
-  /* 派蒙徽章 */
-  .paimon{
-    position:absolute;z-index:3;left:0;top:8%;
-    width:clamp(78px,11vw,116px);height:auto;
-    filter:drop-shadow(0 4px 10px rgba(90,68,35,.35)) drop-shadow(0 8px 20px rgba(90,68,35,.20));
-    animation:float 5.5s ease-in-out infinite;cursor:pointer;
-  }
-  @keyframes float{
-    0%,100%{transform:translate(0,0) rotate(-3deg)}
-    50%{transform:translate(-6px,-14px) rotate(3deg)}
-  }
-
-  /* 派蒙气泡 */
-  .bubble{
-    position:absolute;z-index:4;left:4%;top:calc(8% + clamp(78px,11vw,116px) + 10px);
-    max-width:180px;padding:9px 13px;border-radius:6px;
-    background:#fdfaf2;
-    border:1px solid rgba(168,137,78,.55);
-    font-family:var(--serif);
-    font-size:12.5px;color:#5a4b32;line-height:1.55;
-    box-shadow:0 6px 20px rgba(120,95,55,.18);
-    opacity:0;transform:translateY(6px);transition:.3s;pointer-events:none;
-  }
-  .bubble::before{
-    content:"";position:absolute;top:-5px;left:20px;
-    width:8px;height:8px;background:#fdfaf2;
-    border-left:1px solid rgba(168,137,78,.55);border-top:1px solid rgba(168,137,78,.55);
-    transform:rotate(45deg);
-  }
-  .paimon:hover + .bubble,.bubble.show{opacity:1;transform:none}
-
-  /* ================= 分组标题 ================= */
-  .group{margin-bottom:34px}
-  .group-title{
-    display:flex;align-items:center;gap:11px;
-    font-family:var(--serif);
-    font-size:13.5px;font-weight:600;letter-spacing:4px;
-    color:var(--gold);margin-bottom:15px;
-  }
-  .group-title svg{width:12px;height:17px;flex:none}
-  .group-title::after{
-    content:"";flex:1;height:1px;
-    background:linear-gradient(90deg,rgba(191,156,99,.55),rgba(191,156,99,.12) 35%,transparent);
-  }
-
-  /* ================= 卡片 ================= */
-  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(208px,1fr));gap:12px}
-  .link{
-    position:relative;
-    display:flex;align-items:flex-start;gap:12px;
-    padding:15px 17px;
-    background:linear-gradient(165deg,rgba(255,253,246,.92),rgba(248,242,230,.80));
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    text-decoration:none;color:inherit;
-    box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 8px rgba(140,110,65,.08);
-    transition:.24s cubic-bezier(.4,0,.2,1);
-  }
-  /* 四角菱形 */
-  .link::before,.link::after{
-    content:"";position:absolute;width:5px;height:5px;
-    background:var(--gold-2);transform:rotate(45deg);
-    opacity:.55;transition:.24s;
-  }
-  .link::before{left:-3px;top:-3px}
-  .link::after{right:-3px;bottom:-3px}
-  .link:hover{
-    border-color:var(--border-hover);
-    background:linear-gradient(165deg,#fffdf8,#fbf4e4);
-    transform:translateY(-3px);
-    box-shadow:0 1px 0 rgba(255,255,255,1) inset,0 10px 26px rgba(140,110,65,.20),0 0 0 2px rgba(226,203,150,.45);
-  }
-  .link:hover::before,.link:hover::after{opacity:1;box-shadow:0 0 7px rgba(201,168,106,.9)}
-
-  .link-icon{
-    flex:0 0 36px;height:36px;border-radius:4px;
-    display:flex;align-items:center;justify-content:center;
-    font-size:16px;
-    background:rgba(255,252,244,.9);
-    border:1px solid rgba(168,137,78,.30);
-    box-shadow:0 1px 2px rgba(140,110,65,.08) inset;
-  }
-  .link-body{min-width:0;flex:1}
-  .link-name{
-    font-family:var(--serif);
-    font-size:14.5px;font-weight:600;letter-spacing:.6px;
-    color:#4a3d26;margin-bottom:2px;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .link-desc{font-size:12.5px;color:var(--ink-3);line-height:1.5}
-  .link-arrow{color:var(--gold-2);font-size:11px;margin-top:3px;opacity:0;transform:translateX(-4px);transition:.24s}
-  .link:hover .link-arrow{opacity:1;transform:none}
-  .link:hover .link-name{color:var(--gold)}
-
-  /* ================= 页脚 ================= */
-  footer{
-    margin-top:44px;padding-top:20px;
-    border-top:1px solid rgba(191,156,99,.28);
-    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
-    font-family:var(--serif);font-size:12.5px;letter-spacing:1px;color:var(--ink-3);
-  }
-  footer a{color:var(--gold);text-decoration:none;transition:.2s}
-  footer a:hover{color:#8a6d38}
-
-  #top{
-    position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:4px;
-    display:flex;align-items:center;justify-content:center;z-index:9;
-    background:linear-gradient(180deg,#fdfaf2,#f0e6d2);
-    border:1px solid rgba(168,137,78,.5);color:var(--gold);
-    cursor:pointer;opacity:0;pointer-events:none;transition:.25s;
-    box-shadow:0 4px 14px rgba(120,95,55,.2);
-  }
-  #top.show{opacity:1;pointer-events:auto}
-  #top:hover{border-color:var(--border-hover);box-shadow:0 6px 18px rgba(120,95,55,.3)}
-
-  /* ================= 响应式 ================= */
-  @media (max-width:900px){
-    .frame{margin:14px 12px 30px}
-    .wrap{padding:38px 22px 30px}
-    .hero{grid-template-columns:1fr;min-height:auto;text-align:center;gap:8px}
-    .hero-text{order:2;padding-left:0}
-    .art{order:1;min-height:280px;height:42vh;margin-bottom:4px}
-    .lumine{height:min(44vh,320px)}
-    .eyebrow{justify-content:center}
-    .divider{margin-left:auto;margin-right:auto}
-    .bio{margin-left:auto;margin-right:auto}
-    .tags,.socials{justify-content:center}
-    .paimon{left:auto;right:4%;top:9%;width:66px}
-    .bubble{display:none}
-    .wing{width:52px;top:10px}
-    .wing.left{left:14px}.wing.right{right:14px}
-  }
-  @media (max-width:640px){
-    .frame{margin:10px 8px 24px}
-    .wrap{padding:32px 16px 26px}
-    .links{grid-template-columns:1fr}
-    .bio{font-size:14px}
-    .lumine{height:min(38vh,270px)}
-    .paimon{width:58px;top:10%;right:5%}
-    .corner{width:18px;height:18px}
-    .wing{width:42px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important}
-  }
-</style>
+<script src="./assets/site.js" defer></script>
+<link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
+<a class="skip-to-content" href="#main-content">跳至主要内容</a>
+<div class="intro-screen" id="introScreen" aria-hidden="true"><div class="intro-inner"><div class="intro-sigil"><span>✦</span></div><div class="intro-title">提瓦特旅者档案</div><div class="intro-sub">TEYVAT · TRAVELER ARCHIVE</div><div class="intro-progress"></div></div></div>
+
+
+<div class="region-atmosphere" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgressFill"></span></div>
 
 <!-- SVG 精灵 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -385,8 +102,44 @@
 
   <div class="wrap">
 
+
+    <nav class="site-nav" aria-label="主导航">
+      <div class="nav-brand"><span class="nav-brand-mark"><span>✦</span></span><span>TEYVAT · TRAVELER ARCHIVE</span></div>
+      <div class="nav-actions"><button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNavLinks"><span class="nav-menu-icon" aria-hidden="true">☰</span><span class="nav-menu-label">探索目录</span></button><div class="nav-links" id="primaryNavLinks">
+        <a href="#home">首页</a><a href="#profile">角色档案</a><a href="#groups">传送锚点</a><a href="#archive">冒险记录</a><a href="#chronicle">研究年表</a><a href="#elements">元素共鸣</a>
+      </div><button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>切换夜晚</span></button><button class="mode-toggle visual-mode-toggle" id="visualModeToggle" type="button" aria-pressed="false" aria-label="极致视觉" aria-describedby="visualModeWarning" title="高负载视觉效果：可能增加设备发热、耗电与掉帧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 16l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z"/></svg><span>极致视觉：关闭</span></button><span id="visualModeWarning" hidden>高负载视觉效果，可能增加设备发热、耗电与掉帧。再次按下可关闭。</span></div></nav>
+    <div class="starfield" id="starfield" aria-hidden="true"></div>
+
+<div class="waypoint-bar">
+  <button class="waypoint-trigger" id="waypointTrigger" type="button" aria-expanded="false" aria-controls="waypointPanel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15M12 9l2 2-2 2-2-2z"/></svg>
+    <span>开启提瓦特传送地图</span><span aria-hidden="true">✦</span>
+  </button>
+</div>
+<div class="waypoint-panel" id="waypointPanel" role="navigation" aria-label="提瓦特传送锚点" aria-hidden="true">
+  <div class="waypoint-heading">TEYVAT WAYPOINT ATLAS · 传送锚点</div>
+  <div class="waypoint-grid">
+    <a class="waypoint-link" href="#home" data-waypoint="home"><span class="waypoint-glyph">风</span><span class="waypoint-copy"><b>蒙德 · 起始之风</b><small>旅行者首页 / 初次相遇</small></span></a>
+    <a class="waypoint-link" href="#archive" data-waypoint="archive"><span class="waypoint-glyph">岩</span><span class="waypoint-copy"><b>璃月 · 冒险委托</b><small>项目档案 / 正在进行</small></span></a>
+    <a class="waypoint-link" href="#chronicle" data-waypoint="chronicle"><span class="waypoint-glyph">雷</span><span class="waypoint-copy"><b>稻妻 · 永恒记录</b><small>研究年表 / Phase 纪事</small></span></a>
+    <a class="waypoint-link" href="#profile" data-waypoint="profile"><span class="waypoint-glyph">草</span><span class="waypoint-copy"><b>须弥 · 智慧之树</b><small>角色档案 / 探索专长</small></span></a>
+    <a class="waypoint-link" href="#groups" data-waypoint="groups"><span class="waypoint-glyph">水</span><span class="waypoint-copy"><b>枫丹 · 枢纽之城</b><small>常用链接 / 外部世界</small></span></a>
+    <a class="waypoint-link" href="#elements" data-waypoint="elements"><span class="waypoint-glyph">火</span><span class="waypoint-copy"><b>纳塔 · 元素共鸣</b><small>七元素 / 主题切换</small></span></a>
+  </div>
+  <div class="region-selector"><div class="region-title">NATION ATMOSPHERE · 选择国度氛围</div><div class="region-options" role="group" aria-label="切换提瓦特国度氛围">
+<button class="region-choice" type="button" data-region-choice="mondstadt" aria-pressed="true" style="--swatch:#82a98c"><i></i>蒙德</button>
+<button class="region-choice" type="button" data-region-choice="liyue" aria-pressed="false" style="--swatch:#c69b58"><i></i>璃月</button>
+<button class="region-choice" type="button" data-region-choice="inazuma" aria-pressed="false" style="--swatch:#9a83bd"><i></i>稻妻</button>
+<button class="region-choice" type="button" data-region-choice="sumeru" aria-pressed="false" style="--swatch:#8da96f"><i></i>须弥</button>
+<button class="region-choice" type="button" data-region-choice="fontaine" aria-pressed="false" style="--swatch:#78a9bb"><i></i>枫丹</button>
+<button class="region-choice" type="button" data-region-choice="natlan" aria-pressed="false" style="--swatch:#c77c59"><i></i>纳塔</button>
+<button class="region-choice" type="button" data-region-choice="snezhnaya" aria-pressed="false" style="--swatch:#8caec6"><i></i>至冬</button>
+</div><p class="region-status" id="regionStatus" role="status" aria-live="polite" aria-atomic="true">当前国度氛围：蒙德</p></div><p class="waypoint-note">选择一个锚点，即刻抵达对应档案区域</p>
+</div>
+
     <!-- ==================== Hero ==================== -->
-    <header class="hero">
+    <main id="main-content" tabindex="-1" aria-label="主要内容">
+    <header class="hero" id="home">
 
       <div class="hero-text">
         <div class="eyebrow">
@@ -394,7 +147,7 @@
           <span>TRAVELER</span>
           <svg style="color:#bf9c63"><use href="#ic-gem"/></svg>
         </div>
-        <h1 class="name" id="name"></h1>
+        <h1 class="name" id="name">伴星不摸鱼</h1>
         <div class="en" id="en"></div>
         <div class="divider"></div>
         <p class="bio" id="bio"></p>
@@ -403,15 +156,143 @@
       </div>
 
       <div class="art">
-        <img class="lumine" src="./assets/lumine.webp" alt="荧" loading="eager">
-        <img class="paimon" id="paimon" src="./assets/paimon-badge.webp" alt="派蒙" loading="eager">
-        <div class="bubble" id="bubble"></div>
+        <img class="lumine" src="./assets/lumine.webp" alt="原神角色荧的全身立绘" width="935" height="1200" loading="eager" fetchpriority="high" decoding="sync">
+        <img class="paimon" id="paimon" src="./assets/paimon-badge.webp" alt="" width="400" height="400" role="button" tabindex="0" aria-label="呼唤派蒙，听她说话" aria-controls="bubble" aria-expanded="false" loading="eager" fetchpriority="low" decoding="async">
+        <div class="paimon-hint">CLICK PAIMON · 派蒙有话说</div>
+        <svg class="nation-motif" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path data-nation-motif="mondstadt" d="M8 28Q28 8 48 28T88 28 M8 48Q28 28 48 48T88 48 M24 68Q48 48 72 68"/><path data-nation-motif="liyue" d="M48 8L88 48 48 88 8 48Z M48 22L74 48 48 74 22 48Z M8 48H88 M48 8V88"/><path data-nation-motif="inazuma" d="M54 8L22 52H46L38 88 76 40H52Z M12 18L24 30 M72 66L84 78"/><path data-nation-motif="sumeru" d="M48 86V20 M48 58Q8 56 12 18Q48 18 48 58 M48 44Q88 44 84 8Q48 8 48 44 M48 76Q76 76 82 52"/><path data-nation-motif="fontaine" d="M48 8Q20 42 20 56A28 28 0 0 0 76 56Q76 42 48 8Z M8 70Q28 58 48 70T88 70 M12 82Q30 72 48 82T84 82"/><path data-nation-motif="natlan" d="M48 8L60 32 82 20 76 46 90 62 62 66 48 88 34 66 6 62 20 46 14 20 36 32Z M48 30L62 56 48 72 34 56Z"/><path data-nation-motif="snezhnaya" d="M48 6V90 M12 27L84 69 M12 69L84 27 M36 14L48 26 60 14 M36 82L48 70 60 82 M12 42L28 36 26 20 M70 76L68 60 84 54 M12 54L28 60 26 76 M70 20L68 36 84 42"/></svg>
+        <div class="traveler-seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.8 6.1L21 11l-6.2 2.9L12 20l-2.8-6.1L3 11l6.2-2.9L12 2z"/><path d="M18.5 16.5l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1 1.1-2.4z"/></svg><span>TRAVELER · 提瓦特旅者</span></div>
+        <div class="bubble" id="bubble" role="status" aria-live="polite" aria-atomic="true"></div>
       </div>
 
     </header>
 
+
+    <section class="dossier reveal" aria-label="旅者档案">
+      <div>
+        <div class="dossier-label">TRAVELER PROFILE · 旅者档案</div>
+        <h2 class="dossier-name">伴星不摸鱼</h2>
+        <p class="dossier-copy">在提瓦特留下足迹，也在现实世界探索代码、游戏机制与新工具。这里收录正在进行的研究与冒险。</p>
+      </div>
+      <div class="dossier-stats">
+        <div class="dossier-stat"><b>PCM26</b><span>核心研究领域</span></div>
+        <div class="dossier-stat"><b>RESEARCH</b><span>持续探索与记录</span></div>
+        <div class="dossier-stat"><b>AI TOOLING</b><span>开发与自动化</span></div>
+        <div class="dossier-stat"><b>TEYVAT</b><span>旅程仍在继续</span></div>
+      </div>
+    </section>
+
+<section class="traveler-profile reveal" id="profile" aria-label="旅行者角色档案">
+  <div class="profile-identity">
+    <div class="profile-rarity">✦ TRAVELER DOSSIER ✦</div>
+    <h2 class="profile-name">伴星不摸鱼</h2>
+    <div class="profile-title">星海旅者 · Teyvat Explorer</div>
+    <p class="profile-desc">穿行于游戏世界与代码深处。以好奇心为罗盘，以证据为路标，记录每一次值得留下的探索。</p>
+  </div>
+  <div class="profile-details">
+    <div class="profile-field"><small>ELEMENTAL AFFINITY</small><strong id="profileElement">风 · ANEMO</strong><span>当前共鸣元素</span></div>
+    <div class="profile-field"><small>ADVENTURE PATH</small><strong>逆向研究</strong><span>主要探索方向</span></div>
+    <div class="profile-field"><small>CRAFT</small><strong>GAME SYSTEMS</strong><span>游戏机制与底层结构</span></div>
+    <div class="profile-field"><small>COMPANION</small><strong>派蒙 & 荧</strong><span>旅途同行者</span></div>
+  </div>
+  <div class="constellation" role="group" aria-label="命之座式探索方向">
+    <button class="constellation-node" type="button" data-caption="数据库结构与关系" aria-label="数据库结构与关系"><span>Ⅰ</span></button>
+    <button class="constellation-node" type="button" data-caption="C++ 与原生调用链" aria-label="C++ 与原生调用链"><span>Ⅱ</span></button>
+    <button class="constellation-node" type="button" data-caption="脚本虚拟机与字节码" aria-label="脚本虚拟机与字节码"><span>Ⅲ</span></button>
+    <button class="constellation-node" type="button" data-caption="原生 GUI 与数据绑定" aria-label="原生 GUI 与数据绑定"><span>Ⅳ</span></button>
+    <button class="constellation-node" type="button" data-caption="游戏 Mod 与机制扩展" aria-label="游戏 Mod 与机制扩展"><span>Ⅴ</span></button>
+    <button class="constellation-node" type="button" data-caption="AI 工具链与自动化" aria-label="AI 工具链与自动化"><span>Ⅵ</span></button>
+  </div>
+  <div class="constellation-caption" id="constellationCaption" aria-live="polite">点亮一枚星座，查看探索方向</div>
+</section>
+
     <!-- ==================== 导航 ==================== -->
-    <main id="groups"></main>
+    <div id="groups" tabindex="-1" aria-label="常用链接与传送锚点"></div>
+
+
+    <section class="premium-section reveal" id="archive">
+      <div class="section-kicker">ADVENTURE RECORDS · 旅者档案</div>
+      <h2 class="section-heading">正在进行的冒险</h2>
+      <p class="section-sub">每一次探索，都是通往未知的传送锚点</p>
+      <div class="archive-grid">
+        <article class="archive-card" data-mark="風">
+          <div class="archive-type">RESEARCH · 01 / GAME SYSTEMS</div><h3 class="archive-title">PCM26 逆向研究</h3>
+          <p class="archive-desc">从符号、调用链与运行时数据出发，逐步还原游戏核心系统与脚本执行机制。</p>
+          <div class="project-meta"><span class="project-chip">PDB / DLL</span><span class="project-chip">C++ RE</span><span class="project-chip">SCRIPT VM</span></div>
+          <details><summary>展开研究方向</summary><div class="archive-more">研究覆盖 Staff / Contract 业务链、数据库表与字段关系、脚本虚拟机外部函数注册，以及 GUI 数据绑定路径。以可验证证据理解原生机制。</div></details>
+          <div class="archive-actions"><button class="project-open" type="button" data-project="research">✧ 阅读项目档案</button><a class="project-link" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer">查看开发者主页 ↗</a></div>
+        </article>
+        <article class="archive-card" data-mark="✧">
+          <div class="archive-type">DEVELOPMENT · 02 / MODDING</div><h3 class="archive-title">PCM26 新机制 Mod</h3>
+          <p class="archive-desc">以原生游戏体验为目标，探索员工招聘、能力成长与合同管理等机制扩展。</p>
+          <div class="project-meta"><span class="project-chip">UNREAL ENGINE 5.6</span><span class="project-chip">GAMEPLAY</span><span class="project-chip">NATIVE UI</span></div>
+          <details><summary>展开项目目标</summary><div class="archive-more">优先研究员工招聘、员工能力与合同系统；尽可能融入游戏原生界面，先验证原生扩展路径，再考虑辅助式方案。</div></details>
+          <div class="archive-actions"><button class="project-open" type="button" data-project="mod">✧ 阅读项目档案</button><a class="project-link" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer">查看开发者主页 ↗</a></div>
+        </article>
+        <article class="archive-card" data-mark="星">
+          <div class="archive-type">EXPLORATION · 03 / AI WORKFLOW</div><h3 class="archive-title">AI 工具与自动化</h3>
+          <p class="archive-desc">把 AI 融入日常开发与研究流程，让重复工作更少，让探索更高效。</p>
+          <div class="project-meta"><span class="project-chip">CODEX</span><span class="project-chip">DEEPSEEK API</span><span class="project-chip">AUTOMATION</span></div>
+          <details><summary>展开探索方向</summary><div class="archive-more">关注模型协作、代码研究、自动化工作流与工具链整合，并持续比较不同方案的效率与成本。</div></details>
+          <div class="archive-actions"><button class="project-open" type="button" data-project="ai">✧ 阅读项目档案</button><a class="project-link" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer">查看开发者主页 ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="chronicle reveal" id="chronicle">
+      <div class="section-kicker">RESEARCH CHRONICLE · 探索纪事</div>
+      <h2 class="section-heading">逆向研究足迹</h2>
+      <p class="section-sub">以证据为路标，把复杂机制一点点照亮</p>
+      <div class="chronicle-tools" aria-label="研究档案筛选">
+        <label class="chronicle-search" aria-label="搜索研究档案"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="chronicleSearch" type="search" enterkeyhint="search" inputmode="search" spellcheck="false" aria-label="搜索研究档案" placeholder="搜索 Phase、技术关键词或研究内容…" autocomplete="off" aria-keyshortcuts="/"></label><div class="chronicle-shortcut">键盘快捷键 <kbd>/</kbd> 搜索 · <kbd>Esc</kbd> 清空</div>
+        <div class="chronicle-filters" role="group" aria-label="按研究领域筛选">
+          <button class="chronicle-filter" type="button" data-filter="all" aria-pressed="true">全部记录</button>
+          <button class="chronicle-filter" type="button" data-filter="database" aria-pressed="false">数据库</button>
+          <button class="chronicle-filter" type="button" data-filter="staff" aria-pressed="false">员工系统</button>
+          <button class="chronicle-filter" type="button" data-filter="vm" aria-pressed="false">虚拟机</button>
+          <button class="chronicle-filter" type="button" data-filter="gui" aria-pressed="false">GUI</button>
+          <button class="chronicle-filter" type="button" data-filter="checkpoint" aria-pressed="false">交接节点</button>
+        </div><div class="chronicle-count" id="chronicleCount" aria-live="off">显示 8 / 8 条研究记录</div>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item" data-categories="database staff" data-search="phase 25 26 convert to staff coach firstname lastname birthdate fkIDteam fkIDregion dyn coach 数据库 员工 转职"><div class="timeline-phase">PHASE 25–26</div><div class="timeline-card"><span class="timeline-status">直接验证 · 字段与关系</span><h3>员工数据写入与数据库关系</h3><p>通过 ConvertToStaff 的字段读写序列，厘清教练姓名来源，并验证 coach 表关键字段与关联关系。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails1">查看研究细节</button><div class="timeline-more" id="timelineDetails1" aria-hidden="true" inert><div><p>直接证据包括 coach firstname/lastname 写入来源、birthdate、fkIDteam 与 fkIDregion 的字段编号，以及 CheckRelation 对应的 DYN_team、STA_region 关系。Phase 25 还修正了 Access 参数中行 ID 与列选择子的理解。</p></div></div><div class="timeline-tags"><span>STAFF</span><span>DATABASE</span><span>CONVERTTOSTAFF</span></div></div></article>
+        <article class="timeline-item" data-categories="vm" data-search="phase 40 pak v11 pcm cxe mountpoint database temp local officialrelease 脚本资源"><div class="timeline-phase">PHASE 40</div><div class="timeline-card"><span class="timeline-status">直接验证 · 资源索引</span><h3>PAK 与脚本资源定位</h3><p>解析 PAK v11 索引与挂载路径，定位 PCM.cxe 及数据库资源，为脚本虚拟机研究建立入口。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails2">查看研究细节</button><div class="timeline-more" id="timelineDetails2" aria-hidden="true" inert><div><p>确认 MountPoint 为 ../../../PCM/，索引包含 Content/Scripts/PCM.cxe，以及 DatabaseTemp.cdb、Local.cdb、OfficialRelease.cdb 等数据库资源记录。</p></div></div><div class="timeline-tags"><span>PAK V11</span><span>PCM.CXE</span><span>CDB</span></div></div></article>
+        <article class="timeline-item" data-categories="vm gui" data-search="phase 53 virtual machine loader chunk 02 20 30 40 loadinterface interface 虚拟机加载"><div class="timeline-phase">PHASE 53</div><div class="timeline-card"><span class="timeline-status">直接验证 · 加载结构</span><h3>虚拟机加载结构梳理</h3><p>确认根、VM 元素、接口条目与外部函数条目的关键 chunk 类型，修正早期结构假设。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails3">查看研究细节</button><div class="timeline-more" id="timelineDetails3" aria-hidden="true" inert><div><p>确认加载流程使用 chunk 类型 0x02、0x20、0x30、0x40；LoadInterface 读取接口数量并构建接口对象链，纠正此前对 0x47EA98 的误判。</p></div></div><div class="timeline-tags"><span>VM LOADER</span><span>CHUNK</span><span>INTERFACE</span></div></div></article>
+        <article class="timeline-item" data-categories="gui" data-search="phase 91 addinterface realloc array container gui memory interface 扩容"><div class="timeline-phase">PHASE 91</div><div class="timeline-card"><span class="timeline-status">直接验证 · 容器机制</span><h3>AddInterface 容器机制还原</h3><p>通过扩容与数组迁移代码确认 AddInterface 是容器扩容和接口数据登记流程，而非对象工厂。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails4">查看研究细节</button><div class="timeline-more" id="timelineDetails4" aria-hidden="true" inert><div><p>恢复 A/B 两组数组的扩容、realloc、旧数组释放与元素迁移过程，明确 AddInterface 的职责边界，避免把容器管理误认为业务对象创建。</p></div></div><div class="timeline-tags"><span>GUI</span><span>MEMORY</span><span>ADDINTERFACE</span></div></div></article>
+        <article class="timeline-item" data-categories="gui" data-search="phase 110 method table method dispatch imul by 12 lea stride negative scan 虚函数方法表 访问模式"><div class="timeline-phase">PHASE 110</div><div class="timeline-card"><span class="timeline-status">有界阴性结果 · 扫描范围明确</span><h3>方法表访问模式排查</h3><p>对显式乘 12 指令进行全 .text 扫描，未发现可确认的方法表消费端，转向分析编译器生成的寻址模式。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails5">查看研究细节</button><div class="timeline-more" id="timelineDetails5" aria-hidden="true" inert><div><p>唯一 imul reg,reg,0xC 命中位于不连续、疑似数据或跳转表区域，不构成方法表访问证据。后续重点转向 lea 的乘三乘四组合、指针步进与访问模式；该结果仅表示当前特征扫描为阴性，不等于方法表不存在。</p></div></div><div class="timeline-tags"><span>STATIC ANALYSIS</span><span>METHOD TABLE</span><span>NEGATIVE EVIDENCE</span></div></div></article>
+        <article class="timeline-item" data-categories="gui vm" data-search="phase 130 stack slot type 06 count offset 0A pointer identity unresolved 虚拟机栈槽 类型标记 指针身份"><div class="timeline-phase">PHASE 130</div><div class="timeline-card"><span class="timeline-status">局部直接证据 · 指针身份未闭环</span><h3>VM 栈槽类型与 count 写入追踪</h3><p>取得 0x06 类型分支的后半段，并确认 count 写入目标对象偏移；对象指针身份仍保留为未解决问题。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails6">查看研究细节</button><div class="timeline-more" id="timelineDetails6" aria-hidden="true" inert><div><p>观察到从栈槽读取类型标记并测试 bit 8；当 al 为 5 时执行一次指针解引用。另确认 word [rdx+0xA] 写入 count，rdx 指向当前栈顶槽所引用对象（type 5 路径先解引用）。由于后续指针身份尚未闭环，不将其扩展解释为完整对象模型。</p></div></div><div class="timeline-tags"><span>VM STACK</span><span>TYPE TAG</span><span>OPEN QUESTION</span></div></div></article>
+        <article class="timeline-item" data-categories="database vm" data-search="phase 135 join join ilistfind iget external function registration pdb 数据库注册"><div class="timeline-phase">PHASE 135</div><div class="timeline-card"><span class="timeline-status">直接定位 · 注册入口</span><h3>数据库 Join 注册入口定位</h3><p>定位 Join、Join_iListFind 与 Join_iGet 的注册点和实现地址，为数据库访问语义研究补齐关键证据。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails7">查看研究细节</button><div class="timeline-more" id="timelineDetails7" aria-hidden="true" inert><div><p>定位 LinkExternalFunction 注册路径，取得 Join、Join_iListFind、Join_iGet 的注册点与实现 RVA，为后续追踪 VM 外部函数调用建立可复用入口。</p></div></div><div class="timeline-tags"><span>JOIN</span><span>EXTERNAL API</span><span>PDB</span></div></div></article>
+        <article class="timeline-item" data-categories="checkpoint" data-search="phase 157 checkpoint handoff 交接 研究断点 证据索引"><div class="timeline-phase">PHASE 157</div><div class="timeline-card"><span class="timeline-status is-checkpoint">当前交接节点 · 非研究结论</span><h3>研究交接与断点确认</h3><p>将 Phase 157 作为后续研究的衔接位置。此条仅记录交接节点，不代表该阶段已有新的技术发现。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails8">查看记录说明</button><div class="timeline-more" id="timelineDetails8" aria-hidden="true" inert><div><p>后续更新应以实际研究报告、静态分析结果或运行时验证为依据，再补充具体结论。未取得直接证据前，不推断函数行为、字段语义或调用关系。</p></div></div><div class="timeline-tags"><span>HANDOFF</span><span>EVIDENCE FIRST</span><span>PHASE TRACKING</span></div></div></article>
+      </div>    </section>
+
+    <section class="premium-section reveal" id="elements">
+      <div class="section-kicker">ELEMENTAL RESONANCE · 元素共鸣</div>
+      <h2 class="section-heading">选择你的元素</h2>
+      <p class="section-sub">切换页面的元素氛围 · 旅程由你决定</p>
+      <div class="element-dock" role="group" aria-label="切换元素主题">
+        <button type="button" class="element-btn" data-theme="anemo" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c5-6 9 2 14-2 2-2 3-4 4-5M2 15c5-5 8 3 13-1 3-2 4-4 6-6M7 21c3-3 6 0 9-3"/></svg>风</button>
+        <button type="button" class="element-btn" data-theme="hydro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 7 5 11 5 15a7 7 0 0014 0c0-4-4-8-7-13z"/><path d="M9 16a3 3 0 003 3"/></svg>水</button>
+        <button type="button" class="element-btn" data-theme="electro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 9-13h-6l0-7z"/></svg>雷</button>
+        <button type="button" class="element-btn" data-theme="pyro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c1 5-4 6-2 11 1-2 3-3 4-5 4 4 5 7 3 11a7 7 0 01-14-2c0-4 3-8 9-15z"/><path d="M11 14c-2 3-1 6 2 7 3-2 2-5 0-7"/></svg>火</button>
+        <button type="button" class="element-btn" data-theme="geo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 5v10l-8 5-8-5V7z"/><path d="M12 2v20M4 7l16 10M20 7L4 17"/></svg>岩</button>
+        <button type="button" class="element-btn" data-theme="dendro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9m0 5C5 15 3 10 4 5c5 0 9 2 8 9zm0-3c0-6 4-9 9-9 1 6-2 10-9 11"/></svg>草</button>
+        <button type="button" class="element-btn" data-theme="cryo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M8 4l4 3 4-3M8 20l4-3 4 3M3 12l4-1-1-4m15 10-4 1 1 4M3 12l4 1-1 4m15-10-4-1 1-4"/></svg>冰</button>
+
+      </div>
+    </section>
+
+</main>
+
+<div class="codex-modal" id="codexModal" aria-hidden="true">
+  <section class="codex-panel" role="dialog" aria-modal="true" aria-labelledby="codexTitle" aria-describedby="codexLead" tabindex="-1">
+    <button class="codex-close" type="button" aria-label="关闭项目档案">×</button>
+    <div class="codex-kicker" id="codexKicker">ADVENTURE CODEX · PROJECT ARCHIVE</div>
+    <h2 class="codex-title" id="codexTitle">项目档案</h2>
+    <p class="codex-lead" id="codexLead"></p>
+    <div class="codex-divider"></div>
+    <div class="codex-content" id="codexContent"></div>
+    <div class="codex-tags" id="codexTags"></div>
+  </section>
+</div>
 
     <footer>
       <span id="footerLeft"></span>
@@ -421,160 +302,35 @@
   </div>
 </div>
 
-<button id="top" title="回到顶部" aria-label="回到顶部">✦</button>
+<button class="paimon-companion" id="paimonCompanion" type="button" aria-label="呼唤派蒙" aria-expanded="false" aria-controls="companionBubble">
+  <img src="./assets/paimon-badge.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
+</button>
+<div class="companion-bubble" id="companionBubble" role="status" aria-live="polite"></div>
 
-<script>
-/* =========================================================================
-   配置区 —— 只需要改这一段
-   ========================================================================= */
-const CONFIG = {
+<button type="button" id="top" title="回到顶部" aria-label="回到顶部">✦</button>
 
-  name: "伴星不摸鱼",
-  en:   "PAIMON & LUMINE",
 
-  bio:  'B站主播 · 经常摸鱼 · 牛群 <b>902146376</b>',
 
-  tags: ["B站主播", "直播摸鱼", "牛群 902146376"],
 
-  socials: [
-    { icon: "📺", name: "B站空间", url: "https://space.bilibili.com/277755428" },
-    { icon: "🔴", name: "直播间",   url: "https://live.bilibili.com/1868172701?broadcast_type=0&is_room_feed=1&spm_id_from=333.1387.to_liveroom.0.click&live_from=86002" },
-    { icon: "🐙", name: "GitHub",   url: "https://github.com/Aprilfade" }
-  ],
 
-  /* 派蒙点击时说的话（彩蛋，可改） */
-  paimonLines: [
-    "应急食品参见！",
-    "派蒙才不是应急食品！",
-    "旅行者，今天也在摸鱼吗？",
-    "牛群在等你哦～",
-    "派蒙觉得这个网站很不错！"
-  ],
 
-  groups: [
-    {
-      title: "我的",
-      items: [
-        { icon: "📺", name: "B站空间", desc: "UID 277755428", url: "https://space.bilibili.com/277755428" },
-        { icon: "🔴", name: "直播间",  desc: "186817201",      url: "https://live.bilibili.com/1868172701?broadcast_type=0&is_room_feed=1&spm_id_from=333.1387.to_liveroom.0.click&live_from=86002" },
-        { icon: "🐙", name: "GitHub", desc: "代码与项目",      url: "https://github.com/Aprilfade" },
-        { icon: "💬", name: "牛群",    desc: "QQ 902146376",   url: "https://qm.qq.com/q/OmrpWdLpey" }
-      ]
-    },
-    {
-      title: "常用",
-      items: [
-        { icon: "🎬", name: "B站直播",  desc: "首页与推荐",  url: "https://live.bilibili.com/" },
-        { icon: "📺", name: "B站首页",  desc: "视频与动态",  url: "https://www.bilibili.com/" },
-        { icon: "🤖", name: "DeepSeek", desc: "对话与工具",  url: "https://www.deepseek.com/harness/?utm_source=Ai138.com/" }
-      ]
-    },
-    {
-      title: "工具",
-      items: [
-        { icon: "🎞️", name: "biliLive-tools", desc: "录播与切片",     url: "https://github.com/renmu123/biliLive-tools" },
-        { icon: "🔧", name: "OBS Studio",     desc: "推流软件",       url: "https://obsproject.com/" },
-        { icon: "🖥️", name: "Sunshine",       desc: "游戏串流服务端", url: "https://github.com/LizardByte/Sunshine" },
-        { icon: "🌐", name: "GitHub Pages",   desc: "本页托管",       url: "https://docs.github.com/pages" }
-      ]
-    }
-  ],
 
-  footerLeft: "© " + new Date().getFullYear() + " 伴星不摸鱼 · 派蒙与荧"
-};
 
-/* =========================================================================
-   渲染逻辑
-   ========================================================================= */
-(function () {
-  const $ = (id) => document.getElementById(id);
-  const GEM = '<svg viewBox="0 0 28 40" aria-hidden="true"><use href="#ic-gem"/></svg>';
 
-  $("name").textContent = CONFIG.name;
-  $("en").textContent = CONFIG.en || "";
-  $("bio").innerHTML = CONFIG.bio || "";
 
-  const tagsEl = $("tags");
-  (CONFIG.tags || []).forEach(t => {
-    const s = document.createElement("span");
-    s.className = "tag";
-    s.textContent = t;
-    tagsEl.appendChild(s);
-  });
 
-  const socialsEl = $("socials");
-  (CONFIG.socials || []).forEach(s => {
-    const a = document.createElement("a");
-    a.className = "social";
-    a.href = s.url;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.innerHTML = `<span>${s.icon || ""}</span><span>${s.name}</span>`;
-    socialsEl.appendChild(a);
-  });
 
-  const groupsEl = $("groups");
-  (CONFIG.groups || []).forEach(g => {
-    const section = document.createElement("section");
-    section.className = "group";
 
-    const h = document.createElement("h2");
-    h.className = "group-title";
-    h.innerHTML = GEM + `<span>${escapeHtml(g.title)}</span>`;
-    section.appendChild(h);
 
-    const grid = document.createElement("div");
-    grid.className = "links";
 
-    (g.items || []).forEach(it => {
-      const a = document.createElement("a");
-      a.className = "link";
-      a.href = it.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.innerHTML = `
-        <div class="link-icon">${it.icon || "🔗"}</div>
-        <div class="link-body">
-          <div class="link-name">${escapeHtml(it.name)}</div>
-          <div class="link-desc">${escapeHtml(it.desc || "")}</div>
-        </div>
-        <div class="link-arrow">✦</div>`;
-      grid.appendChild(a);
-    });
 
-    section.appendChild(grid);
-    groupsEl.appendChild(section);
-  });
 
-  $("footerLeft").textContent = CONFIG.footerLeft || "";
 
-  /* 派蒙彩蛋 */
-  const paimon = $("paimon");
-  const bubble = $("bubble");
-  let idx = 0, hideTimer = null;
-  paimon.addEventListener("click", () => {
-    const lines = CONFIG.paimonLines || [];
-    if (!lines.length) return;
-    bubble.textContent = lines[idx % lines.length];
-    idx++;
-    bubble.classList.add("show");
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => bubble.classList.remove("show"), 3000);
-  });
 
-  /* 回到顶部 */
-  const topBtn = $("top");
-  window.addEventListener("scroll", () => {
-    topBtn.classList.toggle("show", window.scrollY > 420);
-  }, { passive: true });
-  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, c => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[c]));
-  }
-})();
-</script>
+
+
+
+
 </body>
 </html>

@@ -1,0 +1,89 @@
+name: Lighthouse audit
+
+on:
+  push:
+    branches: [design/teyvat-premium]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Lighthouse mobile performance and quality audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Lighthouse
+        run: npm install --no-save --no-package-lock lighthouse@12.6.0
+      - name: Start static site
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/site.log 2>&1 &
+          echo $! > /tmp/site.pid
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8765/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/site.log
+          exit 1
+      - name: Run Lighthouse mobile audit
+        run: |
+          npx lighthouse http://127.0.0.1:8765/ \
+            --form-factor=mobile \
+            --screenEmulation.mobile \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --output=html --output=json \
+            --output-path=./lighthouse-report
+      - name: Summarize category scores and Core Web Vitals
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const report = JSON.parse(fs.readFileSync('./lighthouse-report.report.json', 'utf8'));
+          const categories = report.categories;
+          const minimumScores = { performance: 85, accessibility: 95, 'best-practices': 95, seo: 95 };
+          let failed = false;
+          for (const [key, minimum] of Object.entries(minimumScores)) {
+            const score = Math.round(categories[key].score * 100);
+            console.log(key + ': ' + score + '/100 (minimum ' + minimum + ')');
+            if (score < minimum) {
+              console.error('QUALITY GATE FAILED: ' + key + ' is below ' + minimum);
+              failed = true;
+            }
+          }
+          const budgets = {
+            'largest-contentful-paint': { maximum: 3000, label: 'LCP', unit: 'ms' },
+            'cumulative-layout-shift': { maximum: 0.1, label: 'CLS', unit: '' },
+            'total-blocking-time': { maximum: 350, label: 'TBT', unit: 'ms' },
+          };
+          for (const [key, budget] of Object.entries(budgets)) {
+            const value = report.audits[key].numericValue;
+            console.log(budget.label + ': ' + value + budget.unit + ' (maximum ' + budget.maximum + budget.unit + ')');
+            if (value > budget.maximum) {
+              console.error('QUALITY GATE FAILED: ' + budget.label + ' exceeds its budget');
+              failed = true;
+            }
+          }
+          const speedIndex = report.audits['speed-index'];
+          console.log(speedIndex.title + ': ' + speedIndex.displayValue);
+          for (const key of ['mainthread-work-breakdown', 'bootup-time', 'long-tasks', 'third-party-summary', 'unused-javascript', 'render-blocking-resources', 'font-display', 'largest-contentful-paint-element']) {
+            const audit = report.audits[key];
+            if (audit && audit.score !== 1) console.log('DIAGNOSTIC ' + key + ': ' + (audit.displayValue || audit.title));
+          }
+          if (failed) process.exit(1);
+          NODE
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-mobile-report
+          path: |
+            lighthouse-report.report.html
+            lighthouse-report.report.json
+          if-no-files-found: error
+          retention-days: 14

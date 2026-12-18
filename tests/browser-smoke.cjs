@@ -1,0 +1,266 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const cases = [
+    { name: 'desktop', viewport: { width: 1440, height: 900 }, mobile: false, touch: false },
+    { name: 'tablet', viewport: { width: 768, height: 1024 }, mobile: false, touch: true },
+    { name: 'mobile', viewport: { width: 390, height: 844 }, mobile: true, touch: true },
+    { name: 'compact-mobile', viewport: { width: 320, height: 700 }, mobile: true, touch: true },
+  ];
+
+  try {
+    for (const testCase of cases) {
+      const context = await browser.newContext({
+        viewport: testCase.viewport,
+        isMobile: testCase.mobile,
+        hasTouch: testCase.touch,
+        reducedMotion: 'reduce',
+      });
+      const page = await context.newPage();
+      const fontRequests = [];
+      page.on('request', request => {
+        const host = new URL(request.url()).hostname;
+        if (['fonts.loli.net', 'gstatic.loli.net', 'fonts.gstatic.com'].includes(host)) fontRequests.push(request.url());
+      });
+      const pageErrors = [];
+      page.on('pageerror', error => pageErrors.push(error.message));
+
+      const response = await page.goto('http://127.0.0.1:8765/', { waitUntil: 'networkidle' });
+      assert.equal(response && response.ok(), true, 'homepage should return HTTP 200');
+      assert.equal(await page.locator('html').evaluate(element => getComputedStyle(element).scrollBehavior), 'auto', 'reduced-motion preference should disable smooth scrolling');
+      for (const selector of ['.lumine', '.region-choice', '#visualModeToggle']) {
+        const motion = await page.locator(selector).first().evaluate(element => {
+          const style = getComputedStyle(element);
+          return [style.animationDuration, style.transitionDuration].flatMap(value => value.split(',')).map(value => parseFloat(value) || 0);
+        });
+        assert.ok(motion.every(seconds => seconds <= 0.001), selector + ' should not retain long animation or transition durations under reduced motion');
+      }
+      if (testCase.mobile) {
+        assert.equal(await page.locator('#optionalSerifFont').count(), 0, 'narrow screens should not create the remote stylesheet');
+        assert.deepEqual(fontRequests, [], 'mobile should not request remote font CSS or subsets');
+      } else {
+        await page.waitForFunction(() => document.querySelector('#optionalSerifFont') !== null, { timeout: 5000 });
+        assert.equal(await page.locator('#optionalSerifFont').getAttribute('media'), '(min-width: 641px)', 'optional serif font should load only on wider screens');
+      }
+
+      const allImages = page.locator('img');
+      const imageCount = await allImages.count();
+      for (let index = 0; index < imageCount; index += 1) {
+        const image = allImages.nth(index);
+        await image.evaluate(element => { element.loading = 'eager'; });
+        await image.evaluate(element => element.decode());
+        assert.equal(await image.evaluate(element => element.naturalWidth > 0), true, 'every page image should decode');
+      }
+
+      const overflow = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth,
+      }));
+      assert.ok(overflow.content <= overflow.viewport, 'page should not overflow horizontally at ' + testCase.name);
+
+      const lumine = page.locator('img.lumine');
+      assert.equal(await lumine.evaluate(image => image.naturalWidth > 0), true, 'Lumine hero image should load');
+
+      const themeButton = page.getByRole('button', { name: '切换夜晚' });
+      await themeButton.click();
+      assert.equal(await page.locator('body').getAttribute('data-mode'), 'night', 'night mode should activate');
+      assert.equal(await page.getByRole('button', { name: '切换白昼' }).count(), 1, 'theme button accessible name should track its visible label');
+
+      for (const sectionId of ['archive', 'chronicle', 'elements']) {
+        const section = page.locator('#' + sectionId);
+        assert.equal(await section.evaluate(element => getComputedStyle(element).contentVisibility), 'auto', sectionId + ' should defer offscreen rendering');
+        await section.scrollIntoViewIfNeeded();
+        assert.equal(await section.isVisible(), true, sectionId + ' should render when brought into view');
+      }
+
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(80);
+      const hero = page.locator('#home');
+      await page.waitForFunction(() => document.querySelector('#home')?.hasAttribute('data-offscreen'));
+      assert.equal(await hero.locator('.star').count(), 0, 'reduced motion should suppress stars even offscreen');
+      const progress = page.locator('#scrollProgressFill');
+      assert.equal(await progress.evaluate(element => element.style.transform.startsWith('scaleX(')), true, 'scroll progress should use compositor transform rather than layout width');
+      assert.equal(await progress.evaluate(element => element.style.width), '', 'scroll progress should not mutate layout width on scroll');
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const topButton = page.locator('#top');
+      await page.evaluate(() => window.scrollTo(0, 600));
+      await page.waitForFunction(() => document.querySelector('#top')?.classList.contains('show'));
+      assert.equal(await topButton.isVisible(), true, 'back-to-top control should appear after scrolling');
+      await topButton.click();
+      await page.waitForFunction(() => window.scrollY < 2);
+      await page.waitForFunction(() => !document.querySelector('#top')?.classList.contains('show'));
+      assert.equal(await topButton.isVisible(), false, 'back-to-top control should hide after its animation-frame update completes');
+
+      const chronicleSearch = page.locator('#chronicleSearch');
+      await chronicleSearch.fill('PCM26');
+      await page.waitForFunction(() => {
+        const count = document.querySelector('#chronicleCount')?.textContent || '';
+        return count.includes('条研究记录');
+      });
+      assert.match(await page.locator('#chronicleCount').textContent(), /显示 .* 条研究记录/, 'chronicle results should initialize after idle and respond to search');
+      await chronicleSearch.fill('');
+      const visualToggle = page.locator('#visualModeToggle');
+      assert.equal(await visualToggle.getAttribute('aria-label'), '极致视觉', 'ultra toggle should keep a stable accessible name');
+      assert.equal(await visualToggle.getAttribute('aria-describedby'), 'visualModeWarning', 'ultra toggle should reference its device-load warning');
+      assert.match(await page.locator('#visualModeWarning').textContent(), /发热.*耗电.*掉帧/, 'the warning should explain the main device trade-offs');
+      await visualToggle.click();
+      assert.equal(await page.locator('body').getAttribute('data-visual-mode'), 'ultra', 'ultra visual mode should activate on request');
+      assert.equal(await visualToggle.getAttribute('aria-pressed'), 'true', 'ultra visual toggle should expose its pressed state');
+      assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), true);
+      assert.equal(await page.locator('#starfield .star').count(), 0, 'reduced-motion preference should suppress animated particles even in ultra mode');
+      assert.equal(await visualToggle.locator('span').textContent(), '极致视觉：开启');
+      assert.equal(await page.evaluate(() => localStorage.getItem('teyvat-visual-mode')), 'ultra', 'ultra visual preference should persist');
+      await visualToggle.click();
+      assert.equal(await page.locator('body').getAttribute('data-visual-mode'), 'standard', 'ultra visual mode should be switchable off');
+      assert.equal(await visualToggle.getAttribute('aria-pressed'), 'false');
+      assert.equal(await page.evaluate(() => localStorage.getItem('teyvat-visual-mode')), 'standard');
+
+      await page.locator('.element-btn[data-theme="hydro"]').click();
+      assert.equal(await page.locator('body').getAttribute('data-element'), 'hydro');
+      assert.equal(await page.locator('.element-btn[data-theme="hydro"]').getAttribute('aria-pressed'), 'true');
+
+      // The nation selector intentionally lives inside the collapsible waypoint atlas.
+      const waypointTrigger = page.locator('#waypointTrigger');
+      await waypointTrigger.click();
+      assert.equal(await waypointTrigger.getAttribute('aria-expanded'), 'true', 'waypoint atlas should open');
+      await page.locator('#waypointPanel').waitFor({ state: 'visible' });
+      const liyueChoice = page.locator('.region-choice[data-region-choice="liyue"]');
+      await liyueChoice.click();
+      assert.equal(await page.locator('body').getAttribute('data-region'), 'liyue');
+      assert.equal(await liyueChoice.getAttribute('aria-pressed'), 'true');
+      await liyueChoice.focus();
+      await page.keyboard.press('ArrowRight');
+      const inazumaChoice = page.locator('.region-choice[data-region-choice="inazuma"]');
+      assert.equal(await page.locator('body').getAttribute('data-region'), 'inazuma', 'ArrowRight should select the next nation');
+      assert.equal(await inazumaChoice.evaluate(element => document.activeElement === element), true, 'arrow navigation should move focus with selection');
+      assert.equal(await inazumaChoice.getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.evaluate(() => localStorage.getItem('teyvat-region')), 'inazuma', 'keyboard nation choice should persist');
+      await page.keyboard.press('End');
+      assert.equal(await page.locator('body').getAttribute('data-region'), 'snezhnaya', 'End should select the final nation');
+      await page.keyboard.press('Home');
+      assert.equal(await page.locator('body').getAttribute('data-region'), 'mondstadt', 'Home should select the first nation');
+
+      const nationIds = ['mondstadt', 'liyue', 'inazuma', 'sumeru', 'fontaine', 'natlan', 'snezhnaya'];
+      for (const nation of nationIds) {
+        await page.locator('.region-choice[data-region-choice="' + nation + '"]').click();
+        const visibleMotifs = await page.locator('.nation-motif path').evaluateAll(paths => paths.filter(path => getComputedStyle(path).display !== 'none').length);
+        assert.equal(visibleMotifs, 1, nation + ' should display exactly its own regional ornament');
+        assert.equal(await page.locator('.nation-motif').getAttribute('aria-hidden'), 'true', 'regional ornament should remain decorative for assistive technology');
+      }
+      await page.locator('.region-choice[data-region-choice="mondstadt"]').click();
+
+      const paimon = page.locator('#paimon');
+      await paimon.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => {
+        const bubble = document.querySelector('#bubble');
+        return bubble && bubble.classList.contains('show') && bubble.textContent.trim().length > 0;
+      });
+      assert.equal(await paimon.getAttribute('aria-expanded'), 'true', 'keyboard activation should announce expanded state');
+      assert.equal(await page.locator('#bubble').evaluate(element => getComputedStyle(element).display !== 'none'), true);
+
+      if (testCase.viewport.width <= 900) {
+        const bubbleBox = await page.locator('#bubble').boundingBox();
+        assert.ok(bubbleBox && bubbleBox.width <= testCase.viewport.width, 'responsive Paimon speech card should fit viewport width');
+        assert.ok(await page.locator('#bubble').evaluate(element => Number.parseFloat(getComputedStyle(element).maxHeight) > 0), 'responsive speech card should have a height cap');
+      }
+
+      if (testCase.mobile) {
+        const navToggle = page.locator('#navMenuToggle');
+        await navToggle.click();
+        assert.equal(await navToggle.getAttribute('aria-expanded'), 'true', 'mobile navigation should expand');
+        await page.locator('#primaryNavLinks').waitFor({ state: 'visible' });
+        await page.locator('#primaryNavLinks a[href="#profile"]').click();
+        assert.equal(await navToggle.getAttribute('aria-expanded'), 'false', 'mobile navigation should close after choosing a destination');
+      }
+
+      const projectButton = page.locator('[data-project="research"]');
+      await projectButton.click();
+      const projectModal = page.locator('#codexModal');
+      assert.equal(await projectModal.getAttribute('aria-hidden'), 'false', 'project dossier should open');
+      assert.equal(await projectModal.locator('[role="dialog"]').getAttribute('aria-modal'), 'true');
+      assert.ok((await page.locator('#codexTitle').textContent()).trim().length > 0, 'project dossier should have a title');
+      await page.keyboard.press('Escape');
+      assert.equal(await projectModal.getAttribute('aria-hidden'), 'true', 'Escape should close the project dossier');
+      await page.waitForFunction(() => {
+        const trigger = document.querySelector('[data-project="research"]');
+        return trigger && trigger === document.activeElement;
+      }, null, { timeout: 1500 });
+      assert.equal(await projectButton.evaluate(button => button === document.activeElement), true, 'closing dossier should restore focus to its trigger');
+
+      await page.reload({ waitUntil: 'networkidle' });
+      assert.equal(await page.locator('body').getAttribute('data-mode'), 'night', 'night mode should persist after reload');
+      assert.equal(await page.locator('body').getAttribute('data-element'), 'hydro', 'element selection should persist after reload');
+      assert.equal(await page.locator('body').getAttribute('data-region'), 'mondstadt', 'the final keyboard-selected nation should persist after reload');
+
+      if (testCase.mobile) assert.deepEqual(fontRequests, [], 'mobile interactions and reload should not request remote fonts');
+      assert.deepEqual(pageErrors, [], 'page should not emit uncaught JavaScript errors');
+      console.log('PASS:', testCase.name, 'layout and interactions');
+      await context.close();
+    }
+
+    // Exercise the real-motion welcome path separately from reduced-motion device coverage.
+    const introContext = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      reducedMotion: 'no-preference',
+    });
+    const introPage = await introContext.newPage();
+    await introPage.goto('http://127.0.0.1:8765/', { waitUntil: 'domcontentloaded' });
+    const intro = introPage.locator('#introScreen');
+    await intro.waitFor({ state: 'visible' });
+    await introPage.locator('.skip-to-content').focus();
+    await introPage.keyboard.press('Enter');
+    await intro.waitFor({ state: 'detached', timeout: 1200 });
+    console.log('PASS: animated intro can be bypassed immediately by keyboard');
+    const ultraToggle = introPage.locator('#visualModeToggle');
+    await ultraToggle.click();
+    assert.equal(await introPage.locator('body').getAttribute('data-visual-mode'), 'ultra', 'ultra mode should activate with normal motion enabled');
+    await introPage.waitForFunction(() => document.querySelectorAll('#starfield .star').length === 88, null, { timeout: 2500 });
+    await ultraToggle.click();
+    await introPage.waitForFunction(() => document.querySelectorAll('#starfield .star').length === 24, null, { timeout: 2500 });
+    await ultraToggle.click();
+    await introPage.waitForFunction(() => document.querySelectorAll('#starfield .star').length === 88, null, { timeout: 2500 });
+    await introPage.reload({ waitUntil: 'domcontentloaded' });
+    assert.equal(await introPage.locator('body').getAttribute('data-visual-mode'), 'ultra', 'the explicit ultra-mode choice should survive a reload');
+    await introPage.waitForFunction(() => document.querySelectorAll('#starfield .star').length === 88, null, { timeout: 2500 });
+    await introPage.evaluate(() => window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}));
+    await introPage.waitForFunction(() => document.body.getAttribute('data-hero-offscreen') === 'true');
+    assert.equal(await introPage.locator('#starfield .star').first().evaluate(element => getComputedStyle(element).animationPlayState), 'paused', 'normal-motion stars should pause offscreen');
+    await introPage.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
+    await introPage.waitForFunction(() => document.body.getAttribute('data-hero-offscreen') === 'false');
+    assert.equal(await introPage.locator('#starfield .star').first().evaluate(element => getComputedStyle(element).animationPlayState), 'running', 'normal-motion stars should resume on return');
+    const restoredToggle = introPage.locator('#visualModeToggle');
+    await restoredToggle.focus();
+    await introPage.keyboard.press('Space');
+    assert.equal(await introPage.locator('body').getAttribute('data-visual-mode'), 'standard', 'keyboard users should be able to disable the persisted ultra mode');
+    assert.equal(await restoredToggle.getAttribute('aria-pressed'), 'false');
+    console.log('PASS: ultra visual mode scales particles, persists explicit choice, and remains keyboard reversible');
+    await introContext.close();
+
+    const contrastContext = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      forcedColors: 'active',
+      reducedMotion: 'reduce',
+    });
+    const contrastPage = await contrastContext.newPage();
+    await contrastPage.goto('http://127.0.0.1:8765/', { waitUntil: 'domcontentloaded' });
+    await contrastPage.keyboard.press('Tab');
+    const keyboardFocused = contrastPage.locator(':focus');
+    assert.equal(await keyboardFocused.evaluate(element => element.classList.contains('skip-to-content')), true, 'first keyboard stop should remain the skip link');
+    const focusStyle = await keyboardFocused.evaluate(element => {
+      const style = getComputedStyle(element);
+      return { outlineStyle: style.outlineStyle, outlineWidth: style.outlineWidth };
+    });
+    assert.equal(focusStyle.outlineStyle, 'solid', 'keyboard focus should remain visible in forced-colors mode');
+    assert.equal(focusStyle.outlineWidth, '2px', 'forced-colors focus indicator should retain a clear width');
+    console.log('PASS: forced-colors mode preserves high-contrast keyboard focus');
+    await contrastContext.close();
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
