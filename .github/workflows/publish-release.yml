@@ -1,54 +1,68 @@
-name: Publish v0.1.0 release
+name: Publish GitHub Release
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - .github/workflows/publish-release.yml
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release tag, for example v0.2.0"
+        required: true
+        type: string
+      release_title:
+        description: "Release title"
+        required: true
+        type: string
+      target_commitish:
+        description: "Branch or commit to tag"
+        required: true
+        default: "main"
+        type: string
+      release_notes:
+        description: "Release notes (Markdown)"
+        required: true
+        type: string
 
 permissions:
   contents: write
 
 jobs:
   publish:
+    name: Create version tag and GitHub Release
     runs-on: ubuntu-latest
     steps:
-      - name: Create v0.1.0 tag and GitHub Release
+      - name: Validate release inputs
+        env:
+          TAG_NAME: ${{ inputs.tag_name }}
+          RELEASE_TITLE: ${{ inputs.release_title }}
+          TARGET_COMMITISH: ${{ inputs.target_commitish }}
+          RELEASE_NOTES: ${{ inputs.release_notes }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$TAG_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Tag must use semantic version format vMAJOR.MINOR.PATCH (for example v0.2.0)."
+            exit 1
+          fi
+          if [[ -z "$RELEASE_TITLE" || -z "$TARGET_COMMITISH" || -z "$RELEASE_NOTES" ]]; then
+            echo "::error::Title, target and release notes are required."
+            exit 1
+          fi
+          echo "Validated release $TAG_NAME."
+
+      - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
-          TARGET_SHA: ${{ github.sha }}
+          TAG_NAME: ${{ inputs.tag_name }}
+          RELEASE_TITLE: ${{ inputs.release_title }}
+          TARGET_COMMITISH: ${{ inputs.target_commitish }}
+          RELEASE_NOTES: ${{ inputs.release_notes }}
         run: |
-          TAG="v0.1.0"
-          if gh release view "$TAG" --repo "$REPOSITORY" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; leaving it unchanged."
-            exit 0
+          set -euo pipefail
+          if gh release view "$TAG_NAME" --repo "$REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::Release $TAG_NAME already exists; refusing to overwrite it."
+            exit 1
           fi
-
-          gh release create "$TAG" \
+          gh release create "$TAG_NAME" \
             --repo "$REPOSITORY" \
-            --target "$TARGET_SHA" \
-            --title "Teyvat Premium v0.1.0" \
-            --latest \
-            --notes "$(cat <<'NOTES'
-          # Teyvat Premium v0.1.0
-
-          首个正式版本：以《原神》提瓦特世界观为灵感的个人主页视觉升级。
-
-          ## Highlights
-          - 旅行者档案式个人主页与提瓦特主题视觉。
-          - 七元素主题、派蒙互动、响应式导航与研究时间线。
-          - 独立 CSS、核心 JavaScript 与空闲时加载的增强脚本。
-          - 移动端滚动与动画性能优化。
-
-          ## Quality
-          - Lighthouse Mobile: Performance 94, Accessibility 100, Best Practices 100, SEO 100.
-          - LCP 2851 ms, CLS 0, TBT 120 ms.
-          - Chromium desktop, tablet, mobile and compact-mobile smoke tests passed.
-          - GitHub Pages production build and deployment passed.
-
-          ## Website
-          https://aprilfade.github.io/
-          NOTES
-          )"
+            --target "$TARGET_COMMITISH" \
+            --title "$RELEASE_TITLE" \
+            --notes "$RELEASE_NOTES"
