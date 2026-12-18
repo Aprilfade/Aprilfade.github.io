@@ -34,6 +34,11 @@ const assert = require('node:assert/strict');
       assert.equal(await page.locator('body').getAttribute('data-element'), 'hydro');
       assert.equal(await page.locator('.element-btn[data-theme="hydro"]').getAttribute('aria-pressed'), 'true');
 
+      // The nation selector intentionally lives inside the collapsible waypoint atlas.
+      const waypointTrigger = page.locator('#waypointTrigger');
+      await waypointTrigger.click();
+      assert.equal(await waypointTrigger.getAttribute('aria-expanded'), 'true', 'waypoint atlas should open');
+      await page.locator('#waypointPanel').waitFor({ state: 'visible' });
       await page.locator('.region-choice[data-region-choice="liyue"]').click();
       assert.equal(await page.locator('body').getAttribute('data-region'), 'liyue');
       assert.equal(await page.locator('.region-choice[data-region-choice="liyue"]').getAttribute('aria-pressed'), 'true');
