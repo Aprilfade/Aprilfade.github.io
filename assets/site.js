@@ -116,6 +116,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   });
 
   const groupsEl = $("groups");
+  const groupsFragment = document.createDocumentFragment();
   (CONFIG.groups || []).forEach(g => {
     const section = document.createElement("section");
     section.className = "group";
@@ -146,8 +147,9 @@ window.PAIMON_LINES = CONFIG.paimonLines;
     });
 
     section.appendChild(grid);
-    groupsEl.appendChild(section);
+    groupsFragment.appendChild(section);
   });
+  groupsEl.appendChild(groupsFragment);
 
   $("footerLeft").textContent = CONFIG.footerLeft || "";
 
