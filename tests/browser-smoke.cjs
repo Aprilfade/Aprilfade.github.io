@@ -48,6 +48,13 @@ const assert = require('node:assert/strict');
       assert.equal(await page.locator('body').getAttribute('data-mode'), 'night', 'night mode should activate');
       assert.equal(await page.getByRole('button', { name: '切换白昼' }).count(), 1, 'theme button accessible name should track its visible label');
 
+      for (const sectionId of ['archive', 'chronicle', 'elements']) {
+        const section = page.locator('#' + sectionId);
+        assert.equal(await section.evaluate(element => getComputedStyle(element).contentVisibility), 'auto', sectionId + ' should defer offscreen rendering');
+        await section.scrollIntoViewIfNeeded();
+        assert.equal(await section.isVisible(), true, sectionId + ' should render when brought into view');
+      }
+
       const visualToggle = page.locator('#visualModeToggle');
       await visualToggle.click();
       assert.equal(await page.locator('body').getAttribute('data-visual-mode'), 'ultra', 'ultra visual mode should activate on request');
