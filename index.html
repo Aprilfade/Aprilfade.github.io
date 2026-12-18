@@ -1421,8 +1421,12 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  const btn=document.getElementById('modeToggle');if(!btn)return;
  let mode='day';try{mode=localStorage.getItem('teyvat-mode')||'day'}catch(e){}
  const apply=m=>{
-  document.body.dataset.mode=m==='night'?'night':'day';
-  btn.setAttribute('aria-pressed',String(m==='night'));
+  const isNight=m==='night';
+  document.body.dataset.mode=isNight?'night':'day';
+  document.documentElement.style.colorScheme=isNight?'dark':'light';
+  const themeColor=document.getElementById('themeColorMeta');
+  if(themeColor)themeColor.setAttribute('content',isNight?'#172724':'#f6f0e1');
+  btn.setAttribute('aria-pressed',String(isNight));
   const label=btn.querySelector('span');if(label)label.textContent=m==='night'?'切换白昼':'切换夜晚';
   const icon=btn.querySelector('svg');if(icon)icon.innerHTML=m==='night'?'<path d="M20.5 14.5A8.5 8.5 0 019.5 3.5 8.5 8.5 0 1020.5 14.5z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
  };
