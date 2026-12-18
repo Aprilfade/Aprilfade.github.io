@@ -1426,13 +1426,17 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   content.innerHTML=data.html;
   tags.replaceChildren(...data.tags.map(t=>{const s=document.createElement('span');s.textContent=t;return s}));
   if(!isOpen()){
-   backgroundState=[...modal.parentElement.children].filter(el=>el!==modal).map(el=>({
-    el,inert:el.inert,ariaHidden:el.getAttribute('aria-hidden')
-   }));
-   backgroundState.forEach(({el})=>{el.inert=true;el.setAttribute('aria-hidden','true')});
+   const siblings=[];
+   for(let branch=modal;branch.parentElement;branch=branch.parentElement){
+    const parent=branch.parentElement;
+    siblings.push(...[...parent.children].filter(el=>el!==branch&&!['SCRIPT','STYLE','LINK','META','TEMPLATE'].includes(el.tagName)));
+    if(parent===document.body)break;
+   }
+   backgroundState=siblings.map(el=>({el,inert:el.inert,ariaHidden:el.getAttribute('aria-hidden')}));
   }
   modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');
   document.body.classList.add('modal-open');closeButton.focus();
+  backgroundState.forEach(({el})=>{el.inert=true;el.setAttribute('aria-hidden','true')});
  };
  const close=()=>{
   if(!isOpen())return;
@@ -1448,7 +1452,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  document.querySelectorAll('[data-project]').forEach(btn=>btn.addEventListener('click',()=>open(btn.dataset.project)));
  closeButton.addEventListener('click',close);
  modal.addEventListener('click',e=>{if(e.target===modal)close()});
- modal.addEventListener('focusin',e=>{if(isOpen()&&!modal.contains(e.target))closeButton.focus()});
+ document.addEventListener('focusin',e=>{if(isOpen()&&!modal.contains(e.target))closeButton.focus()});
  document.addEventListener('keydown',e=>{
   if(!isOpen())return;
   if(e.key==='Escape'){e.preventDefault();close();return}
@@ -1561,6 +1565,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  filters.forEach(button=>button.addEventListener('click',()=>{category=button.dataset.filter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));update()}));
  search.addEventListener('input',update);
  document.addEventListener('keydown',event=>{
+  if(event.defaultPrevented||document.body.classList.contains('modal-open'))return;
   const target=event.target;
   const editing=target instanceof HTMLElement&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
   if(event.key==='/'&&!editing&&!event.ctrlKey&&!event.metaKey&&!event.altKey){event.preventDefault();search.focus()}
