@@ -933,7 +933,8 @@
       scroll-behavior: auto !important;
     }
   }
-</style>
+.chronicle-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+  </style>
 </head>
 <body>
 <a class="skip-to-content" href="#main-content">跳至主要内容</a>
@@ -1129,7 +1130,7 @@
           <button class="chronicle-filter" type="button" data-filter="vm" aria-pressed="false">虚拟机</button>
           <button class="chronicle-filter" type="button" data-filter="gui" aria-pressed="false">GUI</button>
           <button class="chronicle-filter" type="button" data-filter="checkpoint" aria-pressed="false">交接节点</button>
-        </div><div class="chronicle-count" id="chronicleCount" aria-live="polite">显示 8 / 8 条研究记录</div>
+        </div><div class="chronicle-count" id="chronicleCount" aria-live="off">显示 8 / 8 条研究记录</div>
       </div>
       <div class="timeline">
         <article class="timeline-item" data-categories="database staff" data-search="phase 25 26 convert to staff coach firstname lastname birthdate fkIDteam fkIDregion dyn coach 数据库 员工 转职"><div class="timeline-phase">PHASE 25–26</div><div class="timeline-card"><span class="timeline-status">直接验证 · 字段与关系</span><h3>员工数据写入与数据库关系</h3><p>通过 ConvertToStaff 的字段读写序列，厘清教练姓名来源，并验证 coach 表关键字段与关联关系。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails1">查看研究细节</button><div class="timeline-more" id="timelineDetails1" aria-hidden="true"><div><p>直接证据包括 coach firstname/lastname 写入来源、birthdate、fkIDteam 与 fkIDregion 的字段编号，以及 CheckRelation 对应的 DYN_team、STA_region 关系。Phase 25 还修正了 Access 参数中行 ID 与列选择子的理解。</p></div></div><div class="timeline-tags"><span>STAFF</span><span>DATABASE</span><span>CONVERTTOSTAFF</span></div></div></article>
@@ -1668,11 +1669,14 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  const items=[...document.querySelectorAll('.timeline-item')];
  const count=document.getElementById('chronicleCount');
  const empty=document.createElement('div');empty.className='chronicle-empty';empty.textContent='没有找到符合条件的研究记录。试试其他关键词或切换筛选分类。';
- const timeline=document.querySelector('#chronicle .timeline');if(!search||!timeline)return;timeline.after(empty);
+ const status=document.createElement('span');status.className='chronicle-sr-only';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');
+ let announceTimer=0,lastAnnounced='';
+ const timeline=document.querySelector('#chronicle .timeline');if(!search||!timeline)return;timeline.after(empty);if(count)count.after(status);
  let category='all';
  const update=()=>{const tokens=search.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);let visible=0;
   items.forEach(item=>{const cats=(item.dataset.categories||'').split(/\s+/);const hay=((item.dataset.search||'')+' '+item.textContent).normalize('NFKC').toLowerCase();const show=(category==='all'||cats.includes(category))&&tokens.every(token=>hay.includes(token));item.hidden=!show;if(show)visible++});
-  const message='显示 '+visible+' / '+items.length+' 条研究记录';if(count.textContent!==message)count.textContent=message;empty.classList.toggle('is-visible',visible===0);
+  const message='显示 '+visible+' / '+items.length+' 条研究记录';if(count&&count.textContent!==message)count.textContent=message;empty.classList.toggle('is-visible',visible===0);
+  if(message!==lastAnnounced){clearTimeout(announceTimer);announceTimer=setTimeout(()=>{status.textContent=message;lastAnnounced=message},300)}
  };
  filters.forEach(button=>button.addEventListener('click',()=>{category=button.dataset.filter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));update()}));
  let composing=false;
