@@ -642,6 +642,12 @@
   body[data-mode="night"] .element-btn[data-theme="geo"][aria-pressed="true"]{background:#494334;color:#e1c78b}
   body[data-mode="night"] .element-btn[data-theme="dendro"][aria-pressed="true"]{background:#344839;color:#b9d4a9}
   body[data-mode="night"] .element-btn[data-theme="cryo"][aria-pressed="true"]{background:#30464d;color:#b8dce5}
+  /* Keep all seven selected element states distinct and legible in night mode. */
+  body[data-mode="night"] .element-btn[data-theme="anemo"][aria-pressed="true"]{background:#344b42;color:#b9dfc4;border-color:#82b99a}
+  body[data-mode="night"] .element-btn[data-theme="hydro"][aria-pressed="true"]{background:#304651;color:#b8d9ee;border-color:#79a9c7}
+  body[data-mode="night"] .element-btn[data-theme="electro"][aria-pressed="true"]{background:#40394f;color:#d2c4f0;border-color:#a99bd0}
+  body[data-mode="night"] .element-btn[data-theme="pyro"][aria-pressed="true"]{background:#503b35;color:#f0c1a8;border-color:#d69a79}
+
   .intro-screen{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#f9f8ed 0%,#e8efe4 58%,#dce8dc 100%);opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
   .intro-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
   .intro-inner{text-align:center;color:#718d79;font-family:var(--serif);letter-spacing:4px}
