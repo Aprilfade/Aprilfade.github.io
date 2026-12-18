@@ -1768,19 +1768,31 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  if(!toggle||!nav)return;
  const mobile=window.matchMedia('(max-width: 640px)');
  const icon=toggle.querySelector('.nav-menu-icon');
+ const links=[...nav.querySelectorAll('a[href]')];
+ const isOpen=()=>toggle.getAttribute('aria-expanded')==='true';
  const setExpanded=open=>{
-  nav.classList.toggle('is-open',open);
-  toggle.setAttribute('aria-expanded',String(open));
-  toggle.setAttribute('aria-label',open?'关闭探索目录':'打开探索目录');
-  if(icon)icon.textContent=open?'✕':'☰';
+  const expanded=Boolean(open&&mobile.matches);
+  nav.classList.toggle('is-open',expanded);
+  nav.setAttribute('aria-hidden',String(!expanded&&mobile.matches));
+  nav.inert=Boolean(!expanded&&mobile.matches);
+  toggle.setAttribute('aria-expanded',String(expanded));
+  toggle.setAttribute('aria-label',expanded?'关闭探索目录':'打开探索目录');
+  if(icon)icon.textContent=expanded?'✕':'☰';
  };
  const close=returnFocus=>{
   setExpanded(false);
-  if(returnFocus)toggle.focus();
+  if(returnFocus&&mobile.matches)toggle.focus();
  };
  setExpanded(false);
- toggle.addEventListener('click',()=>setExpanded(!nav.classList.contains('is-open')));
- nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+ toggle.addEventListener('click',()=>setExpanded(!isOpen()));
+ toggle.addEventListener('keydown',event=>{
+  if(event.key==='ArrowDown'&&mobile.matches&&!isOpen()){
+   event.preventDefault();
+   setExpanded(true);
+   if(links[0])links[0].focus();
+  }
+ });
+ links.forEach(link=>link.addEventListener('click',()=>{
   if(!mobile.matches)return;
   close(false);
   const hash=link.getAttribute('href');
@@ -1791,9 +1803,14 @@ window.PAIMON_LINES = CONFIG.paimonLines;
    destination.focus({preventScroll:true});
   }
  }));
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('is-open'))close(true)});
- document.addEventListener('click',event=>{if(mobile.matches&&nav.classList.contains('is-open')&&!nav.contains(event.target)&&!toggle.contains(event.target))close(false)});
- mobile.addEventListener('change',()=>close(false));
+ nav.addEventListener('focusout',event=>{
+  if(mobile.matches&&isOpen()&&!nav.contains(event.relatedTarget)&&event.relatedTarget!==toggle)close(false);
+ });
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&isOpen())close(true)});
+ document.addEventListener('click',event=>{
+  if(mobile.matches&&isOpen()&&!nav.contains(event.target)&&!toggle.contains(event.target))close(false);
+ });
+ mobile.addEventListener('change',()=>setExpanded(false));
 })();
 </script>
 <script>
