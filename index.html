@@ -1721,7 +1721,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   window.addEventListener('resize',updateVisibility,{passive:true});
   updateVisibility();
  }
- const close=()=>{bubble.classList.remove('is-visible');button.setAttribute('aria-expanded','false')};
+ const close=()=>{clearTimeout(hideTimer);hideTimer=0;bubble.classList.remove('is-visible');button.setAttribute('aria-expanded','false')};
  button.addEventListener('click',()=>{
   const opening=!bubble.classList.contains('is-visible');
   if(opening){bubble.textContent=typeof window.getPaimonReply==='function'?window.getPaimonReply():'旅行者，派蒙一直都在哦！';bubble.classList.add('is-visible');button.setAttribute('aria-expanded','true');clearTimeout(hideTimer);hideTimer=setTimeout(close,4800)}
