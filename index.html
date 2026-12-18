@@ -1439,7 +1439,11 @@ window.PAIMON_LINES = CONFIG.paimonLines;
 <script>
 (function(){
  const btn=document.getElementById('modeToggle');if(!btn)return;
- let mode='day';try{mode=localStorage.getItem('teyvat-mode')||'day'}catch(e){}
+ let mode='day';
+ try{
+  const saved=localStorage.getItem('teyvat-mode');
+  mode=['day','night'].includes(saved)?saved:(window.matchMedia('(prefers-color-scheme: dark)').matches?'night':'day');
+ }catch(e){mode=window.matchMedia('(prefers-color-scheme: dark)').matches?'night':'day'}
  const apply=m=>{
   const isNight=m==='night';
   document.body.dataset.mode=isNight?'night':'day';
