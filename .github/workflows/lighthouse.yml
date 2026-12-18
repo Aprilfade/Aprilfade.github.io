@@ -1,0 +1,67 @@
+name: Lighthouse audit
+
+on:
+  push:
+    branches: [design/teyvat-premium]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Lighthouse mobile performance and quality audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Lighthouse
+        run: npm install --no-save --no-package-lock lighthouse@12.6.0
+      - name: Start static site
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/site.log 2>&1 &
+          echo $! > /tmp/site.pid
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8765/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/site.log
+          exit 1
+      - name: Run Lighthouse mobile audit
+        run: |
+          npx lighthouse http://127.0.0.1:8765/ \
+            --preset=desktop \
+            --form-factor=mobile \
+            --screenEmulation.mobile \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --output=html --output=json \
+            --output-path=./lighthouse-report
+      - name: Summarize category scores and Core Web Vitals
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const report = JSON.parse(fs.readFileSync('./lighthouse-report.report.json', 'utf8'));
+          const categories = report.categories;
+          for (const key of ['performance', 'accessibility', 'best-practices', 'seo']) {
+            const category = categories[key];
+            console.log(key + ': ' + Math.round(category.score * 100) + '/100');
+          }
+          for (const key of ['largest-contentful-paint', 'cumulative-layout-shift', 'total-blocking-time', 'speed-index']) {
+            const audit = report.audits[key];
+            if (audit) console.log(audit.title + ': ' + audit.displayValue);
+          }
+          NODE
+      - name: Upload Lighthouse reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-mobile-report
+          path: |
+            lighthouse-report.report.html
+            lighthouse-report.report.json
+          if-no-files-found: error
+          retention-days: 14
