@@ -60,6 +60,12 @@ const assert = require('node:assert/strict');
       }));
       assert.ok(overflow.content <= overflow.viewport, 'page should not overflow horizontally at ' + testCase.name);
 
+      const statusBoard = page.locator('.project-status-board');
+      assert.equal(await statusBoard.count(), 1, 'research archive should expose one project status board');
+      assert.equal(await statusBoard.locator('.status-entry').count(), 6, 'project status board should distinguish six evidence areas');
+      assert.equal(await statusBoard.getByText('已验证 · VERIFIED').count(), 4, 'four research areas should be marked verified');
+      assert.equal(await statusBoard.getByText('部分闭环 · IN PROGRESS').count(), 1, 'contract path should remain explicitly partial');
+      assert.equal(await statusBoard.getByText('待验证 · NEXT').count(), 1, 'native UI implementation should remain a future validation item');
       const lumine = page.locator('img.lumine');
       assert.equal(await lumine.evaluate(image => image.naturalWidth > 0), true, 'Lumine hero image should load');
       const halo = await page.locator('.art').evaluate(element => {
