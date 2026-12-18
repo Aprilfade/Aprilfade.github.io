@@ -85,6 +85,14 @@ const assert = require('node:assert/strict');
       await page.waitForFunction(() => !document.querySelector('#top')?.classList.contains('show'));
       assert.equal(await topButton.isVisible(), false, 'back-to-top control should hide after its animation-frame update completes');
 
+      const chronicleSearch = page.locator('#chronicleSearch');
+      await chronicleSearch.fill('PCM26');
+      await page.waitForFunction(() => {
+        const count = document.querySelector('#chronicleCount')?.textContent || '';
+        return count.includes('条研究记录');
+      });
+      assert.match(await page.locator('#chronicleCount').textContent(), /显示 .* 条研究记录/, 'chronicle results should initialize after idle and respond to search');
+      await chronicleSearch.fill('');
       const visualToggle = page.locator('#visualModeToggle');
       assert.equal(await visualToggle.getAttribute('aria-label'), '极致视觉', 'ultra toggle should keep a stable accessible name');
       assert.equal(await visualToggle.getAttribute('aria-describedby'), 'visualModeWarning', 'ultra toggle should reference its device-load warning');
