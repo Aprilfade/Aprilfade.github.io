@@ -86,9 +86,9 @@ jobs:
           // Resolve local href/src targets to catch missing deployment assets.
           const path = require('node:path');
           const root = path.resolve(process.cwd());
-          for (const match of html.matchAll(/\\b(?:src|href)=["']([^"']+)["']/gi)) {
+          for (const match of html.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) {
             const value = match[1].trim();
-            if (!value || /^(?:https?:|mailto:|tel:|#|data:|javascript:|\\/\\/)/i.test(value)) continue;
+            if (!value || /^(?:https?:|mailto:|tel:|#|data:|javascript:|\/\/)/i.test(value)) continue;
             let pathname;
             try { pathname = decodeURIComponent(value.split(/[?#]/, 1)[0]); }
             catch { fail.push('Malformed local reference: ' + value); continue; }
@@ -102,13 +102,13 @@ jobs:
 
           const sitemapPath = path.join(root, 'sitemap.xml');
           if (!fs.existsSync(sitemapPath)) fail.push('Missing sitemap.xml');
-          else if (!/<loc>https:\\/\\/aprilfade\\.github\\.io\\//i.test(fs.readFileSync(sitemapPath, 'utf8'))) {
+          else if (!/<loc>https:\/\/aprilfade\.github\.io\//i.test(fs.readFileSync(sitemapPath, 'utf8'))) {
             fail.push('Sitemap has no canonical HTTPS site location');
           }
 
           const robotsPath = path.join(root, 'robots.txt');
           if (!fs.existsSync(robotsPath)) fail.push('Missing robots.txt');
-          else if (!/Sitemap:\\s*https:\\/\\/aprilfade\\.github\\.io\\/sitemap\\.xml/i.test(fs.readFileSync(robotsPath, 'utf8'))) {
+          else if (!/Sitemap:\s*https:\/\/aprilfade\.github\.io\/sitemap\.xml/i.test(fs.readFileSync(robotsPath, 'utf8'))) {
             fail.push('robots.txt does not reference the canonical sitemap');
           }
 
