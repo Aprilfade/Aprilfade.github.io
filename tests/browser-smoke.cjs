@@ -123,6 +123,15 @@ const assert = require('node:assert/strict');
       await page.keyboard.press('Home');
       assert.equal(await page.locator('body').getAttribute('data-region'), 'mondstadt', 'Home should select the first nation');
 
+      const nationIds = ['mondstadt', 'liyue', 'inazuma', 'sumeru', 'fontaine', 'natlan', 'snezhnaya'];
+      for (const nation of nationIds) {
+        await page.locator('.region-choice[data-region-choice="' + nation + '"]').click();
+        const visibleMotifs = await page.locator('.nation-motif path').evaluateAll(paths => paths.filter(path => getComputedStyle(path).display !== 'none').length);
+        assert.equal(visibleMotifs, 1, nation + ' should display exactly its own regional ornament');
+        assert.equal(await page.locator('.nation-motif').getAttribute('aria-hidden'), 'true', 'regional ornament should remain decorative for assistive technology');
+      }
+      await page.locator('.region-choice[data-region-choice="mondstadt"]').click();
+
       const paimon = page.locator('#paimon');
       await paimon.focus();
       await page.keyboard.press('Enter');
