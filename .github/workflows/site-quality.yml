@@ -30,10 +30,10 @@ jobs:
           const html = fs.readFileSync('index.html', 'utf8');
           const fail = [];
           const releaseWorkflow = fs.readFileSync('.github/workflows/publish-release.yml', 'utf8');
-          if (!/^on:\\s*\\n\\s+workflow_dispatch:/m.test(releaseWorkflow)) {
+          if (!releaseWorkflow.includes('on:\n  workflow_dispatch:')) {
             fail.push('Release workflow must require a manual workflow_dispatch trigger');
           }
-          if (!/contents:\\s*write/.test(releaseWorkflow)) {
+          if (!releaseWorkflow.includes('  contents: write')) {
             fail.push('Release workflow must declare the minimum contents: write permission');
           }
           if (!releaseWorkflow.includes('if [[ ! "$TAG_NAME" =~ ^v[0-9]+')) {
