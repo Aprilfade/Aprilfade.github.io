@@ -883,6 +883,18 @@
   @media(max-width:640px){html{scroll-padding-top:12px}.site-nav{gap:12px}.nav-actions{padding-bottom:2px}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+  /* ===== Phase 21: reduced-motion guarantee across all visual layers ===== */
+  @media(prefers-reduced-motion:reduce){
+    .lumine,.paimon,.star,.hero::after,.art::before,.intro-sigil,
+    .intro-progress::after,.waypoint-panel.is-open,.paimon-companion img{
+      animation:none!important;
+    }
+    .lumine,.paimon,.paimon-companion img{transform:none!important}
+    .reveal{opacity:1!important;transform:none!important}
+    html{scroll-behavior:auto!important}
+  }
+
+
 </style>
 </head>
 <body>
