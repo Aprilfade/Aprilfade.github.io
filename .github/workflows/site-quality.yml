@@ -149,7 +149,7 @@ jobs:
           }
 
           // Parse JSON-LD rather than trusting a presence-only metadata check.
-          const jsonLdBlocks = [...html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          const jsonLdBlocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
           if (jsonLdBlocks.length !== 1) {
             fail.push('Expected exactly one JSON-LD structured data block');
           } else {
