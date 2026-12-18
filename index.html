@@ -665,6 +665,48 @@
   }
   @media(prefers-reduced-motion:reduce){.timeline-card,.constellation-node,.profile-details .profile-field{transition:none}}
 
+
+  /* ===== Phase 6: immersive hero, project codex modal and motion polish ===== */
+  .art{perspective:900px}
+  .art::before{content:"";position:absolute;z-index:0;left:50%;top:48%;width:min(82%,420px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(184,164,112,.34);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16) 0 34%,transparent 35% 55%,rgba(170,202,177,.08) 56% 57%,transparent 58%);box-shadow:0 0 0 12px rgba(255,255,255,.08),0 0 55px rgba(142,190,165,.17);pointer-events:none}
+  .art::before{animation:orbitBreath 9s ease-in-out infinite}
+  .art .lumine{transform:translate3d(var(--parallax-x,0),var(--parallax-y,0),0);transition:transform .22s ease-out;will-change:transform}
+  .art .traveler-seal{backdrop-filter:blur(12px)}
+  .starfield .star:nth-child(3n){width:2px;height:2px;filter:blur(.3px)}
+  .starfield .star:nth-child(4n){box-shadow:0 0 13px 3px rgba(220,202,148,.48)}
+  .hero::after{z-index:2}
+  .archive-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:11px;position:relative;z-index:3}
+  .project-open{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(159,185,155,.48);background:rgba(255,255,255,.58);color:#6f9279;font:10px var(--serif);letter-spacing:1px;cursor:pointer;transition:.2s}
+  .project-open:hover{border-color:#b59a63;color:#a1844d;background:rgba(255,255,250,.9);transform:translateY(-1px)}
+  body[data-mode="night"] .project-open{background:rgba(255,255,255,.04);border-color:rgba(154,183,151,.32);color:#b9d0b7}
+  body[data-mode="night"] .project-open:hover{border-color:#c3a96e;color:#e1c98e}
+  .codex-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;background:rgba(20,35,30,.48);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+  .codex-modal.is-open{opacity:1;visibility:visible}
+  .codex-panel{position:relative;width:min(680px,100%);max-height:min(78vh,760px);overflow:auto;padding:clamp(22px,4vw,38px);border:1px solid rgba(181,154,99,.65);background:linear-gradient(145deg,#fbfaf1,#eaf1e7);box-shadow:0 24px 90px rgba(0,0,0,.28),inset 0 0 0 7px rgba(255,255,255,.38);transform:translateY(14px) scale(.985);transition:transform .28s}
+  .codex-modal.is-open .codex-panel{transform:none}
+  .codex-panel::before{content:"";position:absolute;inset:8px;border:1px solid rgba(181,154,99,.22);pointer-events:none}
+  .codex-close{position:absolute;right:20px;top:17px;width:34px;height:34px;border:1px solid rgba(160,179,147,.48);background:rgba(255,255,255,.55);color:#8d986f;font-size:19px;cursor:pointer;z-index:2}
+  .codex-kicker{position:relative;color:#a48b59;font:10px var(--serif);letter-spacing:3px}
+  .codex-title{position:relative;margin:10px 42px 8px 0;color:#526d59;font:600 clamp(22px,4vw,30px) var(--serif);letter-spacing:2px}
+  .codex-lead{position:relative;color:#7f8f80;font-size:13px;line-height:1.9}
+  .codex-divider{height:1px;margin:20px 0;background:linear-gradient(90deg,#b9a16c,rgba(185,161,108,0))}
+  .codex-content{position:relative;color:#718173;font-size:12px;line-height:2}
+  .codex-content h4{margin:13px 0 4px;color:#607b63;font:600 13px var(--serif);letter-spacing:1px}
+  .codex-content ul{padding-left:18px;margin:5px 0}
+  .codex-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}
+  .codex-tags span{padding:4px 8px;border:1px solid rgba(157,183,157,.42);color:#829780;font:9px var(--serif);letter-spacing:1px}
+  body[data-mode="night"] .codex-panel{background:linear-gradient(145deg,#263c34,#1e302e);border-color:rgba(164,184,148,.58);box-shadow:0 24px 90px rgba(0,0,0,.5),inset 0 0 0 7px rgba(255,255,255,.025)}
+  body[data-mode="night"] .codex-panel::before{border-color:rgba(164,184,148,.16)}
+  body[data-mode="night"] .codex-title{color:#e0e9dc}
+  body[data-mode="night"] .codex-lead,body[data-mode="night"] .codex-content{color:#afbdad}
+  body[data-mode="night"] .codex-content h4{color:#c4d8bd}
+  body[data-mode="night"] .codex-close{background:#30463d;color:#d2dfc9;border-color:#819b7d}
+  body[data-mode="night"] .codex-tags span{color:#b3c9b2;border-color:rgba(154,183,151,.28)}
+  body.modal-open{overflow:hidden}
+  @keyframes orbitBreath{0%,100%{opacity:.55;scale:.98}50%{opacity:1;scale:1.025}}
+  @media(max-width:640px){.codex-modal{padding:12px}.codex-panel{max-height:84vh;padding:23px 19px}.codex-close{right:14px;top:13px}}
+  @media(prefers-reduced-motion:reduce){.art::before{animation:none}.art .lumine{transition:none}.codex-modal,.codex-panel,.project-open{transition:none}}
+
 </style>
 </head>
 <body>
@@ -797,21 +839,21 @@
           <p class="archive-desc">从符号、调用链与运行时数据出发，逐步还原游戏核心系统与脚本执行机制。</p>
           <div class="project-meta"><span class="project-chip">PDB / DLL</span><span class="project-chip">C++ RE</span><span class="project-chip">SCRIPT VM</span></div>
           <details><summary>展开研究方向</summary><div class="archive-more">研究覆盖 Staff / Contract 业务链、数据库表与字段关系、脚本虚拟机外部函数注册，以及 GUI 数据绑定路径。以可验证证据理解原生机制。</div></details>
-          <a class="project-link" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer">查看开发者主页 ↗</a>
+          <div class="archive-actions"><button class="project-open" type="button" data-project="research">✧ 阅读项目档案</button><a class="project-link" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer">查看开发者主页 ↗</a></div>
         </article>
         <article class="archive-card" data-mark="✧">
           <div class="archive-type">DEVELOPMENT · 02 / MODDING</div><h3 class="archive-title">PCM26 新机制 Mod</h3>
           <p class="archive-desc">以原生游戏体验为目标，探索员工招聘、能力成长与合同管理等机制扩展。</p>
           <div class="project-meta"><span class="project-chip">UNREAL ENGINE 5.6</span><span class="project-chip">GAMEPLAY</span><span class="project-chip">NATIVE UI</span></div>
           <details><summary>展开项目目标</summary><div class="archive-more">优先研究员工招聘、员工能力与合同系统；尽可能融入游戏原生界面，先验证原生扩展路径，再考虑辅助式方案。</div></details>
-          <a class="project-link" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer">查看开发者主页 ↗</a>
+          <div class="archive-actions"><button class="project-open" type="button" data-project="mod">✧ 阅读项目档案</button><a class="project-link" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer">查看开发者主页 ↗</a></div>
         </article>
         <article class="archive-card" data-mark="星">
           <div class="archive-type">EXPLORATION · 03 / AI WORKFLOW</div><h3 class="archive-title">AI 工具与自动化</h3>
           <p class="archive-desc">把 AI 融入日常开发与研究流程，让重复工作更少，让探索更高效。</p>
           <div class="project-meta"><span class="project-chip">CODEX</span><span class="project-chip">DEEPSEEK API</span><span class="project-chip">AUTOMATION</span></div>
           <details><summary>展开探索方向</summary><div class="archive-more">关注模型协作、代码研究、自动化工作流与工具链整合，并持续比较不同方案的效率与成本。</div></details>
-          <a class="project-link" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer">查看开发者主页 ↗</a>
+          <div class="archive-actions"><button class="project-open" type="button" data-project="ai">✧ 阅读项目档案</button><a class="project-link" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer">查看开发者主页 ↗</a></div>
         </article>
       </div>
     </section>
@@ -842,6 +884,18 @@
         <button class="element-btn" data-theme="cryo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M8 4l4 3 4-3M8 20l4-3 4 3M3 12l4-1-1-4m15 10-4 1 1 4M3 12l4 1-1 4m15-10-4-1 1-4"/></svg>冰</button>
       </div>
     </section>
+
+<div class="codex-modal" id="codexModal" aria-hidden="true">
+  <section class="codex-panel" role="dialog" aria-modal="true" aria-labelledby="codexTitle" tabindex="-1">
+    <button class="codex-close" type="button" aria-label="关闭项目档案">×</button>
+    <div class="codex-kicker" id="codexKicker">ADVENTURE CODEX · PROJECT ARCHIVE</div>
+    <h2 class="codex-title" id="codexTitle">项目档案</h2>
+    <p class="codex-lead" id="codexLead"></p>
+    <div class="codex-divider"></div>
+    <div class="codex-content" id="codexContent"></div>
+    <div class="codex-tags" id="codexTags"></div>
+  </section>
+</div>
 
     <footer>
       <span id="footerLeft"></span>
@@ -1097,6 +1151,71 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  const sync=()=>{const key=document.body.dataset.element||'anemo';if(output)output.textContent=names[key]||names.anemo};
  document.querySelectorAll('.element-btn').forEach(btn=>btn.addEventListener('click',sync));
  sync();
+})();
+</script>
+<script>
+(function(){
+ const modal=document.getElementById('codexModal');
+ if(!modal)return;
+ const panel=modal.querySelector('.codex-panel');
+ const closeButton=modal.querySelector('.codex-close');
+ const title=document.getElementById('codexTitle');
+ const lead=document.getElementById('codexLead');
+ const content=document.getElementById('codexContent');
+ const tags=document.getElementById('codexTags');
+ const kicker=document.getElementById('codexKicker');
+ const projects={
+  research:{title:'PCM26 逆向研究',kicker:'RESEARCH ARCHIVE · GAME SYSTEMS',lead:'以可验证的静态与运行时证据，逐步还原 Pro Cycling Manager 2026 的底层机制。',html:'<h4>研究范围</h4><ul><li>PDB 符号、C++ 类结构与关键调用链。</li><li>Staff / Contract 业务流程与数据库字段关系。</li><li>PCM.cxe 脚本虚拟机、外部函数注册与 GUI 数据绑定。</li><li>PAK 资源索引、数据库文件与脚本加载路径。</li></ul><h4>代表性成果</h4><p>已确认员工招聘、解雇与转职相关路径，梳理关键数据库表；定位脚本 VM 加载结构、AddInterface 容器扩容机制及 Join 系列外部函数注册入口。</p>',tags:['PDB / DLL','C++ RE','SCRIPT VM','DATABASE','GUI']},
+  mod:{title:'PCM26 新机制 Mod',kicker:'DEVELOPMENT ARCHIVE · MODDING',lead:'以尽可能贴近原生游戏的方式，扩展车队管理与员工管理体验。',html:'<h4>首发目标</h4><ul><li>员工招聘与候选人管理。</li><li>员工能力与岗位系统。</li><li>员工合同、续约与终止流程。</li><li>优先探索原生 GUI 扩展，保留辅助方案作为备选。</li></ul><h4>技术路线</h4><p>基于 Unreal Engine 5.6 官方 Mod Template 研究资源打包与游戏接入，同时结合逆向结果验证原生机制可扩展性。</p>',tags:['UNREAL ENGINE 5.6','GAME MODDING','NATIVE UI','STAFF / CONTRACT']},
+  ai:{title:'AI 工具与自动化',kicker:'EXPLORATION ARCHIVE · AI WORKFLOW',lead:'围绕代码研究与开发工作流，组合不同模型和工具提升探索效率。',html:'<h4>关注方向</h4><ul><li>Codex 辅助代码分析、修改与验证。</li><li>DeepSeek API 在长上下文研究中的协作。</li><li>重复性研究步骤的自动化与结果整理。</li><li>关注成本、效率与可复现性之间的平衡。</li></ul><h4>工作原则</h4><p>保留证据来源，区分已验证结论与待验证假设，让研究过程可以持续交接和复查。</p>',tags:['CODEX','DEEPSEEK API','AUTOMATION','RESEARCH WORKFLOW']}
+ };
+ let previous=null;
+ const open=key=>{
+  const data=projects[key];if(!data)return;
+  previous=document.activeElement;
+  title.textContent=data.title;lead.textContent=data.lead;kicker.textContent=data.kicker;
+  content.innerHTML=data.html;
+  tags.replaceChildren(...data.tags.map(t=>{const s=document.createElement('span');s.textContent=t;return s}));
+  modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');
+  document.body.classList.add('modal-open');closeButton.focus();
+ };
+ const close=()=>{
+  modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');
+  document.body.classList.remove('modal-open');
+  if(previous&&previous.focus)previous.focus();
+ };
+ document.querySelectorAll('[data-project]').forEach(btn=>btn.addEventListener('click',()=>open(btn.dataset.project)));
+ closeButton.addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ document.addEventListener('keydown',e=>{
+  if(!modal.classList.contains('is-open'))return;
+  if(e.key==='Escape'){close();return}
+  if(e.key==='Tab'){
+   const focusables=[...modal.querySelectorAll('button,[href],[tabindex]:not([tabindex="-1"])')].filter(el=>!el.disabled);
+   if(!focusables.length)return;
+   const first=focusables[0],last=focusables[focusables.length-1];
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+ });
+})();
+</script>
+<script>
+(function(){
+ const art=document.querySelector('.art');
+ if(!art||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ let frame=0;
+ art.addEventListener('pointermove',e=>{
+  const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  cancelAnimationFrame(frame);
+  frame=requestAnimationFrame(()=>{
+   art.style.setProperty('--parallax-x',(x*9).toFixed(1)+'px');
+   art.style.setProperty('--parallax-y',(y*7).toFixed(1)+'px');
+  });
+ });
+ art.addEventListener('pointerleave',()=>{
+  art.style.setProperty('--parallax-x','0px');art.style.setProperty('--parallax-y','0px');
+ });
 })();
 </script>
 </body>
