@@ -651,7 +651,7 @@
   body[data-mode="night"] .element-btn[data-theme="pyro"][aria-pressed="true"]{background:#503b35;color:#f0c1a8;border-color:#d69a79}
 
   .intro-screen{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#f9f8ed 0%,#e8efe4 58%,#dce8dc 100%);opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
-  .intro-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+  .intro-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
   .intro-inner{text-align:center;color:#718d79;font-family:var(--serif);letter-spacing:4px}
   .intro-sigil{width:62px;height:62px;margin:0 auto 17px;border:1px solid rgba(160,183,145,.8);transform:rotate(45deg);display:grid;place-items:center;box-shadow:0 0 0 7px rgba(255,255,255,.32),0 0 28px rgba(151,190,157,.3);animation:sigilPulse 1.8s ease-in-out infinite}
   .intro-sigil span{transform:rotate(-45deg);font-size:26px;color:#b69b62}
@@ -1565,7 +1565,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   if(dismissed)return;
   dismissed=true;
   screen.classList.add('is-leaving');
-  setTimeout(()=>screen.remove(),700);
+  setTimeout(()=>screen.remove(),250);
  };
  if(seen||reduce){screen.remove();return}
  try{sessionStorage.setItem('teyvat-intro-seen','1')}catch(e){}
@@ -1574,8 +1574,9 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  // Any keyboard or pointer interaction can bypass the decorative intro immediately.
  document.addEventListener('keydown',()=>{if(!dismissed)dismiss()},{once:true});
  screen.addEventListener('pointerdown',dismiss,{once:true});
- window.addEventListener('load',()=>setTimeout(dismiss,850),{once:true});
- setTimeout(dismiss,2200);
+ // Decorative welcome must not wait for fonts, images or other network resources.
+ requestAnimationFrame(()=>setTimeout(dismiss,250));
+ setTimeout(dismiss,500);
 })();
 </script>
 <script>
