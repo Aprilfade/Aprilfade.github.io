@@ -96,6 +96,20 @@ jobs:
             fail.push('Coarse-pointer controls must preserve 44px height and 44px width for compact icon buttons');
           }
 
+          // Preserve visible keyboard focus and reduced-motion support as release invariants.
+          if (!/:where\\(button,a,input,summary,\\[role=["']button["']\\]\\):focus-visible/.test(html)) {
+            fail.push('Missing shared visible keyboard-focus treatment');
+          }
+          if (!/body\\[data-mode=["']night["']\\].*:focus-visible/.test(html)) {
+            fail.push('Night mode must retain a visible keyboard-focus treatment');
+          }
+          if (!/@media\\s*\\(prefers-reduced-motion:\\s*reduce\\)/i.test(html)) {
+            fail.push('Missing prefers-reduced-motion support');
+          }
+          if (!/prefers-reduced-motion:\\s*reduce[\\s\\S]{0,260}animation:\\s*none/i.test(html)) {
+            fail.push('Reduced-motion mode must disable non-essential animation');
+          }
+
           // Require accessible names on interactive controls, not just visual icons.
           for (const match of html.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/gi)) {
             const opening = match[0].slice(0, match[0].indexOf('>') + 1);
