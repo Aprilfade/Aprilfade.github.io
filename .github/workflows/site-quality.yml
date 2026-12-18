@@ -28,6 +28,19 @@ jobs:
           const fs = require('node:fs');
           const vm = require('node:vm');
           const html = fs.readFileSync('index.html', 'utf8');
+          const releaseWorkflow = fs.readFileSync('.github/workflows/publish-release.yml', 'utf8');
+          if (!/^on:\\s*\\n\\s+workflow_dispatch:/m.test(releaseWorkflow)) {
+            fail.push('Release workflow must require a manual workflow_dispatch trigger');
+          }
+          if (!/contents:\\s*write/.test(releaseWorkflow)) {
+            fail.push('Release workflow must declare the minimum contents: write permission');
+          }
+          if (!/v\\[0-9\\].*\\[0-9\\].*\\[0-9\\]/.test(releaseWorkflow)) {
+            fail.push('Release workflow must validate semantic version tags');
+          }
+          if (!/refusing to overwrite|already exists/i.test(releaseWorkflow)) {
+            fail.push('Release workflow must refuse to overwrite an existing release');
+          }
           const css = fs.readFileSync('assets/site.css', 'utf8') + '\n' +
             [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(match => match[1]).join('\n');
           const fail = [];
