@@ -983,7 +983,7 @@
     <span>开启提瓦特传送地图</span><span aria-hidden="true">✦</span>
   </button>
 </div>
-<div class="waypoint-panel" id="waypointPanel" aria-label="提瓦特传送锚点">
+<div class="waypoint-panel" id="waypointPanel" role="navigation" aria-label="提瓦特传送锚点" aria-hidden="true">
   <div class="waypoint-heading">TEYVAT WAYPOINT ATLAS · 传送锚点</div>
   <div class="waypoint-grid">
     <a class="waypoint-link" href="#home" data-waypoint="home"><span class="waypoint-glyph">风</span><span class="waypoint-copy"><b>蒙德 · 起始之风</b><small>旅行者首页 / 初次相遇</small></span></a>
@@ -1545,13 +1545,20 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  const trigger=document.getElementById('waypointTrigger');
  const panel=document.getElementById('waypointPanel');
  if(!trigger||!panel)return;
- const close=()=>{panel.classList.remove('is-open');trigger.setAttribute('aria-expanded','false')};
+ const close=returnFocus=>{
+  panel.classList.remove('is-open');
+  panel.setAttribute('aria-hidden','true');
+  trigger.setAttribute('aria-expanded','false');
+  if(returnFocus)trigger.focus();
+ };
  trigger.addEventListener('click',()=>{
   const open=!panel.classList.contains('is-open');
-  panel.classList.toggle('is-open',open);trigger.setAttribute('aria-expanded',String(open));
+  panel.classList.toggle('is-open',open);
+  panel.setAttribute('aria-hidden',String(!open));
+  trigger.setAttribute('aria-expanded',String(open));
  });
  panel.querySelectorAll('[data-waypoint]').forEach(link=>link.addEventListener('click',()=>close()));
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('is-open')){close();trigger.focus()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('is-open'))close(true)});
  const targets=[...document.querySelectorAll('[data-waypoint]')].map(link=>({link,el:document.getElementById(link.dataset.waypoint)})).filter(x=>x.el);
  const setActive=id=>{
   targets.forEach(({link})=>{if(link.dataset.waypoint===id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
