@@ -1590,20 +1590,28 @@ window.PAIMON_LINES = CONFIG.paimonLines;
       }
       field.replaceChildren(fragment);
     };
+    let pending=null;
+    const idleSupported=typeof window.requestIdleCallback==='function'&&typeof window.cancelIdleCallback==='function';
+    const cancelStars=()=>{
+      if(pending===null)return;
+      if(idleSupported)window.cancelIdleCallback(pending);
+      else clearTimeout(pending);
+      pending=null;
+    };
     const scheduleStars=()=>{
+      cancelStars();
       if(motionPreference.matches||document.hidden){
         field.replaceChildren();
         return;
       }
-      if('requestIdleCallback' in window)requestIdleCallback(renderStars,{timeout:1200});
-      else setTimeout(renderStars,120);
+      const total=document.body.dataset.visualMode==='ultra'?88:24;
+      if(field.childElementCount===total)return;
+      const run=()=>{pending=null;renderStars()};
+      pending=idleSupported?window.requestIdleCallback(run,{timeout:1200}):setTimeout(run,120);
     };
     scheduleStars();
     document.addEventListener('teyvat:visual-mode-change',scheduleStars);
-    document.addEventListener('visibilitychange',()=>{
-      if(document.hidden)field.replaceChildren();
-      else scheduleStars();
-    });
+    document.addEventListener('visibilitychange',scheduleStars);
     if(typeof motionPreference.addEventListener==='function')motionPreference.addEventListener('change',scheduleStars);
     else if(typeof motionPreference.addListener==='function')motionPreference.addListener(scheduleStars);
   }
