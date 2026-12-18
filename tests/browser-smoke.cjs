@@ -24,6 +24,10 @@ const assert = require('node:assert/strict');
 
       const response = await page.goto('http://127.0.0.1:8765/', { waitUntil: 'networkidle' });
       assert.equal(response && response.ok(), true, 'homepage should return HTTP 200');
+      if (testCase.mobile) {
+        const remoteFontRequests = await page.evaluate(() => performance.getEntriesByType('resource').filter(entry => /fonts\\.(loli|gstatic)\\.net/.test(entry.name)).map(entry => entry.name));
+        assert.deepEqual(remoteFontRequests, [], 'mobile should use local system serif fallbacks without downloading optional webfont subsets');
+      }
 
       const allImages = page.locator('img');
       const imageCount = await allImages.count();
