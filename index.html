@@ -1150,6 +1150,19 @@
       border: 1px solid CanvasText;
     }
   }
+
+  /* Keep touch-device rendering responsive: retain the visual design but pause
+     decorative infinite motion in the default mode. Ultra remains an explicit opt-in. */
+  @media (max-width:900px) and (hover:none) and (prefers-reduced-motion:no-preference){
+    body:not([data-visual-mode="ultra"]) .art::before,
+    body:not([data-visual-mode="ultra"]) .art .lumine,
+    body:not([data-visual-mode="ultra"]) .paimon,
+    body:not([data-visual-mode="ultra"]) .hero::after{
+      animation:none!important;
+      will-change:auto!important;
+    }
+    body:not([data-visual-mode="ultra"]) .art .lumine{transition:none!important}
+  }
 </style>
 </head>
 <body>
@@ -2051,25 +2064,55 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  const fill=document.getElementById('scrollProgressFill');
  const sections=['home','profile','groups','archive','chronicle','elements'].map(id=>document.getElementById(id)).filter(Boolean);
  const navLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')];
- let ticking=false,activeId=null;
+ let ticking=false,measuring=false,activeId=null,maxScroll=0;
  const mark=id=>{
   if(!id||id===activeId)return;
   activeId=id;window.currentTeyvatSection=id;
   navLinks.forEach(link=>{if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
   document.dispatchEvent(new CustomEvent('teyvat:section',{detail:{id}}));
  };
+ const measure=()=>{
+  measuring=false;
+  maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  schedule();
+ };
  const paint=()=>{
   ticking=false;
-  const max=document.documentElement.scrollHeight-window.innerHeight;
-  const progress=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+  const progress=maxScroll>0?Math.min(1,Math.max(0,window.scrollY/maxScroll)):0;
   if(fill)fill.style.transform='scaleX('+progress.toFixed(4)+')';
-  const marker=window.innerHeight*.28;
-  const current=max>0&&window.scrollY>=max-2?sections[sections.length-1]:sections.filter(section=>section.getBoundingClientRect().top<=marker).pop()||sections[0];
-  if(current)mark(current.id);
+  if(maxScroll>0&&window.scrollY>=maxScroll-2)mark(sections[sections.length-1]?.id);
  };
  const schedule=()=>{if(!ticking){ticking=true;requestAnimationFrame(paint)}};
- ['scroll','resize','pageshow','load','hashchange'].forEach(event=>window.addEventListener(event,schedule,{passive:true}));
- paint();
+ const scheduleMeasure=()=>{
+  if(measuring)return;
+  measuring=true;
+  requestAnimationFrame(measure);
+ };
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+   if(visible.length)mark(visible[0].target.id);
+  },{rootMargin:'-28% 0px -60% 0px',threshold:0});
+  sections.forEach(section=>observer.observe(section));
+ }else{
+  const updateActive=()=>{
+   const marker=window.innerHeight*.28;
+   let current=sections[0];
+   sections.forEach(section=>{if(section.getBoundingClientRect().top<=marker)current=section});
+   if(current)mark(current.id);
+  };
+  window.addEventListener('scroll',updateActive,{passive:true});
+ }
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',scheduleMeasure,{passive:true});
+ window.addEventListener('pageshow',()=>{scheduleMeasure();schedule()},{passive:true});
+ window.addEventListener('load',scheduleMeasure,{once:true});
+ window.addEventListener('hashchange',schedule);
+ if('ResizeObserver' in window){
+  const resizeObserver=new ResizeObserver(scheduleMeasure);
+  resizeObserver.observe(document.body);
+ }
+ scheduleMeasure();
 })();
 </script>
 <script>
