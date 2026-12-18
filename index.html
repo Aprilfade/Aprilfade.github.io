@@ -997,7 +997,26 @@
     body{background-attachment:scroll}
     .starfield .star:nth-child(n+13){display:none}
   }
-  </style>
+  
+  /* Final responsive placement: keep the speech card attached to Paimon,
+     clear of the traveler's face, and scrollable on short viewports. */
+  @media (max-width:900px){
+    .art .bubble{
+      display:block;left:auto;right:4%;
+      top:calc(9% + 66px + 10px);
+      width:min(210px,72%);max-width:none;
+      max-height:min(28vh,150px);overflow-y:auto;
+      text-wrap:pretty;
+    }
+  }
+  @media (max-width:640px){
+    .art .bubble{
+      right:5%;top:calc(10% + 58px + 10px);
+      width:min(200px,76%);font-size:12px;
+      max-height:min(26vh,132px);
+    }
+  }
+</style>
 </head>
 <body>
 <a class="skip-to-content" href="#main-content">跳至主要内容</a>
