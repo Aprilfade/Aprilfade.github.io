@@ -326,10 +326,10 @@
     display:flex;align-items:center;justify-content:center;z-index:9;
     background:linear-gradient(180deg,#fdfaf2,#f0e6d2);
     border:1px solid rgba(168,137,78,.5);color:var(--gold);
-    cursor:pointer;opacity:0;pointer-events:none;transition:.25s;
+    cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:.25s;
     box-shadow:0 4px 14px rgba(120,95,55,.2);
   }
-  #top.show{opacity:1;pointer-events:auto}
+  #top.show{opacity:1;visibility:visible;pointer-events:auto}
   #top:hover{border-color:var(--border-hover);box-shadow:0 6px 18px rgba(120,95,55,.3)}
 
   /* ================= 响应式 ================= */
@@ -1307,10 +1307,16 @@ window.PAIMON_LINES = CONFIG.paimonLines;
 
   /* 回到顶部 */
   const topBtn = $("top");
-  window.addEventListener("scroll", () => {
+  const syncTop = () => {
     topBtn.classList.toggle("show", window.scrollY > 420);
-  }, { passive: true });
-  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  };
+  window.addEventListener("scroll", syncTop, { passive: true });
+  window.addEventListener("pageshow", syncTop);
+  syncTop();
+  topBtn.addEventListener("click", () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
+  });
 
   function isSafeExternalUrl(value) {
     try {
