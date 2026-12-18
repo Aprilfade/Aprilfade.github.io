@@ -235,6 +235,45 @@
           <div class="archive-actions"><button class="project-open" type="button" data-project="ai">✧ 阅读项目档案</button><a class="project-link" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer">查看开发者主页 ↗</a></div>
         </article>
       </div>
+      <div class="project-status-board" aria-labelledby="projectStatusHeading">
+        <div class="project-status-heading">
+          <div><div class="section-kicker">FIELD NOTES · EVIDENCE STATUS</div><h3 id="projectStatusHeading">研究进度与证据状态</h3></div>
+          <p>区分已验证机制、部分闭环与仍待验证的开发目标，不用未经证实的百分比包装进度。</p>
+        </div>
+        <div class="project-status-grid">
+          <article class="status-entry is-verified">
+            <span class="status-label">已验证 · VERIFIED</span><h4>数据库结构与员工数据</h4>
+            <p>已确认教练、侦察员、车手合同等关键表和字段关系，并追踪员工转换时的数据库写入。</p>
+            <span class="status-evidence">DYN_coach · DYN_scout · contract_cyclist</span>
+          </article>
+          <article class="status-entry is-verified">
+            <span class="status-label">已验证 · VERIFIED</span><h4>员工招聘与解雇链路</h4>
+            <p>已定位 HireStaff、FireStaff、ConvertToStaff 与合同到期管理调用关系；解雇路径会清理车手教练关联。</p>
+            <span class="status-evidence">HireStaff · FireStaff · ManageContractEnding</span>
+          </article>
+          <article class="status-entry is-verified">
+            <span class="status-label">已验证 · VERIFIED</span><h4>脚本虚拟机与外部函数</h4>
+            <p>已解析 PCM.cxe 加载路径，并定位员工管理脚本外部函数及其原生包装入口。</p>
+            <span class="status-evidence">PCM.cxe · VM · External Functions</span>
+          </article>
+          <article class="status-entry is-verified">
+            <span class="status-label">已验证 · VERIFIED</span><h4>GUI 数据绑定基础</h4>
+            <p>已还原 GetThis、GetData 与 AddInterface 的关键数据路径，确认接口登记与业务数据对象的关系。</p>
+            <span class="status-evidence">GetThis · GetData · AddInterface</span>
+          </article>
+          <article class="status-entry is-partial">
+            <span class="status-label">部分闭环 · IN PROGRESS</span><h4>合同管理完整入口</h4>
+            <p>已找到合同到期处理路径；玩家主动终止合同的完整入口仍需进一步确认。</p>
+            <span class="status-evidence">Contract · ManageContractEnding</span>
+          </article>
+          <article class="status-entry is-next">
+            <span class="status-label">待验证 · NEXT</span><h4>原生界面扩展与 Mod 落地</h4>
+            <p>目标是优先融入游戏原生 GUI；实际可扩展边界、构建链路和游戏内验证仍是后续工作，不代表功能已经实现。</p>
+            <span class="status-evidence">Native UI · UE 5.6 · In-game Validation</span>
+          </article>
+        </div>
+        <div class="project-status-footnote"><span aria-hidden="true">✧</span> 证据优先：已定位不等于已实现，待验证事项会明确保留。</div>
+      </div>
     </section>
 
     <section class="chronicle reveal" id="chronicle">
