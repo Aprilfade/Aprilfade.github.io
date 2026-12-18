@@ -839,6 +839,13 @@
   @media(max-width:600px){.paimon-companion{width:58px;height:58px}.companion-bubble{bottom:82px}}
   @media(prefers-reduced-motion:reduce){.paimon-companion,.companion-bubble{transition:none}.paimon-companion img{animation:none}}
 
+
+  /* ===== Phase 12: keyboard-first research archive ===== */
+  .chronicle-shortcut{text-align:center;color:#a2ad9f;font:9px var(--serif);letter-spacing:.6px}
+  .chronicle-shortcut kbd{display:inline-grid;place-items:center;min-width:18px;height:18px;margin:0 2px;padding:0 4px;border:1px solid rgba(157,183,157,.38);border-bottom-width:2px;border-radius:3px;background:rgba(255,255,255,.48);color:#7e947e;font:10px ui-monospace,monospace}
+  body[data-mode="night"] .chronicle-shortcut{color:#a9b8aa}
+  body[data-mode="night"] .chronicle-shortcut kbd{background:rgba(255,255,255,.05);border-color:rgba(154,183,151,.3);color:#c4d4bf}
+
 </style>
 </head>
 <body>
@@ -1026,7 +1033,7 @@
       <h2 class="section-heading">逆向研究足迹</h2>
       <p class="section-sub">以证据为路标，把复杂机制一点点照亮</p>
       <div class="chronicle-tools" aria-label="研究档案筛选">
-        <label class="chronicle-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="chronicleSearch" type="search" placeholder="搜索 Phase、技术关键词或研究内容…" autocomplete="off"></label>
+        <label class="chronicle-search" aria-label="搜索研究档案"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="chronicleSearch" type="search" placeholder="搜索 Phase、技术关键词或研究内容…" autocomplete="off" aria-keyshortcuts="/"></label><div class="chronicle-shortcut">键盘快捷键 <kbd>/</kbd> 搜索 · <kbd>Esc</kbd> 清空</div>
         <div class="chronicle-filters" role="group" aria-label="按研究领域筛选">
           <button class="chronicle-filter" type="button" data-filter="all" aria-pressed="true">全部记录</button>
           <button class="chronicle-filter" type="button" data-filter="database" aria-pressed="false">数据库</button>
@@ -1472,7 +1479,14 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   count.textContent='显示 '+visible+' / '+items.length+' 条研究记录';empty.classList.toggle('is-visible',visible===0);
  };
  filters.forEach(button=>button.addEventListener('click',()=>{category=button.dataset.filter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));update()}));
- search.addEventListener('input',update);update();
+ search.addEventListener('input',update);
+ document.addEventListener('keydown',event=>{
+  const target=event.target;
+  const editing=target instanceof HTMLElement&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+  if(event.key==='/'&&!editing&&!event.ctrlKey&&!event.metaKey&&!event.altKey){event.preventDefault();search.focus()}
+  if(event.key==='Escape'&&document.activeElement===search&&search.value){search.value='';update()}
+ });
+ update();
 })();
 </script>
 <script>
