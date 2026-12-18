@@ -2016,7 +2016,12 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   if(event.key==='/'&&!editing&&!event.ctrlKey&&!event.metaKey&&!event.altKey){event.preventDefault();search.focus()}
   if(event.key==='Escape'&&document.activeElement===search&&search.value){search.value='';update()}
  });
- update();
+ const initializeResults=()=>{
+  if('requestIdleCallback' in window)requestIdleCallback(update,{timeout:1000});
+  else setTimeout(update,250);
+ };
+ if(document.readyState==='complete')initializeResults();
+ else window.addEventListener('load',initializeResults,{once:true});
 })();
 </script>
 <script>
