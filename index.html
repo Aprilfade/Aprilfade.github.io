@@ -751,6 +751,10 @@
   .region-selector{margin-top:16px;padding-top:14px;border-top:1px solid rgba(176,151,99,.25)}
   .region-title{text-align:center;margin-bottom:10px;color:#a48b59;font:9px var(--serif);letter-spacing:2px}
   .region-options{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+  .region-status{min-height:1.5em;margin-top:9px;text-align:center;color:#9a8969;font:9px var(--serif);letter-spacing:1px}
+  body[data-mode="night"] .region-status{color:#bdc8b2}
+  @media(prefers-reduced-motion:reduce){.region-choice{transition:none}.region-choice:hover,.region-choice[aria-pressed="true"]{transform:none}}
+
   .region-choice{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid rgba(157,183,157,.34);background:rgba(255,255,255,.42);color:#778c78;font:9px var(--serif);letter-spacing:.5px;cursor:pointer;transition:.2s}
   .region-choice i{width:7px;height:7px;border-radius:50%;background:var(--swatch);box-shadow:0 0 8px var(--swatch)}
   .region-choice:hover,.region-choice[aria-pressed="true"]{border-color:var(--swatch);color:var(--swatch);background:rgba(255,255,255,.82);transform:translateY(-1px)}
@@ -953,7 +957,7 @@
 <button class="region-choice" type="button" data-region-choice="fontaine" aria-pressed="false" style="--swatch:#78a9bb"><i></i>枫丹</button>
 <button class="region-choice" type="button" data-region-choice="natlan" aria-pressed="false" style="--swatch:#c77c59"><i></i>纳塔</button>
 <button class="region-choice" type="button" data-region-choice="snezhnaya" aria-pressed="false" style="--swatch:#8caec6"><i></i>至冬</button>
-</div></div><p class="waypoint-note">选择一个锚点，即刻抵达对应档案区域</p>
+</div><p class="region-status" id="regionStatus" role="status" aria-live="polite" aria-atomic="true">当前国度氛围：蒙德</p></div><p class="waypoint-note">选择一个锚点，即刻抵达对应档案区域</p>
 </div>
 
     <!-- ==================== Hero ==================== -->
@@ -1487,12 +1491,21 @@ window.PAIMON_LINES = CONFIG.paimonLines;
 (function(){
  const buttons=[...document.querySelectorAll('[data-region-choice]')];
  if(!buttons.length)return;
+ const names={mondstadt:'蒙德',liyue:'璃月',inazuma:'稻妻',sumeru:'须弥',fontaine:'枫丹',natlan:'纳塔',snezhnaya:'至冬'};
+ const status=document.getElementById('regionStatus');
  const valid=buttons.map(b=>b.dataset.regionChoice);
  let current='mondstadt';try{current=localStorage.getItem('teyvat-region')||'mondstadt'}catch(e){}
  if(!valid.includes(current))current='mondstadt';
- const apply=region=>{document.body.dataset.region=region;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.regionChoice===region)))};
+ const apply=(region,announce=false)=>{
+  document.body.dataset.region=region;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.regionChoice===region)));
+  if(status)status.textContent=(announce?'已切换至：':'当前国度氛围：')+(names[region]||region);
+ };
  apply(current);
- buttons.forEach(b=>b.addEventListener('click',()=>{current=b.dataset.regionChoice;apply(current);try{localStorage.setItem('teyvat-region',current)}catch(e){}}));
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+  current=b.dataset.regionChoice;apply(current,true);
+  try{localStorage.setItem('teyvat-region',current)}catch(e){}
+ }));
 })();
 </script>
 <script>
