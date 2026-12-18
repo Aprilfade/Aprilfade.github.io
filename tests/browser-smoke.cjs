@@ -61,6 +61,9 @@ const assert = require('node:assert/strict');
 
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await page.waitForTimeout(80);
+      const hero = page.locator('#home');
+      await page.waitForFunction(() => document.querySelector('#home')?.hasAttribute('data-offscreen'));
+      assert.equal(await hero.locator('.star').first().evaluate(element => getComputedStyle(element).animationPlayState), 'paused', 'decorative star motion should pause while the hero is offscreen');
       const progress = page.locator('#scrollProgressFill');
       assert.equal(await progress.evaluate(element => element.style.transform.startsWith('scaleX(')), true, 'scroll progress should use compositor transform rather than layout width');
       assert.equal(await progress.evaluate(element => element.style.width), '', 'scroll progress should not mutate layout width on scroll');
