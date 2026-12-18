@@ -122,10 +122,10 @@ jobs:
           }
 
           // Compact Paimon speech cards must stay within short mobile viewports.
-          if (!/@media\\s*\\(max-width:\\s*900px\\)[\\s\\S]*?\.art\\s+\.bubble\\s*\\{[^}]*max-height:[^;}]+[^}]*overflow-y:\\s*auto/i.test(html)) {
+          if (!/@media\s*\(max-width:\s*900px\)[\s\S]*?\.art\s+\.bubble\s*\{[^}]*max-height:[^;}]+[^}]*overflow-y:\s*auto/i.test(html)) {
             fail.push('Paimon speech card must be height-limited and scrollable on compact layouts');
           }
-          if (!/@media\\s*\\(max-width:\\s*640px\\)[\\s\\S]*?\.art\\s+\.bubble\\s*\\{[^}]*width:\\s*min\\(/i.test(html)) {
+          if (!/@media\s*\(max-width:\s*640px\)[\s\S]*?\.art\s+\.bubble\s*\{[^}]*width:\s*min\(/i.test(html)) {
             fail.push('Paimon speech card must use a viewport-relative width on narrow screens');
           }
 
