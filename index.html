@@ -1132,6 +1132,24 @@
   .hero[data-offscreen] .art::after,
   .hero[data-offscreen] .paimon-companion img{animation-play-state:paused!important}
   @media(max-width:640px){.visual-mode-toggle{font-size:10px;padding:6px 8px}}
+
+  /* High-contrast mode: keep selected states and keyboard focus distinguishable. */
+  @media (forced-colors: active) {
+    :where(button,a,input,summary,[role="button"]):focus-visible {
+      outline: 2px solid Highlight !important;
+      outline-offset: 3px;
+    }
+    .region-choice[aria-pressed="true"],
+    .element-btn[aria-pressed="true"],
+    .mode-toggle[aria-pressed="true"],
+    #visualModeToggle[aria-pressed="true"] {
+      border: 1px solid Highlight;
+    }
+    .nation-motif { stroke: CanvasText; }
+    .bubble, .waypoint-panel, .archive-card, .project-card {
+      border: 1px solid CanvasText;
+    }
+  }
 </style>
 </head>
 <body>
