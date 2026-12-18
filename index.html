@@ -1740,18 +1740,30 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  const nav=document.getElementById('primaryNavLinks');
  if(!toggle||!nav)return;
  const mobile=window.matchMedia('(max-width: 640px)');
+ const icon=toggle.querySelector('.nav-menu-icon');
+ const setExpanded=open=>{
+  nav.classList.toggle('is-open',open);
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.setAttribute('aria-label',open?'关闭探索目录':'打开探索目录');
+  if(icon)icon.textContent=open?'✕':'☰';
+ };
  const close=returnFocus=>{
-  nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');
-  toggle.querySelector('.nav-menu-icon').textContent='☰';
+  setExpanded(false);
   if(returnFocus)toggle.focus();
  };
- toggle.addEventListener('click',()=>{
-  const opening=!nav.classList.contains('is-open');
-  nav.classList.toggle('is-open',opening);
-  toggle.setAttribute('aria-expanded',String(opening));
-  toggle.querySelector('.nav-menu-icon').textContent=opening?'✕':'☰';
- });
- nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{if(mobile.matches)close(false)}));
+ setExpanded(false);
+ toggle.addEventListener('click',()=>setExpanded(!nav.classList.contains('is-open')));
+ nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+  if(!mobile.matches)return;
+  close(false);
+  const hash=link.getAttribute('href');
+  const target=hash&&hash.startsWith('#')?document.getElementById(hash.slice(1)):null;
+  const destination=target&&(target.matches('h1,h2,h3,[tabindex]')?target:target.querySelector('h1,h2,h3'));
+  if(destination){
+   if(!destination.hasAttribute('tabindex'))destination.setAttribute('tabindex','-1');
+   destination.focus({preventScroll:true});
+  }
+ }));
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('is-open'))close(true)});
  document.addEventListener('click',event=>{if(mobile.matches&&nav.classList.contains('is-open')&&!nav.contains(event.target)&&!toggle.contains(event.target))close(false)});
  mobile.addEventListener('change',()=>close(false));
