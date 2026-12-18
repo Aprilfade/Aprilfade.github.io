@@ -29,6 +29,14 @@ const assert = require('node:assert/strict');
 
       const response = await page.goto('http://127.0.0.1:8765/', { waitUntil: 'networkidle' });
       assert.equal(response && response.ok(), true, 'homepage should return HTTP 200');
+      assert.equal(await page.locator('html').evaluate(element => getComputedStyle(element).scrollBehavior), 'auto', 'reduced-motion preference should disable smooth scrolling');
+      for (const selector of ['.lumine', '.region-choice', '#visualModeToggle']) {
+        const motion = await page.locator(selector).first().evaluate(element => {
+          const style = getComputedStyle(element);
+          return [style.animationDuration, style.transitionDuration].flatMap(value => value.split(',')).map(value => parseFloat(value) || 0);
+        });
+        assert.ok(motion.every(seconds => seconds <= 0.001), selector + ' should not retain long animation or transition durations under reduced motion');
+      }
       if (testCase.mobile) {
         assert.equal(await page.locator('#optionalSerifFont').count(), 0, 'narrow screens should not create the remote stylesheet');
         assert.deepEqual(fontRequests, [], 'mobile should not request remote font CSS or subsets');
