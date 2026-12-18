@@ -1151,7 +1151,8 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   window.setPaimonSection=id=>{currentSection=id;lineIndex=0};
   const linesForSection=()=>contextual[currentSection]||defaultLines;
   const speak=()=>{
-    const lines=linesForSection();\n    if(lines.length)bubble.textContent=lines[lineIndex++%lines.length];
+    const lines=linesForSection();
+    if(lines.length)bubble.textContent=lines[lineIndex++%lines.length];
     bubble.classList.add('show');
     paimon.setAttribute('aria-expanded','true');
     clearTimeout(window.paimonHideTimer);
