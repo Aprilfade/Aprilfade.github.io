@@ -1618,7 +1618,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   if(id&&targets.some(({el})=>el.id===id))setActive(id);
  });
  if(window.currentTeyvatSection)setActive(window.currentTeyvatSection);
- panel.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setActive(link.dataset.waypoint)));
+
 })();
 </script>
 <script>
@@ -1683,29 +1683,25 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  const fill=document.getElementById('scrollProgressFill');
  const sections=['home','profile','groups','archive','chronicle','elements'].map(id=>document.getElementById(id)).filter(Boolean);
  const navLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')];
- let ticking=false;
- const paint=()=>{const root=document.documentElement;const max=root.scrollHeight-window.innerHeight;const progress=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;if(fill)fill.style.width=(progress*100).toFixed(2)+'%';ticking=false};
- const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(paint)}};
- window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',paint,{passive:true});paint();
+ let ticking=false,activeId=null;
  const mark=id=>{
+  if(!id||id===activeId)return;
+  activeId=id;window.currentTeyvatSection=id;
   navLinks.forEach(link=>{if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
   document.dispatchEvent(new CustomEvent('teyvat:section',{detail:{id}}));
  };
- mark('home');
- const updateSection=()=>{
+ const paint=()=>{
+  ticking=false;
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  const progress=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+  if(fill)fill.style.width=(progress*100).toFixed(2)+'%';
   const marker=window.innerHeight*.28;
-  const current=sections.filter(section=>{const rect=section.getBoundingClientRect();return rect.top<=marker&&rect.bottom>marker}).pop();
+  const current=max>0&&window.scrollY>=max-2?sections[sections.length-1]:sections.filter(section=>section.getBoundingClientRect().top<=marker).pop()||sections[0];
   if(current)mark(current.id);
  };
- if('IntersectionObserver'in window){
-  const observer=new IntersectionObserver(()=>updateSection(),{rootMargin:'-18% 0px -68% 0px',threshold:[0,.1,.25,.5]});
-  sections.forEach(section=>observer.observe(section));
-  updateSection();
- }else{
-  window.addEventListener('scroll',updateSection,{passive:true});
-  window.addEventListener('resize',updateSection,{passive:true});
-  updateSection();
- }
+ const schedule=()=>{if(!ticking){ticking=true;requestAnimationFrame(paint)}};
+ ['scroll','resize','pageshow','load','hashchange'].forEach(event=>window.addEventListener(event,schedule,{passive:true}));
+ paint();
 })();
 </script>
 <script>
