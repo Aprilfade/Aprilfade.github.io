@@ -1084,9 +1084,9 @@
   }
   /* Pause decorative motion whenever the hero is outside the viewport.
      Resume automatically when it re-enters; visual-mode settings remain unchanged. */
-  .hero[data-offscreen] .starfield .star,
-  .hero[data-offscreen] .starfield::before,
-  .hero[data-offscreen] .starfield::after,
+  body[data-hero-offscreen="true"] #starfield .star,
+  body[data-hero-offscreen="true"] #starfield::before,
+  body[data-hero-offscreen="true"] #starfield::after,
   .hero[data-offscreen] .art::before,
   .hero[data-offscreen] .art::after,
   .hero[data-offscreen] .paimon-companion img{animation-play-state:paused!important}
@@ -2085,7 +2085,11 @@ window.PAIMON_LINES = CONFIG.paimonLines;
  const hero=document.querySelector('.hero');
  if(!hero||!('IntersectionObserver' in window))return;
  const observer=new IntersectionObserver(entries=>{
-  for(const entry of entries)hero.toggleAttribute('data-offscreen',!entry.isIntersecting);
+  for(const entry of entries){
+   const offscreen=!entry.isIntersecting;
+   hero.toggleAttribute('data-offscreen',offscreen);
+   document.body.setAttribute('data-hero-offscreen',String(offscreen));
+  }
  },{rootMargin:'80px'});
  observer.observe(hero);
 })();
