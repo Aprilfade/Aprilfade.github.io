@@ -734,7 +734,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     const reviewPage = await archiveContext.newPage();
     await reviewPage.goto(new URL('/pcm26/review/', siteUrl).toString(), { waitUntil: 'networkidle' });
     await reviewPage.locator('.item').first().waitFor({ state: 'visible' });
-    assert.equal(await reviewPage.locator('.item').count(), 31, 'review center should render every queue item');
+    assert.equal(await reviewPage.locator('.item').count(), 41, 'review center should render all 31 indexed items plus 10 graph relationships');
     await reviewPage.locator('#type').selectOption('function');
     assert.equal(await reviewPage.locator('.item').count(), 8, 'review type filter should show all eight function entries');
     await reviewPage.locator('#search').fill('FireStaff');
