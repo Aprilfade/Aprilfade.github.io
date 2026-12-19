@@ -28,8 +28,8 @@ const base=new URL('/',process.env.SITE_BASE_URL||'http://127.0.0.1:8765/').toSt
   assert.ok(await staff.locator('a[href="../workbench/#research-staff-hire-fire-flow"]').count(),'task link should target its workbench anchor');
   assert.ok((await staff.innerText()).includes('来源记录 ID：staff-hire-fire-flow'),'source record ID should remain visible on each hop');
   await page.locator('#search').fill('HireStaff');
-  assert.equal(await page.locator('.chain:visible').count(),1,'search should isolate the source record that explicitly cites HireStaff');
-  assert.equal(await page.locator('.chain:visible').first().getAttribute('id'),'source-staff-hire-fire-flow');
+  assert.equal(await page.locator('.chain:visible').count(),2,'search should include both records that explicitly mention HireStaff or its VM wrapper');
+  assert.deepEqual(await page.locator('.chain:visible').evaluateAll(nodes=>nodes.map(node=>node.id).sort()),['source-gui-script-data-binding','source-staff-hire-fire-flow'],'search results should preserve the two explicit source records');
   await page.locator('#search').fill('');
   await page.locator('#status').selectOption('partial');
   assert.equal(await page.locator('.chain:visible').count(),2,'partial filter should show only partial source records');
