@@ -51,6 +51,8 @@ jobs:
         run: node tests/review-graph-closure-integrity.cjs
       - name: Validate research revision diff audit
         run: node tests/revision-diff-integrity.cjs
+      - name: Validate v0.6 evidence audit documentation
+        run: node tests/v06-evidence-audit.cjs
       - name: Validate the static site
         shell: bash
         run: |
