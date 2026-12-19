@@ -314,7 +314,7 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       assert.equal(response && response.ok(), true, `PCM26 topic page should return HTTP 200: ${route}`);
       assert.equal(await archivePage.locator('main h1').count(), 1, `topic page should have one primary heading: ${route}`);
       assert.equal(await archivePage.locator('.callout').count(), 1, `topic page should state evidence boundaries: ${route}`);
-      assert.equal(await archivePage.locator('a[href="../"]').count(), 1, `topic page should link back to archive: ${route}`);
+      assert.equal(await archivePage.locator('a[href="../"]').count(), 2, `topic page should provide header and footer links back to archive: ${route}`);
     }
     await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     assert.equal(await archivePage.locator('a[href="database/"]').count(), 1, 'database topic should be linked from archive');
