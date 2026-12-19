@@ -1,14 +1,14 @@
 # TODO · v0.5.0 发布门禁与后续路线图
 
-> 当前目标：完成 v0.5.0 正式发布。除明确列为 v1.0 的项目外，不扩大本版本功能范围。
+> 当前目标：完成 v0.5.0 正式发布。除明确列为 v1.0 的项目外，不扩大本版本功能范围。\n> 最近一次 main 验收：`bf2899f7671f3aa7d7988d254c18ecf7229147d1`；Site Quality、Desktop Browser Smoke、Desktop Lighthouse、Pages Build/Deployment 与 Live Pages Browser Smoke 均通过。
 
 ## v0.5.0 发布门禁
 
-- [ ] 对 main 执行最终全量静态质量与知识库完整性检查。
-- [ ] 对桌面端核心页面执行 Chromium 回归，并检查控制台错误、资源加载与导航。
-- [ ] 复核任务工作台：排序、筛选、历史导出、完整备份/恢复与损坏数据保护。
-- [ ] 复核研究索引、函数/字段索引、证据图谱、审阅队列和任务之间的引用一致性。
-- [ ] 核对 README、CHANGELOG、发布说明、Sitemap 与正式版本记录。
+- [x] 对 main 执行最终全量静态质量与知识库完整性检查（Site Quality：通过）。
+- [x] 对桌面端核心页面执行 Chromium 回归，并检查控制台错误、资源加载与导航（Desktop Browser Smoke：通过）。
+- [x] 复核任务工作台：排序、筛选、历史导出、完整备份/恢复与损坏数据保护（Chromium 回归覆盖上述路径）。
+- [x] 复核研究索引、函数/字段索引、证据图谱、审阅队列和任务之间的引用一致性（Site Quality 数据完整性检查：通过）。
+- [x] 核对 README、CHANGELOG、发布说明、Sitemap 与正式版本记录（v0.4.0 归档说明已纠正；v0.5.0 仍明确标记为未发布）。
 - [ ] 冻结唯一发布候选提交；冻结后不再向该版本加入功能。
 - [ ] 冻结提交通过 Site Quality、Desktop Browser Smoke、Desktop Lighthouse、Pages Build/Deployment 和真实域名桌面端回归。
 - [ ] 通过仓库 Publish GitHub Release 工作流创建 v0.5.0 正式 Tag 与 Release。
