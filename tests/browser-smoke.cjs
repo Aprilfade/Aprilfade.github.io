@@ -588,6 +588,21 @@ async function getWithTransientRetry(request, url, options = {}) {
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'owner' && event.to === 'PCM QA'), 'owner change should retain its new value');
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'dueDate' && event.to === '2020-01-01'), 'deadline change should retain its new value');
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'outcomeNote'), 'verification note edits should be recorded');
+    // Stale classification requires a recorded event older than 14 days and excludes completed tasks.
+    await workbenchPage.evaluate(() => {
+      const key='pcm26-research-task-activity-v1';
+      const events=JSON.parse(localStorage.getItem(key)||'[]');
+      const target=events.find(event=>event.taskId);
+      if(target) target.at=new Date(Date.now()-20*86400000).toISOString();
+      localStorage.setItem(key,JSON.stringify(events));
+    });
+    await workbenchPage.reload();
+    await workbenchPage.waitForSelector('#stalledCount');
+    assert.ok(Number(await workbenchPage.locator('#stalledCount').innerText()) >= 1, 'a task with activity older than 14 days should be counted as stalled');
+    await workbenchPage.locator('#activityFilter').selectOption('stalled');
+    assert.ok(await workbenchPage.locator('#tasks [data-task]').count() >= 1, 'stalled filter should show tasks with old recorded activity');
+    assert.ok(await workbenchPage.locator('#tasks .dueflag').filter({hasText:'14 天无更新'}).count() >= 1, 'stalled tasks should have a visible badge');
+    await workbenchPage.locator('#activityFilter').selectOption('all');
     const allHistoryVisible = await workbenchPage.locator('.activity li').count();
     await workbenchPage.locator('#historyFilter').selectOption('status');
     const statusHistoryVisible = await workbenchPage.locator('.activity li').count();
