@@ -66,7 +66,7 @@ const cases = [
       data.relationships[0].record = 'phase-130-vm-stack-count';
       fs.writeFileSync(file, JSON.stringify(data));
     },
-    expected: /cited record differs from function supporting record/
+    expected: /cited record must match at least one linked source record/
   },
   {
     name: 'reject checkpoint as technical evidence',
