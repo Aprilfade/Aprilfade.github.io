@@ -446,10 +446,10 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       assert.equal(await archivePage.locator('a[href="../"]').count(), 2, `topic page should provide header and footer links back to archive: ${route}`);
     }
     await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
-    assert.equal(await archivePage.locator('a[href="database/"]').count(), 1, 'database topic should be linked from archive');
-    assert.equal(await archivePage.locator('a[href="staff/"]').count(), 1, 'staff topic should be linked from archive');
-    assert.equal(await archivePage.locator('a[href="vm/"]').count(), 2, 'VM topic should be linked from both related records');
-    assert.equal(await archivePage.locator('a[href="gui/"]').count(), 2, 'GUI topic should be linked from both related records');
+    assert.equal(await archivePage.locator('#records .card[data-category~="database"] a[href="database/"]').count(), await archivePage.locator('#records .card[data-category~="database"]').count(), 'every database-related record should link to its topic');
+    assert.equal(await archivePage.locator('#records .card[data-category~="staff"] a[href="staff/"]').count(), await archivePage.locator('#records .card[data-category~="staff"]').count(), 'every staff-related record should link to its topic');
+    assert.equal(await archivePage.locator('#records .card[data-category~="vm"] a[href="vm/"]').count(), await archivePage.locator('#records .card[data-category~="vm"]').count(), 'every VM-related record should link to its topic');
+    assert.equal(await archivePage.locator('#records .card[data-category~="gui"] a[href="gui/"]').count(), await archivePage.locator('#records .card[data-category~="gui"]').count(), 'every GUI-related record should link to its topic');
     await archivePage.locator('#globalSearch').waitFor({ state: 'visible' });
     await archivePage.waitForFunction(() => document.querySelector('#globalMeta')?.innerText.includes('索引已就绪'));
     await archivePage.locator('#globalSearch').fill('0x803');
