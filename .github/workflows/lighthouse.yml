@@ -1,4 +1,4 @@
-name: Lighthouse audit
+name: Lighthouse desktop audit
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   lighthouse:
-    name: Lighthouse mobile performance and quality audit
+    name: Lighthouse desktop performance and quality audit
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -34,11 +34,10 @@ jobs:
           done
           cat /tmp/site.log
           exit 1
-      - name: Run Lighthouse mobile audit
+      - name: Run Lighthouse desktop audit
         run: |
           npx lighthouse http://127.0.0.1:8765/ \
-            --form-factor=mobile \
-            --screenEmulation.mobile \
+            --preset=desktop \
             --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
             --output=html --output=json \
             --output-path=./lighthouse-report
@@ -83,7 +82,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lighthouse-mobile-report
+          name: lighthouse-desktop-report
           path: |
             lighthouse-report.report.html
             lighthouse-report.report.json

@@ -253,7 +253,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
     if(typeof motionPreference.addEventListener==='function')motionPreference.addEventListener('change',scheduleStars);
     else if(typeof motionPreference.addListener==='function')motionPreference.addListener(scheduleStars);
   }
-  const revealItems=[...document.querySelectorAll('.premium-section,.group')];
+  const revealItems=[...document.querySelectorAll('.reveal,.premium-section,.group')];
   const revealObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(e=>{
     if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target);}
   }),{threshold:.08}):null;

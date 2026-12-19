@@ -1,5 +1,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+fs.mkdirSync('artifacts', { recursive: true });
 const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765/').toString();
 
 (async () => {
@@ -295,6 +297,41 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await introPage.locator('.skip-to-content').focus();
     await introPage.keyboard.press('Enter');
     await intro.waitFor({ state: 'detached', timeout: 1200 });
+    await introPage.evaluate(() => document.fonts.ready);
+    await introPage.waitForLoadState('networkidle');
+
+    // Full-page screenshots do not naturally scroll through the document.
+    // Activate every scroll-reveal section before capturing visual baselines.
+    const revealItems = introPage.locator('.reveal');
+    for (let index = 0; index < await revealItems.count(); index += 1) {
+      const item = revealItems.nth(index);
+      const element = await item.elementHandle();
+      await item.evaluate(node => node.scrollIntoView({ block: 'center' }));
+      await introPage.waitForFunction(node => {
+        if (!node.classList.contains('visible')) return false;
+        const style = getComputedStyle(node);
+        return style.opacity === '1' && node.getBoundingClientRect().height > 0;
+      }, element, { timeout: 5000 });
+    }
+    // content-visibility:auto intentionally skips painting distant sections
+    // during normal browsing. Disable that optimization only for the full-page
+    // baseline capture, after the real scroll/reveal behavior has been tested.
+    await introPage.addStyleTag({ content: '#archive,#chronicle,#elements{content-visibility:visible!important;contain-intrinsic-size:none!important}' });
+    const revealAudit = await introPage.locator('.reveal').evaluateAll(nodes => nodes.map(node => ({
+      id: node.id || node.className,
+      visible: node.classList.contains('visible'),
+      opacity: getComputedStyle(node).opacity,
+      height: Math.round(node.getBoundingClientRect().height)
+    })));
+    const failedReveal = revealAudit.filter(item => !item.visible || item.opacity !== '1' || item.height === 0);
+    assert.deepEqual(failedReveal, [], 'every reveal section must be visible and have layout before screenshot');
+    await introPage.evaluate(() => window.scrollTo(0, 0));
+    await introPage.waitForTimeout(750);
+    await introPage.screenshot({ path: 'artifacts/desktop-1440x900-standard.png', fullPage: true, animations: 'disabled' });
+    await introPage.setViewportSize({ width: 1920, height: 1080 });
+    await introPage.screenshot({ path: 'artifacts/desktop-1920x1080-standard.png', fullPage: true, animations: 'disabled' });
+    await introPage.setViewportSize({ width: 1440, height: 900 });
+    console.log('PASS: all reveal sections activated; desktop visual baselines captured at 1440x900 and 1920x1080');
     console.log('PASS: animated intro can be bypassed immediately by keyboard');
     const ultraToggle = introPage.locator('#visualModeToggle');
     await ultraToggle.click();
