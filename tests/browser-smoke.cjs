@@ -475,6 +475,14 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.ok(progressHtml.includes('研究进度仪表盘'), 'dashboard should expose its title');
     for (const record of researchIndex.records) assert.ok(progressHtml.includes(record.id), 'dashboard should list every research record: ' + record.id);
     assert.ok(progressHtml.includes('不计入技术发现完成率'), 'handoff records must be excluded from completed findings');
+    const issuesResponse = await archivePage.request.get(new URL('/pcm26/issues/', siteUrl).toString());
+    assert.equal(issuesResponse.status(), 200, 'unresolved issue tracker should return HTTP 200');
+    const issuesHtml = await issuesResponse.text();
+    assert.ok(issuesHtml.includes('未解决问题追踪'), 'issue tracker should expose its title');
+    for (const record of researchIndex.records.filter(item => item.status === 'partial' || item.status === 'bounded-negative' || (item.status === 'verified' && /仍未|仍需|尚未|未确认|未解决/.test(item.boundary)))) {
+      assert.ok(issuesHtml.includes(record.id), 'issue tracker should include unresolved research boundary: ' + record.id);
+      assert.ok(issuesHtml.includes(record.boundary), 'issue tracker should preserve exact evidence boundary: ' + record.id);
+    }
     await archivePage.locator('#globalSearch').waitFor({ state: 'visible' });
     await archivePage.waitForFunction(() => document.querySelector('#globalMeta')?.innerText.includes('索引已就绪'));
     await archivePage.locator('#globalSearch').fill('0x803');
