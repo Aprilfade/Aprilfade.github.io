@@ -476,6 +476,14 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.ok(await archivePage.locator('#globalResults').innerText().then(text => text.includes('fkIDteam') || text.includes('DYN_coach')), 'global search should find database field and research references');
     await archivePage.locator('#globalSearch').fill('FireStaff');
     assert.ok((await archivePage.locator('#globalResults').innerText()).includes('FireStaff'), 'global search should find function entries');
+    assert.ok(await archivePage.locator('#globalSort').count() === 1, 'global search should expose result sorting');
+    assert.ok((await archivePage.locator('#globalResults').innerText()).includes('相关度'), 'keyword results should expose relevance scores');
+    await archivePage.locator('#globalSort').selectOption('title');
+    assert.ok((await archivePage.locator('#globalMeta').innerText()).includes('找到'), 'title sorting should preserve filtered result set');
+    await archivePage.locator('#globalSort').selectOption('relevance');
+    await archivePage.locator('#globalSearch').fill('FireStaff definitely-not-a-real-token');
+    assert.ok((await archivePage.locator('#globalResults').innerText()).includes('没有匹配结果'), 'multi-keyword search should require every token to match');
+    await archivePage.locator('#globalSearch').fill('FireStaff');
     await archivePage.locator('#globalType').selectOption('function');
     await archivePage.locator('#globalStatus').selectOption('verified');
     assert.ok((await archivePage.locator('#globalMeta').innerText()).includes('找到'), 'global type and evidence filters should update result count');
