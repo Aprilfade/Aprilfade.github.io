@@ -20,7 +20,7 @@
 
 ### 正式发布
 - v0.6.0 已于 2026-12-20 正式发布（非 Pre-release）。
-- GitHub Release：[`v0.6.0`](https://github.com/Aprilfade/Aprilfade.github.io/releases/tag/v0.6.0)。
+- GitHub Release：[`v0.6.0`](https://github.com/Aprilfade/Aprilfade.github.io/releases/tag/v0.6.0)；发布说明由仓库 `RELEASE_NOTES_v0.6.0.md` 维护，并通过 Release notes sync 工作流同步。
 - Git Tag 指向提交：`21d020ba7f61f441fe99e846b13d7ae346f55f76`。
 - Publish GitHub Release 工作流 Run #50519706188、Site Quality、Desktop Browser Smoke、Desktop Lighthouse、Pages Build/Deployment 与 Live Pages Browser Smoke 均通过。
 
