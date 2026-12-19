@@ -128,8 +128,6 @@ for (const link of functionFieldLinks?.relationships || []) {
   if (!link.note) fail.push('function-field relationship ' + link.id + ': missing evidence note');
 }
 
-const functionsById = new Map((functions?.functions || []).map(item => [item.id, item]));
-const fieldsById = new Map((fields?.fields || []).map(item => [item.id, item]));
 const sameArray = (a, b) => JSON.stringify(a || []) === JSON.stringify(b || []);
 const compareDerived = (label, derived, source, keys) => {
   if (!source) return;
