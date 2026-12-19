@@ -537,6 +537,16 @@ async function getWithTransientRetry(request, url, options = {}) {
     const workbenchPage = await archiveContext.newPage();
     await workbenchPage.goto(new URL('/pcm26/workbench/', siteUrl).toString(), { waitUntil: 'networkidle' });
     for (const task of taskData.tasks) await workbenchPage.locator('#' + task.id).waitFor({ state: 'attached' });
+    assert.ok(await workbenchPage.locator('.phasegroup').count() >= 1, 'workbench should group tasks into phase sections');
+    assert.ok(await workbenchPage.locator('.phasegroup[data-phase-group="25"]').count() === 1, 'phase 25 should have its own group');
+    assert.ok(await workbenchPage.locator('.phasegroup[data-phase-group="cross"]').count() === 1, 'cross-phase tasks should be kept in a separate group');
+    assert.ok(await workbenchPage.locator('#phaseCompletion').innerText().then(text => /%$/.test(text)), 'phase task completion metric should be displayed');
+    assert.ok(await workbenchPage.locator('#blockedCount').count() === 1 && await workbenchPage.locator('#overdueCount').count() === 1, 'blocked and overdue task metrics should be displayed');
+    await workbenchPage.locator('#phaseFilter').selectOption('25');
+    assert.ok(await workbenchPage.locator('#tasks [data-task]').count() >= 1, 'phase filter should retain tasks belonging to selected phase');
+    assert.equal(await workbenchPage.locator('#tasks [data-task]').count(), taskData.tasks.filter(task => (task.phase || []).includes(25)).length, 'phase filter should exclude unrelated tasks');
+    await workbenchPage.locator('#phaseFilter').selectOption('all');
+
     await workbenchPage.locator('#' + taskData.tasks[0].id + ' [data-key="status"]').selectOption('in_progress');
     assert.ok(await workbenchPage.locator('#doing').innerText().then(text => Number(text) >= 1), 'task status change should update workbench metrics');
     await workbenchPage.locator('#' + taskData.tasks[0].id + ' .activity summary').click();
