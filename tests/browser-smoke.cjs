@@ -525,6 +525,28 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await workbenchPage.locator('#' + taskData.tasks[0].id + ' [data-key="status"]').selectOption('in_progress');
     assert.ok(await workbenchPage.locator('#doing').innerText().then(text => Number(text) >= 1), 'task status change should update workbench metrics');
     await workbenchPage.close();
+    const reviewResponse = await archivePage.request.get(new URL('/pcm26/review/', siteUrl).toString());
+    assert.equal(reviewResponse.status(), 200, 'evidence review center should return HTTP 200');
+    const reviewHtml = await reviewResponse.text();
+    assert.ok(reviewHtml.includes('证据审阅中心'), 'review center should expose its title');
+    assert.ok(reviewHtml.includes('只读审阅队列'), 'review center should disclose read-only behavior');
+    const reviewDataResponse = await archivePage.request.get(new URL('/pcm26/data/evidence-review.json', siteUrl).toString());
+    assert.equal(reviewDataResponse.status(), 200, 'evidence review data should return HTTP 200');
+    const reviewData = await reviewDataResponse.json();
+    assert.equal(reviewData.items.length, 31, 'review queue should cover the current 31 unresolved or bounded entries');
+    for (const item of reviewData.items) {
+      assert.ok(item.evidence && item.boundary, 'review item must retain evidence and boundary text: ' + item.id);
+      if (item.type === 'research_record') assert.ok(recordIdSet.has(item.record), 'review record must point to an existing research record');
+    }
+    const reviewPage = await archiveContext.newPage();
+    await reviewPage.goto(new URL('/pcm26/review/', siteUrl).toString(), { waitUntil: 'networkidle' });
+    await reviewPage.locator('.item').first().waitFor({ state: 'visible' });
+    assert.equal(await reviewPage.locator('.item').count(), 31, 'review center should render every queue item');
+    await reviewPage.locator('#type').selectOption('function');
+    assert.equal(await reviewPage.locator('.item').count(), 8, 'review type filter should show all eight function entries');
+    await reviewPage.locator('#search').fill('FireStaff');
+    assert.ok(await reviewPage.locator('.item').count() >= 1, 'review search should find function evidence');
+    await reviewPage.close();
     const issuesResponse = await archivePage.request.get(new URL('/pcm26/issues/', siteUrl).toString());
     assert.equal(issuesResponse.status(), 200, 'unresolved issue tracker should return HTTP 200');
     const issuesHtml = await issuesResponse.text();
