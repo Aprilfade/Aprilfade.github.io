@@ -63,3 +63,8 @@ Each field entry includes a stable field ID, table, column, display label, value
 ## Unified search
 
 The PCM26 archive homepage loads the three static indexes in parallel: research records, function/API entries, and database fields. Search matches IDs, titles, summaries, evidence, boundaries, Phase references, categories, and technical keywords. Type and evidence-status filters are applied client-side after all indexes load. The static HTML archive remains usable if the JSON indexes fail to load; the unified search reports the loading error rather than silently returning incomplete results.
+
+
+## Function ↔ database field cross references
+
+Cross references are stored in `pcm26/data/function-field-links.json`. Each edge must resolve a function ID in `function-index.json`, a field ID in `database-field-index.json`, and a supporting research record ID in `research-index.json`. Only directly supported relationships are currently published. The function and field pages render reciprocal deep links; archive-wide search links to stable record anchors where available. An absent edge is not evidence that no relationship exists.
