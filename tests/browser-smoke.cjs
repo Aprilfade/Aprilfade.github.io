@@ -607,7 +607,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     // Corrupt JSON is write-locked and its raw value remains available in an export.
     await workbenchPage.evaluate(()=>localStorage.setItem('pcm26-research-tasks-v1','{broken-json'));
     await workbenchPage.reload({waitUntil:'networkidle'});
-    await workbenchPage.waitForFunction(()=>document.querySelector('#saveState').textContent.includes('损坏的本地数据'));
+    await workbenchPage.waitForFunction(()=>document.querySelector('#saveState').textContent.includes('本地任务状态读取失败'));
     assert.equal(await workbenchPage.evaluate(()=>localStorage.getItem('pcm26-research-tasks-v1')),'{broken-json');
     const corruptExportPromise=workbenchPage.waitForEvent('download');
     await workbenchPage.locator('#export').click();
