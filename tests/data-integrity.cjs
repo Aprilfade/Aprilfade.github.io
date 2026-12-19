@@ -23,6 +23,7 @@ const fields = read('database-field-index.json');
 const graph = read('research-graph.json');
 const history = read('research-history.json');
 const tasks = read('research-tasks.json');
+const review = read('evidence-review.json');
 const records = research?.records || [];
 const recordIds = unique(records.map(x => x.id), 'research record');
 const functionIds = unique((functions?.functions || []).map(x => x.id), 'function');
@@ -88,10 +89,17 @@ for (const task of tasks?.tasks || []) {
   if (!recordIds.has(task.recordId)) fail.push('research task ' + task.id + ': references missing research record ' + task.recordId);
   if (!task.description) fail.push('research task ' + task.id + ': missing source boundary description');
 }
+const reviewIds = unique((review?.items || []).map(x => x.id), 'evidence review item');
+for (const item of review?.items || []) {
+  if (item.type === 'research_record' && !recordIds.has(item.record || item.id.replace('record:', ''))) fail.push('evidence review item ' + item.id + ': references missing research record');
+  if (item.type === 'function' && !(functions?.functions || []).some(x => x.id === item.label)) fail.push('evidence review item ' + item.id + ': references missing function');
+  if (item.type === 'database_field' && !(fields?.fields || []).some(x => x.id === item.id.replace('field:', ''))) fail.push('evidence review item ' + item.id + ': references missing database field');
+  if (!item.evidence || !item.boundary) fail.push('evidence review item ' + item.id + ': missing evidence or boundary text');
+}
 const historyIds = unique((history?.records || []).map(x => x.record), 'history record');
 for (const id of recordIds) if (!historyIds.has(id)) fail.push('research record ' + id + ': missing revision history entry');
 for (const id of historyIds) if (!recordIds.has(id)) fail.push('revision history references unknown research record ' + id);
-for (const route of ['progress', 'issues', 'timeline', 'history', 'graph', 'functions', 'fields', 'workbench']) {
+for (const route of ['progress', 'issues', 'timeline', 'history', 'graph', 'functions', 'fields', 'workbench', 'review']) {
   if (!fs.existsSync(path.join(root, 'pcm26', route, 'index.html'))) fail.push('missing PCM26 route: /pcm26/' + route + '/');
 }
 if (fail.length) {
@@ -102,4 +110,4 @@ if (fail.length) {
 console.log('PCM26 knowledge-base integrity passed: ' + records.length + ' research records, ' +
   (functions?.functions || []).length + ' functions, ' + (fields?.fields || []).length +
   ' database fields, ' + entityIds.size + ' graph entities, ' + relationIds.size +
-  ' graph relationships and ' + historyIds.size + ' revision-history records.');
+  ' graph relationships, ' + historyIds.size + ' revision-history records and ' + reviewIds.size + ' evidence-review items.');
