@@ -58,7 +58,7 @@ async function load(){
   '<section class="hop"><h3>01 · 函数 / API · '+linkedFns.length+'</h3>'+renderList(linkedFns,'暂无已登记的函数来源引用',x=>'<li><a href="'+paths.fn(x.id)+'"><code>'+esc(x.id)+'</code> ↗</a><small>'+esc(x.status)+' · '+esc(x.summary)+'</small><small>来源记录 ID：'+esc(x.record)+'</small></li>')+'</section>'+
   '<section class="hop"><h3>02 · 数据库字段 · '+linkedFields.length+'</h3>'+renderList(linkedFields,'暂无已登记的字段来源引用',x=>'<li><a href="'+paths.field(x.id)+'"><code>'+esc(x.id)+'</code> '+esc(x.table+'.'+x.column)+' ↗</a><small>'+esc(x.status)+' · '+esc(x.label)+'</small><small>来源记录 ID：'+esc(x.record)+'</small></li>')+'</section>'+
   '<section class="hop"><h3>03 · 图谱关系 · '+linkedEdges.length+'</h3>'+renderList(linkedEdges,'暂无已登记的图谱关系引用',x=>'<li><a href="'+paths.edge(x.id)+'">'+esc(x.label)+' ↗</a><small>'+esc(x.status)+' · '+esc(x.type)+'</small><small>'+esc(x.from)+' → '+esc(x.to)+'</small><small>来源记录 ID：'+esc(x.record)+'</small></li>')+'</section>'+
-  '<section class="hop"><h3>04 · 后续任务 · '+linkedTasks.length+'</h3>'+renderList(linkedTasks,'暂无已登记的后续任务',x=>'<li><a href="'+paths.task(x.id)+'">'+esc(x.title)+' ↗</a><small>任务状态：'+esc(x.status)+' · 原始证据状态：'+esc(x.sourceStatus)+'</small><small>来源记录 ID：'+esc(x.recordId)+'</small></li>')+'</section>'+
+  '<section class="hop"><h3>04 · 后续任务 · '+linkedTasks.length+'</h3>'+renderList(linkedTasks,'暂无已登记的后续任务',x=>'<li><a href="'+paths.task(x.id)+'">'+esc(x.title)+' ↗</a><small>默认任务状态：'+esc(x.status)+' · 原始证据状态：'+esc(x.sourceStatus)+'</small><small>来源记录 ID：'+esc(x.recordId)+'</small></li>')+'</section>'+
   '</div><p class="meta" style="margin-top:14px"><a href="'+paths.record(r.id)+'">打开来源研究记录全文 ↗</a></p></article>';
  }).join('');
  update();
