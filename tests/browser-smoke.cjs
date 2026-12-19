@@ -334,7 +334,7 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       assert.ok(detailHtml.includes(record.title), 'detail page should show its research title: ' + record.id);
       assert.ok(detailHtml.includes(record.evidence), 'detail page should preserve indexed evidence: ' + record.id);
       assert.ok(detailHtml.includes(record.boundary), 'detail page should preserve evidence boundary: ' + record.id);
-      assert.ok(detailHtml.includes('record ID'), 'detail page should expose stable record identity: ' + record.id);
+      assert.ok(detailHtml.includes('记录 ID：<code>' + record.id + '</code>'), 'detail page should expose stable record identity: ' + record.id);
     }
     assert.equal(await archivePage.locator('#records .card a[href^="records/"]').count(), researchIndex.records.length, 'every archive card should link to a dedicated detail page');
     const graphPageCheck = await archivePage.request.get(new URL('/pcm26/graph/', siteUrl).toString());
@@ -486,8 +486,10 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await archivePage.locator('#globalType').selectOption('research');
     assert.equal(await archivePage.locator('#records .card:visible').count(), 1, 'global controls must not change local category');
     await archivePage.locator('#globalSearch').fill('AddInterface');
-    await archivePage.locator('#globalResults a[href="#record-phase-91-addinterface"]').click();
-    assert.equal(await archivePage.locator('#record-phase-91-addinterface').isVisible(), true, 'hash navigation must reveal a filtered record');
+    await archivePage.locator('#globalResults a[href="records/phase-91-addinterface/"]').click();
+    assert.ok(archivePage.url().endsWith('/pcm26/records/phase-91-addinterface/'), 'global search should open the dedicated detail page');
+    await archivePage.goto(new URL('/pcm26/#record-phase-91-addinterface', siteUrl).toString());
+    assert.equal(await archivePage.locator('#record-phase-91-addinterface').isVisible(), true, 'hash navigation must reveal a record');
     await archivePage.keyboard.press('Control+k');
     assert.equal(await archivePage.locator('#globalSearch').evaluate(node => node === document.activeElement), true, 'Ctrl+K should focus global search');
     assert.equal(await archivePage.locator('main .unified-search').count(), 1, 'global search must remain inside main layout');
