@@ -1,6 +1,7 @@
 # TODO · 发布记录与 v0.6.0 路线图
 
-> v0.5.0 已于 2026-12-19 正式发布。后续工作转入 v0.6.0 规划；除明确列为 v1.0 的项目外，不提前开展移动端专项适配。\n> 最近一次 main 验收：`bf2899f7671f3aa7d7988d254c18ecf7229147d1`；Site Quality、Desktop Browser Smoke、Desktop Lighthouse、Pages Build/Deployment 与 Live Pages Browser Smoke 均通过。
+> v0.5.0 已于 2026-12-19 正式发布。后续工作转入 v0.6.0 规划；除明确列为 v1.0 的项目外，不提前开展移动端专项适配。
+
 
 ## v0.5.0 发布记录
 
