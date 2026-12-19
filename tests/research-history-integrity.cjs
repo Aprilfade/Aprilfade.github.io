@@ -15,7 +15,7 @@ for (const entry of history.records || []) {
   if (!entry || typeof entry.record !== 'string' || !entry.record) { errors.push('history entry has no record ID'); continue; }
   if (seenRecords.has(entry.record)) errors.push('duplicate history record ' + entry.record);
   seenRecords.add(entry.record);
-  if (typeof entry.path !== 'string' || !/^pcm26\/records\/[a-z0-9-]+\/index\.html$/.test(entry.path)) {
+  if (typeof entry.path !== 'string' || entry.path !== 'pcm26/records/' + entry.record + '/index.html') {
     errors.push('history record ' + entry.record + ': invalid detail-page path');
     continue;
   }
