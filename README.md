@@ -31,6 +31,8 @@
 .
 ├── index.html                    # 页面结构、站点内容与 SEO 元数据
 ├── README.md                     # 项目说明
+├── docs/
+│   └── PCM26_RESEARCH_ARCHIVE.md  # 研究档案内容规范与证据状态模型
 ├── CHANGELOG.md                  # 正式版本变更记录
 ├── RELEASE_NOTES_v0.2.0.md       # v0.2.0 用户可见发布说明
 ├── robots.txt                    # 搜索引擎爬虫规则
