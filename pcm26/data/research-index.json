@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "PCM26 Research Archive",
+  "updatedAt": "2026-12-19",
+  "evidencePolicy": {
+    "verified": "直接证据；结论严格限定于已观察范围",
+    "boundedNegative": "明确范围内未发现目标，不证明目标不存在",
+    "partial": "局部直接证据，仍有未闭环问题",
+    "handoff": "交接节点，不是技术成果"
+  },
+  "records": [
+    {
+      "id": "phase-25-26-coach-schema",
+      "phase": [
+        25,
+        26
+      ],
+      "title": "员工数据写入与数据库关系",
+      "category": [
+        "database",
+        "staff"
+      ],
+      "status": "verified",
+      "summary": "通过 ConvertToStaff 字段读写序列，确认 coach 姓名来源及关键字段关系。",
+      "evidence": "确认 DYN_coach 的 0x801 firstname、0x802 lastname、0x811 birthdate、0x803 fkIDteam、0x804 fkIDregion；0x803 关联 DYN_team，0x804 关联 STA_region。coach firstname/lastname 分别来自 cyclist 0xB02/0xB01。",
+      "boundary": "并非所有 coach 字段语义均已解决；0x805、0x806 名称仍未确认。",
+      "keywords": [
+        "ConvertToStaff",
+        "DYN_coach",
+        "fkIDteam",
+        "fkIDregion",
+        "Access",
+        "CheckRelation"
+      ],
+      "topics": [
+        "database",
+        "staff"
+      ],
+      "kind": "research"
+    },
+    {
+      "id": "phase-40-pak-index",
+      "phase": [
+        40
+      ],
+      "title": "PAK 与脚本资源定位",
+      "category": [
+        "vm"
+      ],
+      "status": "verified",
+      "summary": "解析 PAK v11 索引与挂载路径，定位 PCM.cxe 和数据库资源。",
+      "evidence": "确认 MountPoint 为 ../../../PCM/，索引中包含 Content/Scripts/PCM.cxe，以及 DatabaseTemp.cdb、Local.cdb、OfficialRelease.cdb。",
+      "boundary": "这是资源定位结果，不代表 PCM.cxe 字节码语义已完整还原。",
+      "keywords": [
+        "PAK v11",
+        "PCM.cxe",
+        "MountPoint",
+        "CDB"
+      ],
+      "topics": [
+        "vm"
+      ],
+      "kind": "research"
+    },
+    {
+      "id": "phase-53-vm-loader",
+      "phase": [
+        53
+      ],
+      "title": "虚拟机加载结构梳理",
+      "category": [
+        "vm",
+        "gui"
+      ],
+      "status": "verified",
+      "summary": "确认 VM 加载中根、VM 元素、接口条目与外部函数条目的关键 chunk 类型。",
+      "evidence": "已确认 chunk 类型 0x02、0x20、0x30、0x40；LoadInterface 读取接口数量并构建接口对象链。",
+      "boundary": "未确认的 chunk 类型不得从已知类型外推；此前对 0x47EA98 的假设已修正。",
+      "keywords": [
+        "VM_CParser",
+        "LoadInterface",
+        "chunk 0x02",
+        "chunk 0x20",
+        "chunk 0x30",
+        "chunk 0x40"
+      ],
+      "topics": [
+        "vm",
+        "gui"
+      ],
+      "kind": "research"
+    },
+    {
+      "id": "phase-91-addinterface",
+      "phase": [
+        91
+      ],
+      "title": "AddInterface 容器机制还原",
+      "category": [
+        "gui"
+      ],
+      "status": "verified",
+      "summary": "确认 AddInterface 是容器扩容与接口数据登记流程，而非对象工厂。",
+      "evidence": "恢复 A/B 两组数组扩容、realloc、旧数组释放和元素迁移过程。",
+      "boundary": "该结论不说明业务对象由何处创建，也不证明原生 GUI 扩展已可用。",
+      "keywords": [
+        "AddInterface",
+        "realloc",
+        "GUI container",
+        "memory"
+      ],
+      "topics": [
+        "gui"
+      ],
+      "kind": "research"
+    },
+    {
+      "id": "phase-110-method-table-scan",
+      "phase": [
+        110
+      ],
+      "title": "方法表访问模式排查",
+      "category": [
+        "gui"
+      ],
+      "status": "bounded-negative",
+      "summary": "对显式乘 12 指令进行全 .text 扫描，未发现可确认的方法表消费端。",
+      "evidence": "唯一 imul reg,reg,0xC 命中位于不连续、疑似数据或跳转表区域，不构成方法表访问证据。",
+      "boundary": "这是针对显式乘 12 特征的有界阴性结果，不证明方法表不存在；后续应分析 lea 组合与指针步进。",
+      "keywords": [
+        "method table",
+        "imul 0xC",
+        "lea",
+        "static analysis"
+      ],
+      "topics": [
+        "gui"
+      ],
+      "kind": "research"
+    },
+    {
+      "id": "phase-130-vm-stack-count",
+      "phase": [
+        130
+      ],
+      "title": "VM 栈槽类型与 count 写入追踪",
+      "category": [
+        "vm",
+        "gui"
+      ],
+      "status": "partial",
+      "summary": "取得 0x06 类型分支后半段，并确认 count 写入目标对象偏移；指针身份仍未闭环。",
+      "evidence": "观察到 bit 8 测试；al 为 5 时执行一次指针解引用；word [rdx+0xA] 写入 count。",
+      "boundary": "栈槽引用对象的完整身份及更广泛的类型语义仍未解决。",
+      "keywords": [
+        "VM stack",
+        "type tag",
+        "count",
+        "offset 0xA"
+      ],
+      "topics": [
+        "vm",
+        "gui"
+      ],
+      "kind": "research"
+    },
+    {
+      "id": "phase-135-join-registration",
+      "phase": [
+        135
+      ],
+      "title": "数据库 Join 注册入口定位",
+      "category": [
+        "database",
+        "vm"
+      ],
+      "status": "verified",
+      "summary": "定位 Join、Join_iListFind 与 Join_iGet 的外部函数注册点和实现入口。",
+      "evidence": "已定位 LinkExternalFunction 注册路径及三个函数的注册点和实现 RVA。",
+      "boundary": "注册入口定位不等于函数全部运行时语义已经还原。",
+      "keywords": [
+        "Join",
+        "Join_iListFind",
+        "Join_iGet",
+        "LinkExternalFunction"
+      ],
+      "topics": [
+        "database",
+        "vm"
+      ],
+      "kind": "research"
+    },
+    {
+      "id": "staff-hire-fire-flow",
+      "phase": [],
+      "title": "员工招聘与解雇业务路径",
+      "category": [
+        "staff",
+        "database"
+      ],
+      "status": "verified",
+      "summary": "HireStaff 与 FireStaff 的核心业务路径已定位。",
+      "evidence": "HireStaff 按角色分流并更新现有记录；FireStaff 更新球队关联并清除匹配车手的 trainer 关联。FireStaff 不删除员工行；ManageContractEnding 是其调用方之一。",
+      "boundary": "玩家主动发起解约入口及不同参数路径的完整语义仍需进一步闭环；原生业务路径不等于 Mod 功能已实现。",
+      "keywords": [
+        "HireStaff",
+        "FireStaff",
+        "ManageContractEnding",
+        "contract"
+      ],
+      "topics": [
+        "staff",
+        "database"
+      ],
+      "kind": "research"
+    },
+    {
+      "id": "gui-script-data-binding",
+      "phase": [],
+      "title": "脚本与原生界面数据绑定路径",
+      "category": [
+        "gui",
+        "vm"
+      ],
+      "status": "partial",
+      "summary": "定位 GetThis、GetData、AddInterface 及员工招聘/解雇外部函数的部分数据路径。",
+      "evidence": "GetThis 返回当前 GUI 组件；GetData 获取当前选中 DataItem；AddInterface 登记数据项与接口对象。",
+      "boundary": "原生 GUI 扩展可行性、接口对象生命周期和完整数据绑定机制仍需验证。",
+      "keywords": [
+        "GetThis",
+        "GetData",
+        "AddInterface",
+        "GameManager_FireStaff",
+        "GameManager_HireStaff"
+      ],
+      "topics": [
+        "gui",
+        "vm"
+      ],
+      "kind": "research"
+    },
+    {
+      "id": "phase-157-handoff",
+      "phase": [
+        157
+      ],
+      "title": "研究交接与断点确认",
+      "category": [
+        "checkpoint"
+      ],
+      "status": "handoff",
+      "summary": "记录研究工作衔接位置，不作为技术发现。",
+      "evidence": "仅标记 Phase 157 为后续研究交接节点。",
+      "boundary": "不计入技术成果数量，不推断该阶段存在新的技术结论。",
+      "keywords": [
+        "Phase 157",
+        "handoff",
+        "checkpoint"
+      ],
+      "topics": [],
+      "kind": "checkpoint"
+    }
+  ]
+}
