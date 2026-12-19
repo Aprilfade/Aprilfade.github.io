@@ -25,11 +25,11 @@ const records=JSON.parse(fs.readFileSync('pcm26/data/research-index.json','utf8'
   await recordLink.click();
   await page.waitForURL('**/pcm26/records/phase-25-26-coach-schema/');
   assert.equal(await page.locator('h1').innerText(),'员工数据写入与数据库关系');
-  await page.locator('a[href="../../functions/#fn-ConvertToStaff"]').first().click();
+  await page.locator('a[href="../../functions/#fn-ConvertToStaff"]').last().click();
   await page.waitForURL('**/pcm26/functions/#fn-ConvertToStaff');
   assert.equal(await page.locator('#fn-ConvertToStaff').count(),1,'record-to-function link should resolve to a real anchor');
   await page.goto(new URL('pcm26/records/phase-25-26-coach-schema/',base).toString(),{waitUntil:'networkidle'});
-  await page.locator('a[href="../../fields/#field-0x801"]').first().click();
+  await page.locator('a[href="../../fields/#field-0x801"]').last().click();
   await page.waitForURL('**/pcm26/fields/#field-0x801');
   assert.equal(await page.locator('#field-0x801').count(),1,'record-to-field link should resolve to a real anchor');
   await page.locator('a[href="../records/phase-25-26-coach-schema/"]').click();
