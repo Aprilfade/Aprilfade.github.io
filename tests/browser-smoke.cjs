@@ -588,6 +588,21 @@ async function getWithTransientRetry(request, url, options = {}) {
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'owner' && event.to === 'PCM QA'), 'owner change should retain its new value');
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'dueDate' && event.to === '2020-01-01'), 'deadline change should retain its new value');
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'outcomeNote'), 'verification note edits should be recorded');
+    const allHistoryVisible = await workbenchPage.locator('.activity li').count();
+    await workbenchPage.locator('#historyFilter').selectOption('status');
+    const statusHistoryVisible = await workbenchPage.locator('.activity li').count();
+    assert.ok(statusHistoryVisible > 0 && statusHistoryVisible <= allHistoryVisible, 'status history filter should show status events only');
+    await workbenchPage.locator('#historyFilter').selectOption('field');
+    const fieldHistoryVisible = await workbenchPage.locator('.activity li').count();
+    assert.ok(fieldHistoryVisible > 0 && fieldHistoryVisible <= allHistoryVisible, 'field history filter should show field events only');
+    await workbenchPage.locator('#historyFilter').selectOption('all');
+    const historyExportPromise = workbenchPage.waitForEvent('download');
+    await workbenchPage.locator('#exportHistory').click();
+    const historyDownload = await historyExportPromise;
+    assert.equal(historyDownload.suggestedFilename(), 'pcm26-research-task-history.json', 'history export should use a clear filename');
+    const historyExportData = JSON.parse(fs.readFileSync(await historyDownload.path(), 'utf8'));
+    assert.ok(historyExportData.events.some(event => event.taskId === taskData.tasks[0].id && event.taskTitle), 'history export should include task identity and event details');
+
 
     const exportPromise = workbenchPage.waitForEvent('download');
     await workbenchPage.locator('#export').click();
