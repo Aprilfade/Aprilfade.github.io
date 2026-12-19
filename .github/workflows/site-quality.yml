@@ -29,6 +29,8 @@ jobs:
         run: node scripts/preview-research-projections.cjs --check
       - name: Verify projection preview never writes data
         run: node tests/projection-preview.cjs
+      - name: Verify projection sync safety and field preservation
+        run: node tests/projection-sync.cjs
       - name: Verify knowledge-base integrity rejects invalid fixtures
         run: node tests/data-integrity-fixtures.cjs
       - name: Verify revision history against Git commits
