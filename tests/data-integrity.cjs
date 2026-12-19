@@ -30,7 +30,7 @@ const entityIds = unique((graph?.entities || []).map(x => x.id), 'graph entity')
 const relationIds = unique((graph?.relationships || []).map(x => x.id), 'graph relationship');
 for (const [label, items] of [['research record', records], ['function', functions?.functions || []], ['database field', fields?.fields || []]]) {
   for (const item of items) {
-    for (const key of ['id', 'summary', 'evidence', 'boundary', 'status']) {
+    for (const key of ['id', 'label', 'evidence', 'boundary', 'status']) {
       if (item[key] === undefined || item[key] === null || item[key] === '') fail.push(label + ' ' + (item.id || '(unknown)') + ': missing ' + key);
     }
     if (item.record && !recordIds.has(item.record)) fail.push(label + ' ' + item.id + ': references missing research record ' + item.record);
