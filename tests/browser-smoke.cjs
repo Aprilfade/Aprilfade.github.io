@@ -572,6 +572,17 @@ async function getWithTransientRetry(request, url, options = {}) {
     }));
     assert.ok(lifecycleState.activity.some(event => event.taskId === taskData.tasks[0].id && event.to === 'in_progress'), 'task status transition should persist locally');
     assert.equal(lifecycleState.tasks[taskData.tasks[0].id].outcomeNote, 'Smoke test: verification note saved separately from task status.', 'verification outcome note should persist independently');
+    for (const mode of ['priority','due','recent']) {
+      await workbenchPage.locator('#sortTasks').selectOption(mode);
+      const groups = await workbenchPage.locator('.phasegroup').evaluateAll(nodes => nodes.map(group => Array.from(group.querySelectorAll('[data-task]'), task => ({id:task.dataset.task,priority:task.querySelector('[data-key="priority"]').value,due:task.querySelector('[data-key="dueDate"]').value}))));
+      const rank={high:0,medium:1,low:2,untriaged:3};
+      const latest=id=>Math.max(0,...lifecycleState.activity.filter(e=>e.taskId===id).map(e=>Date.parse(e.at)));
+      for (const group of groups) {
+        const values=group.map(t=>mode==='priority'?rank[t.priority]:mode==='due'?(t.due||'9999-12-31'):-latest(t.id));
+        assert.deepEqual(values,[...values].sort((a,b)=>typeof a==='number'?a-b:a.localeCompare(b)), 'phase group should sort by '+mode);
+      }
+    }
+    await workbenchPage.locator('#sortTasks').selectOption('default');
     const firstTaskHistory = lifecycleState.activity.filter(event => event.taskId === taskData.tasks[0].id);
     for (const key of ['owner','dueDate','status','outcomeNote']) assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === key), 'task history should record '+key+' changes');
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'owner' && event.to === 'PCM QA'), 'owner change should retain its new value');
