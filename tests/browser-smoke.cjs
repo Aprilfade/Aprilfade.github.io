@@ -457,6 +457,15 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await archivePage.locator('#globalType').selectOption('function');
     await archivePage.locator('#globalStatus').selectOption('verified');
     assert.ok((await archivePage.locator('#globalMeta').innerText()).includes('找到'), 'global type and evidence filters should update result count');
+    await archivePage.locator('#globalPhase').selectOption('25');
+    assert.ok((await archivePage.locator('#globalResults').innerText()).includes('DYN_coach') || (await archivePage.locator('#globalResults').innerText()).includes('员工数据写入'), 'Phase filter should narrow results to Phase 25 research');
+    await archivePage.locator('#globalTopic').selectOption('staff');
+    assert.ok((await archivePage.locator('#globalMeta').innerText()).includes('找到'), 'topic filter should combine with type, status and Phase');
+    await archivePage.locator('#globalRelation').selectOption('has');
+    assert.ok((await archivePage.locator('#globalMeta').innerText()).includes('找到'), 'evidence relation filter should combine with other filters');
+    await archivePage.locator('#globalPhase').selectOption('all');
+    await archivePage.locator('#globalTopic').selectOption('all');
+    await archivePage.locator('#globalRelation').selectOption('all');
     await archivePage.locator('#globalSearch').fill('no-such-pcm26-token');
     assert.ok((await archivePage.locator('#globalResults').innerText()).includes('没有匹配结果'), 'global search should show a clear empty state');
     await archivePage.locator('#globalSearch').fill('');
