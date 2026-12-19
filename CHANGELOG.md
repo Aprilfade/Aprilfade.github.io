@@ -2,7 +2,7 @@
 
 本文件记录正式版本的用户可见变化。未发布条目不会被视为已发布版本。
 
-## [0.2.0] — Release Candidate 验收完成，待正式发布
+## [0.2.0] — 2026-12-19
 
 ### 新增
 - 七国氛围切换：蒙德、璃月、稻妻、须弥、枫丹、纳塔、至冬拥有独立视觉氛围，并保留用户选择。
@@ -16,10 +16,11 @@
 - 补强键盘跳过动画、Ultra 视觉模式及 forced-colors 高对比模式测试。
 
 ### 质量验证
-- 当前合并主线 Lighthouse 重测：Performance 93、Accessibility 100、Best Practices 100、SEO 100；LCP 2931 ms、TBT 135 ms、CLS 0。
-- 当前合并主线 Chromium 多视口回归与 Static Quality 均通过。
+- Lighthouse Mobile：Performance 93、Accessibility 100、Best Practices 100、SEO 100；LCP 2931 ms、TBT 135 ms、CLS 0。
+- Static Quality、Chromium 多视口回归及真实 GitHub Pages 域名浏览器测试全部通过。
 
-### 发布状态
+### 发布信息
+- 正式版本：`v0.2.0`（非 Pre-release）。
+- Git Tag 指向提交：`bb8e7d4c5d27eea42d14509ce76b49777b3fbc3d`。
+- GitHub Release 已于 2026-12-19 发布。
 - 发布候选版本：`v0.2.0-rc.1`。
-- GitHub Pages 生产部署、真实域名 Chromium 回归、Static Quality 与 Lighthouse 门槛均已通过。
-- 本条目对应的正式 `v0.2.0` Release 尚未创建；正式发布后应将本条目状态更新为已发布。
