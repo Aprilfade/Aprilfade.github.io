@@ -1,0 +1,30 @@
+name: Sync v0.6.0 GitHub Release notes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "RELEASE_NOTES_v0.6.0.md"
+      - ".github/workflows/release-notes-sync.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sync-release-notes:
+    name: Keep published v0.6.0 notes in sync
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release notes
+        uses: actions/checkout@v4
+      - name: Update the existing published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release view v0.6.0 --repo "$REPOSITORY" >/dev/null
+          gh release edit v0.6.0 \
+            --repo "$REPOSITORY" \
+            --title "PCM26 Research Archive v0.6.0" \
+            --notes-file RELEASE_NOTES_v0.6.0.md
