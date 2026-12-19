@@ -852,6 +852,22 @@ async function getWithTransientRetry(request, url, options = {}) {
     // during normal browsing. Disable that optimization only for the full-page
     // baseline capture, after the real scroll/reveal behavior has been tested.
     await introPage.addStyleTag({ content: '#archive,#chronicle,#elements{content-visibility:visible!important;contain-intrinsic-size:none!important}' });
+    // Dynamic link groups must occupy real layout space before the archive.
+    const flow = await introPage.evaluate(() => {
+      const groups = document.querySelector('#groups');
+      const box = groups.getBoundingClientRect();
+      const children = [...groups.children].map(node => node.getBoundingClientRect());
+      const sections = ['groups','archive','chronicle','elements'].map(id => {
+        const r = document.getElementById(id).getBoundingClientRect();
+        return { id, top: r.top, bottom: r.bottom, height: r.height };
+      });
+      return { height: box.height, bottom: box.bottom, children: children.map(r => r.bottom), sections };
+    });
+    assert.ok(flow.children.length > 0 && flow.height > 1, 'dynamic links must occupy layout space');
+    assert.ok(flow.children.every(bottom => bottom <= flow.bottom + 2), 'link groups must not overflow their container');
+    for (let i = 1; i < flow.sections.length; i++) {
+      assert.ok(flow.sections[i].top >= flow.sections[i-1].bottom - 2, 'homepage sections must not overlap: ' + flow.sections[i-1].id + ' / ' + flow.sections[i].id);
+    }
     const revealAudit = await introPage.locator('.reveal').evaluateAll(nodes => nodes.map(node => ({
       id: node.id || node.className,
       visible: node.classList.contains('visible'),
