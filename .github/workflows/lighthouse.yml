@@ -2,7 +2,7 @@ name: Lighthouse audit
 
 on:
   push:
-    branches: [design/teyvat-premium]
+    branches: [main, design/teyvat-premium]
   pull_request:
     branches: [main]
   workflow_dispatch:
