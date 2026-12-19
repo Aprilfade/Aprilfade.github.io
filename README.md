@@ -46,6 +46,8 @@
 │       └── database-field-index.json # 数据库字段索引
 ├── CHANGELOG.md                  # 正式版本变更记录
 ├── RELEASE_NOTES_v0.2.0.md       # v0.2.0 用户可见发布说明
+├── RELEASE_NOTES_v0.3.0.md       # v0.3.0 用户可见发布说明
+├── RELEASE_NOTES_v0.4.0.md       # v0.4.0 用户可见发布说明
 ├── robots.txt                    # 搜索引擎爬虫规则
 ├── sitemap.xml                   # 站点地图
 ├── avatar.jpg                    # 站点头像与社交分享图
@@ -114,18 +116,16 @@ https://aprilfade.github.io/
 
 正式版本通过 GitHub Actions 手动发布，避免普通代码提交意外创建版本。进入仓库 Actions → Publish GitHub Release → Run workflow，填写符合 SemVer 的 Tag（正式版如 `v0.2.0`，候选版如 `v0.2.0-rc.1`）、版本标题、目标分支或提交，以及 Markdown 发布说明。带预发布后缀的 Tag 会自动创建为 GitHub Pre-release；正式版 Tag 创建为正式 Release。工作流会校验输入，并在同名 Release 已存在时拒绝覆盖。发布前应先确保目标提交已通过质量门禁、浏览器测试和部署验收。
 
-## v0.4.0 开发中
+## v0.4.0 正式发布
 
-- 新增 PCM26 独立研究档案页面：`/pcm26/`。
-- 新增机器可读研究索引：`/pcm26/data/research-index.json`，并定义字段规范与证据状态枚举。
-- 新增证据关系图谱：`/pcm26/graph/`，提供实体关系搜索及可追溯的研究记录引用。
-- 新增函数索引：`/pcm26/functions/`，收录员工业务函数及 GUI / VM API，并关联证据记录。
-- 新增数据库字段索引：`/pcm26/fields/`，按字段 ID、表名和列名检索字段，并保留证据边界。
-- PCM26 档案首页新增全站技术搜索，同时检索研究记录、函数/API 与数据库字段，支持类型及证据状态筛选。
-- 函数与数据库字段新增双向证据关联：函数页可跳转字段，字段页可反查函数；统一搜索结果支持精确定位到函数、字段或研究记录。
-- 页面提供研究记录搜索、数据库/员工系统/虚拟机/GUI/交接分类筛选，并明确展示证据边界。
-- 当前首批收录 10 条已有公开记录；未将 Phase 157 交接节点计为技术成果。
-- 新增研究任务工作台、任务状态历史与 JSON 备份恢复。\n- 新增只读证据审阅中心，集中查看研究记录、函数和数据库字段的证据边界。\n- 新增研究任务与知识图谱证据关系联动。\n- 新增递归站内链接、片段、资源与 Sitemap 完整性审计。\n- 尚未发布；以 PR 合并、主分支 CI 和正式部署结果为准。
+- 正式版本：[`v0.4.0`](https://github.com/Aprilfade/Aprilfade.github.io/releases/tag/v0.4.0)，于 2026-12-19 发布（非 Pre-release）。
+- Git Tag 指向冻结提交：`e9caec3973d02e8c0ee77eb3943204bb7e5f0e35`。
+- 新增研究任务工作台、任务状态历史与 JSON 备份恢复。
+- 新增只读证据审阅中心，集中查看研究记录、函数和数据库字段的证据边界。
+- 新增研究任务与知识图谱证据关系联动。
+- 新增递归站内链接、片段、资源与 Sitemap 完整性审计。
+- Site Quality、Desktop Browser Smoke、Desktop Lighthouse、GitHub Pages 部署与真实域名桌面端回归均已通过。
+- 移动端专项适配仍计划在 v1.0 阶段开展；v0.x 以桌面网页为主要验收目标。
 
 ## v0.2.0 发布记录
 

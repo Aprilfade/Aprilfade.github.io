@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.4.0] — 待正式 Release
+## [0.4.0] — 2026-12-19
 
 ### 研究工作流
 - 新增 PCM26 研究任务工作台：支持状态、优先级、负责人、目标日期、下一步计划与验证结果备注。
@@ -16,9 +16,9 @@
 - Sitemap 已覆盖 PCM26 档案导航页与研究记录详情页，并已随 PR #56 合并。
 
 ### 发布状态
-- 本节记录 v0.4.0 目标范围，不代表正式发布。
-- Git Tag / GitHub Release 尚未创建。
-- 主分支全量 CI、GitHub Pages 生产部署及真实域名浏览器回归已通过；仍待创建正式 Git Tag / GitHub Release。
+- 正式版本：[`v0.4.0`](https://github.com/Aprilfade/Aprilfade.github.io/releases/tag/v0.4.0)，于 2026-12-19 发布（非 Pre-release）。
+- Git Tag 指向冻结提交：`e9caec3973d02e8c0ee77eb3943204bb7e5f0e35`。
+- 主分支 Site Quality、Desktop Browser Smoke、Desktop Lighthouse、GitHub Pages 部署及真实域名桌面端回归均已通过。
 - PCM26 网站是研究证据管理平台，不代表游戏内 Mod 功能已实现。
 
 ## [0.3.0] — 待正式 Release
