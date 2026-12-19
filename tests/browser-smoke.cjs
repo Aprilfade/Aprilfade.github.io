@@ -297,8 +297,8 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.equal(archiveResponse && archiveResponse.ok(), true, 'PCM26 archive should return HTTP 200');
     assert.equal(await archivePage.locator('.card').count(), 10, 'PCM26 archive should expose all ten published records');
     assert.equal(await archivePage.locator('#count').textContent(), '显示 10 / 10 条记录');
-    await archivePage.locator('#search').fill('AddInterface');
-    assert.equal(await archivePage.locator('.card:visible').count(), 1, 'keyword search should narrow to the AddInterface record');
+    await archivePage.locator('#search').fill('realloc');
+    assert.equal(await archivePage.locator('.card:visible').count(), 1, 'keyword search should narrow to the realloc container-mechanism record');
     await archivePage.locator('#search').fill('');
     await archivePage.locator('[data-filter="database"]').click();
     assert.equal(await archivePage.locator('.card:visible').count(), 3, 'database filter should include records tagged database');
