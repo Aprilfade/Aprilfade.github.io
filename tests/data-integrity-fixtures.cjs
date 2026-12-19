@@ -47,6 +47,27 @@ const cases = [
     },
     expected: /sourceStatus differs from research record status/
   },
+
+  {
+    name: 'reject dangling function-field cross references',
+    mutate(temp) {
+      const file = path.join(temp, 'pcm26', 'data', 'function-field-links.json');
+      const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data.relationships[0].fieldId = '0xDEAD';
+      fs.writeFileSync(file, JSON.stringify(data));
+    },
+    expected: /references missing database field 0xDEAD/
+  },
+  {
+    name: 'reject function-field evidence provenance mismatch',
+    mutate(temp) {
+      const file = path.join(temp, 'pcm26', 'data', 'function-field-links.json');
+      const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data.relationships[0].record = 'phase-130-vm-stack-count';
+      fs.writeFileSync(file, JSON.stringify(data));
+    },
+    expected: /cited record must match at least one linked source record/
+  },
   {
     name: 'reject checkpoint as technical evidence',
     mutate(temp) {

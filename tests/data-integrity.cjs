@@ -24,6 +24,7 @@ const graph = read('research-graph.json');
 const history = read('research-history.json');
 const tasks = read('research-tasks.json');
 const review = read('evidence-review.json');
+const functionFieldLinks = read('function-field-links.json');
 const records = research?.records || [];
 const recordIds = unique(records.map(x => x.id), 'research record');
 const functionIds = unique((functions?.functions || []).map(x => x.id), 'function');
@@ -105,8 +106,27 @@ for (const route of ['progress', 'issues', 'timeline', 'history', 'graph', 'func
   if (!fs.existsSync(path.join(root, 'pcm26', route, 'index.html'))) fail.push('missing PCM26 route: /pcm26/' + route + '/');
 }
 
+
 const functionsById = new Map((functions?.functions || []).map(item => [item.id, item]));
 const fieldsById = new Map((fields?.fields || []).map(item => [item.id, item]));
+const linkIds = unique((functionFieldLinks?.relationships || []).map(item => item.id), 'function-field relationship');
+for (const link of functionFieldLinks?.relationships || []) {
+  const fn = functionsById.get(link.functionId);
+  const field = fieldsById.get(link.fieldId);
+  const source = recordsById.get(link.record);
+  if (!fn) fail.push('function-field relationship ' + link.id + ': references missing function ' + link.functionId);
+  if (!field) fail.push('function-field relationship ' + link.id + ': references missing database field ' + link.fieldId);
+  if (!source) fail.push('function-field relationship ' + link.id + ': references missing research record ' + link.record);
+  if (fn && field && link.record !== fn.record && link.record !== field.record) fail.push('function-field relationship ' + link.id + ': cited record must match at least one linked source record');
+  if (link.status === 'verified' && source && source.status !== 'verified') {
+    fail.push('function-field relationship ' + link.id + ': verified status exceeds supporting record status ' + source.status);
+  }
+  if (!['verified', 'partial', 'bounded-negative'].includes(link.status)) {
+    fail.push('function-field relationship ' + link.id + ': invalid evidence status ' + link.status);
+  }
+  if (!link.note) fail.push('function-field relationship ' + link.id + ': missing evidence note');
+}
+
 const sameArray = (a, b) => JSON.stringify(a || []) === JSON.stringify(b || []);
 const compareDerived = (label, derived, source, keys) => {
   if (!source) return;
