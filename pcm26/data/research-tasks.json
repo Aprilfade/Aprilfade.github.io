@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "source": "Derived verbatim from research-index.json boundary fields",
+  "updatedAt": "2026-12-19",
+  "policy": "Task status, priority, owner and due date are workspace defaults, not historical facts. User edits are stored in this browser only and can be exported/imported as JSON.",
+  "tasks": [
+    {
+      "id": "research-phase-25-26-coach-schema",
+      "recordId": "phase-25-26-coach-schema",
+      "title": "员工数据写入与数据库关系：验证遗留边界",
+      "description": "并非所有 coach 字段语义均已解决；0x805、0x806 名称仍未确认。",
+      "sourceStatus": "verified",
+      "phase": [
+        25,
+        26
+      ],
+      "status": "open",
+      "priority": "untriaged",
+      "owner": "",
+      "dueDate": "",
+      "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
+      "references": [
+        {
+          "type": "function",
+          "id": "ConvertToStaff",
+          "label": "ConvertToStaff"
+        },
+        {
+          "type": "field",
+          "id": "0x801",
+          "label": "0x801 DYN_coach.firstname"
+        },
+        {
+          "type": "field",
+          "id": "0x802",
+          "label": "0x802 DYN_coach.lastname"
+        },
+        {
+          "type": "field",
+          "id": "0x811",
+          "label": "0x811 DYN_coach.birthdate"
+        },
+        {
+          "type": "field",
+          "id": "0x803",
+          "label": "0x803 DYN_coach.fkIDteam"
+        },
+        {
+          "type": "field",
+          "id": "0x804",
+          "label": "0x804 DYN_coach.fkIDregion"
+        }
+      ]
+    },
+    {
+      "id": "research-phase-53-vm-loader",
+      "recordId": "phase-53-vm-loader",
+      "title": "虚拟机加载结构梳理：验证遗留边界",
+      "description": "未确认的 chunk 类型不得从已知类型外推；此前对 0x47EA98 的假设已修正。",
+      "sourceStatus": "verified",
+      "phase": [
+        53
+      ],
+      "status": "open",
+      "priority": "untriaged",
+      "owner": "",
+      "dueDate": "",
+      "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
+      "references": []
+    },
+    {
+      "id": "research-phase-110-method-table-scan",
+      "recordId": "phase-110-method-table-scan",
+      "title": "方法表访问模式排查：验证遗留边界",
+      "description": "这是针对显式乘 12 特征的有界阴性结果，不证明方法表不存在；后续应分析 lea 组合与指针步进。",
+      "sourceStatus": "bounded-negative",
+      "phase": [
+        110
+      ],
+      "status": "open",
+      "priority": "untriaged",
+      "owner": "",
+      "dueDate": "",
+      "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
+      "references": []
+    },
+    {
+      "id": "research-phase-130-vm-stack-count",
+      "recordId": "phase-130-vm-stack-count",
+      "title": "VM 栈槽类型与 count 写入追踪：验证遗留边界",
+      "description": "栈槽引用对象的完整身份及更广泛的类型语义仍未解决。",
+      "sourceStatus": "partial",
+      "phase": [
+        130
+      ],
+      "status": "open",
+      "priority": "untriaged",
+      "owner": "",
+      "dueDate": "",
+      "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
+      "references": []
+    },
+    {
+      "id": "research-staff-hire-fire-flow",
+      "recordId": "staff-hire-fire-flow",
+      "title": "员工招聘与解雇业务路径：验证遗留边界",
+      "description": "玩家主动发起解约入口及不同参数路径的完整语义仍需进一步闭环；原生业务路径不等于 Mod 功能已实现。",
+      "sourceStatus": "verified",
+      "phase": [],
+      "status": "open",
+      "priority": "untriaged",
+      "owner": "",
+      "dueDate": "",
+      "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
+      "references": [
+        {
+          "type": "function",
+          "id": "HireStaff",
+          "label": "HireStaff"
+        },
+        {
+          "type": "function",
+          "id": "FireStaff",
+          "label": "FireStaff"
+        },
+        {
+          "type": "function",
+          "id": "ManageContractEnding",
+          "label": "ManageContractEnding"
+        },
+        {
+          "type": "field",
+          "id": "0xB1D",
+          "label": "0xB1D DYN_cyclist.fkIDstaff_trainer"
+        },
+        {
+          "type": "field",
+          "id": "0x2401",
+          "label": "0x2401 DYN_scout.firstname"
+        },
+        {
+          "type": "field",
+          "id": "0x2402",
+          "label": "0x2402 DYN_scout.lastname"
+        },
+        {
+          "type": "field",
+          "id": "0x2403",
+          "label": "0x2403 DYN_scout.fkIDteam"
+        },
+        {
+          "type": "field",
+          "id": "0x2404",
+          "label": "0x2404 DYN_scout.fkIDfame"
+        },
+        {
+          "type": "field",
+          "id": "0x2405",
+          "label": "0x2405 DYN_scout.fkIDregion"
+        },
+        {
+          "type": "field",
+          "id": "0x2406",
+          "label": "0x2406 DYN_scout.wage"
+        },
+        {
+          "type": "field",
+          "id": "0x2413",
+          "label": "0x2413 DYN_scout.territory_scouted"
+        },
+        {
+          "type": "field",
+          "id": "0x2414",
+          "label": "0x2414 DYN_scout.birthdate"
+        },
+        {
+          "type": "field",
+          "id": "0x904",
+          "label": "0x904 DYN_contract_cyclist.wage"
+        },
+        {
+          "type": "field",
+          "id": "0x907",
+          "label": "0x907 DYN_contract_cyclist.active"
+        },
+        {
+          "type": "field",
+          "id": "0x90C",
+          "label": "0x90C DYN_contract_cyclist.iRole"
+        }
+      ]
+    },
+    {
+      "id": "research-gui-script-data-binding",
+      "recordId": "gui-script-data-binding",
+      "title": "脚本与原生界面数据绑定路径：验证遗留边界",
+      "description": "原生 GUI 扩展可行性、接口对象生命周期和完整数据绑定机制仍需验证。",
+      "sourceStatus": "partial",
+      "phase": [],
+      "status": "open",
+      "priority": "untriaged",
+      "owner": "",
+      "dueDate": "",
+      "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
+      "references": [
+        {
+          "type": "function",
+          "id": "GetThis",
+          "label": "GetThis"
+        },
+        {
+          "type": "function",
+          "id": "GetData",
+          "label": "GetData"
+        }
+      ]
+    }
+  ]
+}

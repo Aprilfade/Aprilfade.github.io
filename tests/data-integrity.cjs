@@ -22,6 +22,7 @@ const functions = read('function-index.json');
 const fields = read('database-field-index.json');
 const graph = read('research-graph.json');
 const history = read('research-history.json');
+const tasks = read('research-tasks.json');
 const records = research?.records || [];
 const recordIds = unique(records.map(x => x.id), 'research record');
 const functionIds = unique((functions?.functions || []).map(x => x.id), 'function');
@@ -71,10 +72,15 @@ for (const edge of graph?.relationships || []) {
   if (!entityIds.has(edge.to)) fail.push('graph relationship ' + edge.id + ': missing target entity ' + edge.to);
   if (!recordIds.has(edge.record)) fail.push('graph relationship ' + edge.id + ': missing research record ' + edge.record);
 }
+const taskIds = unique((tasks?.tasks || []).map(x => x.id), 'research task');
+for (const task of tasks?.tasks || []) {
+  if (!recordIds.has(task.recordId)) fail.push('research task ' + task.id + ': references missing research record ' + task.recordId);
+  if (!task.description) fail.push('research task ' + task.id + ': missing source boundary description');
+}
 const historyIds = unique((history?.records || []).map(x => x.record), 'history record');
 for (const id of recordIds) if (!historyIds.has(id)) fail.push('research record ' + id + ': missing revision history entry');
 for (const id of historyIds) if (!recordIds.has(id)) fail.push('revision history references unknown research record ' + id);
-for (const route of ['progress', 'issues', 'timeline', 'history', 'graph', 'functions', 'fields']) {
+for (const route of ['progress', 'issues', 'timeline', 'history', 'graph', 'functions', 'fields', 'workbench']) {
   if (!fs.existsSync(path.join(root, 'pcm26', route, 'index.html'))) fail.push('missing PCM26 route: /pcm26/' + route + '/');
 }
 if (fail.length) {
