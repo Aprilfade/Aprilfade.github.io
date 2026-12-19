@@ -103,7 +103,7 @@ const assert = require('node:assert/strict');
         await button.click();
         assert.equal(await page.locator('body').getAttribute('data-region'), region, region + ' should apply its atmosphere');
         assert.equal(await button.getAttribute('aria-pressed'), 'true', region + ' should expose the selected state');
-        assert.equal(await regionButtons.filter({ has: page.locator('[aria-pressed="true"]') }).count(), 0, 'region controls should remain mutually exclusive');
+        assert.equal(await regionButtons.evaluateAll(buttons => buttons.filter(item => item.getAttribute('aria-pressed') === 'true').length), 1, 'exactly one region control should be selected');
         assert.equal(await page.locator('#regionStatus').textContent(), '已切换至：' + name, region + ' selection should be announced');
         assert.equal(await page.evaluate(() => localStorage.getItem('teyvat-region')), region, region + ' selection should persist');
         assert.equal(await page.locator('.nation-motif [data-nation-motif="' + region + '"]').evaluate(el => getComputedStyle(el).display !== 'none'), true, region + ' should display its matching nation motif');
