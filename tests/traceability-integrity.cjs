@@ -19,7 +19,7 @@ for(const [label,items,key] of [['function',functions,'record'],['field',fields,
 for(const [label,needle] of [['research index','research-index.json'],['function index','function-index.json'],['field index','database-field-index.json'],['evidence graph','research-graph.json'],['task index','research-tasks.json']]){
  if(!page.includes(needle))fail.push('Traceability page does not load '+label);
 }
-for(const id of ids)if(!page.includes('source-'+id))fail.push('Traceability page is missing stable source anchor '+id);
+if(!page.includes('id="source-\'+esc(r.id)'))fail.push('Traceability page must generate a stable source anchor from each record ID');
 if(!page.includes('x.record===r.id')||!page.includes('x.recordId===r.id'))fail.push('Traceability associations must match exact record IDs');
 if(!page.includes('来源记录 ID：')||!page.includes('不代表关系不存在'))fail.push('Traceability page must expose source IDs and absence boundary');
 if(fail.length){console.error(fail.join('\n'));process.exit(1)}
