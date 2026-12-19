@@ -285,6 +285,32 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       await context.close();
     }
 
+    // Desktop-first smoke test for the dedicated PCM26 research hub.
+    const archiveContext = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      reducedMotion: 'reduce',
+    });
+    const archivePage = await archiveContext.newPage();
+    const archiveErrors = [];
+    archivePage.on('pageerror', error => archiveErrors.push(error.message));
+    const archiveResponse = await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'networkidle' });
+    assert.equal(archiveResponse && archiveResponse.ok(), true, 'PCM26 archive should return HTTP 200');
+    assert.equal(await archivePage.locator('.card').count(), 10, 'PCM26 archive should expose all ten published records');
+    assert.equal(await archivePage.locator('#count').textContent(), '显示 10 / 10 条记录');
+    await archivePage.locator('#search').fill('realloc');
+    assert.equal(await archivePage.locator('.card:visible').count(), 1, 'keyword search should narrow to the realloc container-mechanism record');
+    await archivePage.locator('#search').fill('');
+    await archivePage.locator('[data-filter="database"]').click();
+    assert.equal(await archivePage.locator('.card:visible').count(), 3, 'database filter should include records tagged database');
+    await archivePage.locator('[data-filter="checkpoint"]').click();
+    assert.equal(await archivePage.locator('.card:visible').count(), 1, 'checkpoint filter should isolate the handoff record');
+    await archivePage.locator('[data-filter="all"]').click();
+    await archivePage.locator('#search').fill('no-such-research-entry');
+    assert.equal(await archivePage.locator('#empty').isVisible(), true, 'empty state should appear when no records match');
+    assert.deepEqual(archiveErrors, [], 'PCM26 archive should not emit uncaught JavaScript errors');
+    console.log('PASS: PCM26 research hub desktop search, category filters and empty state');
+    await archiveContext.close();
+
     // Exercise the real-motion welcome path separately from reduced-motion device coverage.
     const introContext = await browser.newContext({
       viewport: { width: 1440, height: 900 },
