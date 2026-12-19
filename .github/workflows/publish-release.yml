@@ -61,8 +61,13 @@ jobs:
             echo "::error::Release $TAG_NAME already exists; refusing to overwrite it."
             exit 1
           fi
+          RELEASE_FLAGS=()
+          if [[ "$TAG_NAME" == *-* ]]; then
+            RELEASE_FLAGS+=(--prerelease)
+          fi
           gh release create "$TAG_NAME" \
             --repo "$REPOSITORY" \
             --target "$TARGET_COMMITISH" \
             --title "$RELEASE_TITLE" \
-            --notes "$RELEASE_NOTES"
+            --notes "$RELEASE_NOTES" \
+            "${RELEASE_FLAGS[@]}"
