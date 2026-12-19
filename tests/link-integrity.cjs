@@ -120,7 +120,7 @@ if (fs.existsSync(sitemap)) {
     if (url.hostname !== 'aprilfade.github.io') continue;
     const pathname = decodeURIComponent(url.pathname);
     const target = pathname === '/' ? root : path.resolve(root, '.' + pathname);
-    const candidates = path.extname(target) ? [target] : [path.join(target, 'index.html'), target + '.html'];
+    const candidates = pathname === '/' ? [path.join(root, 'index.html')] : (path.extname(pathname) ? [target] : [path.join(target, 'index.html'), target + '.html']);
     if (!candidates.some(p => fs.existsSync(p) && fs.statSync(p).isFile())) failures.push('sitemap.xml: missing canonical route ' + url.pathname);
   }
 }
