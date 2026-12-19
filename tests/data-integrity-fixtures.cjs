@@ -77,10 +77,7 @@ const cases = [
       fs.writeFileSync(file, JSON.stringify(data));
     },
     expected: /cannot use handoff\/checkpoint record as technical evidence/
-  }
-];
-
-
+  },
   {
     name: 'reject malformed revision commit SHA',
     mutate(temp) {
@@ -109,7 +106,8 @@ for (const testCase of cases) {
   try {
     fs.cpSync(path.join(root, 'pcm26'), path.join(temp, 'pcm26'), { recursive: true });
     fs.mkdirSync(path.join(temp, 'tests'), { recursive: true });
-    fs.copyFileSync(path.join(root, 'tests', 'data-integrity.cjs'), path.join(temp, 'tests', 'data-integrity.cjs'));\n    fs.copyFileSync(path.join(root, 'tests', 'research-history-integrity.cjs'), path.join(temp, 'tests', 'research-history-integrity.cjs'));
+    fs.copyFileSync(path.join(root, 'tests', 'data-integrity.cjs'), path.join(temp, 'tests', 'data-integrity.cjs'));
+    fs.copyFileSync(path.join(root, 'tests', 'research-history-integrity.cjs'), path.join(temp, 'tests', 'research-history-integrity.cjs'));
     testCase.mutate(temp);
     const command = testCase.name.includes('revision') ? 'tests/research-history-integrity.cjs' : 'tests/data-integrity.cjs';
     const result = spawnSync(process.execPath, [command], {
