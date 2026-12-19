@@ -955,3 +955,59 @@ body[data-mode="night"] .archive-desc { color: #c0d0c1; }
 body[data-mode="night"] .archive-card summary { color: #d1ddca; }
 body[data-mode="night"] .archive-more { color: #bdcbbb; }
 body[data-mode="night"] .project-chip { color: #c4d5c1; }
+
+
+/* Night-mode accessibility pass · evidence, chronicle and lower-page labels.
+   Colors are explicit so inherited warm daytime accents cannot go muddy on dark surfaces. */
+body[data-mode="night"] .project-status-heading h3,
+body[data-mode="night"] .status-entry h4 {
+  color: #e0e9df;
+}
+body[data-mode="night"] .status-label,
+body[data-mode="night"] .status-entry.is-verified .status-label {
+  color: #a9d0ad;
+}
+body[data-mode="night"] .status-entry.is-partial .status-label {
+  color: #e7c27d;
+}
+body[data-mode="night"] .status-entry.is-next .status-label {
+  color: #b4c9e8;
+}
+body[data-mode="night"] .status-evidence,
+body[data-mode="night"] .project-status-footnote {
+  color: #c0cec0;
+}
+body[data-mode="night"] .section-kicker {
+  color: #a9c7ad;
+}
+body[data-mode="night"] .timeline-phase {
+  color: #ddc991;
+}
+body[data-mode="night"] .timeline-card summary {
+  color: #c9d9c4;
+}
+body[data-mode="night"] .timeline-card summary:hover,
+body[data-mode="night"] .timeline-card summary:focus-visible {
+  color: #f0dfb1;
+}
+body[data-mode="night"] .timeline-tags span {
+  color: #c9d9c4;
+  border-color: rgba(169,199,173,.3);
+}
+body[data-mode="night"] .chronicle-shortcut,
+body[data-mode="night"] .chronicle-count {
+  color: #c0cec0;
+}
+body[data-mode="night"] .project-status-footnote span {
+  color: #e0c98f;
+}
+
+body[data-mode="night"] .timeline-toggle {
+  color: #c9d9c4;
+  border-color: rgba(169,199,173,.28);
+}
+body[data-mode="night"] .timeline-toggle:hover,
+body[data-mode="night"] .timeline-toggle:focus-visible {
+  color: #f0dfb1;
+  border-color: rgba(224,201,143,.55);
+}
