@@ -56,7 +56,7 @@
 ├── RELEASE_NOTES_v0.2.0.md       # v0.2.0 用户可见发布说明
 ├── RELEASE_NOTES_v0.3.0.md       # v0.3.0 用户可见发布说明
 ├── RELEASE_NOTES_v0.4.0.md       # v0.4.0 用户可见发布说明
-├── RELEASE_NOTES_v0.5.0.md       # v0.5.0 发布候选说明
+├── RELEASE_NOTES_v0.5.0.md       # v0.5.0 正式发布说明
 ├── TODO.md                       # 发布门禁与后续路线图
 ├── robots.txt                    # 搜索引擎爬虫规则
 ├── sitemap.xml                   # 站点地图
