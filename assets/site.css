@@ -684,3 +684,23 @@ body[data-mode="night"] .archive-actions{border-color:rgba(154,183,151,.18)}
   .lumine,.archive-card,.archive-card::before{animation:none!important;transition:none!important}
   .archive-card:hover{transform:none!important}
 }
+
+/* Homepage P0 · restrained ambient motion */
+.hero::before {
+  transform-origin: 72% 48%;
+  animation: homepage-aura-drift 18s ease-in-out infinite alternate;
+}
+.art::before {
+  animation: homepage-art-glow 14s ease-in-out infinite alternate;
+}
+@keyframes homepage-aura-drift {
+  from { opacity: .72; transform: translate3d(-.35%, 0, 0) scale(1); }
+  to { opacity: 1; transform: translate3d(.35%, -.35%, 0) scale(1.012); }
+}
+@keyframes homepage-art-glow {
+  from { opacity: .72; transform: translate3d(-.6%, .25%, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(.6%, -.25%, 0) scale(1.015); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .art::before { animation: none !important; }
+}
