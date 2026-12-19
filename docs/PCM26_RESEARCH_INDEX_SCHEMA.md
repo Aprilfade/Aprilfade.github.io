@@ -146,3 +146,15 @@ The read-only report at `/pcm26/cross-references/` renders each canonical `funct
 ## Evidence review of graph relationships (v0.6)
 
 The read-only evidence review page now includes curated graph relationships in addition to research records, functions, and database fields. Each relationship entry is resolved against `research-graph.json`, its supporting source record in `research-index.json`, and the graph entity labels. The “待闭环优先” filter includes both `partial` and `bounded-negative` states; it does not alter status or imply review completion.
+
+
+## Research revision diff audit (v0.6)
+
+The revision history page provides an on-demand comparison for each GitHub commit:
+
+- It fetches the commit's changed-file manifest and parent commit from the public GitHub API only after the user requests a comparison.
+- For changed structured JSON indexes under `pcm26/data/`, it compares the parent and current raw JSON snapshots recursively and displays changed field paths, including array indices.
+- It reports whether the derived `evidence-review.json` projection was touched in the same commit when structured indexes changed.
+- The same-commit check is a file-manifest observation, not proof of semantic synchronization. CI data-integrity checks remain authoritative for reference and evidence constraints.
+- A commit that changes only a static research detail page and no structured JSON index is explicitly reported as having no structured index field changes; it must not be misrepresented as a technical finding change.
+- No history or source file is rewritten by the comparison UI. API/rate-limit errors leave the original GitHub commit link available.
