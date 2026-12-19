@@ -21,6 +21,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate PCM26 research knowledge base
+        run: node tests/data-integrity.cjs
       - name: Validate the static site
         shell: bash
         run: |
