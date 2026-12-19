@@ -2,7 +2,7 @@
 
 本文件记录正式版本的用户可见变化。未发布条目不会被视为已发布版本。
 
-## [Unreleased] — 目标版本 v0.2.0
+## [0.2.0] — Release Candidate 验收完成，待正式发布
 
 ### 新增
 - 七国氛围切换：蒙德、璃月、稻妻、须弥、枫丹、纳塔、至冬拥有独立视觉氛围，并保留用户选择。
@@ -20,4 +20,6 @@
 - 当前合并主线 Chromium 多视口回归与 Static Quality 均通过。
 
 ### 发布状态
-- 本条目仍为 Unreleased。只有在 GitHub Pages 部署、真实域名检查、Release Candidate 验收及正式 Release 完成后，才会改为已发布版本。
+- 发布候选版本：`v0.2.0-rc.1`。
+- GitHub Pages 生产部署、真实域名 Chromium 回归、Static Quality 与 Lighthouse 门槛均已通过。
+- 本条目对应的正式 `v0.2.0` Release 尚未创建；正式发布后应将本条目状态更新为已发布。
