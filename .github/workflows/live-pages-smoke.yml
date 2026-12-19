@@ -37,3 +37,11 @@ jobs:
         env:
           SITE_BASE_URL: https://aprilfade.github.io/
         run: node tests/browser-smoke.cjs
+      - name: Verify all live research record evidence panels
+        env:
+          SITE_BASE_URL: https://aprilfade.github.io/
+        run: node tests/record-evidence-browser.cjs
+      - name: Verify live archive-to-source navigation
+        env:
+          SITE_BASE_URL: https://aprilfade.github.io/
+        run: node tests/research-navigation-browser.cjs
