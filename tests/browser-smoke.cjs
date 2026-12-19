@@ -307,7 +307,11 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       const item = revealItems.nth(index);
       const element = await item.elementHandle();
       await item.evaluate(node => node.scrollIntoView({ block: 'center' }));
-      await introPage.waitForFunction(node => node.classList.contains('visible'), element);
+      await introPage.waitForFunction(node => {
+        if (!node.classList.contains('visible')) return false;
+        const style = getComputedStyle(node);
+        return style.opacity === '1' && node.getBoundingClientRect().height > 0;
+      }, element, { timeout: 5000 });
     }
     // content-visibility:auto intentionally skips painting distant sections
     // during normal browsing. Disable that optimization only for the full-page
