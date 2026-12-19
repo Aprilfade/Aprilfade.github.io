@@ -588,6 +588,25 @@ async function getWithTransientRetry(request, url, options = {}) {
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'owner' && event.to === 'PCM QA'), 'owner change should retain its new value');
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'dueDate' && event.to === '2020-01-01'), 'deadline change should retain its new value');
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'outcomeNote'), 'verification note edits should be recorded');
+    // Seed stale activity for unfinished fixture tasks so classification is deterministic.
+    await workbenchPage.evaluate(taskIds => {
+      const key='pcm26-research-task-activity-v1';
+      const taskState=JSON.parse(localStorage.getItem('pcm26-research-tasks-v1')||'{}');
+      const oldAt=new Date(Date.now()-20*86400000).toISOString();
+      const events=taskIds.flatMap((taskId,index)=>{
+        taskState[taskId]={...(taskState[taskId]||{}),status:'in_progress'};
+        return [{id:'stale-ci-fixture-'+index,taskId,type:'field',key:'owner',from:'',to:'CI fixture',at:oldAt},{id:'stale-ci-status-'+index,taskId,type:'status',from:'open',to:'in_progress',at:oldAt}];
+      });
+      localStorage.setItem('pcm26-research-tasks-v1',JSON.stringify(taskState));
+      localStorage.setItem(key,JSON.stringify(events));
+    }, taskData.tasks.map(task=>task.id));
+    await workbenchPage.reload();
+    await workbenchPage.waitForSelector('#stalledCount');
+    assert.equal(Number(await workbenchPage.locator('#stalledCount').innerText()), taskData.tasks.length, 'unfinished tasks with only 20-day-old events should all be classified as stalled');
+    await workbenchPage.locator('#activityFilter').selectOption('stalled');
+    assert.equal(await workbenchPage.locator('#tasks [data-task]').count(), taskData.tasks.length, 'stalled filter should show all fixture tasks');
+    assert.equal(await workbenchPage.locator('#tasks .dueflag').filter({hasText:'14 天无更新'}).count(), taskData.tasks.length, 'stalled tasks should have a visible badge');
+    await workbenchPage.locator('#activityFilter').selectOption('all');
     const allHistoryVisible = await workbenchPage.locator('.activity li').count();
     await workbenchPage.locator('#historyFilter').selectOption('status');
     const statusHistoryVisible = await workbenchPage.locator('.activity li').count();
