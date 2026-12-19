@@ -41,14 +41,7 @@ jobs:
           }
           const semverIdentifier = '(?:[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*|0|[1-9][0-9]*)';
           const semverBuildIdentifier = '[0-9A-Za-z-]+';
-          const releaseTagPattern = new RegExp('^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-' + semverIdentifier + '(\\.' + semverIdentifier + ')*)?(\\+' + semverBuildIdentifier + '(\\.' + semverBuildIdentifier + ')*)?$');
-          for (const tag of ['v0.2.0', 'v1.2.3', 'v0.2.0-rc.1', 'v2.4.0-beta.2', 'v1.2.3+build.7', 'v1.2.3-rc.1+build.7', 'v1.2.3-0']) {
-            if (!releaseTagPattern.test(tag)) fail.push('Release workflow tag validation rejected valid tag: ' + tag);
-          }
-          for (const tag of ['0.2.0', 'v01.2.0', 'v1.02.0', 'v1.2.03', 'v1.2.0-', 'v1.2.0-rc..1', 'v1.2.0-rc.01', 'v1.2.0+']) {
-            if (releaseTagPattern.test(tag)) fail.push('Release workflow tag validation accepted invalid tag: ' + tag);
-          }
-          if (!releaseWorkflow.includes('VERSION_WITHOUT_BUILD="
+          const releaseTagPattern = new RegExp('^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-' + semverIdentifier + '(\\.' + semverIdentifier + ')*)?(\\+' + semverBuildIdentifier + '(\\.' + semverBuildIdentifier + ')*)?
           if (!/refusing to overwrite|already exists/i.test(releaseWorkflow)) {
             fail.push('Release workflow must refuse to overwrite an existing release');
           }
@@ -275,10 +268,17 @@ jobs:
           }
           console.log('Static quality gate passed: inline JS, CSS structure, IDs, fragments, ARIA, image metadata, external-link safety and SEO metadata.');
           NODE
- + '{TAG_NAME%%+*}"') ||
+);
+          for (const tag of ['v0.2.0', 'v1.2.3', 'v0.2.0-rc.1', 'v2.4.0-beta.2', 'v1.2.3+build.7', 'v1.2.3-rc.1+build.7', 'v1.2.3-0']) {
+            if (!releaseTagPattern.test(tag)) fail.push('Release workflow tag validation rejected valid tag: ' + tag);
+          }
+          for (const tag of ['0.2.0', 'v01.2.0', 'v1.02.0', 'v1.2.03', 'v1.2.0-', 'v1.2.0-rc..1', 'v1.2.0-rc.01', 'v1.2.0+']) {
+            if (releaseTagPattern.test(tag)) fail.push('Release workflow tag validation accepted invalid tag: ' + tag);
+          }
+          if (!releaseWorkflow.includes('VERSION_WITHOUT_BUILD="' + '${TAG_NAME%%+*}' + '"') ||
               !releaseWorkflow.includes('if [[ "$VERSION_WITHOUT_BUILD" == *-* ]]') ||
               !releaseWorkflow.includes('RELEASE_FLAGS+=(--prerelease)') ||
-              !releaseWorkflow.includes('"${RELEASE_FLAGS[@]}"')) {
+              !releaseWorkflow.includes('"' + '${RELEASE_FLAGS[@]}' + '"')) {
             fail.push('Only prerelease suffixes (not build metadata) may create GitHub Pre-releases');
           }
           const isPrereleaseTag = (tag) => tag.split('+', 1)[0].includes('-');
