@@ -19,6 +19,6 @@ assert.ok(total<=100000,'authoritative index payload exceeds 100 KB budget: '+to
 assert.ok(Math.max(...sizes.map(item=>item.bytes))<=25000,'a single index exceeds 25 KB budget');
 for(const item of sizes)JSON.parse(fs.readFileSync(path.join(root,item.file),'utf8'));
 const tree=fs.readdirSync(root,{recursive:true}).map(String);
-const offlineAssets=tree.filter(file=>/(^|\\/)(service-worker|serviceworker|sw)\\.js$/i.test(file)||/(^|\\/)manifest\\.json$/i.test(file));
+const offlineAssets=tree.filter(file=>['service-worker.js','serviceworker.js','sw.js','manifest.json'].includes(path.basename(file).toLowerCase()));
 assert.deepEqual(offlineAssets,[],'offline assets require an explicit freshness/cache policy');
 console.log('PCM26 index budget passed: '+total+' bytes across '+sizes.length+' valid JSON indexes; largest '+Math.max(...sizes.map(item=>item.bytes))+' bytes; no unplanned offline assets.');
