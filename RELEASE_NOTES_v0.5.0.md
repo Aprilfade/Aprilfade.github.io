@@ -29,4 +29,4 @@
 - 目标版本：`v0.5.0`
 - Git Tag：待创建。
 - GitHub Release：待创建。
-- 发布候选：以完成最终冻结与发布门禁复核后的 main 提交为准。
+- 冻结发布候选：`f04542bf82d05bf71b30a19e721319b3d1291293`（2026-12-19）。该提交已通过 Site Quality、Desktop Browser Smoke、Desktop Lighthouse、Pages Build/Deployment 与真实域名桌面端回归。
