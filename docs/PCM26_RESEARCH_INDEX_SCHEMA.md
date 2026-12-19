@@ -40,3 +40,14 @@ Canonical machine-readable index: `pcm26/data/research-index.json`
 ## Updating records
 
 Update the JSON and the corresponding static HTML record in the same pull request. Keep the rendered page static so search engines and no-JavaScript visitors can read the core content. Chromium smoke tests validate record count, IDs, status values, and topic references.
+
+
+## Evidence graph
+
+The graph is stored in `pcm26/data/research-graph.json` and rendered at `/pcm26/graph/`.
+
+- `entities` use stable IDs and identify database tables, script resources, VM components, GUI data, and game functions.
+- `relationships` require `from`, `to`, a relation type, evidence status, a stable research record ID, and a note.
+- Both endpoints and the cited research record must resolve.
+- Only explicitly evidenced relationships may be added. Topic similarity or keyword co-occurrence is not sufficient.
+- `verified` means the stated relationship is directly supported; `partial` preserves unresolved semantics or lifecycle details.

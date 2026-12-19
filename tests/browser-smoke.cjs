@@ -325,6 +325,48 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await archivePage.locator('#search').fill('no-such-research-entry');
     assert.equal(await archivePage.locator('#empty').isVisible(), true, 'empty state should appear when no records match');
     assert.deepEqual(archiveErrors, [], 'PCM26 archive should not emit uncaught JavaScript errors');
+    const graphResponse = await archivePage.request.get(new URL('/pcm26/data/research-graph.json', siteUrl).toString());
+    assert.equal(graphResponse.ok(), true, 'research graph JSON should return HTTP 200');
+    const graph = await graphResponse.json();
+    assert.equal(graph.entities.length, 15);
+    assert.equal(graph.relationships.length, 10);
+    const entityIds = new Set(graph.entities.map(entity => entity.id));
+    const recordIdSet = new Set(researchIndex.records.map(record => record.id));
+    for (const relation of graph.relationships) {
+      assert.ok(entityIds.has(relation.from) && entityIds.has(relation.to), 'graph edge endpoints must resolve');
+      assert.ok(recordIdSet.has(relation.record), 'graph edge must cite an existing research record');
+      assert.ok(['verified', 'partial'].includes(relation.status), 'graph edge must declare evidence status');
+    }
+    assert.equal(graph.relationships.filter(relation => relation.status === 'verified').length, 6);
+    const graphPageResponse = await archivePage.goto(new URL('/pcm26/graph/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
+    assert.equal(graphPageResponse && graphPageResponse.ok(), true, 'research graph page should return HTTP 200');
+    assert.equal(await archivePage.locator('#relations tr').count(), 10);
+    await archivePage.locator('#search').fill('fkIDteam');
+    assert.equal(await archivePage.locator('#relations tr:visible').count(), 1, 'graph search should filter by technical field');
+    await archivePage.locator('#search').fill('');
+    assert.equal(await archivePage.locator('#relations tr:visible').count(), 10);
+    await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
+    assert.equal(await archivePage.locator('a[href="graph/"]').count(), 1, 'archive should link to evidence graph');
+    const functionIndexResponse = await archivePage.request.get(new URL('/pcm26/data/function-index.json', siteUrl).toString());
+    assert.equal(functionIndexResponse.ok(), true, 'function index JSON should return HTTP 200');
+    const functionIndex = await functionIndexResponse.json();
+    assert.equal(functionIndex.functions.length, 8);
+    const functionNames = functionIndex.functions.map(fn => fn.id);
+    assert.equal(new Set(functionNames).size, functionNames.length, 'function IDs should be unique');
+    for (const fn of functionIndex.functions) {
+      assert.ok(fn.summary && fn.evidence && fn.boundary && fn.record, 'function entry should include evidence, boundary, and source record');
+      assert.ok(recordIdSet.has(fn.record), 'function source record should resolve');
+      assert.ok(['verified', 'partial'].includes(fn.status), 'function status should use a known evidence state');
+    }
+    const functionPageResponse = await archivePage.goto(new URL('/pcm26/functions/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
+    assert.equal(functionPageResponse && functionPageResponse.ok(), true, 'function index page should return HTTP 200');
+    assert.equal(await archivePage.locator('.card').count(), 8);
+    await archivePage.locator('#search').fill('0x7D5230');
+    assert.equal(await archivePage.locator('.card:visible').count(), 1, 'function search should match implementation RVA');
+    await archivePage.locator('#search').fill('');
+    assert.equal(await archivePage.locator('.card:visible').count(), 8);
+    await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
+    assert.equal(await archivePage.locator('a[href="functions/"]').count(), 1, 'archive should link to function index');
     const topicRoutes = ['/pcm26/database/', '/pcm26/staff/', '/pcm26/vm/', '/pcm26/gui/'];
     for (const route of topicRoutes) {
       const response = await archivePage.goto(new URL(route, siteUrl).toString(), { waitUntil: 'domcontentloaded' });
