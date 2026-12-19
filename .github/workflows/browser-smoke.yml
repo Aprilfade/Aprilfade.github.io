@@ -52,6 +52,8 @@ jobs:
         run: node tests/record-evidence-browser.cjs
       - name: Audit archive-to-source navigation paths
         run: node tests/research-navigation-browser.cjs
+      - name: Measure catalog payload and loading budget
+        run: node tests/catalog-performance-browser.cjs
       - name: Upload desktop visual baselines
         if: always()
         uses: actions/upload-artifact@v4
