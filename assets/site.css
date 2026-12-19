@@ -825,3 +825,16 @@ body[data-mode="night"] .section-heading::after {
 .archive-card .project-chip { color: #526b57; }
 body[data-mode="night"] .hero .bio, body[data-mode="night"] .archive-card .archive-desc, body[data-mode="night"] .section-sub { color: #c0cfc0; }
 body[data-mode="night"] .archive-card .project-chip { color: #c0cfc0; }
+
+/* Homepage P0 · correct compact desktop composition observed in CI screenshots. */
+@media (min-width: 901px) and (max-height: 850px) {
+  .hero { min-height: 0; padding-block: 18px 22px; }
+  .art { height: auto; min-height: 0; height: clamp(390px, calc(100vh - 250px), 600px); }
+  .lumine { height: 100%; max-width: 82%; }
+}
+@media (min-width: 901px) {
+  .paimon { left: 0; top: 0; width: clamp(72px, 7vw, 100px); }
+  .paimon-hint { left: 0; top: calc(clamp(72px, 7vw, 100px) + 8px); max-width: 110px; line-height: 1.5; color: #52685a; }
+  body[data-mode="night"] .paimon-hint { color: #c0cfc0; }
+  .lumine { filter: drop-shadow(0 10px 20px rgba(65,94,72,.18)); }
+}
