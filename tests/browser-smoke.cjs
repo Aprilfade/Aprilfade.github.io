@@ -593,9 +593,9 @@ async function getWithTransientRetry(request, url, options = {}) {
       const key='pcm26-research-task-activity-v1';
       const taskState=JSON.parse(localStorage.getItem('pcm26-research-tasks-v1')||'{}');
       const oldAt=new Date(Date.now()-20*86400000).toISOString();
-      const events=taskIds.map((taskId,index)=>{
+      const events=taskIds.flatMap((taskId,index)=>{
         taskState[taskId]={...(taskState[taskId]||{}),status:'in_progress'};
-        return {id:'stale-ci-fixture-'+index,taskId,type:'field',key:'owner',from:'',to:'CI fixture',at:oldAt};
+        return [{id:'stale-ci-fixture-'+index,taskId,type:'field',key:'owner',from:'',to:'CI fixture',at:oldAt},{id:'stale-ci-status-'+index,taskId,type:'status',from:'open',to:'in_progress',at:oldAt}];
       });
       localStorage.setItem('pcm26-research-tasks-v1',JSON.stringify(taskState));
       localStorage.setItem(key,JSON.stringify(events));
