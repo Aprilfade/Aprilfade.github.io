@@ -65,7 +65,8 @@ jobs:
             exit 1
           fi
           RELEASE_FLAGS=()
-          if [[ "$TAG_NAME" == *-* ]]; then
+          VERSION_WITHOUT_BUILD="${TAG_NAME%%+*}"
+          if [[ "$VERSION_WITHOUT_BUILD" == *-* ]]; then
             RELEASE_FLAGS+=(--prerelease)
           fi
           gh release create "$TAG_NAME" \
