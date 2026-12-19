@@ -309,6 +309,18 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       await item.evaluate(node => node.scrollIntoView({ block: 'center' }));
       await introPage.waitForFunction(node => node.classList.contains('visible'), element);
     }
+    // content-visibility:auto intentionally skips painting distant sections
+    // during normal browsing. Disable that optimization only for the full-page
+    // baseline capture, after the real scroll/reveal behavior has been tested.
+    await introPage.addStyleTag({ content: '#archive,#chronicle,#elements{content-visibility:visible!important;contain-intrinsic-size:none!important}' });
+    const revealAudit = await introPage.locator('.reveal').evaluateAll(nodes => nodes.map(node => ({
+      id: node.id || node.className,
+      visible: node.classList.contains('visible'),
+      opacity: getComputedStyle(node).opacity,
+      height: Math.round(node.getBoundingClientRect().height)
+    })));
+    const failedReveal = revealAudit.filter(item => !item.visible || item.opacity !== '1' || item.height === 0);
+    assert.deepEqual(failedReveal, [], 'every reveal section must be visible and have layout before screenshot');
     await introPage.evaluate(() => window.scrollTo(0, 0));
     await introPage.waitForTimeout(750);
     await introPage.screenshot({ path: 'artifacts/desktop-1440x900-standard.png', fullPage: true, animations: 'disabled' });
