@@ -1,17 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://aprilfade.github.io/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://aprilfade.github.io/pcm26/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://aprilfade.github.io/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://aprilfade.github.io/pcm26/database/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://aprilfade.github.io/pcm26/staff/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://aprilfade.github.io/pcm26/vm/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -19,4 +9,21 @@
   <url><loc>https://aprilfade.github.io/pcm26/graph/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://aprilfade.github.io/pcm26/functions/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://aprilfade.github.io/pcm26/fields/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/progress/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/issues/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/timeline/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/history/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/workbench/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/review/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/checkpoint/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/records/phase-25-26-coach-schema/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/records/phase-40-pak-index/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/records/phase-53-vm-loader/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/records/phase-91-addinterface/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/records/phase-110-method-table-scan/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/records/phase-130-vm-stack-count/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/records/phase-135-join-registration/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/records/staff-hire-fire-flow/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/records/gui-script-data-binding/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://aprilfade.github.io/pcm26/records/phase-157-handoff/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
 </urlset>
