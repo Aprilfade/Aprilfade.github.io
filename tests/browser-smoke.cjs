@@ -337,12 +337,6 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       assert.ok(detailHtml.includes('record ID'), 'detail page should expose stable record identity: ' + record.id);
     }
     assert.equal(await archivePage.locator('#records .card a[href^="records/"]').count(), researchIndex.records.length, 'every archive card should link to a dedicated detail page');
-    const graphPageResponse = await archivePage.request.get(new URL('/pcm26/graph/', siteUrl).toString());
-    assert.equal(graphPageResponse.status(), 200, 'evidence graph should load');
-    const graphHtml = await graphPageResponse.text();
-    for (const recordId of ['phase-25-26-coach-schema','phase-40-pak-index','gui-script-data-binding','phase-91-addinterface','staff-hire-fire-flow','phase-135-join-registration']) {
-      assert.ok(graphHtml.includes('../records/' + recordId + '/'), 'graph relationships should link to their source research detail: ' + recordId);
-    }
     const graphResponse = await archivePage.request.get(new URL('/pcm26/data/research-graph.json', siteUrl).toString());
     assert.equal(graphResponse.ok(), true, 'research graph JSON should return HTTP 200');
     const graph = await graphResponse.json();
@@ -358,6 +352,10 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.equal(graph.relationships.filter(relation => relation.status === 'verified').length, 6);
     const graphPageResponse = await archivePage.goto(new URL('/pcm26/graph/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     assert.equal(graphPageResponse && graphPageResponse.ok(), true, 'research graph page should return HTTP 200');
+    const renderedGraphHtml = await archivePage.content();
+    for (const recordId of ['phase-25-26-coach-schema','phase-40-pak-index','gui-script-data-binding','phase-91-addinterface','staff-hire-fire-flow','phase-135-join-registration']) {
+      assert.ok(renderedGraphHtml.includes('../records/' + recordId + '/'), 'graph relationships should link to their source research detail: ' + recordId);
+    }
     assert.equal(await archivePage.locator('#relations tr').count(), 10);
     await archivePage.locator('#search').fill('fkIDteam');
     assert.equal(await archivePage.locator('#relations tr:visible').count(), 1, 'graph search should filter by technical field');
