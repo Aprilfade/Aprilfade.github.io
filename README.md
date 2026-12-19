@@ -66,6 +66,7 @@
 ├── favicon.png                   # 站点图标
 ├── tests/
 │   ├── browser-smoke.cjs          # Chromium 多视口与交互回归
+│   ├── search-browser.cjs         # PCM26 统一搜索专项回归
 │   ├── data-integrity.cjs         # PCM26 知识库数据完整性检查
 │   └── link-integrity.cjs         # 全站本地链接、锚点与资源审计
 ├── .github/workflows/
