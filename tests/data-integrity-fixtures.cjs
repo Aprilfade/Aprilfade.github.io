@@ -28,6 +28,37 @@ const cases = [
     expected: /missing source entity missing-fixture-entity/
   },
   {
+    name: 'reject graph relationship without a type',
+    mutate(temp) {
+      const file = path.join(temp, 'pcm26', 'data', 'research-graph.json');
+      const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data.relationships[0].type = '';
+      fs.writeFileSync(file, JSON.stringify(data));
+    },
+    expected: /graph relationship rel-coach-team: missing type/
+  },
+  {
+    name: 'reject graph self-loop direction',
+    mutate(temp) {
+      const file = path.join(temp, 'pcm26', 'data', 'research-graph.json');
+      const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data.relationships[0].to = data.relationships[0].from;
+      fs.writeFileSync(file, JSON.stringify(data));
+    },
+    expected: /source and target entities must differ/
+  },
+  {
+    name: 'reject bounded-negative record used as positive graph evidence',
+    mutate(temp) {
+      const file = path.join(temp, 'pcm26', 'data', 'research-graph.json');
+      const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data.relationships[0].record = 'phase-110-method-table-scan';
+      data.relationships[0].status = 'partial';
+      fs.writeFileSync(file, JSON.stringify(data));
+    },
+    expected: /bounded-negative record cannot support a positive relationship/
+  },
+  {
     name: 'reject stale evidence-review projections',
     mutate(temp) {
       const file = path.join(temp, 'pcm26', 'data', 'evidence-review.json');
