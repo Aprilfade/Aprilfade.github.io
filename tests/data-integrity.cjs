@@ -76,6 +76,8 @@ const taskIds = unique((tasks?.tasks || []).map(x => x.id), 'research task');
 for (const task of tasks?.tasks || []) {
   if (!recordIds.has(task.recordId)) fail.push('research task ' + task.id + ': references missing research record ' + task.recordId);
   if (!task.description) fail.push('research task ' + task.id + ': missing source boundary description');
+  if (!['open', 'in_progress', 'blocked', 'done'].includes(task.status)) fail.push('research task ' + task.id + ': invalid initial status');
+  if (!['untriaged', 'high', 'medium', 'low'].includes(task.priority)) fail.push('research task ' + task.id + ': invalid initial priority');
 }
 const historyIds = unique((history?.records || []).map(x => x.record), 'history record');
 for (const id of recordIds) if (!historyIds.has(id)) fail.push('research record ' + id + ': missing revision history entry');
