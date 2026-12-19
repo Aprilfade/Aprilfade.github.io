@@ -24,6 +24,7 @@ const graph = read('research-graph.json');
 const history = read('research-history.json');
 const tasks = read('research-tasks.json');
 const review = read('evidence-review.json');
+const functionFieldLinks = read('function-field-links.json');
 const records = research?.records || [];
 const recordIds = unique(records.map(x => x.id), 'research record');
 const functionIds = unique((functions?.functions || []).map(x => x.id), 'function');
@@ -103,6 +104,28 @@ for (const id of recordIds) if (!historyIds.has(id)) fail.push('research record 
 for (const id of historyIds) if (!recordIds.has(id)) fail.push('revision history references unknown research record ' + id);
 for (const route of ['progress', 'issues', 'timeline', 'history', 'graph', 'functions', 'fields', 'workbench', 'review']) {
   if (!fs.existsSync(path.join(root, 'pcm26', route, 'index.html'))) fail.push('missing PCM26 route: /pcm26/' + route + '/');
+}
+
+
+const functionsById = new Map((functions?.functions || []).map(item => [item.id, item]));
+const fieldsById = new Map((fields?.fields || []).map(item => [item.id, item]));
+const linkIds = unique((functionFieldLinks?.relationships || []).map(item => item.id), 'function-field relationship');
+for (const link of functionFieldLinks?.relationships || []) {
+  const fn = functionsById.get(link.functionId);
+  const field = fieldsById.get(link.fieldId);
+  const source = recordsById.get(link.record);
+  if (!fn) fail.push('function-field relationship ' + link.id + ': references missing function ' + link.functionId);
+  if (!field) fail.push('function-field relationship ' + link.id + ': references missing database field ' + link.fieldId);
+  if (!source) fail.push('function-field relationship ' + link.id + ': references missing research record ' + link.record);
+  if (fn && fn.record !== link.record) fail.push('function-field relationship ' + link.id + ': cited record differs from function supporting record');
+  if (field && field.record !== link.record) fail.push('function-field relationship ' + link.id + ': cited record differs from field supporting record');
+  if (link.status === 'verified' && source && source.status !== 'verified') {
+    fail.push('function-field relationship ' + link.id + ': verified status exceeds supporting record status ' + source.status);
+  }
+  if (!['verified', 'partial', 'bounded-negative'].includes(link.status)) {
+    fail.push('function-field relationship ' + link.id + ': invalid evidence status ' + link.status);
+  }
+  if (!link.note) fail.push('function-field relationship ' + link.id + ': missing evidence note');
 }
 
 const functionsById = new Map((functions?.functions || []).map(item => [item.id, item]));
