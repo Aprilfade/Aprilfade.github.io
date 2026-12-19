@@ -480,7 +480,6 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     for (const record of researchIndex.records) {
       assert.ok(historyData.records.some(item => item.record === record.id), 'revision history data should cover every research record: ' + record.id);
     }
-    }
     const historyPage = await archiveContext.newPage();
     await historyPage.goto(new URL('/pcm26/history/', siteUrl).toString(), { waitUntil: 'networkidle' });
     for (const record of researchIndex.records) {
@@ -488,7 +487,6 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     }
     await historyPage.close();
     /* anchor coverage is checked against the rendered DOM after the history JSON loads */
-    }
     const timelineResponse = await archivePage.request.get(new URL('/pcm26/timeline/', siteUrl).toString());
     assert.equal(timelineResponse.status(), 200, 'research timeline should return HTTP 200');
     const timelineHtml = await timelineResponse.text();
