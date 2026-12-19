@@ -592,8 +592,10 @@ async function getWithTransientRetry(request, url, options = {}) {
     await workbenchPage.evaluate(() => {
       const key='pcm26-research-task-activity-v1';
       const events=JSON.parse(localStorage.getItem(key)||'[]');
-      const target=events.find(event=>event.taskId);
-      if(target) target.at=new Date(Date.now()-20*86400000).toISOString();
+      const taskState=JSON.parse(localStorage.getItem('pcm26-research-tasks-v1')||'{}');
+      const taskId=Object.keys(taskState).find(id=>taskState[id]?.status!=='done') || "fallback";
+      if(taskId==='fallback') throw new Error('test requires an unfinished task');
+      events.push({id:'stale-ci-fixture',taskId,type:'field',key:'owner',from:'',to:'CI fixture',at:new Date(Date.now()-20*86400000).toISOString()});
       localStorage.setItem(key,JSON.stringify(events));
     });
     await workbenchPage.reload();
