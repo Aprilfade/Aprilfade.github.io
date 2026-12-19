@@ -141,3 +141,8 @@ The read-only report at `/pcm26/cross-references/` renders each canonical `funct
 - Functions and fields with no edge in the canonical relationship list appear in a separate “尚无已登记关系” coverage list.
 - Unregistered means only that the current evidence index contains no explicit edge. It is not a claim that the real technical relationship does not exist.
 - The report validates that every registered edge resolves to a function, a field, and a source research record. CI remains responsible for rejecting dangling references and invalid provenance before merge.
+
+
+## Evidence review of graph relationships (v0.6)
+
+The read-only evidence review page now includes curated graph relationships in addition to research records, functions, and database fields. Each relationship entry is resolved against `research-graph.json`, its supporting source record in `research-index.json`, and the graph entity labels. The “待闭环优先” filter includes both `partial` and `bounded-negative` states; it does not alter status or imply review completion.
