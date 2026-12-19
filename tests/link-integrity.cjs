@@ -49,12 +49,29 @@ function resolveLocal(fromFile, raw, label) {
   return { target: found, fragment };
 }
 const idsByFile = new Map();
+for (const [route, dataFile, getIds] of [
+  ['pcm26/history/index.html', 'pcm26/data/research-history.json', data => (data.records || []).map(x => 'record-' + x.record)],
+  ['pcm26/workbench/index.html', 'pcm26/data/research-tasks.json', data => (data.tasks || []).map(x => x.id)],
+  ['pcm26/graph/index.html', 'pcm26/data/research-graph.json', data => (data.relationships || []).map(x => 'relation-' + x.id)],
+]) {
+  const fullRoute = path.join(root, route);
+  const dataPath = path.join(root, dataFile);
+  if (fs.existsSync(fullRoute) && fs.existsSync(dataPath)) {
+    try {
+      const ids = idsByFile.get(path.resolve(fullRoute)) || new Set();
+      for (const id of getIds(JSON.parse(fs.readFileSync(dataPath, 'utf8')))) ids.add(id);
+      idsByFile.set(path.resolve(fullRoute), ids);
+    } catch (error) { failures.push(dataFile + ': unable to build dynamic anchor manifest (' + error.message + ')'); }
+  }
+}
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const ids = new Set();
   for (const m of html.matchAll(/\bid=["']([^"']+)["']/gi)) ids.add(m[1]);
   for (const m of html.matchAll(/\bname=["']([^"']+)["']/gi)) ids.add(m[1]);
-  idsByFile.set(path.resolve(file), ids);
+  const existing = idsByFile.get(path.resolve(file)) || new Set();
+  for (const id of ids) existing.add(id);
+  idsByFile.set(path.resolve(file), existing);
 }
 let checked = 0, fragmentChecks = 0;
 function checkReference(fromFile, raw, label) {
@@ -78,10 +95,11 @@ function checkReference(fromFile, raw, label) {
 }
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
-  for (const m of html.matchAll(/\b(?:href|src|poster|action)\s*=\s*["']([^"']+)["']/gi)) {
+  const markup = html.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, '$1</script>').replace(/(<style\b[^>]*>)[\s\S]*?<\/style>/gi, '$1</style>');
+  for (const m of markup.matchAll(/\b(?:href|src|poster|action)\s*=\s*["']([^"']+)["']/gi)) {
     checkReference(file, m[1].trim(), m[0].slice(0, m[0].indexOf('=')).trim());
   }
-  for (const m of html.matchAll(/\bsrcset\s*=\s*["']([^"']+)["']/gi)) {
+  for (const m of markup.matchAll(/\bsrcset\s*=\s*["']([^"']+)["']/gi)) {
     for (const candidate of m[1].split(',')) checkReference(file, candidate.trim().split(/\s+/)[0], 'srcset');
   }
   for (const m of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
@@ -101,7 +119,7 @@ if (fs.existsSync(sitemap)) {
     const url = new URL(m[1]);
     if (url.hostname !== 'aprilfade.github.io') continue;
     const pathname = decodeURIComponent(url.pathname);
-    const target = path.resolve(root, '.' + pathname);
+    const target = pathname === '/' ? root : path.resolve(root, '.' + pathname);
     const candidates = path.extname(target) ? [target] : [path.join(target, 'index.html'), target + '.html'];
     if (!candidates.some(p => fs.existsSync(p) && fs.statSync(p).isFile())) failures.push('sitemap.xml: missing canonical route ' + url.pathname);
   }
