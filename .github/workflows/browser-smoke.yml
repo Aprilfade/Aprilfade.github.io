@@ -44,6 +44,8 @@ jobs:
         run: node tests/function-field-coverage-browser.cjs
       - name: Exercise graph relationship evidence review
         run: node tests/review-graph-closure-browser.cjs
+      - name: Exercise research revision diff audit
+        run: node tests/revision-diff-browser.cjs
       - name: Upload desktop visual baselines
         if: always()
         uses: actions/upload-artifact@v4

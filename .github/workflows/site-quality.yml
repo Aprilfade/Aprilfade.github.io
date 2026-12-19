@@ -49,6 +49,8 @@ jobs:
         run: node tests/function-field-coverage-integrity.cjs
       - name: Validate graph relationship evidence review
         run: node tests/review-graph-closure-integrity.cjs
+      - name: Validate research revision diff audit
+        run: node tests/revision-diff-integrity.cjs
       - name: Validate the static site
         shell: bash
         run: |
