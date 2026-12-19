@@ -928,6 +928,19 @@ async function getWithTransientRetry(request, url, options = {}) {
     await introPage.setViewportSize({ width: 1440, height: 900 });
     console.log('PASS: desktop hero and project grid audited at 1280, 1366, 1920, 2560 and 3840px; viewport baselines captured');
     console.log('PASS: animated intro can be bypassed immediately by keyboard');
+    // Capture the entire night-mode page, not just the hero.
+    await introPage.getByRole('button', { name: '切换夜晚' }).click();
+    assert.equal(await introPage.locator('body').getAttribute('data-mode'), 'night');
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
+      await introPage.setViewportSize(viewport);
+      await introPage.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      await introPage.waitForTimeout(750);
+      assert.ok(await introPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'night page must not overflow');
+      await introPage.screenshot({ path: 'artifacts/desktop-' + viewport.width + 'x' + viewport.height + '-night-full.png', fullPage: true, animations: 'disabled' });
+    }
+    await introPage.setViewportSize({ width: 1440, height: 900 });
+    await introPage.getByRole('button', { name: '切换白昼' }).click();
+    assert.equal(await introPage.locator('body').getAttribute('data-mode'), 'day');
     const ultraToggle = introPage.locator('#visualModeToggle');
     await ultraToggle.click();
     assert.equal(await introPage.locator('body').getAttribute('data-visual-mode'), 'ultra', 'ultra mode should activate with normal motion enabled');
