@@ -612,6 +612,16 @@ async function getWithTransientRetry(request, url, options = {}) {
     assert.deepEqual(afterStorageFailure.state, beforeStorageFailure.state, 'failed write must roll back task state');
     assert.deepEqual(afterStorageFailure.activity, beforeStorageFailure.activity, 'failed write must roll back activity history');
     assert.equal(afterStorageFailure.status, beforeStorageFailure.status, 'failed write must restore the visible control value');
+    // Corrupt JSON must be preserved and write-locked; the exported backup carries the raw bytes.
+    await workbenchPage.evaluate(() => localStorage.setItem('pcm26-research-tasks-v1', '{broken-json'));
+    await workbenchPage.reload({waitUntil:'networkidle'});
+    await workbenchPage.waitForFunction(() => document.querySelector('#saveState').textContent.includes('损坏的本地数据'));
+    assert.equal(await workbenchPage.evaluate(() => localStorage.getItem('pcm26-research-tasks-v1')), '{broken-json', 'corrupt raw value must remain untouched');
+    const corruptExportPromise = workbenchPage.waitForEvent('download');
+    await workbenchPage.locator('#export').click();
+    const corruptDownload = await corruptExportPromise;
+    const corruptBackup = JSON.parse(fs.readFileSync(await corruptDownload.path(),'utf8'));
+    assert.equal(corruptBackup.rawLocalStorage.tasks,'{broken-json','export must preserve raw corrupted task data');
     await workbenchPage.close();
     const reviewResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/review/', siteUrl).toString());
     assert.equal(reviewResponse.status(), 200, 'evidence review center should return HTTP 200');
