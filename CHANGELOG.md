@@ -18,8 +18,11 @@
 - 对现有 10 条图谱关系和 4 条函数—字段关系逐条复核，保留所有未闭环边界；本版本未新增技术关系或提升证据状态。
 - Site Quality、Chromium Desktop Smoke、Lighthouse Desktop、Pages Build/Deployment 与 Live Pages Browser Smoke 全部通过。
 
-### 发布状态
-- 本条为 v0.6.0 发布说明草案；Git Tag / GitHub Release 创建后才视为正式发布。
+### 正式发布
+- v0.6.0 已于 2026-12-20 正式发布（非 Pre-release）。
+- GitHub Release：[`v0.6.0`](https://github.com/Aprilfade/Aprilfade.github.io/releases/tag/v0.6.0)。
+- Git Tag 指向提交：`21d020ba7f61f441fe99e846b13d7ae346f55f76`。
+- Publish GitHub Release 工作流 Run #50519706188、Site Quality、Desktop Browser Smoke、Desktop Lighthouse、Pages Build/Deployment 与 Live Pages Browser Smoke 均通过。
 
 
 ## [0.5.0] — 2026-12-19
