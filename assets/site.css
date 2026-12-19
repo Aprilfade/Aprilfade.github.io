@@ -849,7 +849,6 @@ body[data-mode="night"] .archive-card .project-chip { color: #c0cfc0; }
 
 /* Keep full-page desktop layout stable, including offscreen sections. */
 @media (min-width: 901px) {
-  #archive, #chronicle, #elements { content-visibility: visible; contain-intrinsic-size: none; }
   .timeline-card p, .archive-desc { color: #536b59; font-size: 13px; }
   body[data-mode="night"] .timeline-card p, body[data-mode="night"] .archive-desc { color: #c0d0c1; }
 }
