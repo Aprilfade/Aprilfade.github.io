@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Conservative function-to-field cross references. Only direct relationships supported by current research notes are included.",
+  "relationships": [
+    {
+      "id": "firestaff-coach-team",
+      "functionId": "FireStaff",
+      "fieldId": "0x803",
+      "status": "verified",
+      "record": "staff-hire-fire-flow",
+      "note": "FireStaff 读取并更新 coach.fkIDteam。"
+    },
+    {
+      "id": "firestaff-cyclist-trainer",
+      "functionId": "FireStaff",
+      "fieldId": "0xB1D",
+      "status": "verified",
+      "record": "staff-hire-fire-flow",
+      "note": "FireStaff 遍历 cyclist 的 fkIDstaff_trainer，并清除匹配的教练关联。"
+    },
+    {
+      "id": "convert-coach-firstname",
+      "functionId": "ConvertToStaff",
+      "fieldId": "0x801",
+      "status": "verified",
+      "record": "phase-25-26-coach-schema",
+      "note": "ConvertToStaff 将来源于 cyclist 0xB02 的姓名写入 coach firstname。"
+    },
+    {
+      "id": "convert-coach-lastname",
+      "functionId": "ConvertToStaff",
+      "fieldId": "0x802",
+      "status": "verified",
+      "record": "phase-25-26-coach-schema",
+      "note": "ConvertToStaff 将来源于 cyclist 0xB01 的姓名写入 coach lastname。"
+    }
+  ],
+  "policy": [
+    "仅添加研究记录直接支持的函数—字段关系。",
+    "未建立关联不代表不存在关联；只代表当前证据不足。",
+    "每条关系必须引用 research-index.json 中存在的记录。"
+  ]
+}
