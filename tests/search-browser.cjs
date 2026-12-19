@@ -41,7 +41,8 @@ const fixtures={
   assert.match(await page.locator('#results').innerText(),/没有找到匹配结果/);
   await page.keyboard.press('Escape');
   assert.equal(await query.inputValue(),'','Escape should clear the focused query');
-  await page.locator('h1').click();\n  await page.keyboard.press('/');
+  await page.locator('h1').click();
+  await page.keyboard.press('/');
   assert.equal(await query.evaluate(el=>document.activeElement===el),true,'slash should focus search from page content');
   await page.keyboard.press('Control+k');
   assert.equal(await query.evaluate(el=>document.activeElement===el),true,'Ctrl+K should focus search');
