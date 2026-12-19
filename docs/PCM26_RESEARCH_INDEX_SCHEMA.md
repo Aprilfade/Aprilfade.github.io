@@ -51,3 +51,10 @@ The graph is stored in `pcm26/data/research-graph.json` and rendered at `/pcm26/
 - Both endpoints and the cited research record must resolve.
 - Only explicitly evidenced relationships may be added. Topic similarity or keyword co-occurrence is not sufficient.
 - `verified` means the stated relationship is directly supported; `partial` preserves unresolved semantics or lifecycle details.
+
+
+## Database field index
+
+The field catalog is stored in `pcm26/data/database-field-index.json` and rendered at `/pcm26/fields/`.
+
+Each field entry includes a stable field ID, table, column, display label, value-type description, evidence status, supporting research record ID, evidence note, and explicit boundary. Every record reference must resolve against `research-index.json`. Do not infer foreign-key targets, encoded representations, or enum values unless directly supported by research evidence.
