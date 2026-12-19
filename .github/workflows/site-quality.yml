@@ -39,7 +39,7 @@ jobs:
           if (!releaseWorkflow.includes('if [[ ! "$TAG_NAME" =~ ^v(0|[1-9][0-9]*)')) {
             fail.push('Release workflow must validate SemVer tags without leading zeroes in the numeric core');
           }
-          const releaseTagPattern = /^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-([0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*))?$/;
+          const releaseTagPattern = /^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-([0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*))?$/;
           for (const tag of ['v0.2.0', 'v1.2.3', 'v0.2.0-rc.1', 'v2.4.0-beta.2']) {
             if (!releaseTagPattern.test(tag)) fail.push('Release workflow tag validation rejected valid tag: ' + tag);
           }
