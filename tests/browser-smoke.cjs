@@ -217,6 +217,7 @@ const assert = require('node:assert/strict');
       }
       await page.locator('.region-choice[data-region-choice="mondstadt"]').click();
 
+      await page.locator('.region-choice[data-region-choice="fontaine"]').click();
       const paimon = page.locator('#paimon');
       await paimon.focus();
       await page.keyboard.press('Enter');
@@ -224,6 +225,7 @@ const assert = require('node:assert/strict');
         const bubble = document.querySelector('#bubble');
         return bubble && bubble.classList.contains('show') && bubble.textContent.trim().length > 0;
       });
+      assert.match(await page.locator('#bubble').textContent(), /枫丹|水边|歌剧|庭审/, 'Paimon dialogue should reflect the selected Fontaine region');
       assert.equal(await paimon.getAttribute('aria-expanded'), 'true', 'keyboard activation should announce expanded state');
       assert.equal(await page.locator('#bubble').evaluate(element => getComputedStyle(element).display !== 'none'), true);
 
