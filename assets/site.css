@@ -715,3 +715,14 @@ body[data-mode="night"] .archive-actions{border-color:rgba(154,183,151,.18)}
 @media (prefers-reduced-motion: reduce) {
   .archive-card .project-open { transition: none !important; transform: none !important; }
 }
+
+/* Homepage P0 · reuse existing pointer tracking for layered depth. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .art .lumine { translate: var(--parallax-x, 0px) var(--parallax-y, 0px); transition: translate .24s ease-out; transform: none; }
+  .art .nation-motif { translate: calc(var(--parallax-x, 0px) * -.45) calc(var(--parallax-y, 0px) * -.45); transition: translate .38s ease-out; }
+  .art::before { translate: calc(var(--parallax-x, 0px) * -.7) calc(var(--parallax-y, 0px) * -.7); transition: translate .45s ease-out; }
+}
+.hero[data-offscreen]::before { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .art .lumine, .art .nation-motif, .art::before { translate: none !important; }
+}
