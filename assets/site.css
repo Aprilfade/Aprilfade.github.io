@@ -901,3 +901,57 @@ body[data-mode="night"] .timeline-tags span { color: #c0d3bd; }
 body[data-mode="night"] .element-btn { color: #c2d3c1; }
 body[data-mode="night"] footer { color: #bdcbbb; }
 body[data-mode="night"] footer a { color: #c5d8b8; }
+
+
+/* Homepage P1 · clarify the traveler profile and project-card hierarchy.
+   Desktop-only refinement; leaves character artwork and mobile rules untouched. */
+@media (min-width: 901px) {
+  .traveler-profile {
+    grid-template-columns: minmax(260px, .78fr) minmax(0, 1.22fr);
+    column-gap: clamp(34px, 4vw, 54px);
+    row-gap: 22px;
+    padding: clamp(30px, 3.4vw, 42px);
+  }
+  .profile-identity { align-self: center; }
+  .profile-rarity { justify-content: center; margin-bottom: 12px; font-size: 11px; }
+  .profile-name { line-height: 1.35; margin-bottom: 8px; }
+  .profile-title { font-size: 12px; letter-spacing: 2.4px; }
+  .profile-desc { max-width: 390px; margin-top: 15px; font-size: 14px; line-height: 1.95; color: #536b59; }
+  .profile-details { align-content: center; gap: 12px; }
+  .profile-field { min-height: 104px; padding: 17px 18px; display: flex; flex-direction: column; justify-content: center; }
+  .profile-field small { font-size: 10px; letter-spacing: 1.4px; color: #718775; }
+  .profile-field strong { margin-top: 7px; font-size: 15px; line-height: 1.5; }
+  .profile-field span { margin-top: 4px; font-size: 12px; line-height: 1.5; color: #718273; }
+  .constellation { grid-column: 1 / -1; margin-top: 2px; padding-top: 23px; border-top: 1px solid rgba(157,183,157,.22); }
+  .constellation-caption { min-height: 1.8em; margin-top: 10px; font-size: 13px; color: #617a68; }
+
+  .archive-grid { align-items: stretch; gap: 20px; }
+  .archive-card {
+    min-width: 0;
+    min-height: 350px;
+    padding: 28px 26px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .archive-type { min-height: 1.6em; font-size: 10px; letter-spacing: 1.8px; line-height: 1.6; }
+  .archive-title { min-height: 2.8em; margin: 12px 0 8px; font-size: 21px; line-height: 1.45; }
+  .archive-desc { min-height: 5.2em; font-size: 14px; line-height: 1.9; }
+  .project-meta { min-height: 36px; align-content: flex-start; gap: 7px; margin: 16px 0 10px; }
+  .project-chip { padding: 5px 9px; font-size: 10px; line-height: 1.5; }
+  .archive-card details { margin-top: auto; padding-top: 12px; }
+  .archive-card summary { font-size: 12px; line-height: 1.6; }
+  .archive-more { font-size: 13px; line-height: 1.85; }
+  .archive-actions { align-items: center; gap: 9px 12px; margin-top: 16px; padding-top: 14px; }
+  .archive-actions .project-open,
+  .archive-actions .project-link { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; line-height: 1.5; }
+  .archive-actions .project-link { overflow-wrap: anywhere; }
+}
+body[data-mode="night"] .profile-desc { color: #c1d0c2; }
+body[data-mode="night"] .profile-field small,
+body[data-mode="night"] .profile-field span,
+body[data-mode="night"] .constellation-caption { color: #b9cbb8; }
+body[data-mode="night"] .constellation { border-top-color: rgba(154,183,151,.2); }
+body[data-mode="night"] .archive-desc { color: #c0d0c1; }
+body[data-mode="night"] .archive-card summary { color: #d1ddca; }
+body[data-mode="night"] .archive-more { color: #bdcbbb; }
+body[data-mode="night"] .project-chip { color: #c4d5c1; }
