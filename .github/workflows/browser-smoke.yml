@@ -1,4 +1,4 @@
-name: Browser smoke tests
+name: Desktop-first browser smoke tests
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   chromium-smoke:
-    name: Chromium desktop and mobile interactions
+    name: Chromium desktop interactions and compatibility smoke
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -36,5 +36,13 @@ jobs:
           done
           cat /tmp/site.log
           exit 1
-      - name: Exercise desktop and mobile
+      - name: Exercise desktop and compatibility interactions
         run: node tests/browser-smoke.cjs
+      - name: Upload desktop visual baselines
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-visual-baselines
+          path: artifacts/*.png
+          if-no-files-found: warn
+          retention-days: 14
