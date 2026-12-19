@@ -80,12 +80,34 @@ const cases = [
   }
 ];
 
+
+  {
+    name: 'reject malformed revision commit SHA',
+    mutate(temp) {
+      const file = path.join(temp, 'pcm26', 'data', 'research-history.json');
+      const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data.records[0].commits[0].sha = 'not-a-real-commit';
+      data.records[0].commits[0].url = 'https://github.com/Aprilfade/Aprilfade.github.io/commit/not-a-real-commit';
+      fs.writeFileSync(file, JSON.stringify(data));
+    },
+    expected: /invalid commit SHA/
+  },
+  {
+    name: 'reject revision commit linked to wrong detail page',
+    mutate(temp) {
+      const file = path.join(temp, 'pcm26', 'data', 'research-history.json');
+      const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data.records[0].path = 'pcm26/records/nonexistent-record/index.html';
+      fs.writeFileSync(file, JSON.stringify(data));
+    },
+    expected: /invalid detail-page path/
+  },
 for (const testCase of cases) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'pcm26-integrity-'));
   try {
     fs.cpSync(path.join(root, 'pcm26'), path.join(temp, 'pcm26'), { recursive: true });
     fs.mkdirSync(path.join(temp, 'tests'), { recursive: true });
-    fs.copyFileSync(path.join(root, 'tests', 'data-integrity.cjs'), path.join(temp, 'tests', 'data-integrity.cjs'));
+    fs.copyFileSync(path.join(root, 'tests', 'data-integrity.cjs'), path.join(temp, 'tests', 'data-integrity.cjs'));\n    fs.copyFileSync(path.join(root, 'tests', 'research-history-integrity.cjs'), path.join(temp, 'tests', 'research-history-integrity.cjs'));
     testCase.mutate(temp);
     const result = spawnSync(process.execPath, ['tests/data-integrity.cjs'], {
       cwd: temp,
