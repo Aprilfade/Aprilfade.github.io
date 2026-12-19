@@ -52,6 +52,8 @@ jobs:
         run: node tests/record-evidence-browser.cjs
       - name: Audit archive-to-source navigation paths
         run: node tests/research-navigation-browser.cjs
+      - name: Enforce PCM26 index payload budget
+        run: node tests/pcm26-index-budget.cjs
       - name: Upload desktop visual baselines
         if: always()
         uses: actions/upload-artifact@v4
