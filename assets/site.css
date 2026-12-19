@@ -812,3 +812,16 @@ body[data-mode="night"] .section-heading::after {
     transition: none !important;
   }
 }
+
+/* Homepage P0 · readable hierarchy across desktop widths and themes. */
+@media (min-width: 901px) {
+  .hero .name { font-size: clamp(44px, 4.8vw, 76px); letter-spacing: clamp(3px, .45vw, 7px); text-wrap: balance; }
+  .hero .bio { font-size: clamp(15px, 1.15vw, 17px); line-height: 1.9; }
+  .archive-card .archive-type { font-size: 11px; letter-spacing: 1.4px; }
+  .archive-card .archive-desc { font-size: 14px; line-height: 1.8; max-width: 100%; }
+  .archive-card .project-chip { font-size: 10px; letter-spacing: .4px; }
+}
+.hero .bio, .archive-card .archive-desc, .section-sub { color: #52685a; }
+.archive-card .project-chip { color: #526b57; }
+body[data-mode="night"] .hero .bio, body[data-mode="night"] .archive-card .archive-desc, body[data-mode="night"] .section-sub { color: #c0cfc0; }
+body[data-mode="night"] .archive-card .project-chip { color: #c0cfc0; }
