@@ -584,6 +584,19 @@ async function getWithTransientRetry(request, url, options = {}) {
       localStorage.getItem('pcm26-research-task-activity-v1')
     ]);
     assert.deepEqual(afterRejectedImport, beforeRejectedImport, 'unsupported backup versions must not overwrite existing local task data');
+    // Bulk selection applies a single validated update across the current filtered task set.
+    await workbenchPage.locator('#selectVisible').click();
+    assert.equal(await workbenchPage.locator('[data-select-task]:checked').count(),taskData.tasks.length,'select-visible should select every currently displayed task');
+    await workbenchPage.locator('#bulkPriority').selectOption('high');
+    await workbenchPage.locator('#bulkStatus').selectOption('in_progress');
+    await workbenchPage.locator('#applyBulk').click();
+    await workbenchPage.waitForFunction(()=>document.querySelector('#saveState').textContent.includes('批量修改成功'));
+    const bulkResult=await workbenchPage.evaluate(()=>({tasks:JSON.parse(localStorage.getItem('pcm26-research-tasks-v1')||'{}'),activity:JSON.parse(localStorage.getItem('pcm26-research-task-activity-v1')||'[]')}));
+    for(const task of taskData.tasks){assert.equal(bulkResult.tasks[task.id].priority,'high','bulk priority must persist for '+task.id);assert.equal(bulkResult.tasks[task.id].status,'in_progress','bulk status must persist for '+task.id)}
+    assert.ok(bulkResult.activity.filter(event=>event.to==='in_progress').length>=taskData.tasks.length,'bulk status changes must create individual activity entries');
+    assert.equal(await workbenchPage.locator('[data-select-task]:checked').count(),taskData.tasks.length,'bulk action should preserve selection for follow-up operations');
+    await workbenchPage.locator('#clearSelection').click();
+    assert.equal(await workbenchPage.locator('[data-select-task]:checked').count(),0,'clear selection should deselect all tasks');
     // Simulate a one-shot quota error; both persisted keys and visible task state must roll back.
     const beforeStorageFailure = await workbenchPage.evaluate(id => ({
       state: localStorage.getItem('pcm26-research-tasks-v1'),
