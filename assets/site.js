@@ -303,14 +303,27 @@ window.PAIMON_LINES = CONFIG.paimonLines;
    chronicle:['哇，已经留下这么多研究足迹了！','每一个 Phase 都留下了可供复查的研究记录呢。'],
    elements:['风、水、雷、火、岩、草、冰！这次派蒙记全啦！','旅行者现在和哪种元素最有共鸣呢？']
   };
+  const regionalContextual={
+   liyue:['旅行者，璃月的山海与港口都值得慢慢探索！','听说璃月有很多美食，派蒙已经开始期待啦！'],
+   inazuma:['稻妻的雷樱和岛屿风景真特别！','旅行者，记得留意稻妻各处的故事哦。'],
+   sumeru:['须弥的雨林和沙漠里藏着好多知识！','这次要不要和派蒙一起寻找新的智慧？'],
+   fontaine:['枫丹的水边风景真漂亮，感觉空气里都是艺术！','旅行者，枫丹的庭审和歌剧听起来都好热闹！'],
+   natlan:['纳塔的火山与伙伴们都充满活力！','旅行者，派蒙想看看纳塔还有哪些惊喜！'],
+   snezhnaya:['至冬的雪景一定很壮观，记得做好保暖！','等到了至冬，派蒙要先找一杯热饮！']
+  };
   let currentSection='home';
+  let currentRegion=document.body.dataset.region||'mondstadt';
   window.setPaimonSection=id=>{if(id===currentSection||!Object.prototype.hasOwnProperty.call(contextual,id))return;currentSection=id;lineIndex=0};
   document.addEventListener('teyvat:section',event=>{
     const id=event.detail&&event.detail.id;
     if(id&&Object.prototype.hasOwnProperty.call(contextual,id))window.setPaimonSection(id);
   });
   window.getPaimonReply=()=>{const lines=linesForSection();return lines.length?lines[lineIndex++%lines.length]:defaultLines[0]};
-  const linesForSection=()=>contextual[currentSection]||defaultLines;
+  const linesForSection=()=>{
+    const region=document.body.dataset.region||'mondstadt';
+    if(region!==currentRegion){currentRegion=region;lineIndex=0}
+    return regionalContextual[region]||contextual[currentSection]||defaultLines;
+  };
   const speak=()=>{
     const lines=linesForSection();
     if(lines.length)bubble.textContent=lines[lineIndex++%lines.length];
