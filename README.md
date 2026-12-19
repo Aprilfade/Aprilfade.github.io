@@ -89,7 +89,7 @@ https://aprilfade.github.io/
 
 ## 版本发布流程
 
-正式版本通过 GitHub Actions 手动发布，避免普通代码提交意外创建版本。进入仓库 Actions → Publish GitHub Release → Run workflow，填写符合 `vMAJOR.MINOR.PATCH` 格式的 Tag、版本标题、目标分支或提交，以及 Markdown 发布说明。工作流会校验输入，并在同名 Release 已存在时拒绝覆盖。发布前应先确保目标提交已通过质量门禁、浏览器测试和部署验收。
+正式版本通过 GitHub Actions 手动发布，避免普通代码提交意外创建版本。进入仓库 Actions → Publish GitHub Release → Run workflow，填写符合 SemVer 的 Tag（正式版如 `v0.2.0`，候选版如 `v0.2.0-rc.1`）、版本标题、目标分支或提交，以及 Markdown 发布说明。带预发布后缀的 Tag 会自动创建为 GitHub Pre-release；正式版 Tag 创建为正式 Release。工作流会校验输入，并在同名 Release 已存在时拒绝覆盖。发布前应先确保目标提交已通过质量门禁、浏览器测试和部署验收。
 
 ## v0.1.0 发布记录
 

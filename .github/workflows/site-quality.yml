@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, design/teyvat-premium]
+    branches: [main, design/teyvat-premium, feat/prerelease-publishing]
   workflow_dispatch:
 
 permissions:
@@ -36,8 +36,28 @@ jobs:
           if (!releaseWorkflow.includes('  contents: write')) {
             fail.push('Release workflow must declare the minimum contents: write permission');
           }
-          if (!releaseWorkflow.includes('if [[ ! "$TAG_NAME" =~ ^v[0-9]+')) {
-            fail.push('Release workflow must validate semantic version tags');
+          if (!releaseWorkflow.includes("semver_identifier='") || !releaseWorkflow.includes('[[ ! "$TAG_NAME" =~ $semver_pattern ]]')) {
+            fail.push('Release workflow must validate strict SemVer tags');
+          }
+          const releaseTagPattern = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
+          for (const tag of ['v0.2.0', 'v1.2.3', 'v0.2.0-rc.1', 'v2.4.0-beta.2', 'v1.2.3+build.7', 'v1.2.3-rc.1+build.7', 'v1.2.3-0']) {
+            if (!releaseTagPattern.test(tag)) fail.push('Release workflow tag validation rejected valid tag: ' + tag);
+          }
+          for (const tag of ['0.2.0', 'v01.2.0', 'v1.02.0', 'v1.2.03', 'v1.2.0-', 'v1.2.0-rc..1', 'v1.2.0-rc.01', 'v1.2.0+']) {
+            if (releaseTagPattern.test(tag)) fail.push('Release workflow tag validation accepted invalid tag: ' + tag);
+          }
+          if (!releaseWorkflow.includes('VERSION_WITHOUT_BUILD="${TAG_NAME%%+*}"') ||
+              !releaseWorkflow.includes('if [[ "$VERSION_WITHOUT_BUILD" == *-* ]]') ||
+              !releaseWorkflow.includes('RELEASE_FLAGS+=(--prerelease)') ||
+              !releaseWorkflow.includes('"${RELEASE_FLAGS[@]}"')) {
+            fail.push('Only prerelease suffixes (not build metadata) may create GitHub Pre-releases');
+          }
+          const isPrereleaseTag = (tag) => tag.split('+', 1)[0].includes('-');
+          for (const tag of ['v0.2.0', 'v1.2.3+build-7']) {
+            if (isPrereleaseTag(tag)) fail.push('Stable tag incorrectly classified as prerelease: ' + tag);
+          }
+          for (const tag of ['v0.2.0-rc.1', 'v1.2.3-rc.1+build-7']) {
+            if (!isPrereleaseTag(tag)) fail.push('Prerelease tag incorrectly classified as stable: ' + tag);
           }
           if (!/refusing to overwrite|already exists/i.test(releaseWorkflow)) {
             fail.push('Release workflow must refuse to overwrite an existing release');
