@@ -43,6 +43,8 @@ jobs:
         run: node tests/research-detail-page-fixtures.cjs
       - name: Audit every local page, fragment and asset reference
         run: node tests/link-integrity.cjs
+      - name: Validate evidence traceability source chains
+        run: node tests/traceability-integrity.cjs
       - name: Validate the static site
         shell: bash
         run: |

@@ -101,3 +101,17 @@ The index schema version and the local task backup schema version are separate c
 ### Validation limitations
 
 CI detects structural and selected cross-dataset inconsistencies; it cannot prove that a technical claim is true or that a revision is a new discovery. Human evidence review remains required. History is a snapshot and may lag subsequent commits until refreshed. No automatic evidence promotion is permitted.
+
+
+## Evidence traceability view (v0.6)
+
+The read-only view at `/pcm26/traceability/` groups downstream references by the exact canonical research record ID:
+
+- Function and field entries match their `record` property.
+- Graph relationships match their `record` property.
+- Follow-up tasks match their `recordId` property.
+- Every displayed hop retains and shows the source record ID.
+- Missing references are described as not currently registered; they are not treated as proof that a relationship does not exist.
+- Task status shown from the static task catalogue is a default value only; user-edited task state remains in browser-local workbench storage.
+
+The view must not infer relationships from keyword overlap or topic similarity. The integrity and browser tests validate source resolution, stable links, search, and filters.

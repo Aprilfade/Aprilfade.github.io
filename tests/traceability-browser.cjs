@@ -1,0 +1,47 @@
+'use strict';
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+fs.mkdirSync('artifacts',{recursive:true});
+const base=new URL('/',process.env.SITE_BASE_URL||'http://127.0.0.1:8765/').toString();
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+ const page=await context.newPage();
+ const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ try{
+  const response=await page.goto(new URL('pcm26/traceability/',base).toString(),{waitUntil:'networkidle'});
+  assert.equal(response&&response.ok(),true,'traceability page should return HTTP 200');
+  await page.locator('.chain').first().waitFor();
+  assert.equal(await page.locator('.chain').count(),10,'all canonical research records should render');
+  assert.equal(await page.locator('#recordCount').textContent(),'10','record metric should match canonical index');
+  assert.equal(await page.locator('#functionCount').textContent(),'8','function metric should match canonical index');
+  assert.equal(await page.locator('#fieldCount').textContent(),'17','field metric should match canonical index');
+  assert.equal(await page.locator('#edgeCount').textContent(),'10','graph metric should match canonical index');
+  const staff=page.locator('#source-staff-hire-fire-flow');
+  assert.equal(await staff.count(),1,'staff source record should have a stable anchor');
+  assert.equal(await staff.locator('.hop').count(),4,'each source record should expose all four traceability hops');
+  assert.ok(await staff.locator('a[href="../functions/#fn-HireStaff"]').count(),'function link should target its stable index anchor');
+  assert.ok(await staff.locator('a[href="../fields/#field-0xB1D"]').count(),'field link should target its stable index anchor');
+  assert.ok(await staff.locator('a[href="../graph/#relation-rel-contract-fire"]').count(),'graph edge link should target its stable index anchor');
+  assert.ok(await staff.locator('a[href="../workbench/#research-staff-hire-fire-flow"]').count(),'task link should target its workbench anchor');
+  assert.ok((await staff.innerText()).includes('来源记录 ID：staff-hire-fire-flow'),'source record ID should remain visible on each hop');
+  await page.locator('#search').fill('HireStaff');
+  assert.equal(await page.locator('.chain:visible').count(),2,'search should include both records that explicitly mention HireStaff or its VM wrapper');
+  assert.deepEqual(await page.locator('.chain:visible').evaluateAll(nodes=>nodes.map(node=>node.id).sort()),['source-gui-script-data-binding','source-staff-hire-fire-flow'],'search results should preserve the two explicit source records');
+  await page.locator('#search').fill('');
+  await page.locator('#status').selectOption('partial');
+  assert.equal(await page.locator('.chain:visible').count(),2,'partial filter should show only partial source records');
+  await page.locator('#status').selectOption('all');
+  await page.locator('#category').selectOption('staff');
+  assert.equal(await page.locator('.chain:visible').count(),2,'staff filter should show only records tagged staff');
+  await page.locator('#category').selectOption('all');
+  await page.screenshot({path:'artifacts/traceability-desktop-full.png',fullPage:true});
+  await page.setViewportSize({width:390,height:844});
+  const overflow=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,content:document.documentElement.scrollWidth}));
+  assert.ok(overflow.content<=overflow.viewport,'traceability page should not overflow horizontally on a narrow viewport');
+  assert.equal(errors.length,0,'traceability page should not emit uncaught browser errors: '+errors.join('; '));
+  console.log('Traceability browser smoke passed: exact source links, 4 hops, search, evidence/domain filters, desktop screenshot and narrow viewport.');
+ }finally{await browser.close()}
+})().catch(error=>{console.error(error);process.exit(1)});
