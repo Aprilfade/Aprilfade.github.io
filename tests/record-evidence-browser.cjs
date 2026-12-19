@@ -32,7 +32,7 @@ const tasks=JSON.parse(fs.readFileSync('pcm26/data/research-tasks.json','utf8'))
      assert.match(await panel.innerText(),/尚未登记具体技术操作/,'generic task prompt must not be presented as a concrete next step: '+record.id);
     }
    }else{
-    assert.match(await panel.innerText(),/尚未为该记录建立独立验证任务/,'missing task must be explicit: '+record.id);
+    assert.match(await panel.innerText(),/当前没有为该记录建立独立验证任务/,'missing task must be explicit: '+record.id);
    }
    const desktopCols=await panel.locator('.evidence-panel-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
    assert.equal(desktopCols,3,'desktop should use three evidence cards: '+record.id);
