@@ -589,15 +589,16 @@ async function getWithTransientRetry(request, url, options = {}) {
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'dueDate' && event.to === '2020-01-01'), 'deadline change should retain its new value');
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'outcomeNote'), 'verification note edits should be recorded');
     // Stale classification requires a recorded event older than 14 days and excludes completed tasks.
-    await workbenchPage.evaluate(() => {
+    const staleFixtureTaskId = taskData.tasks.find(task => task.id !== taskData.tasks[0].id)?.id || taskData.tasks[0].id;
+    await workbenchPage.evaluate(taskId => {
       const key='pcm26-research-task-activity-v1';
-      const events=JSON.parse(localStorage.getItem(key)||'[]');
+      const events=JSON.parse(localStorage.getItem(key)||'[]').filter(event=>event.taskId!==taskId);
       const taskState=JSON.parse(localStorage.getItem('pcm26-research-tasks-v1')||'{}');
-      const taskId=Object.keys(taskState).find(id=>taskState[id]?.status!=='done') || "fallback";
-      if(taskId==='fallback') throw new Error('test requires an unfinished task');
+      taskState[taskId]={...(taskState[taskId]||{}),status:'in_progress'};
       events.push({id:'stale-ci-fixture',taskId,type:'field',key:'owner',from:'',to:'CI fixture',at:new Date(Date.now()-20*86400000).toISOString()});
+      localStorage.setItem('pcm26-research-tasks-v1',JSON.stringify(taskState));
       localStorage.setItem(key,JSON.stringify(events));
-    });
+    }, staleFixtureTaskId);
     await workbenchPage.reload();
     await workbenchPage.waitForSelector('#stalledCount');
     assert.ok(Number(await workbenchPage.locator('#stalledCount').innerText()) >= 1, 'a task with activity older than 14 days should be counted as stalled');
