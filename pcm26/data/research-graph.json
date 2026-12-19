@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "PCM26 research entity and evidence relationship index. Edges express only relationships explicitly supported by the current research notes.",
+  "entities": [
+    {
+      "id": "dyn-coach",
+      "type": "database-table",
+      "label": "DYN_coach",
+      "topics": [
+        "database",
+        "staff"
+      ]
+    },
+    {
+      "id": "dyn-team",
+      "type": "database-table",
+      "label": "DYN_team",
+      "topics": [
+        "database"
+      ]
+    },
+    {
+      "id": "sta-region",
+      "type": "database-table",
+      "label": "STA_region",
+      "topics": [
+        "database"
+      ]
+    },
+    {
+      "id": "dyn-cyclist",
+      "type": "database-table",
+      "label": "DYN_cyclist",
+      "topics": [
+        "database",
+        "staff"
+      ]
+    },
+    {
+      "id": "pcm-cxe",
+      "type": "script-resource",
+      "label": "PCM.cxe",
+      "topics": [
+        "vm"
+      ]
+    },
+    {
+      "id": "vm-loader",
+      "type": "vm-component",
+      "label": "VM Loader",
+      "topics": [
+        "vm"
+      ]
+    },
+    {
+      "id": "gui-component",
+      "type": "gui-component",
+      "label": "GUI Component",
+      "topics": [
+        "gui"
+      ]
+    },
+    {
+      "id": "data-item",
+      "type": "gui-data",
+      "label": "DataItem",
+      "topics": [
+        "gui"
+      ]
+    },
+    {
+      "id": "add-interface",
+      "type": "gui-api",
+      "label": "AddInterface",
+      "topics": [
+        "gui"
+      ]
+    },
+    {
+      "id": "get-this",
+      "type": "vm-api",
+      "label": "GetThis",
+      "topics": [
+        "vm",
+        "gui"
+      ]
+    },
+    {
+      "id": "get-data",
+      "type": "vm-api",
+      "label": "GetData",
+      "topics": [
+        "vm",
+        "gui"
+      ]
+    },
+    {
+      "id": "hire-staff",
+      "type": "game-function",
+      "label": "HireStaff",
+      "topics": [
+        "staff"
+      ]
+    },
+    {
+      "id": "fire-staff",
+      "type": "game-function",
+      "label": "FireStaff",
+      "topics": [
+        "staff"
+      ]
+    },
+    {
+      "id": "manage-contract-ending",
+      "type": "game-function",
+      "label": "ManageContractEnding",
+      "topics": [
+        "staff"
+      ]
+    },
+    {
+      "id": "join-api",
+      "type": "vm-api",
+      "label": "Join / Join_iGet",
+      "topics": [
+        "database",
+        "vm"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel-coach-team",
+      "from": "dyn-coach",
+      "to": "dyn-team",
+      "type": "foreign-key",
+      "label": "DYN_coach 0x803 → DYN_team",
+      "record": "phase-25-26-coach-schema",
+      "status": "verified",
+      "note": "coach.fkIDteam 关联 DYN_team。"
+    },
+    {
+      "id": "rel-coach-region",
+      "from": "dyn-coach",
+      "to": "sta-region",
+      "type": "foreign-key",
+      "label": "DYN_coach 0x804 → STA_region",
+      "record": "phase-25-26-coach-schema",
+      "status": "verified",
+      "note": "coach.fkIDregion 关联 STA_region。"
+    },
+    {
+      "id": "rel-cyclist-coach-name",
+      "from": "dyn-cyclist",
+      "to": "dyn-coach",
+      "type": "data-copy",
+      "label": "ConvertToStaff 复制姓名字段",
+      "record": "phase-25-26-coach-schema",
+      "status": "verified",
+      "note": "coach firstname/lastname 写入来源分别为 cyclist 0xB02/0xB01。"
+    },
+    {
+      "id": "rel-pak-script",
+      "from": "pcm-cxe",
+      "to": "vm-loader",
+      "type": "loaded-by",
+      "label": "PCM.cxe 由 VM 加载流程读取",
+      "record": "phase-40-pak-index",
+      "status": "verified",
+      "note": "PAK 索引定位 PCM.cxe；VM loader 加载路径另有直接研究记录。"
+    },
+    {
+      "id": "rel-gui-data",
+      "from": "gui-component",
+      "to": "data-item",
+      "type": "contains-current-selection",
+      "label": "组件当前索引定位 DataItem",
+      "record": "gui-script-data-binding",
+      "status": "partial",
+      "note": "GetData 取当前索引对应 DataItem；完整对象生命周期仍未闭环。"
+    },
+    {
+      "id": "rel-addinterface-data",
+      "from": "add-interface",
+      "to": "gui-component",
+      "type": "registers-interface-data",
+      "label": "接口数据登记与容器扩容",
+      "record": "phase-91-addinterface",
+      "status": "verified",
+      "note": "AddInterface 管理容器扩容和接口数据登记，不是对象工厂。"
+    },
+    {
+      "id": "rel-getthis-component",
+      "from": "get-this",
+      "to": "gui-component",
+      "type": "returns-current-component",
+      "label": "GetThis 返回当前 GUI 组件",
+      "record": "gui-script-data-binding",
+      "status": "partial",
+      "note": "当前 GUI 组件返回路径已定位。"
+    },
+    {
+      "id": "rel-getdata-item",
+      "from": "get-data",
+      "to": "data-item",
+      "type": "returns-current-data",
+      "label": "GetData 读取当前 DataItem",
+      "record": "gui-script-data-binding",
+      "status": "partial",
+      "note": "当前选择项读取路径已定位。"
+    },
+    {
+      "id": "rel-contract-fire",
+      "from": "manage-contract-ending",
+      "to": "fire-staff",
+      "type": "calls",
+      "label": "ManageContractEnding 调用 FireStaff",
+      "record": "staff-hire-fire-flow",
+      "status": "verified",
+      "note": "已确认调用关系；玩家主动解约入口仍未闭环。"
+    },
+    {
+      "id": "rel-join-db",
+      "from": "join-api",
+      "to": "dyn-coach",
+      "type": "database-access-api",
+      "label": "Join 系列为数据库外部函数入口",
+      "record": "phase-135-join-registration",
+      "status": "partial",
+      "note": "注册点和实现入口已定位，未声称完整业务语义已还原。"
+    }
+  ],
+  "rules": [
+    "每条关系必须关联至少一条研究记录。",
+    "verified 仅用于当前记录直接支持的关系；partial 表示关系路径仍未闭环。",
+    "关系方向只表示数据/调用方向，不自动代表完整控制流或对象生命周期。",
+    "不得把同一专题或关键词共现推断成技术关系。"
+  ]
+}
