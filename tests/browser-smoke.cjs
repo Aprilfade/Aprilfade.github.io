@@ -588,23 +588,24 @@ async function getWithTransientRetry(request, url, options = {}) {
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'owner' && event.to === 'PCM QA'), 'owner change should retain its new value');
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'dueDate' && event.to === '2020-01-01'), 'deadline change should retain its new value');
     assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'outcomeNote'), 'verification note edits should be recorded');
-    // Stale classification requires a recorded event older than 14 days and excludes completed tasks.
-    const staleFixtureTaskId = taskData.tasks.find(task => task.id !== taskData.tasks[0].id)?.id || taskData.tasks[0].id;
-    await workbenchPage.evaluate(taskId => {
+    // Seed stale activity for unfinished fixture tasks so classification is deterministic.
+    await workbenchPage.evaluate(taskIds => {
       const key='pcm26-research-task-activity-v1';
-      const events=JSON.parse(localStorage.getItem(key)||'[]').filter(event=>event.taskId!==taskId);
       const taskState=JSON.parse(localStorage.getItem('pcm26-research-tasks-v1')||'{}');
-      taskState[taskId]={...(taskState[taskId]||{}),status:'in_progress'};
-      events.push({id:'stale-ci-fixture',taskId,type:'field',key:'owner',from:'',to:'CI fixture',at:new Date(Date.now()-20*86400000).toISOString()});
+      const oldAt=new Date(Date.now()-20*86400000).toISOString();
+      const events=taskIds.map((taskId,index)=>{
+        taskState[taskId]={...(taskState[taskId]||{}),status:'in_progress'};
+        return {id:'stale-ci-fixture-'+index,taskId,type:'field',key:'owner',from:'',to:'CI fixture',at:oldAt};
+      });
       localStorage.setItem('pcm26-research-tasks-v1',JSON.stringify(taskState));
       localStorage.setItem(key,JSON.stringify(events));
-    }, staleFixtureTaskId);
+    }, taskData.tasks.map(task=>task.id));
     await workbenchPage.reload();
     await workbenchPage.waitForSelector('#stalledCount');
-    assert.ok(Number(await workbenchPage.locator('#stalledCount').innerText()) >= 1, 'a task with activity older than 14 days should be counted as stalled');
+    assert.equal(Number(await workbenchPage.locator('#stalledCount').innerText()), taskData.tasks.length, 'unfinished tasks with only 20-day-old events should all be classified as stalled');
     await workbenchPage.locator('#activityFilter').selectOption('stalled');
-    assert.ok(await workbenchPage.locator('#tasks [data-task]').count() >= 1, 'stalled filter should show tasks with old recorded activity');
-    assert.ok(await workbenchPage.locator('#tasks .dueflag').filter({hasText:'14 天无更新'}).count() >= 1, 'stalled tasks should have a visible badge');
+    assert.equal(await workbenchPage.locator('#tasks [data-task]').count(), taskData.tasks.length, 'stalled filter should show all fixture tasks');
+    assert.equal(await workbenchPage.locator('#tasks .dueflag').filter({hasText:'14 天无更新'}).count(), taskData.tasks.length, 'stalled tasks should have a visible badge');
     await workbenchPage.locator('#activityFilter').selectOption('all');
     const allHistoryVisible = await workbenchPage.locator('.activity li').count();
     await workbenchPage.locator('#historyFilter').selectOption('status');
