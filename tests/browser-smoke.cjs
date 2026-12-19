@@ -866,7 +866,51 @@ async function getWithTransientRetry(request, url, options = {}) {
     await introPage.setViewportSize({ width: 1920, height: 1080 });
     await introPage.screenshot({ path: 'artifacts/desktop-1920x1080-standard.png', fullPage: true, animations: 'disabled' });
     await introPage.setViewportSize({ width: 1440, height: 900 });
-    console.log('PASS: all reveal sections activated; desktop visual baselines captured at 1440x900 and 1920x1080');
+    // Audit the P0 desktop composition at common laptop, QHD and 4K widths.
+    // Capture viewport baselines and assert the hero's two-column layout stays
+    // contained, readable and non-overlapping at every tested desktop size.
+    const desktopViewports = [
+      { width: 1280, height: 800 },
+      { width: 1366, height: 768 },
+      { width: 1920, height: 1080 },
+      { width: 2560, height: 1440 },
+      { width: 3840, height: 2160 },
+    ];
+    for (const viewport of desktopViewports) {
+      await introPage.setViewportSize(viewport);
+      await introPage.waitForTimeout(120);
+      const layout = await introPage.evaluate(() => {
+        const rect = selector => {
+          const node = document.querySelector(selector);
+          if (!node) return null;
+          const box = node.getBoundingClientRect();
+          return { left: box.left, right: box.right, top: box.top, bottom: box.bottom, width: box.width, height: box.height };
+        };
+        const hero = rect('#home');
+        const text = rect('#home .hero-text');
+        const art = rect('#home .art');
+        const title = rect('#home .name');
+        const archive = getComputedStyle(document.querySelector('.archive-grid')).gridTemplateColumns;
+        return {
+          viewport: document.documentElement.clientWidth,
+          document: document.documentElement.scrollWidth,
+          hero, text, art, title,
+          archiveColumns: archive.split(' ').filter(Boolean).length,
+        };
+      });
+      assert.ok(layout.document <= layout.viewport, 'desktop page must not overflow horizontally at ' + viewport.width + 'px');
+      for (const [name, box] of Object.entries({ hero: layout.hero, text: layout.text, art: layout.art, title: layout.title })) {
+        assert.ok(box && box.width > 0 && box.height > 0, name + ' must have a visible layout box at ' + viewport.width + 'px');
+      }
+      assert.ok(layout.text.left >= layout.hero.left - 1 && layout.text.right <= layout.hero.right + 1, 'hero copy must remain inside the hero at ' + viewport.width + 'px');
+      assert.ok(layout.art.left >= layout.hero.left - 1 && layout.art.right <= layout.hero.right + 1, 'hero artwork must remain inside the hero at ' + viewport.width + 'px');
+      const overlaps = layout.text.left < layout.art.right && layout.text.right > layout.art.left && layout.text.top < layout.art.bottom && layout.text.bottom > layout.art.top;
+      assert.equal(overlaps, false, 'hero copy and artwork must not overlap at ' + viewport.width + 'px');
+      assert.ok(layout.archiveColumns >= 2, 'project archive must retain a multi-column desktop grid at ' + viewport.width + 'px');
+      await introPage.screenshot({ path: 'artifacts/desktop-' + viewport.width + 'x' + viewport.height + '-hero.png', animations: 'disabled' });
+    }
+    await introPage.setViewportSize({ width: 1440, height: 900 });
+    console.log('PASS: desktop hero and project grid audited at 1280, 1366, 1920, 2560 and 3840px; viewport baselines captured');
     console.log('PASS: animated intro can be bypassed immediately by keyboard');
     const ultraToggle = introPage.locator('#visualModeToggle');
     await ultraToggle.click();
