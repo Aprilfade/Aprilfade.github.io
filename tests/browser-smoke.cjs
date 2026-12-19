@@ -515,6 +515,15 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     for (const task of taskData.tasks) await workbenchPage.locator('#' + task.id).waitFor({ state: 'attached' });
     await workbenchPage.locator('#' + taskData.tasks[0].id + ' [data-key="status"]').selectOption('in_progress');
     assert.ok(await workbenchPage.locator('#doing').innerText().then(text => Number(text) >= 1), 'task status change should update workbench metrics');
+    assert.ok(await workbenchPage.locator('#' + taskData.tasks[0].id + ' .activity').innerText().then(text => text.includes('待处理') && text.includes('进行中')), 'status changes should be retained in the task activity log');
+    await workbenchPage.locator('#' + taskData.tasks[0].id + ' [data-key="outcomeNote"]').fill('Smoke test: verification note saved separately from task status.');
+    await workbenchPage.locator('#' + taskData.tasks[0].id + ' [data-key="outcomeNote"]').blur();
+    const lifecycleState = await workbenchPage.evaluate(() => ({
+      activity: JSON.parse(localStorage.getItem('pcm26-research-task-activity-v1') || '[]'),
+      tasks: JSON.parse(localStorage.getItem('pcm26-research-tasks-v1') || '{}')
+    }));
+    assert.ok(lifecycleState.activity.some(event => event.taskId === taskData.tasks[0].id && event.to === 'in_progress'), 'task status transition should persist locally');
+    assert.equal(lifecycleState.tasks[taskData.tasks[0].id].outcomeNote, 'Smoke test: verification note saved separately from task status.', 'verification outcome note should persist independently');
     await workbenchPage.close();
     const issuesResponse = await archivePage.request.get(new URL('/pcm26/issues/', siteUrl).toString());
     assert.equal(issuesResponse.status(), 200, 'unresolved issue tracker should return HTTP 200');
