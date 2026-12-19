@@ -726,3 +726,89 @@ body[data-mode="night"] .archive-actions{border-color:rgba(154,183,151,.18)}
 @media (prefers-reduced-motion: reduce) {
   .art .lumine, .art .nation-motif, .art::before { translate: none !important; }
 }
+
+
+/* Homepage P0 · connect the hero, profile and long-form sections. */
+@media (min-width: 901px) {
+  .traveler-profile {
+    margin-top: clamp(30px, 3.8vw, 48px);
+    box-shadow: 0 16px 42px rgba(82,107,80,.065), 0 -12px 34px rgba(139,177,143,.045);
+  }
+}
+.traveler-profile::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -1px;
+  left: 50%;
+  width: clamp(84px, 15%, 176px);
+  height: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--region-accent, #91b59b), #c5a66b, var(--region-accent, #91b59b), transparent);
+  opacity: .78;
+  pointer-events: none;
+}
+#groups {
+  position: relative;
+  display: block;
+  width: min(68%, 680px);
+  height: 1px;
+  margin: clamp(34px, 4.8vw, 58px) auto;
+  background: linear-gradient(90deg, transparent, rgba(145,181,155,.42), rgba(197,166,107,.68), rgba(145,181,155,.42), transparent);
+  opacity: .78;
+}
+#groups:focus {
+  outline-offset: 8px;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.8vw, 22px);
+}
+.section-heading::before,
+.section-heading::after {
+  content: "";
+  display: block;
+  flex: 0 1 clamp(24px, 8vw, 104px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(145,181,155,.68));
+}
+.section-heading::after {
+  transform: scaleX(-1);
+}
+.nav-links a[aria-current="location"] {
+  transition: color .24s ease, text-shadow .24s ease;
+}
+.scroll-progress span {
+  transition: background .35s ease, box-shadow .35s ease;
+}
+body[data-mode="night"] #groups {
+  background: linear-gradient(90deg, transparent, rgba(164,184,148,.35), rgba(208,183,124,.58), rgba(164,184,148,.35), transparent);
+}
+body[data-mode="night"] .section-heading::before,
+body[data-mode="night"] .section-heading::after {
+  background: linear-gradient(90deg, transparent, rgba(164,184,148,.55));
+}
+@media (max-width: 640px) {
+  #groups {
+    width: 76%;
+    margin: 28px auto;
+  }
+  .section-heading {
+    gap: 8px;
+  }
+  .section-heading::before,
+  .section-heading::after {
+    flex-basis: clamp(12px, 4vw, 24px);
+  }
+  .traveler-profile::after {
+    width: 88px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a[aria-current="location"],
+  .scroll-progress span {
+    transition: none !important;
+  }
+}
