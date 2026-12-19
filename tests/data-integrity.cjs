@@ -1,0 +1,62 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const root = process.cwd();
+const fail = [];
+const read = (name) => {
+  const file = path.join(root, 'pcm26', 'data', name);
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
+  catch (error) { fail.push(name + ': unable to read valid JSON (' + error.message + ')'); return null; }
+};
+const unique = (items, label) => {
+  const seen = new Set();
+  for (const item of items) {
+    if (!item || typeof item !== 'string') { fail.push(label + ': empty or invalid ID'); continue; }
+    if (seen.has(item)) fail.push(label + ': duplicate ID ' + item);
+    seen.add(item);
+  }
+  return seen;
+};
+const research = read('research-index.json');
+const functions = read('function-index.json');
+const fields = read('database-field-index.json');
+const graph = read('research-graph.json');
+const history = read('research-history.json');
+const records = research?.records || [];
+const recordIds = unique(records.map(x => x.id), 'research record');
+const functionIds = unique((functions?.functions || []).map(x => x.id), 'function');
+const fieldIds = unique((fields?.fields || []).map(x => x.id), 'database field');
+const entityIds = unique((graph?.entities || []).map(x => x.id), 'graph entity');
+const relationIds = unique((graph?.relationships || []).map(x => x.id), 'graph relationship');
+for (const [label, items] of [['research record', records], ['function', functions?.functions || []], ['database field', fields?.fields || []]]) {
+  for (const item of items) {
+    for (const key of ['id', 'summary', 'evidence', 'boundary', 'status']) {
+      if (item[key] === undefined || item[key] === null || item[key] === '') fail.push(label + ' ' + (item.id || '(unknown)') + ': missing ' + key);
+    }
+    if (item.record && !recordIds.has(item.record)) fail.push(label + ' ' + item.id + ': references missing research record ' + item.record);
+  }
+}
+for (const item of records) {
+  const detail = path.join(root, 'pcm26', 'records', item.id, 'index.html');
+  if (!fs.existsSync(detail)) fail.push('research record ' + item.id + ': missing detail page');
+}
+for (const edge of graph?.relationships || []) {
+  if (!entityIds.has(edge.from)) fail.push('graph relationship ' + edge.id + ': missing source entity ' + edge.from);
+  if (!entityIds.has(edge.to)) fail.push('graph relationship ' + edge.id + ': missing target entity ' + edge.to);
+  if (!recordIds.has(edge.record)) fail.push('graph relationship ' + edge.id + ': missing research record ' + edge.record);
+}
+const historyIds = unique((history?.records || []).map(x => x.record), 'history record');
+for (const id of recordIds) if (!historyIds.has(id)) fail.push('research record ' + id + ': missing revision history entry');
+for (const id of historyIds) if (!recordIds.has(id)) fail.push('revision history references unknown research record ' + id);
+for (const route of ['progress', 'issues', 'timeline', 'history', 'graph', 'functions', 'fields']) {
+  if (!fs.existsSync(path.join(root, 'pcm26', route, 'index.html'))) fail.push('missing PCM26 route: /pcm26/' + route + '/');
+}
+if (fail.length) {
+  console.error('PCM26 knowledge-base integrity check failed:');
+  console.error(fail.map((item, i) => (i + 1) + '. ' + item).join('\n'));
+  process.exit(1);
+}
+console.log('PCM26 knowledge-base integrity passed: ' + records.length + ' research records, ' +
+  (functions?.functions || []).length + ' functions, ' + (fields?.fields || []).length +
+  ' database fields, ' + entityIds.size + ' graph entities, ' + relationIds.size +
+  ' graph relationships and ' + historyIds.size + ' revision-history records.');
