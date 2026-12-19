@@ -32,7 +32,7 @@ const records=JSON.parse(fs.readFileSync('pcm26/data/research-index.json','utf8'
   await page.locator('a[href="../../fields/#field-0x801"]').last().click();
   await page.waitForURL('**/pcm26/fields/#field-0x801');
   assert.equal(await page.locator('#field-0x801').count(),1,'record-to-field link should resolve to a real anchor');
-  await page.locator('a[href="../records/phase-25-26-coach-schema/"]').click();
+  await page.locator('#field-0x801 a[href="../records/phase-25-26-coach-schema/"]').click();
   await page.waitForURL('**/pcm26/records/phase-25-26-coach-schema/');
   await page.locator('a[href="../../"]').first().click();
   await page.waitForURL('**/pcm26/');
