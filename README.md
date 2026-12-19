@@ -70,6 +70,7 @@
 │   ├── record-evidence-browser.cjs # PCM26 研究记录证据边界与任务面板回归
 │   ├── research-navigation-browser.cjs # PCM26 首页到来源证据的端到端导航回归
 │   ├── catalog-performance-browser.cjs # PCM26 索引体积与加载预算回归
+│   ├── actionable-research-tasks.cjs # PCM26 未闭环研究任务的下一步验证约束
 │   ├── data-integrity.cjs         # PCM26 知识库数据完整性检查
 │   └── link-integrity.cjs         # 全站本地链接、锚点与资源审计
 ├── .github/workflows/
