@@ -479,7 +479,15 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     const historyData = await historyDataResponse.json();
     for (const record of researchIndex.records) {
       assert.ok(historyData.records.some(item => item.record === record.id), 'revision history data should cover every research record: ' + record.id);
-      assert.ok(historyHtml.includes('record-' + record.id), 'revision history viewer should support direct record anchors: ' + record.id);
+    }
+    }
+    const historyPage = await archiveContext.newPage();
+    await historyPage.goto(new URL('/pcm26/history/', siteUrl).toString(), { waitUntil: 'networkidle' });
+    for (const record of researchIndex.records) {
+      await historyPage.locator('#record-' + record.id).waitFor({ state: 'attached' });
+    }
+    await historyPage.close();
+    /* anchor coverage is checked against the rendered DOM after the history JSON loads */
     }
     const timelineResponse = await archivePage.request.get(new URL('/pcm26/timeline/', siteUrl).toString());
     assert.equal(timelineResponse.status(), 200, 'research timeline should return HTTP 200');
