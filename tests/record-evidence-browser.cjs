@@ -36,10 +36,10 @@ const tasks=JSON.parse(fs.readFileSync('pcm26/data/research-tasks.json','utf8'))
    }
    const desktopLayout=await panel.locator('.evidence-panel-grid').evaluate(el=>({display:getComputedStyle(el).display,columns:getComputedStyle(el).gridTemplateColumns,viewport:innerWidth}));
    assert.equal(desktopLayout.display,'grid','evidence panel should use CSS grid: '+record.id);
-   assert.equal(desktopLayout.columns.trim().split(/\\s+/).length,3,'desktop should use three evidence cards: '+record.id+'; actual '+JSON.stringify(desktopLayout));
+   assert.equal(desktopLayout.columns.trim().split(/\s+/).length,3,'desktop should use three evidence cards: '+record.id+'; actual '+JSON.stringify(desktopLayout));
    await page.setViewportSize({width:390,height:844});
    const mobileLayout=await panel.locator('.evidence-panel-grid').evaluate(el=>({display:getComputedStyle(el).display,columns:getComputedStyle(el).gridTemplateColumns,viewport:innerWidth}));
-   assert.equal(mobileLayout.columns.trim().split(/\\s+/).length,1,'narrow viewport should stack evidence cards: '+record.id+'; actual '+JSON.stringify(mobileLayout));
+   assert.equal(mobileLayout.columns.trim().split(/\s+/).length,1,'narrow viewport should stack evidence cards: '+record.id+'; actual '+JSON.stringify(mobileLayout));
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth);
    assert.equal(overflow,false,'record page should not overflow horizontally: '+record.id);
    await page.setViewportSize({width:1440,height:900});
