@@ -1,5 +1,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+fs.mkdirSync('artifacts', { recursive: true });
 const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765/').toString();
 
 (async () => {
@@ -295,6 +297,13 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await introPage.locator('.skip-to-content').focus();
     await introPage.keyboard.press('Enter');
     await intro.waitFor({ state: 'detached', timeout: 1200 });
+    await introPage.evaluate(() => document.fonts.ready);
+    await introPage.waitForLoadState('networkidle');
+    await introPage.screenshot({ path: 'artifacts/desktop-1440x900-standard.png', fullPage: true, animations: 'disabled' });
+    await introPage.setViewportSize({ width: 1920, height: 1080 });
+    await introPage.screenshot({ path: 'artifacts/desktop-1920x1080-standard.png', fullPage: true, animations: 'disabled' });
+    await introPage.setViewportSize({ width: 1440, height: 900 });
+    console.log('PASS: desktop visual baselines captured at 1440x900 and 1920x1080');
     console.log('PASS: animated intro can be bypassed immediately by keyboard');
     const ultraToggle = introPage.locator('#visualModeToggle');
     await ultraToggle.click();
