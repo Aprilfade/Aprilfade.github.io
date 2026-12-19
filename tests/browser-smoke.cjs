@@ -343,6 +343,25 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     const graphResponse = await archivePage.request.get(new URL('/pcm26/data/research-graph.json', siteUrl).toString());
     assert.equal(graphResponse.ok(), true, 'research graph JSON should return HTTP 200');
     const graph = await graphResponse.json();
+    const entityRecordMap = new Map();
+    for (const edge of graph.relationships) {
+      for (const entityId of [edge.from, edge.to]) {
+        if (!entityRecordMap.has(entityId)) entityRecordMap.set(entityId, new Set());
+        entityRecordMap.get(entityId).add(edge.record);
+      }
+    }
+    for (const record of researchIndex.records) {
+      const response = await archivePage.request.get(new URL('/pcm26/records/' + record.id + '/', siteUrl).toString());
+      const html = await response.text();
+      const related = new Set();
+      for (const edge of graph.relationships.filter(item => item.record === record.id)) {
+        for (const entityId of [edge.from, edge.to]) {
+          for (const otherId of entityRecordMap.get(entityId) || []) if (otherId !== record.id) related.add(otherId);
+        }
+      }
+      for (const otherId of related) assert.ok(html.includes('../' + otherId + '/'), 'related research should link graph-connected records: ' + record.id + ' -> ' + otherId);
+      assert.ok(html.includes('id="related-research"'), 'detail page should explain related research: ' + record.id);
+    }
     for (const relation of graph.relationships) {
       assert.ok(graphHtml.includes('id="relation-' + relation.id + '"'), 'each evidence edge should have a stable graph anchor: ' + relation.id);
     }
