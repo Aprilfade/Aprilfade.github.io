@@ -401,7 +401,22 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.equal(await archivePage.locator('a[href="staff/"]').count(), 1, 'staff topic should be linked from archive');
     assert.equal(await archivePage.locator('a[href="vm/"]').count(), 2, 'VM topic should be linked from both related records');
     assert.equal(await archivePage.locator('a[href="gui/"]').count(), 2, 'GUI topic should be linked from both related records');
-    console.log('PASS: PCM26 archive search, filters, empty state, four topic pages and cross-navigation');
+    await archivePage.locator('#globalSearch').waitFor({ state: 'visible' });
+    await archivePage.waitForFunction(() => document.querySelector('#globalMeta')?.innerText.includes('索引已就绪'));
+    await archivePage.locator('#globalSearch').fill('0x803');
+    await archivePage.waitForFunction(() => document.querySelectorAll('#globalResults .card').length > 0);
+    assert.ok(await archivePage.locator('#globalResults').innerText().then(text => text.includes('fkIDteam') || text.includes('DYN_coach')), 'global search should find database field and research references');
+    await archivePage.locator('#globalSearch').fill('FireStaff');
+    assert.ok((await archivePage.locator('#globalResults').innerText()).includes('FireStaff'), 'global search should find function entries');
+    await archivePage.locator('#globalType').selectOption('function');
+    await archivePage.locator('#globalStatus').selectOption('verified');
+    assert.ok((await archivePage.locator('#globalMeta').innerText()).includes('找到'), 'global type and evidence filters should update result count');
+    await archivePage.locator('#globalSearch').fill('no-such-pcm26-token');
+    assert.ok((await archivePage.locator('#globalResults').innerText()).includes('没有匹配结果'), 'global search should show a clear empty state');
+    await archivePage.locator('#globalSearch').fill('');
+    await archivePage.locator('#globalType').selectOption('all');
+    await archivePage.locator('#globalStatus').selectOption('all');
+    console.log('PASS: PCM26 archive, unified cross-index search, evidence filters, empty state, topic pages and navigation');
     await archiveContext.close();
 
     // Exercise the real-motion welcome path separately from reduced-motion device coverage.

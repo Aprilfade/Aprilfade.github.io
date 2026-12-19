@@ -58,3 +58,8 @@ The graph is stored in `pcm26/data/research-graph.json` and rendered at `/pcm26/
 The field catalog is stored in `pcm26/data/database-field-index.json` and rendered at `/pcm26/fields/`.
 
 Each field entry includes a stable field ID, table, column, display label, value-type description, evidence status, supporting research record ID, evidence note, and explicit boundary. Every record reference must resolve against `research-index.json`. Do not infer foreign-key targets, encoded representations, or enum values unless directly supported by research evidence.
+
+
+## Unified search
+
+The PCM26 archive homepage loads the three static indexes in parallel: research records, function/API entries, and database fields. Search matches IDs, titles, summaries, evidence, boundaries, Phase references, categories, and technical keywords. Type and evidence-status filters are applied client-side after all indexes load. The static HTML archive remains usable if the JSON indexes fail to load; the unified search reports the loading error rather than silently returning incomplete results.
