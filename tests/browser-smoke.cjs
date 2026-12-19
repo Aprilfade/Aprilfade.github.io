@@ -325,9 +325,34 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await archivePage.locator('#search').fill('no-such-research-entry');
     assert.equal(await archivePage.locator('#empty').isVisible(), true, 'empty state should appear when no records match');
     assert.deepEqual(archiveErrors, [], 'PCM26 archive should not emit uncaught JavaScript errors');
+    // Every archive record has a dedicated, stable detail page.
+    for (const record of researchIndex.records) {
+      const route = '/pcm26/records/' + record.id + '/';
+      const detailResponse = await archivePage.request.get(new URL(route, siteUrl).toString());
+      assert.equal(detailResponse.status(), 200, 'research detail page should return HTTP 200: ' + route);
+      const detailHtml = await detailResponse.text();
+      assert.ok(detailHtml.includes(record.title), 'detail page should show its research title: ' + record.id);
+      assert.ok(detailHtml.includes(record.evidence), 'detail page should preserve indexed evidence: ' + record.id);
+      assert.ok(detailHtml.includes(record.boundary), 'detail page should preserve evidence boundary: ' + record.id);
+      assert.ok(detailHtml.includes('记录 ID：<code>' + record.id + '</code>'), 'detail page should expose stable record identity: ' + record.id);
+    }
+    assert.equal(await archivePage.locator('#records .card a[href^="records/"]').count(), researchIndex.records.length, 'every archive card should link to a dedicated detail page');
+    const graphPageCheck = await archivePage.request.get(new URL('/pcm26/graph/', siteUrl).toString());
+    assert.equal(graphPageCheck.status(), 200, 'evidence graph page should return HTTP 200');
+    const graphHtml = await graphPageCheck.text();
     const graphResponse = await archivePage.request.get(new URL('/pcm26/data/research-graph.json', siteUrl).toString());
     assert.equal(graphResponse.ok(), true, 'research graph JSON should return HTTP 200');
     const graph = await graphResponse.json();
+    for (const relation of graph.relationships) {
+      assert.ok(graphHtml.includes('id="relation-' + relation.id + '"'), 'each evidence edge should have a stable graph anchor: ' + relation.id);
+    }
+    for (const record of researchIndex.records) {
+      const detail = await archivePage.request.get(new URL('/pcm26/records/' + record.id + '/', siteUrl).toString());
+      const detailHtml = await detail.text();
+      for (const relation of graph.relationships.filter(edge => edge.record === record.id)) {
+        assert.ok(detailHtml.includes('../../graph/#relation-' + relation.id), 'detail page should link back to its supporting graph edge: ' + relation.id);
+      }
+    }
     assert.equal(graph.entities.length, 15);
     assert.equal(graph.relationships.length, 10);
     const entityIds = new Set(graph.entities.map(entity => entity.id));
@@ -340,6 +365,10 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.equal(graph.relationships.filter(relation => relation.status === 'verified').length, 6);
     const graphPageResponse = await archivePage.goto(new URL('/pcm26/graph/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     assert.equal(graphPageResponse && graphPageResponse.ok(), true, 'research graph page should return HTTP 200');
+    const renderedGraphHtml = await archivePage.content();
+    for (const recordId of ['phase-25-26-coach-schema','phase-40-pak-index','gui-script-data-binding','phase-91-addinterface','staff-hire-fire-flow','phase-135-join-registration']) {
+      assert.ok(renderedGraphHtml.includes('../records/' + recordId + '/'), 'graph relationships should link to their source research detail: ' + recordId);
+    }
     assert.equal(await archivePage.locator('#relations tr').count(), 10);
     await archivePage.locator('#search').fill('fkIDteam');
     assert.equal(await archivePage.locator('#relations tr:visible').count(), 1, 'graph search should filter by technical field');
@@ -417,10 +446,10 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       assert.equal(await archivePage.locator('a[href="../"]').count(), 2, `topic page should provide header and footer links back to archive: ${route}`);
     }
     await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
-    assert.equal(await archivePage.locator('a[href="database/"]').count(), 1, 'database topic should be linked from archive');
-    assert.equal(await archivePage.locator('a[href="staff/"]').count(), 1, 'staff topic should be linked from archive');
-    assert.equal(await archivePage.locator('a[href="vm/"]').count(), 2, 'VM topic should be linked from both related records');
-    assert.equal(await archivePage.locator('a[href="gui/"]').count(), 2, 'GUI topic should be linked from both related records');
+    assert.equal(await archivePage.locator('#records .card[data-category~="database"] a[href="database/"]').count(), await archivePage.locator('#records .card[data-category~="database"]').count(), 'every database-related record should link to its topic');
+    assert.equal(await archivePage.locator('#records .card[data-category~="staff"] a[href="staff/"]').count(), await archivePage.locator('#records .card[data-category~="staff"]').count(), 'every staff-related record should link to its topic');
+    assert.equal(await archivePage.locator('#records .card[data-category~="vm"] a[href="vm/"]').count(), await archivePage.locator('#records .card[data-category~="vm"]').count(), 'every VM-related record should link to its topic');
+    assert.equal(await archivePage.locator('#records .card[data-category~="gui"] a[href="gui/"]').count(), await archivePage.locator('#records .card[data-category~="gui"]').count(), 'every GUI-related record should link to its topic');
     await archivePage.locator('#globalSearch').waitFor({ state: 'visible' });
     await archivePage.waitForFunction(() => document.querySelector('#globalMeta')?.innerText.includes('索引已就绪'));
     await archivePage.locator('#globalSearch').fill('0x803');
@@ -431,6 +460,18 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await archivePage.locator('#globalType').selectOption('function');
     await archivePage.locator('#globalStatus').selectOption('verified');
     assert.ok((await archivePage.locator('#globalMeta').innerText()).includes('找到'), 'global type and evidence filters should update result count');
+    await archivePage.locator('#globalSearch').fill('');
+    await archivePage.locator('#globalType').selectOption('all');
+    await archivePage.locator('#globalStatus').selectOption('all');
+    await archivePage.locator('#globalPhase').selectOption('25');
+    assert.ok((await archivePage.locator('#globalResults').innerText()).includes('DYN_coach') || (await archivePage.locator('#globalResults').innerText()).includes('员工数据写入'), 'Phase filter should narrow results to Phase 25 research');
+    await archivePage.locator('#globalTopic').selectOption('staff');
+    assert.ok((await archivePage.locator('#globalMeta').innerText()).includes('找到'), 'topic filter should combine with type, status and Phase');
+    await archivePage.locator('#globalRelation').selectOption('has');
+    assert.ok((await archivePage.locator('#globalMeta').innerText()).includes('找到'), 'evidence relation filter should combine with other filters');
+    await archivePage.locator('#globalPhase').selectOption('all');
+    await archivePage.locator('#globalTopic').selectOption('all');
+    await archivePage.locator('#globalRelation').selectOption('all');
     await archivePage.locator('#globalSearch').fill('no-such-pcm26-token');
     assert.ok((await archivePage.locator('#globalResults').innerText()).includes('没有匹配结果'), 'global search should show a clear empty state');
     await archivePage.locator('#globalSearch').fill('');
@@ -445,8 +486,10 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await archivePage.locator('#globalType').selectOption('research');
     assert.equal(await archivePage.locator('#records .card:visible').count(), 1, 'global controls must not change local category');
     await archivePage.locator('#globalSearch').fill('AddInterface');
-    await archivePage.locator('#globalResults a[href="#record-phase-91-addinterface"]').click();
-    assert.equal(await archivePage.locator('#record-phase-91-addinterface').isVisible(), true, 'hash navigation must reveal a filtered record');
+    await archivePage.locator('#globalResults a[href="records/phase-91-addinterface/"]').click();
+    assert.ok(archivePage.url().endsWith('/pcm26/records/phase-91-addinterface/'), 'global search should open the dedicated detail page');
+    await archivePage.goto(new URL('/pcm26/#record-phase-91-addinterface', siteUrl).toString());
+    assert.equal(await archivePage.locator('#record-phase-91-addinterface').isVisible(), true, 'hash navigation must reveal a record');
     await archivePage.keyboard.press('Control+k');
     assert.equal(await archivePage.locator('#globalSearch').evaluate(node => node === document.activeElement), true, 'Ctrl+K should focus global search');
     assert.equal(await archivePage.locator('main .unified-search').count(), 1, 'global search must remain inside main layout');
