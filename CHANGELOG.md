@@ -18,8 +18,8 @@
 - 桌面端优先；移动端专项适配延期至 v1.0。
 
 ### 发布状态
-- PR #33、#34、#35、#36 已合并。
-- 发布候选提交：`ef901056930924de6260746a0f5a0bf64239d94b`。
+- PR #33、#34、#35、#36、#37、#38 已合并。
+- 最终发布候选提交：`ea8fb072051dc20d94cf77cc857ddf64d3e13a45`。
 - 主分支 Static Quality、Chromium 与 Desktop Lighthouse 回归均已通过。
 - GitHub Pages 生产部署及真实域名浏览器回归已通过。
 - 尚未创建 v0.3.0 Git Tag / GitHub Release；本条不代表正式发布。
