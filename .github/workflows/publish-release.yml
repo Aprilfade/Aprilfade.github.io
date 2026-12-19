@@ -37,8 +37,11 @@ jobs:
           RELEASE_NOTES: ${{ inputs.release_notes }}
         run: |
           set -euo pipefail
-          if [[ ! "$TAG_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-([0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*))?$ ]]; then
-            echo "::error::Tag must use SemVer vMAJOR.MINOR.PATCH with an optional dot-separated prerelease suffix (for example v0.2.0 or v0.2.0-rc.1); numeric core components cannot contain leading zeroes."
+          semver_identifier='([0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*|0|[1-9][0-9]*)'
+          semver_build_identifier='[0-9A-Za-z-]+'
+          semver_pattern="^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-${semver_identifier}(\\.${semver_identifier})*)?(\\+${semver_build_identifier}(\\.${semver_build_identifier})*)?$"
+          if [[ ! "$TAG_NAME" =~ $semver_pattern ]]; then
+            echo "::error::Tag must use SemVer vMAJOR.MINOR.PATCH with valid optional prerelease/build identifiers (for example v0.2.0 or v0.2.0-rc.1); numeric core and prerelease identifiers cannot contain leading zeroes."
             exit 1
           fi
           if [[ -z "$RELEASE_TITLE" || -z "$TARGET_COMMITISH" || -z "$RELEASE_NOTES" ]]; then
