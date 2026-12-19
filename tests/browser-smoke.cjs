@@ -504,6 +504,17 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     const taskData = await tasksResponse.json();
     assert.equal(taskData.tasks.length, 6, 'all unresolved research boundaries should produce a task');
     for (const task of taskData.tasks) assert.ok(recordIdSet.has(task.recordId), 'research task must link to an existing research record');
+    const graphResponse = await archivePage.request.get(new URL('/pcm26/data/research-graph.json', siteUrl).toString());
+    assert.equal(graphResponse.status(), 200, 'research evidence graph should return HTTP 200');
+    const graphData = await graphResponse.json();
+    for (const task of taskData.tasks) {
+      for (const relation of task.relationships || []) {
+        const edge = graphData.relationships.find(item => item.id === relation.id);
+        assert.ok(edge, 'task relationship should exist in evidence graph');
+        assert.equal(edge.record, task.recordId, 'task relationship should cite the same research record');
+        assert.equal(edge.status, relation.status, 'task relationship status should match graph');
+      }
+    }
     const workbenchResponse = await archivePage.request.get(new URL('/pcm26/workbench/', siteUrl).toString());
     assert.equal(workbenchResponse.status(), 200, 'research task workbench should return HTTP 200');
     const workbenchHtml = await workbenchResponse.text();
