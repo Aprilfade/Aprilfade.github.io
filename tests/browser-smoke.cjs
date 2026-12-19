@@ -360,11 +360,11 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     }
     const functionPageResponse = await archivePage.goto(new URL('/pcm26/functions/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     assert.equal(functionPageResponse && functionPageResponse.ok(), true, 'function index page should return HTTP 200');
-    assert.equal(await archivePage.locator('.card').count(), 8);
+    assert.equal(await archivePage.locator('#functions .card').count(), 8);
     await archivePage.locator('#search').fill('0x7D5230');
-    assert.equal(await archivePage.locator('.card:visible').count(), 1, 'function search should match implementation RVA');
+    assert.equal(await archivePage.locator('#functions .card:visible').count(), 1, 'function search should match implementation RVA');
     await archivePage.locator('#search').fill('');
-    assert.equal(await archivePage.locator('.card:visible').count(), 8);
+    assert.equal(await archivePage.locator('#functions .card:visible').count(), 8);
     await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     assert.equal(await archivePage.locator('a[href="functions/"]').count(), 1, 'archive should link to function index');
     const fieldIndexResponse = await archivePage.request.get(new URL('/pcm26/data/database-field-index.json', siteUrl).toString());
