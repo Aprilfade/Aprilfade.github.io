@@ -436,6 +436,20 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await archivePage.locator('#globalSearch').fill('');
     await archivePage.locator('#globalType').selectOption('all');
     await archivePage.locator('#globalStatus').selectOption('all');
+    // Verify stable record anchors and independent search controls.
+    for (const record of researchIndex.records) {
+      assert.equal(await archivePage.locator('#record-' + record.id).count(), 1, 'every research record must have a static anchor');
+    }
+    await archivePage.locator('[data-filter="checkpoint"]').click();
+    await archivePage.locator('#globalType').click();
+    await archivePage.locator('#globalType').selectOption('research');
+    assert.equal(await archivePage.locator('#records .card:visible').count(), 1, 'global controls must not change local category');
+    await archivePage.locator('#globalSearch').fill('AddInterface');
+    await archivePage.locator('#globalResults a[href="#record-phase-91-addinterface"]').click();
+    assert.equal(await archivePage.locator('#record-phase-91-addinterface').isVisible(), true, 'hash navigation must reveal a filtered record');
+    await archivePage.keyboard.press('Control+k');
+    assert.equal(await archivePage.locator('#globalSearch').evaluate(node => node === document.activeElement), true, 'Ctrl+K should focus global search');
+    assert.equal(await archivePage.locator('main .unified-search').count(), 1, 'global search must remain inside main layout');
     console.log('PASS: PCM26 archive, unified cross-index search, evidence filters, empty state, topic pages and navigation');
     await archiveContext.close();
 
