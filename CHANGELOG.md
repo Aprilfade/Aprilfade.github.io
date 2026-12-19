@@ -12,7 +12,9 @@
 - Chromium 回归覆盖排序、历史筛选、历史导出及停滞检测。
 - Site Quality、Desktop Lighthouse、Pages Build/Deployment 与真实域名桌面端回归通过。
 - 任务状态与研究证据状态继续严格分离；用户数据仍保存在当前浏览器，备份通过 JSON 导入/导出迁移。
-- 正式版本：[`v0.5.0`](https://github.com/Aprilfade/Aprilfade.github.io/releases/tag/v0.5.0)，于 2026-12-19 发布（非 Pre-release）。\n- Git Tag 指向提交：`f7e5ab45480f9bee55923aaf4e7c39ab14ef589e`。\n- Publish GitHub Release 工作流、Site Quality、Desktop Browser Smoke、Desktop Lighthouse、Pages Build/Deployment 与 Live Pages Browser Smoke 均通过。
+- 正式版本：[`v0.5.0`](https://github.com/Aprilfade/Aprilfade.github.io/releases/tag/v0.5.0)，于 2026-12-19 发布（非 Pre-release）。
+- Git Tag 指向提交：`f7e5ab45480f9bee55923aaf4e7c39ab14ef589e`。
+- Publish GitHub Release 工作流、Site Quality、Desktop Browser Smoke、Desktop Lighthouse、Pages Build/Deployment 与 Live Pages Browser Smoke 均通过。
 
 ## [0.4.0] — 2026-12-19
 
