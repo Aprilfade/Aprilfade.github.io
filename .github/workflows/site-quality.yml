@@ -23,6 +23,8 @@ jobs:
           node-version: 22
       - name: Validate PCM26 research knowledge base
         run: node tests/data-integrity.cjs
+      - name: Audit every local page, fragment and asset reference
+        run: node tests/link-integrity.cjs
       - name: Validate the static site
         shell: bash
         run: |
