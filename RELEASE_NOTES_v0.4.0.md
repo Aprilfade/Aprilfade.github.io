@@ -34,6 +34,6 @@
 - 目标版本：`v0.4.0`
 - Git Tag：待创建
 - GitHub Release：待创建
-- GitHub Pages 生产部署：已通过（提交 `3c231601168cdfa6aac1c0941c4e0f32753e362a`）
+- GitHub Pages 生产部署：已通过（提交 `999a6138392f780e1d63d99c94b57e6d38614156`；Pages deployment run `50469181451`）
 - 真实域名 Chromium 桌面端浏览器回归：已通过
 - 主分支 Site Quality、Desktop Browser Smoke、Desktop Lighthouse：全部通过
