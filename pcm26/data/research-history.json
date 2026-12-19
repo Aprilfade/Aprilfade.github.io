@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "source": "GitHub commit history for each research detail page",
+  "generatedAt": "2026-12-19",
+  "scopeNote": "These are repository file revisions, not automatically inferred changes to technical findings. Commit messages and diffs must be inspected before classifying a revision as a change to research evidence or conclusions.",
+  "records": [
+    {
+      "record": "phase-25-26-coach-schema",
+      "title": "员工数据写入与数据库关系",
+      "path": "pcm26/records/phase-25-26-coach-schema/index.html",
+      "commits": [
+        {
+          "sha": "32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "date": "2026-12-19T07:32:52Z",
+          "message": "feat: add graph-derived related research navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "author": "Aprilfade"
+        },
+        {
+          "sha": "9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "date": "2026-12-19T07:24:39Z",
+          "message": "feat: add PCM26 research detail pages and evidence navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "author": "Aprilfade"
+        }
+      ]
+    },
+    {
+      "record": "phase-40-pak-index",
+      "title": "PAK 与脚本资源定位",
+      "path": "pcm26/records/phase-40-pak-index/index.html",
+      "commits": [
+        {
+          "sha": "32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "date": "2026-12-19T07:32:52Z",
+          "message": "feat: add graph-derived related research navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "author": "Aprilfade"
+        },
+        {
+          "sha": "9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "date": "2026-12-19T07:24:39Z",
+          "message": "feat: add PCM26 research detail pages and evidence navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "author": "Aprilfade"
+        }
+      ]
+    },
+    {
+      "record": "phase-53-vm-loader",
+      "title": "虚拟机加载结构梳理",
+      "path": "pcm26/records/phase-53-vm-loader/index.html",
+      "commits": [
+        {
+          "sha": "32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "date": "2026-12-19T07:32:52Z",
+          "message": "feat: add graph-derived related research navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "author": "Aprilfade"
+        },
+        {
+          "sha": "9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "date": "2026-12-19T07:24:39Z",
+          "message": "feat: add PCM26 research detail pages and evidence navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "author": "Aprilfade"
+        }
+      ]
+    },
+    {
+      "record": "phase-91-addinterface",
+      "title": "AddInterface 容器机制还原",
+      "path": "pcm26/records/phase-91-addinterface/index.html",
+      "commits": [
+        {
+          "sha": "32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "date": "2026-12-19T07:32:52Z",
+          "message": "feat: add graph-derived related research navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "author": "Aprilfade"
+        },
+        {
+          "sha": "9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "date": "2026-12-19T07:24:39Z",
+          "message": "feat: add PCM26 research detail pages and evidence navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "author": "Aprilfade"
+        }
+      ]
+    },
+    {
+      "record": "phase-110-method-table-scan",
+      "title": "方法表访问模式排查",
+      "path": "pcm26/records/phase-110-method-table-scan/index.html",
+      "commits": [
+        {
+          "sha": "32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "date": "2026-12-19T07:32:52Z",
+          "message": "feat: add graph-derived related research navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "author": "Aprilfade"
+        },
+        {
+          "sha": "9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "date": "2026-12-19T07:24:39Z",
+          "message": "feat: add PCM26 research detail pages and evidence navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "author": "Aprilfade"
+        }
+      ]
+    },
+    {
+      "record": "phase-130-vm-stack-count",
+      "title": "VM 栈槽类型与 count 写入追踪",
+      "path": "pcm26/records/phase-130-vm-stack-count/index.html",
+      "commits": [
+        {
+          "sha": "32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "date": "2026-12-19T07:32:52Z",
+          "message": "feat: add graph-derived related research navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "author": "Aprilfade"
+        },
+        {
+          "sha": "9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "date": "2026-12-19T07:24:39Z",
+          "message": "feat: add PCM26 research detail pages and evidence navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "author": "Aprilfade"
+        }
+      ]
+    },
+    {
+      "record": "phase-135-join-registration",
+      "title": "数据库 Join 注册入口定位",
+      "path": "pcm26/records/phase-135-join-registration/index.html",
+      "commits": [
+        {
+          "sha": "32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "date": "2026-12-19T07:32:52Z",
+          "message": "feat: add graph-derived related research navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "author": "Aprilfade"
+        },
+        {
+          "sha": "9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "date": "2026-12-19T07:24:39Z",
+          "message": "feat: add PCM26 research detail pages and evidence navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "author": "Aprilfade"
+        }
+      ]
+    },
+    {
+      "record": "staff-hire-fire-flow",
+      "title": "员工招聘与解雇业务路径",
+      "path": "pcm26/records/staff-hire-fire-flow/index.html",
+      "commits": [
+        {
+          "sha": "32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "date": "2026-12-19T07:32:52Z",
+          "message": "feat: add graph-derived related research navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "author": "Aprilfade"
+        },
+        {
+          "sha": "9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "date": "2026-12-19T07:24:39Z",
+          "message": "feat: add PCM26 research detail pages and evidence navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "author": "Aprilfade"
+        }
+      ]
+    },
+    {
+      "record": "gui-script-data-binding",
+      "title": "脚本与原生界面数据绑定路径",
+      "path": "pcm26/records/gui-script-data-binding/index.html",
+      "commits": [
+        {
+          "sha": "32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "date": "2026-12-19T07:32:52Z",
+          "message": "feat: add graph-derived related research navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "author": "Aprilfade"
+        },
+        {
+          "sha": "9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "date": "2026-12-19T07:24:39Z",
+          "message": "feat: add PCM26 research detail pages and evidence navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "author": "Aprilfade"
+        }
+      ]
+    },
+    {
+      "record": "phase-157-handoff",
+      "title": "研究交接与断点确认",
+      "path": "pcm26/records/phase-157-handoff/index.html",
+      "commits": [
+        {
+          "sha": "32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "date": "2026-12-19T07:32:52Z",
+          "message": "feat: add graph-derived related research navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/32e31f46bad835746e89e4bc12d4a28affcf3783",
+          "author": "Aprilfade"
+        },
+        {
+          "sha": "9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "date": "2026-12-19T07:24:39Z",
+          "message": "feat: add PCM26 research detail pages and evidence navigation",
+          "url": "https://github.com/Aprilfade/Aprilfade.github.io/commit/9427913f8d4f32b3dcf7d41f006e39cd823a796c",
+          "author": "Aprilfade"
+        }
+      ]
+    }
+  ]
+}
