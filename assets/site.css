@@ -852,3 +852,52 @@ body[data-mode="night"] .archive-card .project-chip { color: #c0cfc0; }
   .timeline-card p, .archive-desc { color: #536b59; font-size: 13px; }
   body[data-mode="night"] .timeline-card p, body[data-mode="night"] .archive-desc { color: #c0d0c1; }
 }
+
+
+/* Homepage P0 · full-page readability and lower-section balance.
+   Intentionally leaves the Traveler artwork and its source asset untouched. */
+@media (min-width: 901px) {
+  .project-status-board { margin-top: 30px; }
+  .status-entry { padding: 18px; }
+  .status-entry p { color: #53685a; font-size: 14px; line-height: 1.85; }
+  .status-evidence { color: #766747; font-size: 11px; line-height: 1.65; }
+  .project-status-heading > p { color: #5e7062; font-size: 14px; line-height: 1.85; }
+
+  .chronicle { margin-top: clamp(44px, 5vw, 64px); }
+  .chronicle-tools { max-width: 920px; margin-bottom: 24px; }
+  .chronicle-search { min-height: 44px; }
+  .chronicle-search input { font-size: 14px; }
+  .chronicle-shortcut, .chronicle-count { color: #687b6b; font-size: 11px; }
+  .chronicle-filters { gap: 8px; }
+  .chronicle-filter { min-height: 36px; padding: 7px 12px; font-size: 12px; }
+  .timeline { width: 100%; max-width: 1040px; margin: 38px auto 0; }
+  .timeline::before { left: 132px; }
+  .timeline-item { grid-template-columns: 110px minmax(0, 1fr); gap: 44px; padding-bottom: 22px; }
+  .timeline-item::before { left: 127px; top: 10px; width: 11px; height: 11px; }
+  .timeline-phase { padding-top: 3px; font-size: 12px; letter-spacing: .5px; }
+  .timeline-card { padding: 20px 24px; }
+  .timeline-card h3 { font-size: 16px; line-height: 1.55; margin-bottom: 7px; }
+  .timeline-card p, .timeline-more p { color: #52685a; font-size: 14px; line-height: 1.9; }
+  .timeline-card summary { font-size: 12px; }
+  .timeline-tags { gap: 8px; margin-top: 11px; }
+  .timeline-tags span { color: #627c66; font-size: 10px; padding: 4px 8px; }
+
+  #elements { margin-top: 52px; padding-bottom: 4px; }
+  #elements .section-sub { color: #657b6b; font-size: 14px; }
+  .element-dock { gap: 10px; margin-top: 24px; }
+  .element-btn { min-height: 40px; padding: 8px 15px; font-size: 13px; color: #536f5e; }
+  footer { margin-top: 46px; padding-top: 22px; color: #657968; font-size: 13px; }
+  footer a { color: #557e67; }
+}
+body[data-mode="night"] .status-entry p,
+body[data-mode="night"] .project-status-heading > p,
+body[data-mode="night"] .timeline-card p,
+body[data-mode="night"] .timeline-more p,
+body[data-mode="night"] #elements .section-sub { color: #c1d0c2; }
+body[data-mode="night"] .status-evidence,
+body[data-mode="night"] .chronicle-shortcut,
+body[data-mode="night"] .chronicle-count { color: #b8c6b5; }
+body[data-mode="night"] .timeline-tags span { color: #c0d3bd; }
+body[data-mode="night"] .element-btn { color: #c2d3c1; }
+body[data-mode="night"] footer { color: #bdcbbb; }
+body[data-mode="night"] footer a { color: #c5d8b8; }
