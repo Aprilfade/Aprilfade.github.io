@@ -25,7 +25,7 @@ for(const source of sources){
   assert.ok(page.includes(source.href),'search page must link '+source.type+' results');
 }
 assert.match(page,/Promise\.all\(/,'catalogues should load concurrently');
-assert.match(page,/escapeHtml|const esc=/,'rendered content must be HTML escaped');
+assert.match(page,/escapeHtml|esc=s=>/,'rendered content must be HTML escaped');
 assert.match(page,/\.every\(token=>x\.text\.includes\(token\)\)/,'multi-token query must use AND matching');
 assert.match(page,/URLSearchParams\(location\.search\)/,'query parameter should initialize search');
 assert.ok(archive.includes('href="search/"'),'archive entry point must link to unified search');
