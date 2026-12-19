@@ -1,6 +1,6 @@
 # PCM26 Research Archive v0.4.0
 
-> 正式发布说明候选。生产部署与真实域名桌面端验收已通过；v0.4.0 Git Tag / GitHub Release 尚未创建。
+> 正式发布说明。v0.4.0 已于 2026-12-19 发布；本文件为该正式版本的归档说明。
 
 ## 新增研究工作流
 
@@ -31,9 +31,6 @@
 
 ## 发布信息
 
-- 目标版本：`v0.4.0`
-- Git Tag：待创建
-- GitHub Release：待创建
-- GitHub Pages 生产部署：已通过（提交 `999a6138392f780e1d63d99c94b57e6d38614156`；Pages deployment run `50469181451`）
-- 真实域名 Chromium 桌面端浏览器回归：已通过
-- 主分支 Site Quality、Desktop Browser Smoke、Desktop Lighthouse：全部通过
+- 正式版本：`v0.4.0`（非 Pre-release），于 2026-12-19 发布。
+- Git Tag 指向冻结提交：`e9caec3973d02e8c0ee77eb3943204bb7e5f0e35`。
+- GitHub Pages 生产部署、真实域名 Chromium 桌面端回归及主分支 Site Quality、Desktop Browser Smoke、Desktop Lighthouse 均已通过。

@@ -35,6 +35,14 @@
 │   ├── index.html                # PCM26 独立研究档案页
 │   ├── graph/
 │   │   └── index.html            # 可搜索证据关系图谱
+│   ├── search/
+│   │   └── index.html            # PCM26 统一搜索
+│   ├── records/
+│   │   └── <record-id>/index.html # 研究记录详情页
+│   ├── review/
+│   │   └── index.html            # 只读证据审阅中心
+│   ├── workbench/
+│   │   └── index.html            # 本地研究任务工作台
 │   ├── functions/
 │   │   └── index.html            # 函数与 API 索引
 │   ├── fields/
@@ -48,6 +56,8 @@
 ├── RELEASE_NOTES_v0.2.0.md       # v0.2.0 用户可见发布说明
 ├── RELEASE_NOTES_v0.3.0.md       # v0.3.0 用户可见发布说明
 ├── RELEASE_NOTES_v0.4.0.md       # v0.4.0 用户可见发布说明
+├── RELEASE_NOTES_v0.5.0.md       # v0.5.0 发布候选说明
+├── TODO.md                       # 发布门禁与后续路线图
 ├── robots.txt                    # 搜索引擎爬虫规则
 ├── sitemap.xml                   # 站点地图
 ├── avatar.jpg                    # 站点头像与社交分享图
@@ -115,6 +125,14 @@ https://aprilfade.github.io/
 ## 版本发布流程
 
 正式版本通过 GitHub Actions 手动发布，避免普通代码提交意外创建版本。进入仓库 Actions → Publish GitHub Release → Run workflow，填写符合 SemVer 的 Tag（正式版如 `v0.2.0`，候选版如 `v0.2.0-rc.1`）、版本标题、目标分支或提交，以及 Markdown 发布说明。带预发布后缀的 Tag 会自动创建为 GitHub Pre-release；正式版 Tag 创建为正式 Release。工作流会校验输入，并在同名 Release 已存在时拒绝覆盖。发布前应先确保目标提交已通过质量门禁、浏览器测试和部署验收。
+
+## v0.5.0 发布准备
+
+- 当前状态：发布准备中，尚未创建 v0.5.0 Tag / GitHub Release。
+- 本轮新增：阶段内任务排序、任务历史筛选与独立 JSON 导出、14 天无更新任务识别。
+- 变更保持本地优先；不引入云端同步，也不改变研究证据状态。
+- 桌面端为 v0.x 主要验收目标；移动端专项适配继续安排在 v1.0。
+- 发布前仍须完成冻结提交、全量门禁复核及正式 Release 工作流验收。
 
 ## v0.4.0 正式发布
 
