@@ -118,6 +118,11 @@ const assert = require('node:assert/strict');
       await page.keyboard.press('Home');
       assert.equal(await page.locator('body').getAttribute('data-region'), 'mondstadt', 'Home should select the first nation');
 
+      await page.reload({ waitUntil: 'networkidle' });
+      assert.equal(await page.locator('body').getAttribute('data-region'), 'mondstadt', 'selected nation should be restored after reload');
+      assert.equal(await page.locator('[data-region-choice="mondstadt"]').getAttribute('aria-pressed'), 'true', 'restored nation should expose its selected state');
+      assert.equal(await page.locator('#regionStatus').textContent(), '当前国度氛围：蒙德', 'restored nation should initialize the live status correctly');
+
       const themeButton = page.getByRole('button', { name: '切换夜晚' });
       await themeButton.click();
       assert.equal(await page.locator('body').getAttribute('data-mode'), 'night', 'night mode should activate');
