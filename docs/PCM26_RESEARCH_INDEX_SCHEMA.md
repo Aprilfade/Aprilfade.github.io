@@ -1,0 +1,42 @@
+# PCM26 Research Index Schema
+
+Canonical machine-readable index: `pcm26/data/research-index.json`
+
+## Top-level fields
+
+- `schemaVersion`: schema version string.
+- `title`: human-readable dataset title.
+- `updatedAt`: ISO date (YYYY-MM-DD).
+- `evidencePolicy`: descriptions of the supported evidence states.
+- `records`: array of research records.
+
+## Record fields
+
+| Field | Type | Meaning |
+|---|---|---|
+| id | string | Stable unique slug; do not reuse after removal |
+| phase | integer[] | Related Phase numbers; empty for cross-phase topics |
+| title | string | Record title |
+| category | string[] | One or more of database, staff, vm, gui, checkpoint |
+| status | enum | verified, bounded-negative, partial, handoff |
+| summary | string | Short public summary |
+| evidence | string | Explicitly supported evidence |
+| boundary | string | Unresolved questions and limitations |
+| keywords | string[] | Searchable technical terms |
+| topics | string[] | Related detail page slugs |
+| kind | enum | research or checkpoint |
+
+## Integrity rules
+
+1. Every `id` must be unique.
+2. Every category and topic must use a known slug.
+3. `kind=checkpoint` must use `status=handoff`; handoff records are not research achievements.
+4. `status=bounded-negative` must state the bounded scan scope and must not claim the target mechanism does not exist.
+5. `status=partial` must identify unresolved boundaries.
+6. A record with no Phase number is a cross-phase topic, not an invented Phase.
+7. Evidence text must not turn a located function entry into a claim that a feature is implemented.
+8. Keep the static HTML archive readable and indexable; this JSON is a structured companion index, not a client-side rendering dependency.
+
+## Updating records
+
+Update the JSON and the corresponding static HTML record in the same pull request. Keep the rendered page static so search engines and no-JavaScript visitors can read the core content. Chromium smoke tests validate record count, IDs, status values, and topic references.
