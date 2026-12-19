@@ -297,6 +297,23 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.equal(archiveResponse && archiveResponse.ok(), true, 'PCM26 archive should return HTTP 200');
     assert.equal(await archivePage.locator('.card').count(), 10, 'PCM26 archive should expose all ten published records');
     assert.equal(await archivePage.locator('#count').textContent(), '显示 10 / 10 条记录');
+    const indexResponse = await archivePage.request.get(new URL('/pcm26/data/research-index.json', siteUrl).toString());
+    assert.equal(indexResponse.ok(), true, 'machine-readable research index should return HTTP 200');
+    const researchIndex = await indexResponse.json();
+    assert.equal(researchIndex.schemaVersion, '1.0.0');
+    assert.equal(researchIndex.records.length, 10, 'structured index should contain ten records');
+    const recordIds = researchIndex.records.map(record => record.id);
+    assert.equal(new Set(recordIds).size, recordIds.length, 'research record IDs should be unique');
+    const allowedStatuses = ['verified', 'bounded-negative', 'partial', 'handoff'];
+    const allowedCategories = ['database', 'staff', 'vm', 'gui', 'checkpoint'];
+    for (const record of researchIndex.records) {
+      assert.ok(record.title && record.summary && record.evidence && record.boundary, 'each record should include evidence and boundary text');
+      assert.ok(allowedStatuses.includes(record.status), 'record status should use the documented enum');
+      assert.ok(record.category.every(category => allowedCategories.includes(category)), 'record categories should use known slugs');
+      assert.ok(record.topics.every(topic => ['database', 'staff', 'vm', 'gui'].includes(topic)), 'record topics should resolve to a known detail route');
+      if (record.kind === 'checkpoint') assert.equal(record.status, 'handoff', 'handoff checkpoint must not be counted as research achievement');
+    }
+    assert.equal(researchIndex.records.filter(record => record.kind === 'checkpoint').length, 1);
     await archivePage.locator('#search').fill('realloc');
     assert.equal(await archivePage.locator('.card:visible').count(), 1, 'keyword search should narrow to the realloc container-mechanism record');
     await archivePage.locator('#search').fill('');
