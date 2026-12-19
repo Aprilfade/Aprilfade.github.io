@@ -534,6 +534,25 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     }));
     assert.ok(lifecycleState.activity.some(event => event.taskId === taskData.tasks[0].id && event.to === 'in_progress'), 'task status transition should persist locally');
     assert.equal(lifecycleState.tasks[taskData.tasks[0].id].outcomeNote, 'Smoke test: verification note saved separately from task status.', 'verification outcome note should persist independently');
+    const exportPromise = workbenchPage.waitForEvent('download');
+    await workbenchPage.locator('#export').click();
+    const backupDownload = await exportPromise;
+    const backupPath = await backupDownload.path();
+    const backupText = fs.readFileSync(backupPath, 'utf8');
+    const backupData = JSON.parse(backupText);
+    assert.ok(backupData.activity.some(event => event.taskId === taskData.tasks[0].id && event.to === 'in_progress'), 'JSON backup should include status activity history');
+    assert.equal(backupData.tasks.find(task => task.id === taskData.tasks[0].id).outcomeNote, 'Smoke test: verification note saved separately from task status.', 'JSON backup should include verification outcome note');
+    await workbenchPage.evaluate(() => { localStorage.removeItem('pcm26-research-task-activity-v1'); localStorage.removeItem('pcm26-research-tasks-v1'); });
+    await workbenchPage.reload({ waitUntil: 'networkidle' });
+    await workbenchPage.locator('#importFile').setInputFiles({ name: 'pcm26-task-backup.json', mimeType: 'application/json', buffer: Buffer.from(backupText) });
+    await workbenchPage.waitForFunction(() => (JSON.parse(localStorage.getItem('pcm26-research-task-activity-v1') || '[]')).length > 0);
+    const restored = await workbenchPage.evaluate(id => ({
+      activity: JSON.parse(localStorage.getItem('pcm26-research-task-activity-v1') || '[]'),
+      tasks: JSON.parse(localStorage.getItem('pcm26-research-task-v1') || '{}'),
+      correctTasks: JSON.parse(localStorage.getItem('pcm26-research-tasks-v1') || '{}')
+    }), taskData.tasks[0].id);
+    assert.ok(restored.activity.some(event => event.taskId === taskData.tasks[0].id && event.to === 'in_progress'), 'JSON import should restore task activity history');
+    assert.equal(restored.correctTasks[taskData.tasks[0].id].outcomeNote, 'Smoke test: verification note saved separately from task status.', 'JSON import should restore outcome notes');
     await workbenchPage.close();
     const reviewResponse = await archivePage.request.get(new URL('/pcm26/review/', siteUrl).toString());
     assert.equal(reviewResponse.status(), 200, 'evidence review center should return HTTP 200');
