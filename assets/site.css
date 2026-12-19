@@ -838,3 +838,21 @@ body[data-mode="night"] .archive-card .project-chip { color: #c0cfc0; }
   body[data-mode="night"] .paimon-hint { color: #c0cfc0; }
   .lumine { filter: drop-shadow(0 10px 20px rgba(65,94,72,.18)); }
 }
+
+
+/* P0 visual diagnosis: render the Traveler source without stacked CSS shadows. */
+@media (min-width: 901px) {
+  .art .lumine {
+    filter: none !important;
+    will-change: auto;
+    image-rendering: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art .lumine {
+    animation: none;
+  }
+}
+body[data-visual-mode="ultra"] .art .lumine {
+  filter: drop-shadow(0 5px 12px rgba(65,91,76,.16)) !important;
+}
