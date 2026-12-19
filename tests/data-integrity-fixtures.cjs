@@ -1,0 +1,82 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+
+const root = process.cwd();
+const cases = [
+  {
+    name: 'reject evidence status escalation',
+    mutate(temp) {
+      const file = path.join(temp, 'pcm26', 'data', 'research-index.json');
+      const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data.records.find(item => item.id === 'staff-hire-fire-flow').status = 'partial';
+      fs.writeFileSync(file, JSON.stringify(data));
+    },
+    expected: /verified status exceeds supporting record status/
+  },
+  {
+    name: 'reject dangling graph endpoints',
+    mutate(temp) {
+      const file = path.join(temp, 'pcm26', 'data', 'research-graph.json');
+      const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data.relationships[0].from = 'missing-fixture-entity';
+      fs.writeFileSync(file, JSON.stringify(data));
+    },
+    expected: /missing source entity missing-fixture-entity/
+  },
+  {
+    name: 'reject stale evidence-review projections',
+    mutate(temp) {
+      const file = path.join(temp, 'pcm26', 'data', 'evidence-review.json');
+      const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data.items.find(item => item.type === 'research_record').summary = 'stale fixture summary';
+      fs.writeFileSync(file, JSON.stringify(data));
+    },
+    expected: /stale derived summary/
+  },
+  {
+    name: 'reject task metadata drift',
+    mutate(temp) {
+      const file = path.join(temp, 'pcm26', 'data', 'research-tasks.json');
+      const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data.tasks[0].sourceStatus = 'partial';
+      fs.writeFileSync(file, JSON.stringify(data));
+    },
+    expected: /sourceStatus differs from research record status/
+  },
+  {
+    name: 'reject checkpoint as technical evidence',
+    mutate(temp) {
+      const file = path.join(temp, 'pcm26', 'data', 'function-index.json');
+      const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data.functions[0].record = 'phase-157-handoff';
+      fs.writeFileSync(file, JSON.stringify(data));
+    },
+    expected: /cannot use handoff\/checkpoint record as technical evidence/
+  }
+];
+
+for (const testCase of cases) {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'pcm26-integrity-'));
+  try {
+    fs.cpSync(path.join(root, 'pcm26'), path.join(temp, 'pcm26'), { recursive: true });
+    fs.mkdirSync(path.join(temp, 'tests'), { recursive: true });
+    fs.copyFileSync(path.join(root, 'tests', 'data-integrity.cjs'), path.join(temp, 'tests', 'data-integrity.cjs'));
+    testCase.mutate(temp);
+    const result = spawnSync(process.execPath, ['tests/data-integrity.cjs'], {
+      cwd: temp,
+      encoding: 'utf8'
+    });
+    const output = (result.stdout || '') + (result.stderr || '');
+    assert.notEqual(result.status, 0, testCase.name + ': invalid fixture unexpectedly passed');
+    assert.match(output, testCase.expected, testCase.name + ': expected validation error was not reported');
+    process.stdout.write('PASS ' + testCase.name + '\\n');
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+}
+
+console.log('PCM26 negative integrity fixtures passed: ' + cases.length + ' invalid states rejected.');
