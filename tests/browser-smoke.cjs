@@ -76,6 +76,20 @@ const assert = require('node:assert/strict');
       assert.equal(halo.borderStyle, 'solid', 'hero halo should retain its ornamental border');
       assert.ok(Number.parseFloat(halo.width) > 0, 'hero halo should have a rendered size');
 
+      const constellationNodes = page.locator('.constellation-node');
+      assert.equal(await constellationNodes.count(), 6, 'traveler dossier should expose six constellation controls');
+      for (let index = 0; index < 6; index += 1) {
+        assert.equal(await constellationNodes.nth(index).getAttribute('aria-pressed'), 'false', 'constellation controls should expose an initial unselected state');
+      }
+      await constellationNodes.nth(0).focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await constellationNodes.nth(0).getAttribute('aria-pressed'), 'true', 'keyboard activation should select the focused constellation');
+      assert.equal(await page.locator('#constellationCaption').textContent(), '数据库结构与关系', 'selected constellation should update its live caption');
+      await constellationNodes.nth(1).focus();
+      await page.keyboard.press('Space');
+      assert.equal(await constellationNodes.nth(1).getAttribute('aria-pressed'), 'true', 'Space should select a constellation control');
+      assert.equal(await constellationNodes.nth(0).getAttribute('aria-pressed'), 'false', 'only one constellation should remain selected');
+
       const themeButton = page.getByRole('button', { name: '切换夜晚' });
       await themeButton.click();
       assert.equal(await page.locator('body').getAttribute('data-mode'), 'night', 'night mode should activate');
