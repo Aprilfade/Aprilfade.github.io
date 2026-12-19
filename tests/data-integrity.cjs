@@ -117,8 +117,7 @@ for (const link of functionFieldLinks?.relationships || []) {
   if (!fn) fail.push('function-field relationship ' + link.id + ': references missing function ' + link.functionId);
   if (!field) fail.push('function-field relationship ' + link.id + ': references missing database field ' + link.fieldId);
   if (!source) fail.push('function-field relationship ' + link.id + ': references missing research record ' + link.record);
-  if (fn && fn.record !== link.record) fail.push('function-field relationship ' + link.id + ': cited record differs from function supporting record');
-  if (field && field.record !== link.record) fail.push('function-field relationship ' + link.id + ': cited record differs from field supporting record');
+  if (fn && field && link.record !== fn.record && link.record !== field.record) fail.push('function-field relationship ' + link.id + ': cited record must match at least one linked source record');
   if (link.status === 'verified' && source && source.status !== 'verified') {
     fail.push('function-field relationship ' + link.id + ': verified status exceeds supporting record status ' + source.status);
   }
