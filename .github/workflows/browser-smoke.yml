@@ -50,6 +50,8 @@ jobs:
         run: node tests/search-browser.cjs
       - name: Exercise research record evidence panels
         run: node tests/record-evidence-browser.cjs
+      - name: Audit archive-to-source navigation paths
+        run: node tests/research-navigation-browser.cjs
       - name: Upload desktop visual baselines
         if: always()
         uses: actions/upload-artifact@v4
