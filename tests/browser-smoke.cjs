@@ -95,6 +95,15 @@ const assert = require('node:assert/strict');
         mondstadt: '蒙德', liyue: '璃月', inazuma: '稻妻', sumeru: '须弥',
         fontaine: '枫丹', natlan: '纳塔', snezhnaya: '至冬',
       };
+      const paimonLinesByRegion = {
+        mondstadt: '旅行者，欢迎回到起点！今天也要元气满满哦。',
+        liyue: '旅行者，璃月的山海与港口都值得慢慢探索！',
+        inazuma: '稻妻的雷樱和岛屿风景真特别！',
+        sumeru: '须弥的雨林和沙漠里藏着好多知识！',
+        fontaine: '枫丹的水边风景真漂亮，感觉空气里都是艺术！',
+        natlan: '纳塔的火山与伙伴们都充满活力！',
+        snezhnaya: '至冬的雪景一定很壮观，记得做好保暖！',
+      };
       assert.equal(await regionButtons.count(), 7, 'nation atmosphere selector should expose all seven regions');
       assert.equal(await page.locator('body').getAttribute('data-region'), 'mondstadt', 'fresh visitors should start in Mondstadt');
       assert.equal(await page.locator('#regionStatus').textContent(), '当前国度氛围：蒙德', 'initial region should be announced');
@@ -109,6 +118,9 @@ const assert = require('node:assert/strict');
         assert.equal(await page.locator('#regionStatus').textContent(), '已切换至：' + name, region + ' selection should be announced');
         assert.equal(await page.evaluate(() => localStorage.getItem('teyvat-region')), region, region + ' selection should persist');
         assert.equal(await page.locator('.nation-motif [data-nation-motif="' + region + '"]').evaluate(el => getComputedStyle(el).display !== 'none'), true, region + ' should display its matching nation motif');
+        await page.locator('#paimon').click();
+        const spokenLine = await page.locator('#bubble').textContent();
+        assert.ok(spokenLine.includes(paimonLinesByRegion[region]), region + ' should have a matching Paimon dialogue line');
       }
       const mondstadt = page.locator('[data-region-choice="mondstadt"]');
       await mondstadt.focus();
