@@ -90,6 +90,45 @@ const assert = require('node:assert/strict');
       assert.equal(await constellationNodes.nth(1).getAttribute('aria-pressed'), 'true', 'Space should select a constellation control');
       assert.equal(await constellationNodes.nth(0).getAttribute('aria-pressed'), 'false', 'only one constellation should remain selected');
 
+      const regionButtons = page.locator('[data-region-choice]');
+      const regionNames = {
+        mondstadt: '蒙德', liyue: '璃月', inazuma: '稻妻', sumeru: '须弥',
+        fontaine: '枫丹', natlan: '纳塔', snezhnaya: '至冬',
+      };
+      assert.equal(await regionButtons.count(), 7, 'nation atmosphere selector should expose all seven regions');
+      assert.equal(await page.locator('body').getAttribute('data-region'), 'mondstadt', 'fresh visitors should start in Mondstadt');
+      assert.equal(await page.locator('#regionStatus').textContent(), '当前国度氛围：蒙德', 'initial region should be announced');
+      await page.locator('#waypointTrigger').click();
+      await page.locator('#waypointPanel').waitFor({ state: 'visible' });
+      for (const [region, name] of Object.entries(regionNames)) {
+        const button = page.locator('[data-region-choice="' + region + '"]');
+        await button.click();
+        assert.equal(await page.locator('body').getAttribute('data-region'), region, region + ' should apply its atmosphere');
+        assert.equal(await button.getAttribute('aria-pressed'), 'true', region + ' should expose the selected state');
+        assert.equal(await regionButtons.evaluateAll(buttons => buttons.filter(item => item.getAttribute('aria-pressed') === 'true').length), 1, 'exactly one region control should be selected');
+        assert.equal(await page.locator('#regionStatus').textContent(), '已切换至：' + name, region + ' selection should be announced');
+        assert.equal(await page.evaluate(() => localStorage.getItem('teyvat-region')), region, region + ' selection should persist');
+        assert.equal(await page.locator('.nation-motif [data-nation-motif="' + region + '"]').evaluate(el => getComputedStyle(el).display !== 'none'), true, region + ' should display its matching nation motif');
+      }
+      const mondstadt = page.locator('[data-region-choice="mondstadt"]');
+      await mondstadt.focus();
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await page.locator('body').getAttribute('data-region'), 'liyue', 'ArrowRight should move and select the next nation');
+      assert.equal(await page.locator('[data-region-choice="liyue"]').evaluate(el => el === document.activeElement), true, 'arrow navigation should move focus');
+      await page.keyboard.press('End');
+      assert.equal(await page.locator('body').getAttribute('data-region'), 'snezhnaya', 'End should select the last nation');
+      await page.keyboard.press('Home');
+      assert.equal(await page.locator('body').getAttribute('data-region'), 'mondstadt', 'Home should select the first nation');
+
+      await page.locator('[data-region-choice="liyue"]').click();
+      await page.reload({ waitUntil: 'networkidle' });
+      await page.waitForFunction(() => document.body.dataset.region === 'liyue');
+      assert.equal(await page.locator('[data-region-choice="liyue"]').getAttribute('aria-pressed'), 'true', 'restored non-default nation should expose its selected state');
+      assert.equal(await page.locator('#regionStatus').textContent(), '当前国度氛围：璃月', 'restored nation should initialize the live status correctly');
+      await page.locator('#waypointTrigger').click();
+      await page.locator('[data-region-choice="mondstadt"]').click();
+      await page.locator('#waypointTrigger').click();
+
       const themeButton = page.getByRole('button', { name: '切换夜晚' });
       await themeButton.click();
       assert.equal(await page.locator('body').getAttribute('data-mode'), 'night', 'night mode should activate');
