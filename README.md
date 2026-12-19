@@ -2,7 +2,8 @@
 
 一个以《原神》提瓦特世界观为灵感的个人主页。用旅行者档案、羊皮纸质感、七国氛围与七元素共鸣、派蒙互动，展示个人链接、项目和 PCM26 研究记录。
 
-**线上地址：** https://aprilfade.github.io/
+**线上地址：** https://aprilfade.github.io/  
+**最新正式版本：** [PCM26 Research Archive v0.6.0](https://github.com/Aprilfade/Aprilfade.github.io/releases/tag/v0.6.0)（2026-12-20，正式版）
 
 ## 页面内容
 
@@ -57,6 +58,7 @@
 ├── RELEASE_NOTES_v0.3.0.md       # v0.3.0 用户可见发布说明
 ├── RELEASE_NOTES_v0.4.0.md       # v0.4.0 用户可见发布说明
 ├── RELEASE_NOTES_v0.5.0.md       # v0.5.0 正式发布说明
+├── RELEASE_NOTES_v0.6.0.md       # v0.6.0 正式发布说明
 ├── TODO.md                       # 发布门禁与后续路线图
 ├── robots.txt                    # 搜索引擎爬虫规则
 ├── sitemap.xml                   # 站点地图

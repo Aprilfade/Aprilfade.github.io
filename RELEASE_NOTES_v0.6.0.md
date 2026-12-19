@@ -1,6 +1,6 @@
 # PCM26 Research Archive v0.6.0
 
-> 正式发布说明草案。功能开发与证据审计已完成；Git Tag 与 GitHub Release 创建后，本版本才视为正式发布。
+> 正式版已于 2026-12-20 发布（非 Pre-release）。GitHub Release：<https://github.com/Aprilfade/Aprilfade.github.io/releases/tag/v0.6.0>。
 
 ## 证据溯源与关系审阅
 
@@ -41,6 +41,8 @@
 
 ## 发布信息
 
-- 目标版本：`v0.6.0`
-- Git Tag：待创建。
-- GitHub Release：待创建；创建后为正式 Release，非 Pre-release。
+- 正式版本：`v0.6.0`
+- Git Tag：`v0.6.0`
+- Tag 目标提交：`21d020ba7f61f441fe99e846b13d7ae346f55f76`
+- GitHub Release：已发布，非 Pre-release。
+- 发布工作流：Run #50519706188（success）。
