@@ -68,3 +68,36 @@ The PCM26 archive homepage loads the three static indexes in parallel: research 
 ## Function ↔ database field cross references
 
 Cross references are stored in `pcm26/data/function-field-links.json`. Each edge must resolve a function ID in `function-index.json`, a field ID in `database-field-index.json`, and a supporting research record ID in `research-index.json`. Only directly supported relationships are currently published. The function and field pages render reciprocal deep links; archive-wide search links to stable record anchors where available. An absent edge is not evidence that no relationship exists.
+
+
+## Canonical sources and derived views (v0.5)
+
+| Dataset | Authority and update rule |
+|---|---|
+| research-index.json | Canonical record identity, evidence status, summary and boundary. Update alongside the static detail page. |
+| function-index.json | Canonical function-specific claims; each claim cites a research record and cannot exceed its verified status. |
+| database-field-index.json | Canonical field-specific claims, subject to the same evidence constraint. |
+| research-graph.json | Explicitly curated relationship claims; endpoints and supporting records must resolve. |
+| function-field-links.json | Curated cross-reference claims, not inferred from keyword overlap. |
+| evidence-review.json | Selected read-only projection of the three canonical indexes; not an independent evidence source or an exhaustive inventory. |
+| research-tasks.json | Curated work queue; sourceStatus, description and Phase metadata mirror the source record. Task status is independent. |
+| research-history.json | Snapshot of repository file revisions; not a log of automatically verified technical findings. |
+| Browser task backup | User-local work state and activity only; never an authoritative research dataset. |
+
+### Maintenance order
+
+1. Inspect the underlying research evidence and update the canonical record and static detail page together.
+2. Update affected function, field and relationship claims only where supported.
+3. Refresh affected review projections and task source metadata. Preserve independent task workflow state.
+4. Refresh revision-history metadata from actual repository commits; do not fabricate revisions or classify every edit as a technical discovery.
+5. Run `node tests/data-integrity.cjs` and `node tests/data-integrity-fixtures.cjs`, then require the full PR checks before merge.
+
+Review entries use stable source identities: `record:<record ID>`, `function:<function ID>` and `field:<field ID>`. The review label and summary for a field are projections of its table/column identity and display label respectively. The review queue is deliberately selective; omission does not imply rejection or lack of evidence.
+
+### Version boundaries
+
+The index schema version and the local task backup schema version are separate contracts. The workbench exports backup version 2 and accepts versions 1 and 2 plus legacy unversioned backups. Unknown versions are rejected before mutation. No backup may change canonical evidence status. Future incompatible changes require an explicit migration or a clear rejection, not silent data loss.
+
+### Validation limitations
+
+CI detects structural and selected cross-dataset inconsistencies; it cannot prove that a technical claim is true or that a revision is a new discovery. Human evidence review remains required. History is a snapshot and may lag subsequent commits until refreshed. No automatic evidence promotion is permitted.
