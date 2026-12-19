@@ -86,11 +86,11 @@ Cross references are stored in `pcm26/data/function-field-links.json`. Each edge
 
 ### Maintenance order
 
-1. Inspect the underlying research evidence and update the canonical record and static detail page together.
-2. Update affected function, field and relationship claims only where supported.
-3. Refresh affected review projections and task source metadata. Preserve independent task workflow state.
-4. Refresh revision-history metadata from actual repository commits; do not fabricate revisions or classify every edit as a technical discovery.
-5. Run `node tests/data-integrity.cjs` and `node tests/data-integrity-fixtures.cjs`, then require the full PR checks before merge.
+1. Inspect the underlying research evidence and update the canonical research record and static detail page together; the research note and the canonical record are the source of technical truth.
+2. Update affected function and database-field claims only where directly supported by the research record. Update curated graph and function-field edges manually only when the source explicitly proves the relationship; never generate technical edges from keywords, topic overlap, or page links.
+3. Refresh the affected `evidence-review.json` read-only projection and task `recordId`/source metadata. Preserve independent task workflow state; these projections are not independent evidence sources.
+4. Refresh `research-history.json` from actual repository commits only. Never fabricate a revision or classify a presentation-only change as a technical discovery.
+5. Run `node tests/data-integrity.cjs`, `node tests/data-integrity-fixtures.cjs`, and the specialized graph/function-field/revision audit tests; require Site Quality, Chromium, Lighthouse, Pages deployment, and live Pages smoke before merge.
 
 Review entries use stable source identities: `record:<record ID>`, `function:<function ID>` and `field:<field ID>`. The review label and summary for a field are projections of its table/column identity and display label respectively. The review queue is deliberately selective; omission does not imply rejection or lack of evidence.
 
