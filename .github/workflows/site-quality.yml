@@ -45,6 +45,8 @@ jobs:
         run: node tests/link-integrity.cjs
       - name: Validate evidence traceability source chains
         run: node tests/traceability-integrity.cjs
+      - name: Validate function-field coverage report
+        run: node tests/function-field-coverage-integrity.cjs
       - name: Validate the static site
         shell: bash
         run: |

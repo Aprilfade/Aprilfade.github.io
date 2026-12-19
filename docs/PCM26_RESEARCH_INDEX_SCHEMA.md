@@ -130,3 +130,14 @@ Each relationship edge must provide non-empty `id`, `from`, `to`, `type`, `label
 - The task workbench's copied edge references must continue to match the canonical edge's source record and evidence status.
 
 These rules validate the direction and provenance of explicitly curated edges. They do not infer edges, require every pair of entities to be connected, or interpret a missing edge as a negative finding.
+
+
+## Function ↔ field coverage report (v0.6)
+
+The read-only report at `/pcm26/cross-references/` renders each canonical `function-field-links.json` edge from both directions:
+
+- Each registered edge links to its function anchor, field anchor, and supporting research record.
+- The function catalogue exposes its registered field references; the field catalogue exposes its registered function references through the same edge IDs.
+- Functions and fields with no edge in the canonical relationship list appear in a separate “尚无已登记关系” coverage list.
+- Unregistered means only that the current evidence index contains no explicit edge. It is not a claim that the real technical relationship does not exist.
+- The report validates that every registered edge resolves to a function, a field, and a source research record. CI remains responsible for rejecting dangling references and invalid provenance before merge.
