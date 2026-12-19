@@ -5,11 +5,16 @@ const fs=require('node:fs');
 const path=require('node:path');
 const base=new URL('/',process.env.SITE_BASE_URL||'http://127.0.0.1:8765/').toString();
 const indexFiles=['research-index.json','function-index.json','database-field-index.json','research-tasks.json'];
+const allIndexFiles=['evidence-review.json','research-history.json','research-tasks.json','research-index.json','database-field-index.json','research-graph.json','function-index.json','function-field-links.json'];
 const budget=100*1024;
 (async()=>{
  const sizes=Object.fromEntries(indexFiles.map(name=>[name,fs.statSync(path.join('pcm26/data',name)).size]));
  const total=Object.values(sizes).reduce((sum,size)=>sum+size,0);
+ const allSizes=Object.fromEntries(allIndexFiles.map(name=>[name,fs.statSync(path.join('pcm26/data',name)).size]));
+ const allTotal=Object.values(allSizes).reduce((sum,size)=>sum+size,0);
  assert.ok(total<=budget,'combined search catalog must remain below 100 KiB raw: '+total);
+ assert.ok(allTotal<=budget,'all authoritative PCM26 indexes must remain below 100 KiB raw: '+allTotal);
+ assert.ok(Math.max(...Object.values(allSizes))<=25*1024,'an individual authoritative index must remain below 25 KiB');
  const browser=await chromium.launch({headless:true});
  try{
   const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];
@@ -49,6 +54,6 @@ const budget=100*1024;
   assert.equal(workbenchResponses[0].bytes,sizes['research-tasks.json'],'workbench task payload should match tracked file');
   assert.ok(workbenchElapsed<10000,'workbench should become usable within 10 seconds on the CI local server');
   assert.equal(errors.length,0,'uncaught browser errors: '+errors.join('; '));
-  console.log('Catalog performance budget passed. Raw index sizes: '+JSON.stringify(sizes)+'. Combined search payload: '+total+' bytes / '+budget+' bytes. Search usable: '+elapsed+' ms; resource timings: '+JSON.stringify(resources)+'. Workbench usable: '+workbenchElapsed+' ms. Offline service-worker caching remains deferred.');
+  console.log('Catalog performance budget passed. Raw index sizes: '+JSON.stringify(sizes)+'. Combined search payload: '+total+' bytes; all eight indexes: '+allTotal+' bytes / '+budget+' bytes. Search usable: '+elapsed+' ms; resource timings: '+JSON.stringify(resources)+'. Workbench usable: '+workbenchElapsed+' ms. Offline service-worker caching remains deferred.');
  }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exit(1)});
