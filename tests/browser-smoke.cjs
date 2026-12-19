@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
-const siteUrl = new URL('/', process.env.SITE_BASE_URL || siteUrl).toString();
+const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765/').toString();
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
