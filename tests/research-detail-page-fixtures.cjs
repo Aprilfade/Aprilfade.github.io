@@ -43,7 +43,7 @@ for (const testCase of cases) {
     const output = (result.stdout || '') + (result.stderr || '');
     assert.notEqual(result.status, 0, testCase.name + ': invalid fixture unexpectedly passed');
     assert.match(output, testCase.expected, testCase.name + ': expected error not reported');
-    process.stdout.write('PASS ' + testCase.name + '\\n');
+    process.stdout.write('PASS ' + testCase.name + '\n');
   } finally {
     fs.rmSync(temp, { recursive: true, force: true });
   }
