@@ -48,6 +48,8 @@ jobs:
         run: node tests/revision-diff-browser.cjs
       - name: Exercise PCM26 unified search
         run: node tests/search-browser.cjs
+      - name: Exercise research record evidence panels
+        run: node tests/record-evidence-browser.cjs
       - name: Upload desktop visual baselines
         if: always()
         uses: actions/upload-artifact@v4
