@@ -253,16 +253,32 @@ window.PAIMON_LINES = CONFIG.paimonLines;
     if(typeof motionPreference.addEventListener==='function')motionPreference.addEventListener('change',scheduleStars);
     else if(typeof motionPreference.addListener==='function')motionPreference.addListener(scheduleStars);
   }
-  document.querySelectorAll('.premium-section,.group').forEach(el=>el.classList.add('reveal'));
-  const revealItems=[...document.querySelectorAll('.reveal')];
-  if('IntersectionObserver' in window){
-    const io=new IntersectionObserver(entries=>entries.forEach(e=>{
-      if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
-    }),{threshold:.08});
-    revealItems.forEach(el=>io.observe(el));
-  }else{
-    revealItems.forEach(el=>el.classList.add('visible'));
-  }
+  const revealItems=[...document.querySelectorAll('.premium-section,.group')];
+  const revealObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target);}
+  }),{threshold:.08}):null;
+  // Yield between small batches so initial enhancement work cannot monopolize
+  // the main thread on throttled mobile devices.
+  let revealIndex=0;
+  const scheduleRevealBatch=()=>{
+    const run=deadline=>{
+      let processed=0;
+      while(revealIndex<revealItems.length&&processed<6&&(deadline.didTimeout||deadline.timeRemaining()>3)){
+        const el=revealItems[revealIndex++];
+        el.classList.add('reveal');
+        if(revealObserver)revealObserver.observe(el);
+        else el.classList.add('visible');
+        processed++;
+      }
+      if(revealIndex<revealItems.length){
+        if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(run,{timeout:900});
+        else setTimeout(()=>run({didTimeout:true,timeRemaining:()=>0}),16);
+      }
+    };
+    if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(run,{timeout:900});
+    else setTimeout(()=>run({didTimeout:true,timeRemaining:()=>0}),0);
+  };
+  scheduleRevealBatch();
   const buttons=[...document.querySelectorAll('.element-btn')];
   const elementNames={anemo:'风 · ANEMO',hydro:'水 · HYDRO',electro:'雷 · ELECTRO',pyro:'火 · PYRO',geo:'岩 · GEO',dendro:'草 · DENDRO',cryo:'冰 · CRYO'};
   const profileElement=document.getElementById('profileElement');
