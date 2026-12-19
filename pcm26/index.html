@@ -48,8 +48,33 @@
 </main>
 <footer class="footer"><span>PCM26 RESEARCH ARCHIVE · APRILFADE</span><span>静态页面 · 记录以证据为准 · <a href="../">返回主页</a></span></footer>
 </div>
+<section class="unified-search" aria-labelledby="unified-title" style="margin:48px 0 20px;padding:26px;background:rgba(23,35,48,.88);border:1px solid var(--line)">
+  <div class="eyebrow">CROSS-REFERENCE SEARCH</div>
+  <h2 id="unified-title" style="margin:8px 0 4px;font-size:26px">全站技术搜索</h2>
+  <p style="color:var(--muted);margin:0 0 16px">同时检索研究记录、函数 / API 与数据库字段。搜索结果保留证据状态和来源链接。</p>
+  <div style="display:grid;grid-template-columns:minmax(240px,1fr) auto auto;gap:10px;align-items:center">
+    <input class="search" id="globalSearch" type="search" placeholder="例如 0x803、FireStaff、DYN_coach、Phase 91…" autocomplete="off" aria-label="全站技术搜索">
+    <select id="globalType" class="filter" aria-label="搜索类型"><option value="all">全部类型</option><option value="research">研究记录</option><option value="function">函数 / API</option><option value="field">数据库字段</option></select>
+    <select id="globalStatus" class="filter" aria-label="证据状态"><option value="all">全部证据状态</option><option value="verified">直接验证</option><option value="partial">部分闭环</option><option value="bounded-negative">有界阴性</option><option value="handoff">交接</option></select>
+  </div>
+  <div id="globalMeta" class="results-meta" aria-live="polite"><span>输入关键词开始跨索引检索</span><span>快捷键 / 聚焦搜索 · Esc 清空</span></div>
+  <div id="globalResults" class="grid" aria-live="polite"></div>
+</section>
 <script>
 (()=>{const search=document.querySelector('#search'),cards=[...document.querySelectorAll('.card')],buttons=[...document.querySelectorAll('.filter')],count=document.querySelector('#count'),empty=document.querySelector('#empty');let category='all';const update=()=>{const q=search.value.trim().toLocaleLowerCase();let visible=0;for(const card of cards){const matchCategory=category==='all'||card.dataset.category.split(' ').includes(category);const hay=(card.dataset.search+' '+card.innerText).toLocaleLowerCase();const matchText=!q||hay.includes(q);card.hidden=!(matchCategory&&matchText);if(!card.hidden)visible++}count.textContent='显示 '+visible+' / '+cards.length+' 条记录';empty.classList.toggle('show',visible===0)};buttons.forEach(button=>button.addEventListener('click',()=>{category=button.dataset.filter;buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));update()}));search.addEventListener('input',update);document.addEventListener('keydown',event=>{if(event.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){event.preventDefault();search.focus()}if(event.key==='Escape'&&document.activeElement===search&&search.value){search.value='';update()}});update()})();
+</script>
+<script>
+(()=>{const input=document.querySelector('#globalSearch'),type=document.querySelector('#globalType'),status=document.querySelector('#globalStatus'),meta=document.querySelector('#globalMeta'),out=document.querySelector('#globalResults');let records=[],ready=false;
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const stateLabel={verified:'直接验证',partial:'部分闭环','bounded-negative':'有界阴性',handoff:'交接节点'};
+async function load(){try{const paths=['data/research-index.json','data/function-index.json','data/database-field-index.json'];const [research,functions,fields]=await Promise.all(paths.map(path=>fetch(path).then(r=>{if(!r.ok)throw new Error(path+' HTTP '+r.status);return r.json()})));
+records=[
+...research.records.map(x=>({kind:'research',type:'research',id:x.id,title:x.title,status:x.status,summary:x.summary,evidence:x.evidence,boundary:x.boundary,terms:[x.id,x.phase?.join(' '),x.category?.join(' '),x.keywords?.join(' ')].join(' '),href:'#records'})),
+...functions.functions.map(x=>({kind:'function',type:'function',id:x.id,title:x.id,status:x.status,summary:x.summary,evidence:x.evidence,boundary:x.boundary,terms:[x.id,x.category,x.phase?.join(' '),x.keywords?.join(' ')].join(' '),href:'functions/'})),
+...fields.fields.map(x=>({kind:'field',type:'field',id:x.id,title:x.table+'.'+x.column,status:x.status,summary:x.label+' · '+x.valueType,evidence:x.evidence,boundary:x.boundary,terms:[x.id,x.table,x.column,x.label,x.valueType].join(' '),href:'fields/'}))
+];ready=true;render()}catch(error){meta.innerHTML='<span>索引加载失败：'+esc(error.message)+'</span>'}}
+function render(){if(!ready)return;const q=input.value.trim().toLocaleLowerCase(),kind=type.value,st=status.value;const hits=records.filter(r=>(kind==='all'||r.type===kind)&&(st==='all'||r.status===st)&&(!q||(r.title+' '+r.id+' '+r.summary+' '+r.evidence+' '+r.boundary+' '+r.terms).toLocaleLowerCase().includes(q)));const shown=q||kind!=='all'||st!=='all';meta.innerHTML='<span>'+(shown?'找到 '+hits.length+' / '+records.length+' 条结果':'索引已就绪 · '+records.length+' 条可检索记录')+'</span><span>研究记录 '+records.filter(x=>x.type==='research').length+' · 函数 '+records.filter(x=>x.type==='function').length+' · 字段 '+records.filter(x=>x.type==='field').length+'</span>';out.innerHTML=hits.slice(0,60).map(r=>'<article class="card" style="min-height:0"><div class="card-head"><span class="phase">'+esc(({research:'研究记录',function:'函数 / API',field:'数据库字段'})[r.type])+'</span><span class="status '+esc(r.status)+'">'+esc(stateLabel[r.status]||r.status)+'</span></div><h3 style="margin:10px 0"><a class="topic-link" href="'+esc(r.href)+'">'+esc(r.title)+' ↗</a></h3><p>'+esc(r.summary)+'</p><details class="detail"><summary>证据与边界</summary><p>'+esc(r.evidence)+'</p><p>'+esc(r.boundary)+'</p><p>来源 ID：<code>'+esc(r.id)+'</code></p></details></article>').join('');if(shown&&hits.length===0)out.innerHTML='<p style="color:var(--muted)">没有匹配结果。试试函数名、字段 ID 或 Phase 编号。</p>'}
+input.addEventListener('input',render);type.addEventListener('change',render);status.addEventListener('change',render);document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){e.preventDefault();input.focus()}if(e.key==='Escape'&&document.activeElement===input){input.value='';render()}});load()})();
 </script>
 </body>
 </html>
