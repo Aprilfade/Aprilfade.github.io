@@ -559,6 +559,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     assert.equal(backupData.tasks.find(task => task.id === taskData.tasks[0].id).outcomeNote, 'Smoke test: verification note saved separately from task status.', 'JSON backup should include verification outcome note');
     await workbenchPage.evaluate(() => { localStorage.removeItem('pcm26-research-task-activity-v1'); localStorage.removeItem('pcm26-research-tasks-v1'); });
     await workbenchPage.reload({ waitUntil: 'networkidle' });
+    workbenchPage.on('dialog', dialog => dialog.accept());
     await workbenchPage.locator('#importFile').setInputFiles({ name: 'pcm26-task-backup.json', mimeType: 'application/json', buffer: Buffer.from(backupText) });
     await workbenchPage.waitForFunction(() => (JSON.parse(localStorage.getItem('pcm26-research-task-activity-v1') || '[]')).length > 0);
     const restored = await workbenchPage.evaluate(id => ({
