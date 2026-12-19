@@ -6,7 +6,7 @@
  panel.hidden=false;panel.innerHTML='<p class="muted">正在读取 GitHub 提交与前后版本…</p>';button.disabled=true;
  const repo='Aprilfade/Aprilfade.github.io',api='https://api.github.com/repos/'+repo+'/commits/'+encodeURIComponent(sha),canonical=new Set(['pcm26/data/research-index.json','pcm26/data/function-index.json','pcm26/data/database-field-index.json','pcm26/data/research-graph.json','pcm26/data/function-field-links.json','pcm26/data/research-tasks.json','pcm26/data/evidence-review.json']);
  const escPath=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const walk=(a,b,path,out)=>{if(out.length>=50)return;if(JSON.stringify(a)===JSON.stringify(b))return;if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)){for(const k of [...new Set([...Object.keys(a),...Object.keys(b)])].sort())walk(a[k],b[k],path?path+'.'+k:k,out);return}out.push({path,before:a,after:b})};
+ const walk=(a,b,path,out)=>{if(out.length>=50)return;if(JSON.stringify(a)===JSON.stringify(b))return;if(Array.isArray(a)&&Array.isArray(b)){for(let i=0;i<Math.max(a.length,b.length);i++)walk(a[i],b[i],path+'['+i+']',out);return}if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)){for(const k of [...new Set([...Object.keys(a),...Object.keys(b)])].sort())walk(a[k],b[k],path?path+'.'+k:k,out);return}out.push({path,before:a,after:b})};
  const val=v=>{const s=v===undefined?'(不存在)':JSON.stringify(v);return s.length>180?s.slice(0,177)+'…':s};
  try{
   const response=await fetch(api,{headers:{Accept:'application/vnd.github+json'}});if(!response.ok)throw Error('GitHub API HTTP '+response.status+'（可能达到匿名 API 频率限制）');
