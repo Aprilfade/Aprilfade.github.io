@@ -584,6 +584,34 @@ async function getWithTransientRetry(request, url, options = {}) {
       localStorage.getItem('pcm26-research-task-activity-v1')
     ]);
     assert.deepEqual(afterRejectedImport, beforeRejectedImport, 'unsupported backup versions must not overwrite existing local task data');
+    // Simulate quota/security failure once; rollback must succeed and the UI must retain the warning.
+    const beforeStorageFailure = await workbenchPage.evaluate(id => ({
+      state: localStorage.getItem('pcm26-research-tasks-v1'),
+      activity: localStorage.getItem('pcm26-research-task-activity-v1'),
+      status: JSON.parse(localStorage.getItem('pcm26-research-tasks-v1') || '{}')[id]?.status || 'open'
+    }), taskData.tasks[0].id);
+    await workbenchPage.evaluate(() => {
+      const original = Storage.prototype.setItem;
+      let failOnce = true;
+      Storage.prototype.setItem = function(key, value) {
+        if (key === 'pcm26-research-tasks-v1' && failOnce) {
+          failOnce = false;
+          throw new DOMException('QuotaExceededError fixture', 'QuotaExceededError');
+        }
+        return original.call(this, key, value);
+      };
+    });
+    const attemptedStatus = beforeStorageFailure.status === 'blocked' ? 'open' : 'blocked';
+    await workbenchPage.locator('#' + taskData.tasks[0].id + ' [data-key="status"]').selectOption(attemptedStatus);
+    await workbenchPage.waitForFunction(() => document.querySelector('#saveState').textContent.includes('浏览器存储失败'));
+    const afterStorageFailure = await workbenchPage.evaluate(id => ({
+      state: localStorage.getItem('pcm26-research-tasks-v1'),
+      activity: localStorage.getItem('pcm26-research-task-activity-v1'),
+      status: document.querySelector('#' + id + ' [data-key="status"]').value
+    }), taskData.tasks[0].id);
+    assert.deepEqual(afterStorageFailure.state, beforeStorageFailure.state, 'failed write must roll back task state');
+    assert.deepEqual(afterStorageFailure.activity, beforeStorageFailure.activity, 'failed write must roll back activity history');
+    assert.equal(afterStorageFailure.status, beforeStorageFailure.status, 'failed write must restore the visible control value');
     await workbenchPage.close();
     const reviewResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/review/', siteUrl).toString());
     assert.equal(reviewResponse.status(), 200, 'evidence review center should return HTTP 200');
