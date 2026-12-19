@@ -667,6 +667,24 @@ async function getWithTransientRetry(request, url, options = {}) {
     assert.equal(await archivePage.locator('#globalSearch').evaluate(node => node === document.activeElement), true, 'Ctrl+K should focus global search');
     assert.equal(await archivePage.locator('main .unified-search').count(), 1, 'global search must remain inside main layout');
     console.log('PASS: PCM26 archive, unified cross-index search, evidence filters, empty state, topic pages and navigation');
+    // Verify actual evidence links and asynchronous task deep links.
+    await archivePage.goto(new URL('/pcm26/functions/#fn-HireStaff', siteUrl).toString());
+    const evidenceLink = archivePage.locator('#fn-HireStaff a[href="../records/staff-hire-fire-flow/"]');
+    await evidenceLink.click();
+    assert.ok(archivePage.url().endsWith('/pcm26/records/staff-hire-fire-flow/'));
+    await archivePage.goto(new URL('/pcm26/fields/#field-0x801', siteUrl).toString());
+    const fieldEvidence = archivePage.locator('#field-0x801 a[href*="../records/"]');
+    assert.equal(await fieldEvidence.count(), 1);
+    await fieldEvidence.click();
+    assert.ok(archivePage.url().includes('/pcm26/records/'));
+    await archivePage.goto(new URL('/pcm26/workbench/#research-staff-hire-fire-flow', siteUrl).toString());
+    const taskTarget = archivePage.locator('#research-staff-hire-fire-flow');
+    await taskTarget.waitFor({state:'visible'});
+    await archivePage.waitForFunction(() => {
+      const el = document.getElementById('research-staff-hire-fire-flow');
+      return el && el.getBoundingClientRect().top >= -1 && el.getBoundingClientRect().top < innerHeight;
+    });
+    console.log('PASS: evidence links and asynchronous task deep link');
     await archiveContext.close();
 
     // Exercise the real-motion welcome path separately from reduced-motion device coverage.
