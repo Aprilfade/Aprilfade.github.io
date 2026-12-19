@@ -21,7 +21,7 @@ const records=JSON.parse(fs.readFileSync('pcm26/data/research-index.json','utf8'
   await page.waitForURL('**/pcm26/search/');
   const query=page.locator('#query');
   await query.fill('phase-25-26-coach-schema');
-  const recordLink=page.locator('.result a').filter({hasText:'员工数据写入与数据库关系'});
+  const recordLink=page.locator('.result a[href="../records/phase-25-26-coach-schema/"]');
   await recordLink.click();
   await page.waitForURL('**/pcm26/records/phase-25-26-coach-schema/');
   assert.equal(await page.locator('h1').innerText(),'员工数据写入与数据库关系');
