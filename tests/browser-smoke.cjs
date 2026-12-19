@@ -589,7 +589,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     assert.equal(await workbenchPage.locator('[data-select-task]:checked').count(),taskData.tasks.length,'select-visible should select every currently displayed task');
     await workbenchPage.locator('#bulkPriority').selectOption('high');
     await workbenchPage.locator('#bulkStatus').selectOption('in_progress');
-    workbenchPage.on('dialog',dialog=>dialog.accept());
+    workbenchPage.once('dialog',dialog=>dialog.accept());
     await workbenchPage.locator('#applyBulk').click();
     await workbenchPage.waitForFunction(()=>document.querySelector('#saveState').textContent.includes('批量修改成功'));
     const bulkResult=await workbenchPage.evaluate(()=>({tasks:JSON.parse(localStorage.getItem('pcm26-research-tasks-v1')||'{}'),activity:JSON.parse(localStorage.getItem('pcm26-research-task-activity-v1')||'[]')}));
