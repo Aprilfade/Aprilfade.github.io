@@ -1,5 +1,6 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const siteUrl = new URL('/', process.env.SITE_BASE_URL || siteUrl).toString();
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -27,7 +28,7 @@ const assert = require('node:assert/strict');
       const pageErrors = [];
       page.on('pageerror', error => pageErrors.push(error.message));
 
-      const response = await page.goto('http://127.0.0.1:8765/', { waitUntil: 'networkidle' });
+      const response = await page.goto(siteUrl, { waitUntil: 'networkidle' });
       assert.equal(response && response.ok(), true, 'homepage should return HTTP 200');
       assert.equal(await page.locator('html').evaluate(element => getComputedStyle(element).scrollBehavior), 'auto', 'reduced-motion preference should disable smooth scrolling');
       for (const selector of ['.lumine', '.region-choice', '#visualModeToggle']) {
@@ -288,7 +289,7 @@ const assert = require('node:assert/strict');
       reducedMotion: 'no-preference',
     });
     const introPage = await introContext.newPage();
-    await introPage.goto('http://127.0.0.1:8765/', { waitUntil: 'domcontentloaded' });
+    await introPage.goto(siteUrl, { waitUntil: 'domcontentloaded' });
     const intro = introPage.locator('#introScreen');
     await intro.waitFor({ state: 'visible' });
     await introPage.locator('.skip-to-content').focus();
@@ -326,7 +327,7 @@ const assert = require('node:assert/strict');
       reducedMotion: 'reduce',
     });
     const contrastPage = await contrastContext.newPage();
-    await contrastPage.goto('http://127.0.0.1:8765/', { waitUntil: 'domcontentloaded' });
+    await contrastPage.goto(siteUrl, { waitUntil: 'domcontentloaded' });
     await contrastPage.keyboard.press('Tab');
     const keyboardFocused = contrastPage.locator(':focus');
     assert.equal(await keyboardFocused.evaluate(element => element.classList.contains('skip-to-content')), true, 'first keyboard stop should remain the skip link');
