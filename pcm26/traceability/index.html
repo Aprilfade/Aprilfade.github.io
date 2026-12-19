@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101720">
+<meta name="description" content="PCM26 研究证据溯源视图：按来源研究记录追踪函数、数据库字段、证据图谱关系与后续任务。">
+<link rel="canonical" href="https://aprilfade.github.io/pcm26/traceability/">
+<title>证据溯源链 · PCM26 Research Archive</title>
+<style>
+:root{color-scheme:dark;--bg:#101720;--panel:#1b2a38;--panel2:#14212d;--line:#304456;--text:#e8edf1;--muted:#aab9c5;--gold:#d8b878;--green:#86c5a3;--blue:#91b9d9;--amber:#dfb66d;--purple:#b7a0db}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#263d50,transparent 40%),var(--bg);color:var(--text);font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}.wrap{max-width:1400px;margin:auto;padding:28px 38px 76px}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline;color:#f0d69b}.nav{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:17px}.nav span{display:flex;gap:16px;flex-wrap:wrap}.hero{padding:52px 0 28px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.18em}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.15;margin:12px 0}.hero p{max-width:900px;color:var(--muted);margin:0}.notice{padding:14px 18px;margin:18px 0 22px;border-left:3px solid var(--amber);background:#d8b8780d;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}.stat,.chain{background:rgba(27,42,56,.9);border:1px solid var(--line)}.stat{padding:14px 17px}.stat b{display:block;color:var(--gold);font-size:25px}.stat span{font-size:12px;color:var(--muted)}.toolbar{display:grid;grid-template-columns:minmax(260px,1fr) auto auto;gap:10px;padding:14px;background:rgba(23,35,48,.92);border:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}input,select{min-width:0;background:#101a24;border:1px solid #40576b;color:var(--text);padding:11px 12px;font:inherit}.toolbar input{width:100%}.toolbar input:focus-visible,.toolbar select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.count{color:var(--muted);font-size:13px;padding:14px 2px}.chain{margin:14px 0;padding:20px 22px;border-radius:7px;scroll-margin-top:90px}.chain[hidden]{display:none}.chain-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.chain h2{font-size:20px;margin:0 0 5px}.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:12px}.badge{display:inline-block;border:1px solid currentColor;padding:2px 8px;font-size:11px;white-space:nowrap}.verified{color:var(--green)}.partial{color:var(--blue)}.bounded-negative{color:var(--amber)}.handoff{color:var(--purple)}.summary{color:#c5d0d9;margin:12px 0 8px}.boundary{padding:10px 13px;margin:10px 0 16px;background:#101a24;border-left:2px solid var(--amber);color:#b8c5cf;font-size:13px}.chain-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.hop{min-width:0;padding:13px 14px;background:var(--panel2);border:1px solid #2b4052}.hop h3{margin:0 0 9px;color:var(--gold);font-size:12px;letter-spacing:.06em}.hop ul{list-style:none;padding:0;margin:0}.hop li{padding:7px 0;border-top:1px solid rgba(151,174,191,.13);font-size:13px;overflow-wrap:anywhere}.hop li:first-child{border-top:0}.hop small{display:block;color:var(--muted);font-size:11px}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line)}.footer{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;color:var(--muted);font-size:12px}.footer a{margin-right:12px}
+@media(max-width:980px){.chain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{position:static;grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}}
+@media(max-width:620px){.wrap{padding:18px}.nav{align-items:flex-start;flex-direction:column}.hero{padding:38px 0 22px}.stats{grid-template-columns:repeat(2,1fr)}.toolbar{grid-template-columns:1fr}.toolbar input{grid-column:auto}.chain{padding:16px}.chain-head{flex-direction:column}.chain-grid{grid-template-columns:1fr}.hop{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="nav"><a href="../">← PCM26 研究档案</a><span><a href="../graph/">证据图谱</a><a href="../functions/">函数索引</a><a href="../fields/">字段索引</a><a href="../workbench/">任务工作台</a></span></header>
+<main>
+<section class="hero"><div class="eyebrow">PCM26 · EVIDENCE TRACEABILITY</div><h1>研究证据溯源链</h1><p>从一条来源研究记录出发，逐层查看由该记录直接支持的函数、数据库字段、证据图谱关系与后续任务。每一项关联都保留稳定的来源记录 ID，方便回到原始研究内容复核。</p></section>
+<div class="notice"><strong>证据边界：</strong>本视图只汇总索引中明确登记的引用，不根据关键词、专题相似度或任务关联推断技术关系。没有列出关联仅表示“当前尚无已登记引用”，不代表关系不存在。任务状态属于浏览器本地工作区，不代表证据状态。</div>
+<section class="stats" aria-label="溯源统计"><div class="stat"><b id="recordCount">—</b><span>来源研究记录</span></div><div class="stat"><b id="functionCount">—</b><span>函数引用</span></div><div class="stat"><b id="fieldCount">—</b><span>字段引用</span></div><div class="stat"><b id="edgeCount">—</b><span>证据关系</span></div></section>
+<div class="toolbar"><input id="search" type="search" placeholder="搜索记录、函数、字段、关系或任务…" aria-label="搜索证据溯源链"><select id="status"><option value="all">全部证据状态</option><option value="verified">Verified · 直接验证</option><option value="partial">Partial · 部分闭环</option><option value="bounded-negative">Bounded negative · 有界阴性</option><option value="handoff">Handoff · 交接节点</option></select><select id="category"><option value="all">全部研究领域</option><option value="database">数据库</option><option value="staff">员工系统</option><option value="vm">虚拟机</option><option value="gui">GUI</option><option value="checkpoint">交接节点</option></select></div>
+<p class="count" id="count" aria-live="polite">正在加载来源索引…</p>
+<section id="chains" aria-label="按来源记录组织的证据链"><p class="empty">正在加载研究索引…</p></section>
+</main>
+<footer class="footer">PCM26 RESEARCH ARCHIVE · <a href="../review/">证据审阅</a><a href="../history/">修订历史</a><a href="../">研究档案总览</a></footer>
+</div>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const statusName={verified:'直接验证 · VERIFIED',partial:'部分闭环 · PARTIAL','bounded-negative':'有界阴性 · BOUNDED NEGATIVE',handoff:'交接节点 · HANDOFF'};
+const paths={record:id=>'../records/'+encodeURIComponent(id)+'/',fn:id=>'../functions/#fn-'+encodeURIComponent(id),field:id=>'../fields/#field-'+encodeURIComponent(id),edge:id=>'../graph/#relation-'+encodeURIComponent(id),task:id=>'../workbench/#'+encodeURIComponent(id)};
+const renderList=(items,empty,fn)=>items.length?'<ul>'+items.map(fn).join('')+'</ul>':'<p class="muted">'+empty+'</p>';
+async function load(){
+ const files=['research-index.json','function-index.json','database-field-index.json','research-graph.json','research-tasks.json'];
+ const [records,functions,fields,graph,tasks]=await Promise.all(files.map(name=>fetch('../data/'+name).then(r=>{if(!r.ok)throw Error(name+' HTTP '+r.status);return r.json()})));
+ const rs=records.records||[],fs=functions.functions||[],ds=fields.fields||[],es=graph.relationships||[],ts=tasks.tasks||[];
+ const byRecord=id=>rs.find(x=>x.id===id);
+ const orphanRefs=[
+  ...fs.filter(x=>!byRecord(x.record)).map(x=>'function '+x.id+' → '+x.record),
+  ...ds.filter(x=>!byRecord(x.record)).map(x=>'field '+x.id+' → '+x.record),
+  ...es.filter(x=>!byRecord(x.record)).map(x=>'edge '+x.id+' → '+x.record),
+  ...ts.filter(x=>!byRecord(x.recordId)).map(x=>'task '+x.id+' → '+x.recordId)
+ ];
+ if(orphanRefs.length)throw Error('发现无法解析的来源记录引用：'+orphanRefs.join('；'));
+ $('#recordCount').textContent=rs.length;$('#functionCount').textContent=fs.length;$('#fieldCount').textContent=ds.length;$('#edgeCount').textContent=es.length;
+ const root=$('#chains');
+ root.innerHTML=rs.map(r=>{
+  const linkedFns=fs.filter(x=>x.record===r.id),linkedFields=ds.filter(x=>x.record===r.id),linkedEdges=es.filter(x=>x.record===r.id),linkedTasks=ts.filter(x=>x.recordId===r.id);
+  const phase=(r.phase||[]).length?(r.phase||[]).map(x=>'Phase '+x).join(' · '):'跨阶段';
+  const categories=(r.category||[]).join(' ');
+  return '<article class="chain" id="source-'+esc(r.id)+'" data-status="'+esc(r.status)+'" data-category="'+esc(categories)+'" data-search="'+esc([r.id,r.title,r.summary,r.evidence,r.boundary,...(r.keywords||[]),...linkedFns.map(x=>x.id+' '+x.summary),...linkedFields.map(x=>x.id+' '+x.table+' '+x.column),...linkedEdges.map(x=>x.label+' '+x.note),...linkedTasks.map(x=>x.title+' '+x.description)].join(' '))+'">'+
+  '<div class="chain-head"><div><h2>'+esc(r.title)+'</h2><div class="meta"><code>'+esc(r.id)+'</code><span>'+esc(phase)+'</span><span>'+esc(categories||'未分类')+'</span></div></div><span class="badge '+esc(r.status)+'">'+esc(statusName[r.status]||r.status)+'</span></div>'+
+  '<p class="summary">'+esc(r.summary)+'</p><div class="boundary"><strong>证据边界：</strong>'+esc(r.boundary)+'</div>'+
+  '<div class="chain-grid">'+
+  '<section class="hop"><h3>01 · 函数 / API · '+linkedFns.length+'</h3>'+renderList(linkedFns,'暂无已登记的函数来源引用',x=>'<li><a href="'+paths.fn(x.id)+'"><code>'+esc(x.id)+'</code> ↗</a><small>'+esc(x.status)+' · '+esc(x.summary)+'</small><small>来源记录 ID：'+esc(x.record)+'</small></li>')+'</section>'+
+  '<section class="hop"><h3>02 · 数据库字段 · '+linkedFields.length+'</h3>'+renderList(linkedFields,'暂无已登记的字段来源引用',x=>'<li><a href="'+paths.field(x.id)+'"><code>'+esc(x.id)+'</code> '+esc(x.table+'.'+x.column)+' ↗</a><small>'+esc(x.status)+' · '+esc(x.label)+'</small><small>来源记录 ID：'+esc(x.record)+'</small></li>')+'</section>'+
+  '<section class="hop"><h3>03 · 图谱关系 · '+linkedEdges.length+'</h3>'+renderList(linkedEdges,'暂无已登记的图谱关系引用',x=>'<li><a href="'+paths.edge(x.id)+'">'+esc(x.label)+' ↗</a><small>'+esc(x.status)+' · '+esc(x.type)+'</small><small>'+esc(x.from)+' → '+esc(x.to)+'</small><small>来源记录 ID：'+esc(x.record)+'</small></li>')+'</section>'+
+  '<section class="hop"><h3>04 · 后续任务 · '+linkedTasks.length+'</h3>'+renderList(linkedTasks,'暂无已登记的后续任务',x=>'<li><a href="'+paths.task(x.id)+'">'+esc(x.title)+' ↗</a><small>任务状态：'+esc(x.status)+' · 原始证据状态：'+esc(x.sourceStatus)+'</small><small>来源记录 ID：'+esc(x.recordId)+'</small></li>')+'</section>'+
+  '</div><p class="meta" style="margin-top:14px"><a href="'+paths.record(r.id)+'">打开来源研究记录全文 ↗</a></p></article>';
+ }).join('');
+ update();
+}
+function update(){
+ const q=$('#search').value.trim().toLocaleLowerCase(),status=$('#status').value,category=$('#category').value;
+ const cards=[...document.querySelectorAll('.chain')];let visible=0;
+ for(const card of cards){const okStatus=status==='all'||card.dataset.status===status;const cats=card.dataset.category.split(' ');const okCategory=category==='all'||cats.includes(category)||(category==='checkpoint'&&card.dataset.status==='handoff');const okText=!q||card.dataset.search.toLocaleLowerCase().includes(q)||card.innerText.toLocaleLowerCase().includes(q);card.hidden=!(okStatus&&okCategory&&okText);if(!card.hidden)visible++}
+ $('#count').textContent='显示 '+visible+' / '+cards.length+' 条来源记录；所有关联均按显式 record ID 匹配。';
+ if(!visible&&!document.querySelector('#empty'))$('#chains').insertAdjacentHTML('beforeend','<p class="empty" id="empty">没有符合条件的来源记录。</p>');
+ const empty=$('#empty');if(empty)empty.hidden=visible!==0;
+}
+$('#search').addEventListener('input',update);$('#status').addEventListener('change',update);$('#category').addEventListener('change',update);
+load().catch(error=>{$('#chains').innerHTML='<p class="empty" role="alert">索引加载或来源校验失败：'+esc(error.message)+'。请返回研究档案检查数据文件。</p>';$('#count').textContent='溯源视图无法加载完整数据。'});
+})();
+</script>
+</body></html>
