@@ -8,7 +8,7 @@ const fixtures={
   {id:'phase-gui-data',title:'GUI DataItem 当前选择',summary:'GUI component data binding',status:'partial',evidence:'runtime',boundary:'生命周期未闭环',phase:['Phase 91'],keywords:['GUI']}
  ]},
  '../data/function-index.json':{functions:[
-  {id:'GM2_CGameProcess_Staff::HireStaff',summary:'Native staff recruitment and contract ending entry points',status:'verified',category:'Staff',evidence:'PDB',boundary:'HireStaff',record:'phase-staff-hire',phase:['Phase 25'],keywords:['recruitment']}
+  {id:'GM2_CGameProcess_Staff::HireStaff',summary:'Native staff recruitment lifecycle',status:'verified',category:'Staff',evidence:'PDB',boundary:'HireStaff',record:'phase-staff-hire',phase:['Phase 25'],keywords:['recruitment']}
  ]},
  '../data/database-field-index.json':{fields:[
   {id:'0x803',table:'DYN_coach',column:'fkIDteam',label:'教练所属车队',evidence:'Foreign key to DYN_team',status:'verified',valueType:'integer',record:'phase-staff-hire',boundary:'coach team relation'}
@@ -41,7 +41,7 @@ const fixtures={
   assert.match(await page.locator('#results').innerText(),/没有找到匹配结果/);
   await page.keyboard.press('Escape');
   assert.equal(await query.inputValue(),'','Escape should clear the focused query');
-  await page.keyboard.press('/');
+  await page.locator('h1').click();\n  await page.keyboard.press('/');
   assert.equal(await query.evaluate(el=>document.activeElement===el),true,'slash should focus search from page content');
   await page.keyboard.press('Control+k');
   assert.equal(await query.evaluate(el=>document.activeElement===el),true,'Ctrl+K should focus search');
