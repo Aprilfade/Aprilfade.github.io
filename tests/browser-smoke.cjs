@@ -569,6 +569,21 @@ async function getWithTransientRetry(request, url, options = {}) {
     }), taskData.tasks[0].id);
     assert.ok(restored.activity.some(event => event.taskId === taskData.tasks[0].id && event.to === 'in_progress'), 'JSON import should restore task activity history');
     assert.equal(restored.correctTasks[taskData.tasks[0].id].outcomeNote, 'Smoke test: verification note saved separately from task status.', 'JSON import should restore outcome notes');
+    const legacyBackup = { ...backupData };
+    delete legacyBackup.schemaVersion;
+    await workbenchPage.locator('#importFile').setInputFiles({ name: 'pcm26-legacy-task-backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(legacyBackup)) });
+    await workbenchPage.waitForFunction(() => document.querySelector('#saveState').textContent.includes('导入成功'));
+    const beforeRejectedImport = await workbenchPage.evaluate(() => [
+      localStorage.getItem('pcm26-research-tasks-v1'),
+      localStorage.getItem('pcm26-research-task-activity-v1')
+    ]);
+    await workbenchPage.locator('#importFile').setInputFiles({ name: 'unsupported-task-backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ schemaVersion: 99, tasks: [] })) });
+    await workbenchPage.waitForFunction(() => document.querySelector('#saveState').textContent.includes('不支持的备份版本'));
+    const afterRejectedImport = await workbenchPage.evaluate(() => [
+      localStorage.getItem('pcm26-research-tasks-v1'),
+      localStorage.getItem('pcm26-research-task-activity-v1')
+    ]);
+    assert.deepEqual(afterRejectedImport, beforeRejectedImport, 'unsupported backup versions must not overwrite existing local task data');
     await workbenchPage.close();
     const reviewResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/review/', siteUrl).toString());
     assert.equal(reviewResponse.status(), 200, 'evidence review center should return HTTP 200');
