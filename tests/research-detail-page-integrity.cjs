@@ -20,13 +20,13 @@ for (const record of records) {
   }
   const html = fs.readFileSync(file, 'utf8');
   const expected = [
-    ['title', extract(html, /<title>([\\s\\S]*?)<\\/title>/), record.title + ' · PCM26 Research Archive'],
-    ['H1', extract(html, /<h1>([\\s\\S]*?)<\\/h1>/), record.title],
-    ['record ID', extract(html, /记录 ID：<code>([\\s\\S]*?)<\\/code>/), record.id],
+    ['title', extract(html, /<title>([\s\S]*?)<\/title>/), record.title + ' · PCM26 Research Archive'],
+    ['H1', extract(html, /<h1>([\s\S]*?)<\/h1>/), record.title],
+    ['record ID', extract(html, /记录 ID：<code>([\s\S]*?)<\/code>/), record.id],
     ['meta description', extract(html, /<meta name="description" content="([^"]*)">/), record.summary],
-    ['summary', extract(html, /<section class="hero">[\\s\\S]*?<p>([\\s\\S]*?)<\\/p>/), record.summary],
-    ['evidence', extract(html, /<h2>研究结论与直接证据<\\/h2><p>([\\s\\S]*?)<\\/p>/), record.evidence],
-    ['boundary', extract(html, /<h2>验证边界与未解决问题<\\/h2><div class="callout">([\\s\\S]*?)<\\/div>/), record.boundary]
+    ['summary', extract(html, /<section class="hero">[\s\S]*?<p>([\s\S]*?)<\/p>/), record.summary],
+    ['evidence', extract(html, /<h2>研究结论与直接证据<\/h2><p>([\s\S]*?)<\/p>/), record.evidence],
+    ['boundary', extract(html, /<h2>验证边界与未解决问题<\/h2><div class="callout">([\s\S]*?)<\/div>/), record.boundary]
   ];
   for (const [label, actual, value] of expected) {
     if (actual !== escapeHtml(value)) {
@@ -35,7 +35,7 @@ for (const record of records) {
   }
 }
 if (errors.length) {
-  console.error('Canonical research/detail-page synchronization failed:\\n' + errors.map((item, i) => (i + 1) + '. ' + item).join('\\n'));
+  console.error('Canonical research/detail-page synchronization failed:\n' + errors.map((item, i) => (i + 1) + '. ' + item).join('\n'));
   process.exit(1);
 }
 console.log('Canonical research/detail-page synchronization passed: ' + records.length + ' records; title, ID, summary, evidence and boundary match.');
