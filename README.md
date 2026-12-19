@@ -33,8 +33,11 @@
 ├── README.md                     # 项目说明
 ├── pcm26/
 │   ├── index.html                # PCM26 独立研究档案页
+│   ├── graph/
+│   │   └── index.html            # 可搜索证据关系图谱
 │   └── data/
-│       └── research-index.json   # 结构化研究索引
+│       ├── research-index.json   # 结构化研究索引
+│       └── research-graph.json   # 证据关系数据
 ├── CHANGELOG.md                  # 正式版本变更记录
 ├── RELEASE_NOTES_v0.2.0.md       # v0.2.0 用户可见发布说明
 ├── robots.txt                    # 搜索引擎爬虫规则
@@ -107,6 +110,7 @@ https://aprilfade.github.io/
 
 - 新增 PCM26 独立研究档案页面：`/pcm26/`。
 - 新增机器可读研究索引：`/pcm26/data/research-index.json`，并定义字段规范与证据状态枚举。
+- 新增证据关系图谱：`/pcm26/graph/`，提供实体关系搜索及可追溯的研究记录引用。
 - 页面提供研究记录搜索、数据库/员工系统/虚拟机/GUI/交接分类筛选，并明确展示证据边界。
 - 当前首批收录 10 条已有公开记录；未将 Phase 157 交接节点计为技术成果。
 - 尚未发布；以 PR 合并和正式部署结果为准。
