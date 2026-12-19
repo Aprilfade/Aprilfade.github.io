@@ -597,6 +597,17 @@ async function getWithTransientRetry(request, url, options = {}) {
     }), taskData.tasks[0].id);
     assert.ok(restored.activity.some(event => event.taskId === taskData.tasks[0].id && event.to === 'in_progress'), 'JSON import should restore task activity history');
     assert.equal(restored.correctTasks[taskData.tasks[0].id].outcomeNote, 'Smoke test: verification note saved separately from task status.', 'JSON import should restore outcome notes');
+    // A partial backup would reset omitted tasks; cancellation must preserve both storage keys.
+    const beforePartial = await workbenchPage.evaluate(() => [localStorage.getItem('pcm26-research-tasks-v1'),localStorage.getItem('pcm26-research-task-activity-v1')]);
+    workbenchPage.removeAllListeners('dialog');
+    let partialMessage='';
+    workbenchPage.once('dialog', async dialog => {partialMessage=dialog.message();await dialog.dismiss()});
+    const partialBackup={...backupData,tasks:backupData.tasks.filter(t=>t.id!==taskData.tasks[0].id)};
+    await workbenchPage.locator('#importFile').setInputFiles({name:'partial.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(partialBackup))});
+    await workbenchPage.waitForFunction(()=>document.querySelector('#saveState').textContent.includes('已取消导入'));
+    assert.ok(partialMessage.includes('缺失并重置 1 条')&&partialMessage.includes(taskData.tasks[0].id)&&partialMessage.includes('验证说明'),'preview must identify omitted changed task and fields');
+    assert.deepEqual(await workbenchPage.evaluate(()=>[localStorage.getItem('pcm26-research-tasks-v1'),localStorage.getItem('pcm26-research-task-activity-v1')]),beforePartial,'cancelled partial import must preserve both keys');
+    workbenchPage.on('dialog',dialog=>dialog.accept());
     const legacyBackup = { ...backupData };
     delete legacyBackup.schemaVersion;
     await workbenchPage.locator('#importFile').setInputFiles({ name: 'pcm26-legacy-task-backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(legacyBackup)) });
