@@ -115,3 +115,18 @@ The read-only view at `/pcm26/traceability/` groups downstream references by the
 - Task status shown from the static task catalogue is a default value only; user-edited task state remains in browser-local workbench storage.
 
 The view must not infer relationships from keyword overlap or topic similarity. The integrity and browser tests validate source resolution, stable links, search, and filters.
+
+
+## Evidence graph edge integrity rules (v0.6)
+
+Each relationship edge must provide non-empty `id`, `from`, `to`, `type`, `label`, `record`, `status`, and `note` fields.
+
+- `from` and `to` must resolve to distinct entity IDs in `entities`.
+- `type` must be a lowercase kebab-case slug (for example, `foreign-key` or `data-copy`).
+- Positive relationship claims use only `verified` or `partial` status.
+- A `verified` edge requires a `verified` source record.
+- A `partial` edge may cite a `verified` or `partial` source record.
+- A `bounded-negative` record cannot support a positive graph edge; a `handoff` / checkpoint is never technical evidence.
+- The task workbench's copied edge references must continue to match the canonical edge's source record and evidence status.
+
+These rules validate the direction and provenance of explicitly curated edges. They do not infer edges, require every pair of entities to be connected, or interpret a missing edge as a negative finding.
