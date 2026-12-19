@@ -308,7 +308,20 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await archivePage.locator('#search').fill('no-such-research-entry');
     assert.equal(await archivePage.locator('#empty').isVisible(), true, 'empty state should appear when no records match');
     assert.deepEqual(archiveErrors, [], 'PCM26 archive should not emit uncaught JavaScript errors');
-    console.log('PASS: PCM26 research hub desktop search, category filters and empty state');
+    const topicRoutes = ['/pcm26/database/', '/pcm26/staff/', '/pcm26/vm/', '/pcm26/gui/'];
+    for (const route of topicRoutes) {
+      const response = await archivePage.goto(new URL(route, siteUrl).toString(), { waitUntil: 'domcontentloaded' });
+      assert.equal(response && response.ok(), true, `PCM26 topic page should return HTTP 200: ${route}`);
+      assert.equal(await archivePage.locator('main h1').count(), 1, `topic page should have one primary heading: ${route}`);
+      assert.equal(await archivePage.locator('.callout').count(), 1, `topic page should state evidence boundaries: ${route}`);
+      assert.equal(await archivePage.locator('a[href="../"]').count(), 2, `topic page should provide header and footer links back to archive: ${route}`);
+    }
+    await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
+    assert.equal(await archivePage.locator('a[href="database/"]').count(), 1, 'database topic should be linked from archive');
+    assert.equal(await archivePage.locator('a[href="staff/"]').count(), 1, 'staff topic should be linked from archive');
+    assert.equal(await archivePage.locator('a[href="vm/"]').count(), 2, 'VM topic should be linked from both related records');
+    assert.equal(await archivePage.locator('a[href="gui/"]').count(), 2, 'GUI topic should be linked from both related records');
+    console.log('PASS: PCM26 archive search, filters, empty state, four topic pages and cross-navigation');
     await archiveContext.close();
 
     // Exercise the real-motion welcome path separately from reduced-motion device coverage.
