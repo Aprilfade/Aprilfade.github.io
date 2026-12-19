@@ -18,7 +18,7 @@
       "priority": "untriaged",
       "owner": "",
       "dueDate": "",
-      "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
+      "nextStep": "回查 ConvertToStaff 中 coach 0x805、0x806 的 Join/Access 读写序列，并与 FireStaff 对 0x806 的状态读取交叉比对；只有取得列名或独立读写语义证据后才更新字段目录，不能仅凭 selector 编号命名字段。",
       "references": [
         {
           "type": "function",
@@ -88,7 +88,7 @@
       "priority": "untriaged",
       "owner": "",
       "dueDate": "",
-      "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
+      "nextStep": "继续限定为实际 vOpenChunk 读取请求：枚举 loader 中已确认 chunk 类型及其调用点；对 0x47EA98 仅在找到真实读取请求或注册路径后再建立结论，不从常量存在推断 chunk 语义。",
       "references": [],
       "relationships": []
     },
@@ -105,7 +105,7 @@
       "priority": "untriaged",
       "owner": "",
       "dueDate": "",
-      "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
+      "nextStep": "沿 LEA 组合与指针步进检索隐式乘 3 再乘 4 的方法表访问模式，优先确认 +0xC 指针步进及实际消费端；排除解码不连贯/疑似数据区命中，并维持“显式 imul ×12 搜索范围内未发现”的有界阴性边界。",
       "references": [],
       "relationships": []
     },
@@ -122,7 +122,7 @@
       "priority": "untriaged",
       "owner": "",
       "dueDate": "",
-      "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
+      "nextStep": "补取 0x6F7EE8 跳转后从 0x6F7EFB 开始的完整指令，闭合 r9 指针与类型写入；确认 type 5 解引用分支和 0x6F7EBF 的 +0xA count 写入是否引用同一对象。未取得后续指令和指针身份闭环前维持 Partial。",
       "references": [],
       "relationships": []
     },
@@ -137,7 +137,7 @@
       "priority": "untriaged",
       "owner": "",
       "dueDate": "",
-      "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
+      "nextStep": "从 ManageContractEnding 的三处 FireStaff 调用反向追踪玩家主动解约的 GUI/脚本入口，区分玩家手动终止与合同到期自动处理；记录进入 FinancialOperationWithDate、新闻通知及 FireStaff 的参数和调用顺序后，再补充入口结论。",
       "references": [
         {
           "type": "function",
@@ -236,7 +236,7 @@
       "priority": "untriaged",
       "owner": "",
       "dueDate": "",
-      "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
+      "nextStep": "沿 AddInterface、SetInterface、GetNumInterface、RemoveInterface、GetDataFromInterface 跟踪接口对象与业务数据对象的创建、持有和释放；重点闭合组件加载/卸载生命周期，并通过运行时验证原生 GUI 扩展可行性。未确认对象所有权和生命周期前，不宣称原生界面扩展已实现。",
       "references": [
         {
           "type": "function",
