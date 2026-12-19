@@ -54,6 +54,17 @@ const assertEvidenceStatus = (label, item) => {
 };
 for (const item of functions?.functions || []) assertEvidenceStatus('function', item);
 for (const item of fields?.fields || []) assertEvidenceStatus('database field', item);
+const graphEdgesById = new Map((graph?.relationships || []).map(edge => [edge.id, edge]));
+for (const task of tasks?.tasks || []) {
+  for (const relation of task.relationships || []) {
+    const edge = graphEdgesById.get(relation.id);
+    if (!edge) fail.push('research task ' + task.id + ': references missing graph relationship ' + relation.id);
+    else {
+      if (edge.record !== task.recordId) fail.push('research task ' + task.id + ': graph relationship ' + relation.id + ' belongs to a different research record');
+      if (edge.status !== relation.status) fail.push('research task ' + task.id + ': graph relationship status is stale for ' + relation.id);
+    }
+  }
+}
 for (const edge of graph?.relationships || []) {
   const source = recordsById.get(edge.record);
   if (source && (source.kind === 'checkpoint' || source.status === 'handoff')) {
