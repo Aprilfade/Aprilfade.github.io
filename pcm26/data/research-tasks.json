@@ -50,6 +50,29 @@
           "id": "0x804",
           "label": "0x804 DYN_coach.fkIDregion"
         }
+      ],
+      "relationships": [
+        {
+          "id": "rel-coach-team",
+          "label": "DYN_coach 0x803 → DYN_team",
+          "status": "verified",
+          "from": "DYN_coach",
+          "to": "DYN_team"
+        },
+        {
+          "id": "rel-coach-region",
+          "label": "DYN_coach 0x804 → STA_region",
+          "status": "verified",
+          "from": "DYN_coach",
+          "to": "STA_region"
+        },
+        {
+          "id": "rel-cyclist-coach-name",
+          "label": "ConvertToStaff 复制姓名字段",
+          "status": "verified",
+          "from": "DYN_cyclist",
+          "to": "DYN_coach"
+        }
       ]
     },
     {
@@ -66,7 +89,8 @@
       "owner": "",
       "dueDate": "",
       "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
-      "references": []
+      "references": [],
+      "relationships": []
     },
     {
       "id": "research-phase-110-method-table-scan",
@@ -82,7 +106,8 @@
       "owner": "",
       "dueDate": "",
       "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
-      "references": []
+      "references": [],
+      "relationships": []
     },
     {
       "id": "research-phase-130-vm-stack-count",
@@ -98,7 +123,8 @@
       "owner": "",
       "dueDate": "",
       "nextStep": "由研究者根据原始报告、反汇编或运行时证据补充下一步验证方案；当前不自动推断未记录的技术步骤。",
-      "references": []
+      "references": [],
+      "relationships": []
     },
     {
       "id": "research-staff-hire-fire-flow",
@@ -188,6 +214,15 @@
           "id": "0x90C",
           "label": "0x90C DYN_contract_cyclist.iRole"
         }
+      ],
+      "relationships": [
+        {
+          "id": "rel-contract-fire",
+          "label": "ManageContractEnding 调用 FireStaff",
+          "status": "verified",
+          "from": "ManageContractEnding",
+          "to": "FireStaff"
+        }
       ]
     },
     {
@@ -212,6 +247,29 @@
           "type": "function",
           "id": "GetData",
           "label": "GetData"
+        }
+      ],
+      "relationships": [
+        {
+          "id": "rel-gui-data",
+          "label": "组件当前索引定位 DataItem",
+          "status": "partial",
+          "from": "GUI Component",
+          "to": "DataItem"
+        },
+        {
+          "id": "rel-getthis-component",
+          "label": "GetThis 返回当前 GUI 组件",
+          "status": "partial",
+          "from": "GetThis",
+          "to": "GUI Component"
+        },
+        {
+          "id": "rel-getdata-item",
+          "label": "GetData 读取当前 DataItem",
+          "status": "partial",
+          "from": "GetData",
+          "to": "DataItem"
         }
       ]
     }
