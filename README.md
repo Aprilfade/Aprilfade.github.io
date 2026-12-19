@@ -31,12 +31,20 @@
 .
 ├── index.html                    # 页面结构、站点内容与 SEO 元数据
 ├── README.md                     # 项目说明
+├── CHANGELOG.md                  # 正式版本变更记录
+├── RELEASE_NOTES_v0.2.0.md       # v0.2.0 用户可见发布说明
 ├── robots.txt                    # 搜索引擎爬虫规则
 ├── sitemap.xml                   # 站点地图
+├── avatar.jpg                    # 站点头像与社交分享图
+├── favicon.png                   # 站点图标
+├── tests/
+│   └── browser-smoke.cjs          # Chromium 多视口与交互回归
 ├── .github/workflows/
 │   ├── browser-smoke.yml          # Chromium 桌面/移动端交互测试
+│   ├── live-pages-smoke.yml       # 对真实 GitHub Pages 域名执行浏览器回归
 │   ├── lighthouse.yml             # Lighthouse 移动端性能审计
-│   └── site-quality.yml           # HTML/CSS/JS 与无障碍静态检查
+│   ├── site-quality.yml           # HTML/CSS/JS 与无障碍静态检查
+│   └── publish-release.yml        # 手动创建 SemVer GitHub Release
 └── assets/
     ├── site.css                  # 独立样式表
     ├── site.js                   # 首屏核心交互
@@ -73,7 +81,7 @@ Pull Request 指向 `main` 或向 `main`、`design/teyvat-premium` 推送时，�
 3. 七元素切换、主题切换、派蒙交互、导航和时间线搜索是否正常。
 4. 七国氛围切换、七元素主题切换及派蒙国度专属对话是否一致。
 5. 移动端布局、键盘操作和减少动态效果模式是否正常。
-5. 用真实浏览器检查控制台、网络请求、图片加载和视觉布局。
+6. 用真实浏览器检查控制台、网络请求、图片加载和视觉布局。
 
 静态语法检查不能代替真实浏览器验收。
 
@@ -81,7 +89,7 @@ Pull Request 指向 `main` 或向 `main`、`design/teyvat-premium` 推送时，�
 
 仓库使用 GitHub Pages 的 GitHub Actions 工作流部署。开发中的改动先提交到独立分支，通过 Pull Request 审阅和自动化检查后再合并到 `main`；不要直接把未验收的改动推送到生产分支。
 
-每次合并到 `main` 后，检查仓库 Actions 中的 `pages build and deployment` 工作流，确认 build 与 deploy 两个阶段均成功。发布后检查：
+每次合并到 `main` 后，检查仓库 Actions 中的 `pages build and deployment` 工作流，确认 build 与 deploy 两个阶段均成功。部署成功后，Live Pages Browser Smoke 会对真实生产域名执行 Chromium 回归。发布后检查：
 
 https://aprilfade.github.io/
 
@@ -90,6 +98,14 @@ https://aprilfade.github.io/
 ## 版本发布流程
 
 正式版本通过 GitHub Actions 手动发布，避免普通代码提交意外创建版本。进入仓库 Actions → Publish GitHub Release → Run workflow，填写符合 SemVer 的 Tag（正式版如 `v0.2.0`，候选版如 `v0.2.0-rc.1`）、版本标题、目标分支或提交，以及 Markdown 发布说明。带预发布后缀的 Tag 会自动创建为 GitHub Pre-release；正式版 Tag 创建为正式 Release。工作流会校验输入，并在同名 Release 已存在时拒绝覆盖。发布前应先确保目标提交已通过质量门禁、浏览器测试和部署验收。
+
+## v0.2.0 发布记录
+
+- 发布主题：七国氛围切换、七国派蒙对话与移动端体验打磨。
+- 正式版本：[`v0.2.0`](https://github.com/Aprilfade/Aprilfade.github.io/releases/tag/v0.2.0)，于 2026-12-19 发布（非 Pre-release）。
+- Git Tag 指向验收提交：`bb8e7d4c5d27eea42d14509ce76b49777b3fbc3d`。
+- Lighthouse Mobile：Performance 93、Accessibility 100、Best Practices 100、SEO 100；LCP 2931 ms、TBT 135 ms、CLS 0。
+- Static Quality、Chromium 多视口回归及真实 GitHub Pages 域名浏览器测试通过。
 
 ## v0.1.0 发布记录
 
