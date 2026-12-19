@@ -560,7 +560,12 @@ async function getWithTransientRetry(request, url, options = {}) {
     await workbenchPage.evaluate(() => { localStorage.removeItem('pcm26-research-task-activity-v1'); localStorage.removeItem('pcm26-research-tasks-v1'); });
     await workbenchPage.reload({ waitUntil: 'networkidle' });
     workbenchPage.on('dialog', dialog => dialog.accept());
+    const preImportDownloadPromise = workbenchPage.waitForEvent('download');
     await workbenchPage.locator('#importFile').setInputFiles({ name: 'pcm26-task-backup.json', mimeType: 'application/json', buffer: Buffer.from(backupText) });
+    const preImportDownload = await preImportDownloadPromise;
+    assert.equal(preImportDownload.suggestedFilename(), 'pcm26-research-tasks-pre-import-backup.json', 'import must download a pre-import recovery backup');
+    const preImportBackup = JSON.parse(fs.readFileSync(await preImportDownload.path(), 'utf8'));
+    assert.equal(preImportBackup.backupReason, 'pre-import-automatic-backup', 'pre-import backup must be clearly identified');
     await workbenchPage.waitForFunction(() => (JSON.parse(localStorage.getItem('pcm26-research-task-activity-v1') || '[]')).length > 0);
     const restored = await workbenchPage.evaluate(id => ({
       activity: JSON.parse(localStorage.getItem('pcm26-research-task-activity-v1') || '[]'),
