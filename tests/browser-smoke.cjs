@@ -367,6 +367,27 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.equal(await archivePage.locator('.card:visible').count(), 8);
     await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     assert.equal(await archivePage.locator('a[href="functions/"]').count(), 1, 'archive should link to function index');
+    const fieldIndexResponse = await archivePage.request.get(new URL('/pcm26/data/database-field-index.json', siteUrl).toString());
+    assert.equal(fieldIndexResponse.ok(), true, 'database field index JSON should return HTTP 200');
+    const fieldIndex = await fieldIndexResponse.json();
+    assert.equal(fieldIndex.fields.length, 17);
+    const fieldIds = fieldIndex.fields.map(field => field.id);
+    assert.equal(new Set(fieldIds).size, fieldIds.length, 'database field IDs should be unique');
+    for (const field of fieldIndex.fields) {
+      assert.ok(field.table && field.column && field.evidence && field.boundary, 'field entry should include table, column, evidence, and boundary');
+      assert.ok(recordIdSet.has(field.record), 'field source record should resolve');
+      assert.ok(['verified', 'partial'].includes(field.status), 'field evidence state should be known');
+    }
+    const fieldPageResponse = await archivePage.goto(new URL('/pcm26/fields/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
+    assert.equal(fieldPageResponse && fieldPageResponse.ok(), true, 'database field page should return HTTP 200');
+    assert.equal(await archivePage.locator('#fields tr').count(), 17);
+    await archivePage.locator('#search').fill('0x803');
+    assert.equal(await archivePage.locator('#fields tr:visible').count(), 1, 'field search should match field ID');
+    await archivePage.locator('#search').fill('DYN_coach');
+    assert.equal(await archivePage.locator('#fields tr:visible').count(), 5, 'field search should match table name');
+    await archivePage.locator('#search').fill('');
+    await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
+    assert.equal(await archivePage.locator('a[href="fields/"]').count(), 1, 'archive should link to database field catalog');
     const topicRoutes = ['/pcm26/database/', '/pcm26/staff/', '/pcm26/vm/', '/pcm26/gui/'];
     for (const route of topicRoutes) {
       const response = await archivePage.goto(new URL(route, siteUrl).toString(), { waitUntil: 'domcontentloaded' });
