@@ -469,6 +469,12 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.equal(await archivePage.locator('#records .card[data-category~="staff"] a[href="staff/"]').count(), await archivePage.locator('#records .card[data-category~="staff"]').count(), 'every staff-related record should link to its topic');
     assert.equal(await archivePage.locator('#records .card[data-category~="vm"] a[href="vm/"]').count(), await archivePage.locator('#records .card[data-category~="vm"]').count(), 'every VM-related record should link to its topic');
     assert.equal(await archivePage.locator('#records .card[data-category~="gui"] a[href="gui/"]').count(), await archivePage.locator('#records .card[data-category~="gui"]').count(), 'every GUI-related record should link to its topic');
+    const progressResponse = await archivePage.request.get(new URL('/pcm26/progress/', siteUrl).toString());
+    assert.equal(progressResponse.status(), 200, 'research progress dashboard should return HTTP 200');
+    const progressHtml = await progressResponse.text();
+    assert.ok(progressHtml.includes('研究进度仪表盘'), 'dashboard should expose its title');
+    for (const record of researchIndex.records) assert.ok(progressHtml.includes(record.id), 'dashboard should list every research record: ' + record.id);
+    assert.ok(progressHtml.includes('不计入技术发现完成率'), 'handoff records must be excluded from completed findings');
     await archivePage.locator('#globalSearch').waitFor({ state: 'visible' });
     await archivePage.waitForFunction(() => document.querySelector('#globalMeta')?.innerText.includes('索引已就绪'));
     await archivePage.locator('#globalSearch').fill('0x803');
