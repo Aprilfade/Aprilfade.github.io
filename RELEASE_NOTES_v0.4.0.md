@@ -1,6 +1,6 @@
 # PCM26 Research Archive v0.4.0
 
-> 发布说明草案。该文件不代表 v0.4.0 已正式发布；Tag、GitHub Release 与生产验收完成后再更新发布状态。
+> 正式发布说明候选。生产部署与真实域名桌面端验收已通过；v0.4.0 Git Tag / GitHub Release 尚未创建。
 
 ## 新增研究工作流
 
@@ -34,4 +34,6 @@
 - 目标版本：`v0.4.0`
 - Git Tag：待创建
 - GitHub Release：待创建
-- 生产部署与真实域名浏览器验收：待完成
+- GitHub Pages 生产部署：已通过（提交 `3c231601168cdfa6aac1c0941c4e0f32753e362a`）
+- 真实域名 Chromium 桌面端浏览器回归：已通过
+- 主分支 Site Quality、Desktop Browser Smoke、Desktop Lighthouse：全部通过
