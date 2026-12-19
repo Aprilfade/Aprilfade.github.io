@@ -340,6 +340,16 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     const graphResponse = await archivePage.request.get(new URL('/pcm26/data/research-graph.json', siteUrl).toString());
     assert.equal(graphResponse.ok(), true, 'research graph JSON should return HTTP 200');
     const graph = await graphResponse.json();
+    for (const relation of graph.relationships) {
+      assert.ok(graphHtml.includes('id="relation-' + relation.id + '"'), 'each evidence edge should have a stable graph anchor: ' + relation.id);
+    }
+    for (const record of researchIndex.records) {
+      const detail = await archivePage.request.get(new URL('/pcm26/records/' + record.id + '/', siteUrl).toString());
+      const detailHtml = await detail.text();
+      for (const relation of graph.relationships.filter(edge => edge.record === record.id)) {
+        assert.ok(detailHtml.includes('../../graph/#relation-' + relation.id), 'detail page should link back to its supporting graph edge: ' + relation.id);
+      }
+    }
     assert.equal(graph.entities.length, 15);
     assert.equal(graph.relationships.length, 10);
     const entityIds = new Set(graph.entities.map(entity => entity.id));
