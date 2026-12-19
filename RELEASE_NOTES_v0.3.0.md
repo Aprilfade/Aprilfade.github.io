@@ -1,7 +1,5 @@
 # PCM26 Research Archive v0.3.0
 
-> 发布候选说明。本文档在正式 GitHub Release 创建前不代表 v0.3.0 已发布。
-
 ## 新增功能
 
 - **独立 PCM26 研究档案**：将研究记录与数据库、员工系统、VM、GUI 专题集中展示。
@@ -21,10 +19,10 @@
 
 ## 质量验证
 
-- Site Quality：PR 验收通过；主分支合并后回归结果待最终确认。
-- Desktop Lighthouse：PR 验收通过；主分支合并后回归结果待最终确认。
-- Chromium：PR 验收通过；主分支合并后回归结果待最终确认。
-- GitHub Pages 生产部署和真实域名浏览器回归：待确认。
+- Site Quality：主分支回归通过。
+- Desktop Lighthouse：主分支回归通过。
+- Chromium：主分支回归通过。
+- GitHub Pages 生产部署及线上浏览器回归：已通过（部署目标为发布候选提交）。
 
 ## 产品范围
 
@@ -35,6 +33,6 @@
 ## 发布状态
 
 - 目标版本：`v0.3.0`
-- 目标提交：`b01a7ac731fa227073d0b542701f286c843be38f`
+- 目标提交：`ef901056930924de6260746a0f5a0bf64239d94b`
 - PR #33、#34、#35、#36 已合并。
-- 正式 Tag / GitHub Release 尚未创建。只有生产部署、真实域名回归和最终质量门禁全部确认后，才发布正式版本。
+- 本说明对应的代码和文档已合并至 main；GitHub Release / Tag 仍需通过 Publish GitHub Release 工作流创建。
