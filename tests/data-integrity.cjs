@@ -104,6 +104,60 @@ for (const id of historyIds) if (!recordIds.has(id)) fail.push('revision history
 for (const route of ['progress', 'issues', 'timeline', 'history', 'graph', 'functions', 'fields', 'workbench', 'review']) {
   if (!fs.existsSync(path.join(root, 'pcm26', route, 'index.html'))) fail.push('missing PCM26 route: /pcm26/' + route + '/');
 }
+
+const functionsById = new Map((functions?.functions || []).map(item => [item.id, item]));
+const fieldsById = new Map((fields?.fields || []).map(item => [item.id, item]));
+const sameArray = (a, b) => JSON.stringify(a || []) === JSON.stringify(b || []);
+const compareDerived = (label, derived, source, keys) => {
+  if (!source) return;
+  for (const key of keys) {
+    if (JSON.stringify(derived[key] ?? null) !== JSON.stringify(source[key] ?? null)) {
+      fail.push(label + ' ' + derived.id + ': stale derived ' + key + ' differs from its source');
+    }
+  }
+};
+
+// The evidence-review queue is a read-only projection, not an independent source of truth.
+for (const item of review?.items || []) {
+  if (item.type === 'research_record') {
+    const source = recordsById.get(item.record || item.id.replace('record:', ''));
+    if (source) compareDerived('evidence review record', item, source,
+      ['label', 'status', 'summary', 'evidence', 'boundary', 'phase']);
+  } else if (item.type === 'function') {
+    const source = functionsById.get(item.label);
+    if (source) compareDerived('evidence review function', item, source,
+      ['status', 'summary', 'evidence', 'boundary', 'record', 'phase']);
+  } else if (item.type === 'database_field') {
+    const source = fieldsById.get(item.id.replace('field:', ''));
+    if (source) compareDerived('evidence review field', item, source,
+      ['label', 'status', 'evidence', 'boundary', 'record']);
+  }
+}
+
+// A task tracks work about a source record; it must never silently drift from
+// that record's current status, boundary or Phase metadata.
+for (const task of tasks?.tasks || []) {
+  const source = recordsById.get(task.recordId);
+  if (!source) continue;
+  if (task.sourceStatus !== source.status) {
+    fail.push('research task ' + task.id + ': sourceStatus differs from research record status');
+  }
+  if (task.description !== source.boundary) {
+    fail.push('research task ' + task.id + ': description differs from source evidence boundary');
+  }
+  if (!sameArray(task.phase, source.phase)) {
+    fail.push('research task ' + task.id + ': Phase metadata differs from source research record');
+  }
+  for (const ref of task.references || []) {
+    if (ref.type === 'function' && !functionIds.has(ref.id)) {
+      fail.push('research task ' + task.id + ': references missing function ' + ref.id);
+    }
+    if (ref.type === 'field' && !fieldIds.has(ref.id)) {
+      fail.push('research task ' + task.id + ': references missing database field ' + ref.id);
+    }
+  }
+}
+
 if (fail.length) {
   console.error('PCM26 knowledge-base integrity check failed:');
   console.error(fail.map((item, i) => (i + 1) + '. ' + item).join('\n'));
