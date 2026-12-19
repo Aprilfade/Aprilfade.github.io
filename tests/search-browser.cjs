@@ -32,6 +32,7 @@ const fixtures={
   assert.equal(await page.locator('.result').count(),1,'kind query parameter should initialize field filter');
   assert.equal(await page.locator('[data-kind=field]').getAttribute('aria-pressed'),'true');
   assert.match(await page.locator('.result').first().innerText(),/fkIDteam/);
+  await page.locator('[data-kind=all]').click();
   const query=page.locator('#query');
   await query.fill('"contract ending"');
   assert.equal(await page.locator('.result').count(),1,'quoted phrase should be searched as one phrase');
