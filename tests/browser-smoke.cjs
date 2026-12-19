@@ -4,6 +4,21 @@ const fs = require('node:fs');
 fs.mkdirSync('artifacts', { recursive: true });
 const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765/').toString();
 
+// GitHub Pages can briefly return 502/503/504 while a deployment propagates
+// across its edge. Retry only those transient gateway responses; a 404 or any
+// other application response must fail immediately and remain visible to CI.
+async function getWithTransientRetry(request, url, options = {}) {
+  const delays = [750, 1500, 3000];
+  for (let attempt = 0; ; attempt += 1) {
+    const response = await request.get(url, options);
+    if (![502, 503, 504].includes(response.status()) || attempt >= delays.length) {
+      return response;
+    }
+    console.warn('Transient HTTP ' + response.status() + ' for ' + url + '; retry ' + (attempt + 1) + '/' + delays.length);
+    await new Promise(resolve => setTimeout(resolve, delays[attempt]));
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({ headless: true });
   const cases = [
@@ -297,7 +312,7 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.equal(archiveResponse && archiveResponse.ok(), true, 'PCM26 archive should return HTTP 200');
     assert.equal(await archivePage.locator('.card').count(), 10, 'PCM26 archive should expose all ten published records');
     assert.equal(await archivePage.locator('#count').textContent(), '显示 10 / 10 条记录');
-    const indexResponse = await archivePage.request.get(new URL('/pcm26/data/research-index.json', siteUrl).toString());
+    const indexResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/data/research-index.json', siteUrl).toString());
     assert.equal(indexResponse.ok(), true, 'machine-readable research index should return HTTP 200');
     const researchIndex = await indexResponse.json();
     assert.equal(researchIndex.schemaVersion, '1.0.0');
@@ -328,7 +343,7 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     // Every archive record has a dedicated, stable detail page.
     for (const record of researchIndex.records) {
       const route = '/pcm26/records/' + record.id + '/';
-      const detailResponse = await archivePage.request.get(new URL(route, siteUrl).toString());
+      const detailResponse = await getWithTransientRetry(archivePage.request, new URL(route, siteUrl).toString());
       assert.equal(detailResponse.status(), 200, 'research detail page should return HTTP 200: ' + route);
       const detailHtml = await detailResponse.text();
       assert.ok(detailHtml.includes(record.title), 'detail page should show its research title: ' + record.id);
@@ -337,10 +352,10 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       assert.ok(detailHtml.includes('记录 ID：<code>' + record.id + '</code>'), 'detail page should expose stable record identity: ' + record.id);
     }
     assert.equal(await archivePage.locator('#records .card a[href^="records/"]').count(), researchIndex.records.length, 'every archive card should link to a dedicated detail page');
-    const graphPageCheck = await archivePage.request.get(new URL('/pcm26/graph/', siteUrl).toString());
+    const graphPageCheck = await getWithTransientRetry(archivePage.request, new URL('/pcm26/graph/', siteUrl).toString());
     assert.equal(graphPageCheck.status(), 200, 'evidence graph page should return HTTP 200');
     const graphHtml = await graphPageCheck.text();
-    const graphResponse = await archivePage.request.get(new URL('/pcm26/data/research-graph.json', siteUrl).toString());
+    const graphResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/data/research-graph.json', siteUrl).toString());
     assert.equal(graphResponse.ok(), true, 'research graph JSON should return HTTP 200');
     const graph = await graphResponse.json();
     const entityRecordMap = new Map();
@@ -351,7 +366,7 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       }
     }
     for (const record of researchIndex.records) {
-      const response = await archivePage.request.get(new URL('/pcm26/records/' + record.id + '/', siteUrl).toString());
+      const response = await getWithTransientRetry(archivePage.request, new URL('/pcm26/records/' + record.id + '/', siteUrl).toString());
       const html = await response.text();
       const related = new Set();
       for (const edge of graph.relationships.filter(item => item.record === record.id)) {
@@ -366,7 +381,7 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       assert.ok(graphHtml.includes('id="relation-' + relation.id + '"'), 'each evidence edge should have a stable graph anchor: ' + relation.id);
     }
     for (const record of researchIndex.records) {
-      const detail = await archivePage.request.get(new URL('/pcm26/records/' + record.id + '/', siteUrl).toString());
+      const detail = await getWithTransientRetry(archivePage.request, new URL('/pcm26/records/' + record.id + '/', siteUrl).toString());
       const detailHtml = await detail.text();
       for (const relation of graph.relationships.filter(edge => edge.record === record.id)) {
         assert.ok(detailHtml.includes('../../graph/#relation-' + relation.id), 'detail page should link back to its supporting graph edge: ' + relation.id);
@@ -395,7 +410,7 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.equal(await archivePage.locator('#relations tr:visible').count(), 10);
     await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     assert.equal(await archivePage.locator('a[href="graph/"]').count(), 1, 'archive should link to evidence graph');
-    const functionIndexResponse = await archivePage.request.get(new URL('/pcm26/data/function-index.json', siteUrl).toString());
+    const functionIndexResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/data/function-index.json', siteUrl).toString());
     assert.equal(functionIndexResponse.ok(), true, 'function index JSON should return HTTP 200');
     const functionIndex = await functionIndexResponse.json();
     assert.equal(functionIndex.functions.length, 8);
@@ -415,7 +430,7 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.equal(await archivePage.locator('#functions .card:visible').count(), 8);
     await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     assert.equal(await archivePage.locator('a[href="functions/"]').count(), 1, 'archive should link to function index');
-    const fieldIndexResponse = await archivePage.request.get(new URL('/pcm26/data/database-field-index.json', siteUrl).toString());
+    const fieldIndexResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/data/database-field-index.json', siteUrl).toString());
     assert.equal(fieldIndexResponse.ok(), true, 'database field index JSON should return HTTP 200');
     const fieldIndex = await fieldIndexResponse.json();
     assert.equal(fieldIndex.fields.length, 17);
@@ -436,7 +451,7 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await archivePage.locator('#search').fill('');
     await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     assert.equal(await archivePage.locator('a[href="fields/"]').count(), 1, 'archive should link to database field catalog');
-    const crossLinksResponse = await archivePage.request.get(new URL('/pcm26/data/function-field-links.json', siteUrl).toString());
+    const crossLinksResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/data/function-field-links.json', siteUrl).toString());
     assert.equal(crossLinksResponse.ok(), true, 'function-field cross-reference JSON should return HTTP 200');
     const crossLinks = await crossLinksResponse.json();
     assert.equal(crossLinks.relationships.length, 4);
@@ -469,12 +484,12 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.equal(await archivePage.locator('#records .card[data-category~="staff"] a[href="staff/"]').count(), await archivePage.locator('#records .card[data-category~="staff"]').count(), 'every staff-related record should link to its topic');
     assert.equal(await archivePage.locator('#records .card[data-category~="vm"] a[href="vm/"]').count(), await archivePage.locator('#records .card[data-category~="vm"]').count(), 'every VM-related record should link to its topic');
     assert.equal(await archivePage.locator('#records .card[data-category~="gui"] a[href="gui/"]').count(), await archivePage.locator('#records .card[data-category~="gui"]').count(), 'every GUI-related record should link to its topic');
-    const historyResponse = await archivePage.request.get(new URL('/pcm26/history/', siteUrl).toString());
+    const historyResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/history/', siteUrl).toString());
     assert.equal(historyResponse.status(), 200, 'research revision history should return HTTP 200');
     const historyHtml = await historyResponse.text();
     assert.ok(historyHtml.includes('研究修订历史'), 'revision history should expose its title');
     assert.ok(historyHtml.includes('不等同于技术结论'), 'revision history should distinguish file revisions from research changes');
-    const historyDataResponse = await archivePage.request.get(new URL('/pcm26/data/research-history.json', siteUrl).toString());
+    const historyDataResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/data/research-history.json', siteUrl).toString());
     assert.equal(historyDataResponse.status(), 200, 'research revision history data should return HTTP 200');
     const historyData = await historyDataResponse.json();
     for (const record of researchIndex.records) {
@@ -487,19 +502,19 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     }
     await historyPage.close();
     /* anchor coverage is checked against the rendered DOM after the history JSON loads */
-    const timelineResponse = await archivePage.request.get(new URL('/pcm26/timeline/', siteUrl).toString());
+    const timelineResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/timeline/', siteUrl).toString());
     assert.equal(timelineResponse.status(), 200, 'research timeline should return HTTP 200');
     const timelineHtml = await timelineResponse.text();
     assert.ok(timelineHtml.includes('研究时间线'), 'timeline should expose its title');
     for (const record of researchIndex.records) assert.ok(timelineHtml.includes(record.id), 'timeline should include every research record: ' + record.id);
     assert.ok(timelineHtml.includes('不代表真实日历时间'), 'timeline should disclose Phase-based ordering limitations');
-    const progressResponse = await archivePage.request.get(new URL('/pcm26/progress/', siteUrl).toString());
+    const progressResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/progress/', siteUrl).toString());
     assert.equal(progressResponse.status(), 200, 'research progress dashboard should return HTTP 200');
     const progressHtml = await progressResponse.text();
     assert.ok(progressHtml.includes('研究进度仪表盘'), 'dashboard should expose its title');
     for (const record of researchIndex.records) assert.ok(progressHtml.includes(record.id), 'dashboard should list every research record: ' + record.id);
     assert.ok(progressHtml.includes('不计入技术发现完成率'), 'handoff records must be excluded from completed findings');
-    const tasksResponse = await archivePage.request.get(new URL('/pcm26/data/research-tasks.json', siteUrl).toString());
+    const tasksResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/data/research-tasks.json', siteUrl).toString());
     assert.equal(tasksResponse.status(), 200, 'research task data should return HTTP 200');
     const taskData = await tasksResponse.json();
     assert.equal(taskData.tasks.length, 6, 'all unresolved research boundaries should produce a task');
@@ -513,7 +528,7 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
         assert.equal(edge.status, relation.status, 'task relationship status should match graph');
       }
     }
-    const workbenchResponse = await archivePage.request.get(new URL('/pcm26/workbench/', siteUrl).toString());
+    const workbenchResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/workbench/', siteUrl).toString());
     assert.equal(workbenchResponse.status(), 200, 'research task workbench should return HTTP 200');
     const workbenchHtml = await workbenchResponse.text();
     assert.ok(workbenchHtml.includes('研究任务工作台'), 'workbench should expose its title');
@@ -554,12 +569,12 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.ok(restored.activity.some(event => event.taskId === taskData.tasks[0].id && event.to === 'in_progress'), 'JSON import should restore task activity history');
     assert.equal(restored.correctTasks[taskData.tasks[0].id].outcomeNote, 'Smoke test: verification note saved separately from task status.', 'JSON import should restore outcome notes');
     await workbenchPage.close();
-    const reviewResponse = await archivePage.request.get(new URL('/pcm26/review/', siteUrl).toString());
+    const reviewResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/review/', siteUrl).toString());
     assert.equal(reviewResponse.status(), 200, 'evidence review center should return HTTP 200');
     const reviewHtml = await reviewResponse.text();
     assert.ok(reviewHtml.includes('证据审阅中心'), 'review center should expose its title');
     assert.ok(reviewHtml.includes('只读审阅队列'), 'review center should disclose read-only behavior');
-    const reviewDataResponse = await archivePage.request.get(new URL('/pcm26/data/evidence-review.json', siteUrl).toString());
+    const reviewDataResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/data/evidence-review.json', siteUrl).toString());
     assert.equal(reviewDataResponse.status(), 200, 'evidence review data should return HTTP 200');
     const reviewData = await reviewDataResponse.json();
     assert.equal(reviewData.items.length, 31, 'review queue should cover the current 31 unresolved or bounded entries');
@@ -576,7 +591,7 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await reviewPage.locator('#search').fill('FireStaff');
     assert.ok(await reviewPage.locator('.item').count() >= 1, 'review search should find function evidence');
     await reviewPage.close();
-    const issuesResponse = await archivePage.request.get(new URL('/pcm26/issues/', siteUrl).toString());
+    const issuesResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/issues/', siteUrl).toString());
     assert.equal(issuesResponse.status(), 200, 'unresolved issue tracker should return HTTP 200');
     const issuesHtml = await issuesResponse.text();
     assert.ok(issuesHtml.includes('未解决问题追踪'), 'issue tracker should expose its title');
