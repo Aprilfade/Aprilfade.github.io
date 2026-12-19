@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="跨研究记录、函数、数据库字段与任务的 PCM26 统一检索。">
+<link rel="canonical" href="https://aprilfade.github.io/pcm26/search/">
+<title>统一研究搜索 · PCM26 Research Archive</title>
+<style>
+:root{color-scheme:dark;--bg:#101720;--panel:#1b2a38;--line:#304456;--text:#e8edf1;--muted:#aab9c5;--gold:#d8b878;--green:#86c5a3;--blue:#91b9d9;--amber:#dfb66d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#263d50,transparent 40%),var(--bg);color:var(--text);font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}.wrap{max-width:1180px;margin:auto;padding:30px 36px 80px}.nav{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}.nav a,a{color:var(--gold);text-decoration:none}.hero{padding:46px 0 22px}.eyebrow{color:var(--gold);letter-spacing:.15em;font-size:12px}.hero h1{font-size:clamp(32px,5vw,46px);margin:10px 0}.muted{color:var(--muted);font-size:13px}.toolbar{display:grid;grid-template-columns:minmax(260px,1fr) auto;gap:12px;margin:24px 0;align-items:center}.toolbar input{width:100%;background:#101a24;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:14px;font:inherit}.toolbar input:focus{outline:2px solid #d8b87866;border-color:var(--gold)}.filters{display:flex;gap:7px;flex-wrap:wrap}.filters button{cursor:pointer;background:#1b2a38;color:var(--muted);border:1px solid var(--line);padding:8px 11px;font:inherit}.filters button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin:12px 0}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.result{background:rgba(27,42,56,.92);border:1px solid var(--line);padding:18px 20px;min-width:0}.result h2{font-size:18px;margin:5px 0 8px}.result p{color:#c1ccd5;margin:7px 0}.kind{font-size:11px;letter-spacing:.08em;color:var(--blue);border:1px solid var(--line);padding:2px 7px}.status{font-size:11px;color:var(--green)}.empty{padding:38px;text-align:center;color:var(--muted);border:1px dashed var(--line);grid-column:1/-1}.footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;color:var(--muted);font-size:13px}[hidden]{display:none!important}@media(max-width:780px){.wrap{padding:20px}.toolbar{grid-template-columns:1fr}.results{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body><div class="wrap"><header class="nav"><a href="../">← PCM26 研究档案</a><a href="../workbench/">研究任务工作台 ↗</a></header>
+<main><section class="hero"><div class="eyebrow">PCM26 · CROSS-CATALOG SEARCH</div><h1>统一研究搜索</h1><p class="muted">一次检索研究记录、原生函数、数据库字段与后续验证任务。搜索结果只提供导航，不改变证据状态或任务数据。</p></section>
+<div class="toolbar"><input id="query" type="search" placeholder="搜索 Phase、函数名、字段 ID、表名、证据或任务内容…" autocomplete="off" aria-label="搜索研究档案"><div class="filters" role="group" aria-label="筛选结果类型"><button type="button" data-kind="all" aria-pressed="true">全部</button><button type="button" data-kind="record" aria-pressed="false">研究记录</button><button type="button" data-kind="function" aria-pressed="false">函数</button><button type="button" data-kind="field" aria-pressed="false">数据库字段</button><button type="button" data-kind="task" aria-pressed="false">任务</button></div></div>
+<div class="meta"><span id="count" aria-live="polite">正在加载索引…</span><span>仅检索已发布的索引数据</span></div><section id="results" class="results" aria-label="搜索结果"><p class="empty">正在加载研究索引…</p></section>
+<footer class="footer">PCM26 RESEARCH ARCHIVE · <a href="../graph/">证据关系图谱</a> · <a href="../workbench/">研究任务工作台</a> · <a href="../functions/">函数索引</a> · <a href="../fields/">数据库字段</a></footer></main></div>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').normalize('NFKC').toLocaleLowerCase('zh-CN');
+let catalog=[],kind='all';
+function add(type,id,title,summary,status,url,extra=''){catalog.push({type,id,title,summary,status,url,text:norm([id,title,summary,status,extra].join(' '))})}
+async function load(){
+ const paths=['../data/research-index.json','../data/function-index.json','../data/database-field-index.json','../data/research-tasks.json'];
+ const responses=await Promise.all(paths.map(async p=>{const r=await fetch(p);if(!r.ok)throw Error(p+' · HTTP '+r.status);return r.json()}));
+ for(const r of responses[0].records||[])add('record',r.id,r.title,r.summary,r.status,'../records/'+encodeURIComponent(r.id)+'/',[r.evidence,r.boundary,(r.phase||[]).join(' '),(r.keywords||[]).join(' ')].join(' '));
+ for(const f of responses[1].functions||[])add('function',f.id,f.id,f.summary,f.status,'../functions/#fn-'+encodeURIComponent(f.id),[f.category,f.evidence,f.boundary,f.record,(f.phase||[]).join(' '),(f.keywords||[]).join(' ')].join(' '));
+ for(const f of responses[2].fields||[])add('field',f.id,f.id+' · '+f.table+'.'+f.column,f.label+'。'+f.evidence,f.status,'../fields/#field-'+encodeURIComponent(f.id),[f.valueType,f.record,f.boundary].join(' '));
+ for(const t of responses[3].tasks||[])add('task',t.id,t.title,t.description,t.sourceStatus,'../workbench/#'+encodeURIComponent(t.id),[t.recordId,t.status,t.priority,t.owner,t.dueDate,t.nextStep,(t.phase||[]).join(' '),(t.references||[]).map(x=>x.label+' '+x.id).join(' ')].join(' '));
+ $('#query').value=new URLSearchParams(location.search).get('q')||'';
+ render();
+}
+function render(){
+ const q=norm($('#query').value).trim().split(/\s+/).filter(Boolean);
+ const rows=catalog.filter(x=>(kind==='all'||x.type===kind)&&q.every(token=>x.text.includes(token)));
+ $('#count').textContent='显示 '+rows.length+' / '+catalog.length+' 条结果';
+ $('#results').innerHTML=rows.length?rows.map(x=>'<article class="result"><span class="kind">'+({record:'研究记录',function:'原生函数',field:'数据库字段',task:'验证任务'}[x.type])+'</span> <span class="status">'+esc(x.status)+'</span><h2><a href="'+esc(x.url)+'">'+esc(x.title)+' ↗</a></h2><p>'+esc(x.summary)+'</p><p class="muted">ID：<code>'+esc(x.id)+'</code></p></article>').join(''):'<p class="empty">没有找到匹配结果。试试字段 ID、函数名或 Phase 编号。</p>';
+ const url=new URL(location.href);if($('#query').value.trim())url.searchParams.set('q',$('#query').value.trim());else url.searchParams.delete('q');history.replaceState(null,'',url);
+}
+$('#query').addEventListener('input',render);
+document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
+load().catch(e=>{$('#count').textContent='索引加载失败';$('#results').innerHTML='<p class="empty">无法加载研究索引：'+esc(e.message)+'。请刷新页面或稍后重试。</p>'});
+})();
+</script></body></html>

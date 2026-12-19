@@ -25,6 +25,8 @@ jobs:
           node-version: 22
       - name: Validate PCM26 research knowledge base
         run: node tests/data-integrity.cjs
+      - name: Validate unified research search catalogues
+        run: node tests/unified-search.cjs
       - name: Check research projection preview
         run: node scripts/preview-research-projections.cjs --check
       - name: Verify projection preview never writes data
