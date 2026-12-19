@@ -40,6 +40,28 @@ for (const [label, items, required] of [
     if (item.record && !recordIds.has(item.record)) fail.push(label + ' ' + item.id + ': references missing research record ' + item.record);
   }
 }
+const recordsById = new Map(records.map(item => [item.id, item]));
+const assertEvidenceStatus = (label, item) => {
+  const source = recordsById.get(item.record);
+  if (!source) return;
+  if (source.kind === 'checkpoint' || source.status === 'handoff') {
+    fail.push(label + ' ' + item.id + ': cannot use handoff/checkpoint record as technical evidence');
+  }
+  if (item.status === 'verified' && source.status !== 'verified') {
+    fail.push(label + ' ' + item.id + ': verified status exceeds supporting record status ' + source.status);
+  }
+};
+for (const item of functions?.functions || []) assertEvidenceStatus('function', item);
+for (const item of fields?.fields || []) assertEvidenceStatus('database field', item);
+for (const edge of graph?.relationships || []) {
+  const source = recordsById.get(edge.record);
+  if (source && (source.kind === 'checkpoint' || source.status === 'handoff')) {
+    fail.push('graph relationship ' + edge.id + ': cannot use a handoff/checkpoint as technical evidence');
+  }
+  if (edge.status === 'verified' && source && source.status !== 'verified') {
+    fail.push('graph relationship ' + edge.id + ': verified status exceeds supporting record status ' + source.status);
+  }
+}
 for (const item of records) {
   const detail = path.join(root, 'pcm26', 'records', item.id, 'index.html');
   if (!fs.existsSync(detail)) fail.push('research record ' + item.id + ': missing detail page');
