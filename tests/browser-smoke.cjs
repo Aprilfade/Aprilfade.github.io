@@ -337,6 +337,9 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       assert.ok(detailHtml.includes('record ID'), 'detail page should expose stable record identity: ' + record.id);
     }
     assert.equal(await archivePage.locator('#records .card a[href^="records/"]').count(), researchIndex.records.length, 'every archive card should link to a dedicated detail page');
+    const graphPageCheck = await archivePage.request.get(new URL('/pcm26/graph/', siteUrl).toString());
+    assert.equal(graphPageCheck.status(), 200, 'evidence graph page should return HTTP 200');
+    const graphHtml = await graphPageCheck.text();
     const graphResponse = await archivePage.request.get(new URL('/pcm26/data/research-graph.json', siteUrl).toString());
     assert.equal(graphResponse.ok(), true, 'research graph JSON should return HTTP 200');
     const graph = await graphResponse.json();
