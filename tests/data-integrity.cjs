@@ -121,16 +121,24 @@ const compareDerived = (label, derived, source, keys) => {
 for (const item of review?.items || []) {
   if (item.type === 'research_record') {
     const source = recordsById.get(item.record || item.id.replace('record:', ''));
-    if (source) compareDerived('evidence review record', item, source,
-      ['label', 'status', 'summary', 'evidence', 'boundary', 'phase']);
+    if (source) {
+      if (item.label !== source.title) fail.push('evidence review record ' + item.id + ': label differs from source title');
+      compareDerived('evidence review record', item, source,
+        ['status', 'summary', 'evidence', 'boundary', 'phase']);
+    }
   } else if (item.type === 'function') {
     const source = functionsById.get(item.label);
     if (source) compareDerived('evidence review function', item, source,
       ['status', 'summary', 'evidence', 'boundary', 'record', 'phase']);
   } else if (item.type === 'database_field') {
     const source = fieldsById.get(item.id.replace('field:', ''));
-    if (source) compareDerived('evidence review field', item, source,
-      ['label', 'status', 'evidence', 'boundary', 'record']);
+    if (source) {
+      const expectedLabel = source.id + ' · ' + source.table + '.' + source.column;
+      if (item.label !== expectedLabel) fail.push('evidence review field ' + item.id + ': label differs from source table/column identity');
+      if (item.summary !== source.label) fail.push('evidence review field ' + item.id + ': summary differs from source field label');
+      compareDerived('evidence review field', item, source,
+        ['status', 'evidence', 'boundary', 'record']);
+    }
   }
 }
 
