@@ -457,6 +457,9 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await archivePage.locator('#globalType').selectOption('function');
     await archivePage.locator('#globalStatus').selectOption('verified');
     assert.ok((await archivePage.locator('#globalMeta').innerText()).includes('找到'), 'global type and evidence filters should update result count');
+    await archivePage.locator('#globalSearch').fill('');
+    await archivePage.locator('#globalType').selectOption('all');
+    await archivePage.locator('#globalStatus').selectOption('all');
     await archivePage.locator('#globalPhase').selectOption('25');
     assert.ok((await archivePage.locator('#globalResults').innerText()).includes('DYN_coach') || (await archivePage.locator('#globalResults').innerText()).includes('员工数据写入'), 'Phase filter should narrow results to Phase 25 research');
     await archivePage.locator('#globalTopic').selectOption('staff');
