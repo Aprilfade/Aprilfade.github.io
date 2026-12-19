@@ -469,6 +469,18 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.equal(await archivePage.locator('#records .card[data-category~="staff"] a[href="staff/"]').count(), await archivePage.locator('#records .card[data-category~="staff"]').count(), 'every staff-related record should link to its topic');
     assert.equal(await archivePage.locator('#records .card[data-category~="vm"] a[href="vm/"]').count(), await archivePage.locator('#records .card[data-category~="vm"]').count(), 'every VM-related record should link to its topic');
     assert.equal(await archivePage.locator('#records .card[data-category~="gui"] a[href="gui/"]').count(), await archivePage.locator('#records .card[data-category~="gui"]').count(), 'every GUI-related record should link to its topic');
+    const historyResponse = await archivePage.request.get(new URL('/pcm26/history/', siteUrl).toString());
+    assert.equal(historyResponse.status(), 200, 'research revision history should return HTTP 200');
+    const historyHtml = await historyResponse.text();
+    assert.ok(historyHtml.includes('研究修订历史'), 'revision history should expose its title');
+    assert.ok(historyHtml.includes('不等同于技术结论'), 'revision history should distinguish file revisions from research changes');
+    const historyDataResponse = await archivePage.request.get(new URL('/pcm26/data/research-history.json', siteUrl).toString());
+    assert.equal(historyDataResponse.status(), 200, 'research revision history data should return HTTP 200');
+    const historyData = await historyDataResponse.json();
+    for (const record of researchIndex.records) {
+      assert.ok(historyData.records.some(item => item.record === record.id), 'revision history data should cover every research record: ' + record.id);
+      assert.ok(historyHtml.includes('record-' + record.id), 'revision history viewer should support direct record anchors: ' + record.id);
+    }
     const timelineResponse = await archivePage.request.get(new URL('/pcm26/timeline/', siteUrl).toString());
     assert.equal(timelineResponse.status(), 200, 'research timeline should return HTTP 200');
     const timelineHtml = await timelineResponse.text();
