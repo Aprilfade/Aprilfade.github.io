@@ -101,7 +101,9 @@ const cases = [
       fs.writeFileSync(file, JSON.stringify(data));
     },
     expected: /invalid detail-page path/
-  },
+  }
+];
+
 for (const testCase of cases) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'pcm26-integrity-'));
   try {
@@ -109,9 +111,11 @@ for (const testCase of cases) {
     fs.mkdirSync(path.join(temp, 'tests'), { recursive: true });
     fs.copyFileSync(path.join(root, 'tests', 'data-integrity.cjs'), path.join(temp, 'tests', 'data-integrity.cjs'));\n    fs.copyFileSync(path.join(root, 'tests', 'research-history-integrity.cjs'), path.join(temp, 'tests', 'research-history-integrity.cjs'));
     testCase.mutate(temp);
-    const result = spawnSync(process.execPath, ['tests/data-integrity.cjs'], {
+    const command = testCase.name.includes('revision') ? 'tests/research-history-integrity.cjs' : 'tests/data-integrity.cjs';
+    const result = spawnSync(process.execPath, [command], {
       cwd: temp,
-      encoding: 'utf8'
+      encoding: 'utf8',
+      env: { ...process.env, PCM26_HISTORY_SKIP_GIT: '1' }
     });
     const output = (result.stdout || '') + (result.stderr || '');
     assert.notEqual(result.status, 0, testCase.name + ': invalid fixture unexpectedly passed');
