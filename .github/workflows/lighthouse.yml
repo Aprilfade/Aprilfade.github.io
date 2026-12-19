@@ -37,7 +37,7 @@ jobs:
       - name: Run Lighthouse desktop audit
         run: |
           npx lighthouse http://127.0.0.1:8765/ \
-            --form-factor=desktop \
+            --preset=desktop \
             --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
             --output=html --output=json \
             --output-path=./lighthouse-report
