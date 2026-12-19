@@ -542,6 +542,19 @@ async function getWithTransientRetry(request, url, options = {}) {
     assert.ok(await workbenchPage.locator('.phasegroup[data-phase-group="cross"]').count() === 1, 'cross-phase tasks should be kept in a separate group');
     assert.ok(await workbenchPage.locator('#phaseCompletion').innerText().then(text => /%$/.test(text)), 'phase task completion metric should be displayed');
     assert.ok(await workbenchPage.locator('#blockedCount').count() === 1 && await workbenchPage.locator('#overdueCount').count() === 1, 'blocked and overdue task metrics should be displayed');
+    const firstTaskSelector = '#' + taskData.tasks[0].id;
+    await workbenchPage.locator(firstTaskSelector + ' [data-key="owner"]').fill('PCM QA');
+    await workbenchPage.locator(firstTaskSelector + ' [data-key="owner"]').blur();
+    await workbenchPage.locator(firstTaskSelector + ' [data-key="dueDate"]').fill('2020-01-01');
+    await workbenchPage.locator(firstTaskSelector + ' [data-key="dueDate"]').dispatchEvent('change');
+    await workbenchPage.locator('#ownerFilter').selectOption('PCM QA');
+    assert.equal(await workbenchPage.locator('#tasks [data-task]').count(), 1, 'owner filter should show only tasks assigned to the selected owner');
+    await workbenchPage.locator('#ownerFilter').selectOption('unassigned');
+    assert.equal(await workbenchPage.locator('#tasks [data-task]').count(), taskData.tasks.length - 1, 'unassigned filter should exclude tasks with an owner');
+    await workbenchPage.locator('#ownerFilter').selectOption('all');
+    assert.equal(await workbenchPage.locator('#overdueCount').innerText(), '1', 'overdue metric should count unfinished tasks past their deadline');
+    assert.ok(await workbenchPage.locator(firstTaskSelector).getAttribute('class').then(value => value.includes('overdue')), 'overdue tasks should receive a visible overdue style');
+
     await workbenchPage.locator('#phaseFilter').selectOption('25');
     assert.ok(await workbenchPage.locator('#tasks [data-task]').count() >= 1, 'phase filter should retain tasks belonging to selected phase');
     assert.equal(await workbenchPage.locator('#tasks [data-task]').count(), taskData.tasks.filter(task => (task.phase || []).includes(25)).length, 'phase filter should exclude unrelated tasks');
