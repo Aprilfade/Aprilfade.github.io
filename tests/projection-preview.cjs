@@ -1,0 +1,41 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const {spawnSync} = require('node:child_process');
+const root = process.cwd();
+const script = path.join(root, 'scripts/preview-research-projections.cjs');
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'pcm26-preview-'));
+try {
+  fs.cpSync(path.join(root, 'pcm26/data'), path.join(temp, 'pcm26/data'), {recursive:true});
+  const dir = path.join(temp, 'pcm26/data');
+  const snapshot = () => Object.fromEntries(fs.readdirSync(dir).filter(n => n.endsWith('.json')).map(n => [n, fs.readFileSync(path.join(dir,n),'utf8')]));
+  const run = (...args) => spawnSync(process.execPath,[script,...args],{cwd:temp,encoding:'utf8'});
+  const original = snapshot();
+  let result = run('--check');
+  assert.equal(result.status,0,result.stderr || result.stdout);
+  assert.deepEqual(JSON.parse(result.stdout).changes,[]);
+  assert.deepEqual(snapshot(),original);
+  const file = path.join(dir,'research-tasks.json');
+  const data = JSON.parse(fs.readFileSync(file,'utf8'));
+  const task = data.tasks[0];
+  task.description = 'fixture: stale boundary';
+  fs.writeFileSync(file,JSON.stringify(data));
+  const stale = snapshot();
+  result = run();
+  assert.equal(result.status,0,result.stderr);
+  const changes = JSON.parse(result.stdout).changes;
+  assert.equal(changes.length,1);
+  assert.equal(changes[0].id,task.id);
+  assert.equal(changes[0].field,'description');
+  assert.equal(changes[0].current,'fixture: stale boundary');
+  assert.deepEqual(snapshot(),stale);
+  result = run('--check');
+  assert.equal(result.status,1);
+  assert.deepEqual(JSON.parse(result.stdout).changes,changes);
+  assert.deepEqual(snapshot(),stale);
+  console.log('Projection preview: clean, stale and check-mode cases passed without changing any JSON file.');
+} finally {
+  fs.rmSync(temp,{recursive:true,force:true});
+}
