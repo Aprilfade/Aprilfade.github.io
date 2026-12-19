@@ -69,8 +69,25 @@ for (const task of tasks?.tasks || []) {
 }
 for (const edge of graph?.relationships || []) {
   const source = recordsById.get(edge.record);
+  for (const key of ['id', 'from', 'to', 'type', 'label', 'record', 'status', 'note']) {
+    if (edge[key] === undefined || edge[key] === null || edge[key] === '') {
+      fail.push('graph relationship ' + (edge.id || '(unknown)') + ': missing ' + key);
+    }
+  }
+  if (edge.from && edge.to && edge.from === edge.to) {
+    fail.push('graph relationship ' + edge.id + ': source and target entities must differ');
+  }
+  if (edge.type && !/^[a-z][a-z0-9-]*$/.test(edge.type)) {
+    fail.push('graph relationship ' + edge.id + ': invalid relationship type ' + edge.type);
+  }
+  if (!['verified', 'partial'].includes(edge.status)) {
+    fail.push('graph relationship ' + edge.id + ': invalid evidence status ' + edge.status);
+  }
   if (source && (source.kind === 'checkpoint' || source.status === 'handoff')) {
     fail.push('graph relationship ' + edge.id + ': cannot use a handoff/checkpoint as technical evidence');
+  }
+  if (source && source.status === 'bounded-negative') {
+    fail.push('graph relationship ' + edge.id + ': bounded-negative record cannot support a positive relationship');
   }
   if (edge.status === 'verified' && source && source.status !== 'verified') {
     fail.push('graph relationship ' + edge.id + ': verified status exceeds supporting record status ' + source.status);
