@@ -584,6 +584,36 @@ async function getWithTransientRetry(request, url, options = {}) {
       localStorage.getItem('pcm26-research-task-activity-v1')
     ]);
     assert.deepEqual(afterRejectedImport, beforeRejectedImport, 'unsupported backup versions must not overwrite existing local task data');
+    // Simulate a one-shot quota error; both persisted keys and visible task state must roll back.
+    const beforeStorageFailure = await workbenchPage.evaluate(id => ({
+      state: localStorage.getItem('pcm26-research-tasks-v1'),
+      activity: localStorage.getItem('pcm26-research-task-activity-v1'),
+      status: JSON.parse(localStorage.getItem('pcm26-research-tasks-v1') || '{}')[id]?.status || 'open'
+    }), taskData.tasks[0].id);
+    await workbenchPage.evaluate(() => {
+      const original = Storage.prototype.setItem; let failOnce = true;
+      Storage.prototype.setItem = function(key,value) {
+        if(key==='pcm26-research-tasks-v1'&&failOnce){failOnce=false;throw new DOMException('QuotaExceededError fixture','QuotaExceededError')}
+        return original.call(this,key,value);
+      };
+    });
+    const attemptedStatus=beforeStorageFailure.status==='blocked'?'open':'blocked';
+    await workbenchPage.locator('#'+taskData.tasks[0].id+' [data-key="status"]').selectOption(attemptedStatus);
+    await workbenchPage.waitForFunction(()=>document.querySelector('#saveState').textContent.includes('浏览器存储失败'));
+    const afterStorageFailure=await workbenchPage.evaluate(id=>({state:localStorage.getItem('pcm26-research-tasks-v1'),activity:localStorage.getItem('pcm26-research-task-activity-v1'),status:document.querySelector('#'+id+' [data-key="status"]').value}),taskData.tasks[0].id);
+    assert.equal(afterStorageFailure.state,beforeStorageFailure.state,'failed write must roll back task state');
+    assert.equal(afterStorageFailure.activity,beforeStorageFailure.activity,'failed write must roll back activity history');
+    assert.equal(afterStorageFailure.status,beforeStorageFailure.status,'failed write must restore visible control');
+    // Corrupt JSON is write-locked and its raw value remains available in an export.
+    await workbenchPage.evaluate(()=>localStorage.setItem('pcm26-research-tasks-v1','{broken-json'));
+    await workbenchPage.reload({waitUntil:'networkidle'});
+    await workbenchPage.waitForFunction(()=>document.querySelector('#saveState').textContent.includes('损坏的本地数据'));
+    assert.equal(await workbenchPage.evaluate(()=>localStorage.getItem('pcm26-research-tasks-v1')),'{broken-json');
+    const corruptExportPromise=workbenchPage.waitForEvent('download');
+    await workbenchPage.locator('#export').click();
+    const corruptDownload=await corruptExportPromise;
+    const corruptBackup=JSON.parse(fs.readFileSync(await corruptDownload.path(),'utf8'));
+    assert.equal(corruptBackup.rawLocalStorage.tasks,'{broken-json','export must preserve raw corrupted data');
     await workbenchPage.close();
     const reviewResponse = await getWithTransientRetry(archivePage.request, new URL('/pcm26/review/', siteUrl).toString());
     assert.equal(reviewResponse.status(), 200, 'evidence review center should return HTTP 200');
