@@ -388,6 +388,26 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await archivePage.locator('#search').fill('');
     await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     assert.equal(await archivePage.locator('a[href="fields/"]').count(), 1, 'archive should link to database field catalog');
+    const crossLinksResponse = await archivePage.request.get(new URL('/pcm26/data/function-field-links.json', siteUrl).toString());
+    assert.equal(crossLinksResponse.ok(), true, 'function-field cross-reference JSON should return HTTP 200');
+    const crossLinks = await crossLinksResponse.json();
+    assert.equal(crossLinks.relationships.length, 4);
+    const functionIds = new Set(functionIndex.functions.map(fn => fn.id));
+    const fieldIdSet = new Set(fieldIndex.fields.map(field => field.id));
+    for (const edge of crossLinks.relationships) {
+      assert.ok(functionIds.has(edge.functionId), 'cross-reference function endpoint should resolve');
+      assert.ok(fieldIdSet.has(edge.fieldId), 'cross-reference field endpoint should resolve');
+      assert.ok(recordIdSet.has(edge.record), 'cross-reference evidence record should resolve');
+      assert.equal(edge.status, 'verified', 'only directly evidenced cross-references should be published');
+    }
+    await archivePage.goto(new URL('/pcm26/functions/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
+    await archivePage.waitForFunction(() => document.querySelector('#functionFieldLinks')?.innerText.includes('FireStaff'));
+    assert.equal(await archivePage.locator('#fn-FireStaff').count(), 1, 'function detail anchor should exist');
+    assert.ok((await archivePage.locator('#functionFieldLinks').innerText()).includes('0x803'), 'function page should link to coach team field');
+    await archivePage.goto(new URL('/pcm26/fields/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
+    await archivePage.waitForFunction(() => document.querySelector('#fieldFunctionLinks')?.innerText.includes('FireStaff'));
+    assert.equal(await archivePage.locator('#field-0x803').count(), 1, 'field detail anchor should exist');
+    assert.ok((await archivePage.locator('#fieldFunctionLinks').innerText()).includes('ConvertToStaff'), 'field page should link back to related function');
     const topicRoutes = ['/pcm26/database/', '/pcm26/staff/', '/pcm26/vm/', '/pcm26/gui/'];
     for (const route of topicRoutes) {
       const response = await archivePage.goto(new URL(route, siteUrl).toString(), { waitUntil: 'domcontentloaded' });
