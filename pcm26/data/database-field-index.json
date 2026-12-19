@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-19",
+  "description": "PCM26 database field catalog; field IDs and meanings are limited to the available research evidence.",
+  "fields": [
+    {
+      "id": "0x801",
+      "table": "DYN_coach",
+      "column": "firstname",
+      "valueType": "字符串",
+      "label": "教练名",
+      "record": "phase-25-26-coach-schema",
+      "status": "verified",
+      "evidence": "ConvertToStaff 写入目标；来源为 cyclist 0xB02。",
+      "boundary": "本条仅记录已有证据支持的字段身份/用途，不外推未确认的编码或枚举语义。"
+    },
+    {
+      "id": "0x802",
+      "table": "DYN_coach",
+      "column": "lastname",
+      "valueType": "字符串",
+      "label": "教练姓",
+      "record": "phase-25-26-coach-schema",
+      "status": "verified",
+      "evidence": "ConvertToStaff 写入目标；来源为 cyclist 0xB01。",
+      "boundary": "本条仅记录已有证据支持的字段身份/用途，不外推未确认的编码或枚举语义。"
+    },
+    {
+      "id": "0x811",
+      "table": "DYN_coach",
+      "column": "birthdate",
+      "valueType": "日期/编码值",
+      "label": "出生日期",
+      "record": "phase-25-26-coach-schema",
+      "status": "verified",
+      "evidence": "字段编号已由校验路径定位；更细的编码语义不在本条结论内。",
+      "boundary": "本条仅记录已有证据支持的字段身份/用途，不外推未确认的编码或枚举语义。"
+    },
+    {
+      "id": "0x803",
+      "table": "DYN_coach",
+      "column": "fkIDteam",
+      "valueType": "外键",
+      "label": "所属球队",
+      "record": "phase-25-26-coach-schema",
+      "status": "verified",
+      "evidence": "CheckRelation 指向 DYN_team；FireStaff 也读写此关联。",
+      "boundary": "本条仅记录已有证据支持的字段身份/用途，不外推未确认的编码或枚举语义。"
+    },
+    {
+      "id": "0x804",
+      "table": "DYN_coach",
+      "column": "fkIDregion",
+      "valueType": "外键",
+      "label": "所属地区",
+      "record": "phase-25-26-coach-schema",
+      "status": "verified",
+      "evidence": "CheckRelation 指向 STA_region。",
+      "boundary": "本条仅记录已有证据支持的字段身份/用途，不外推未确认的编码或枚举语义。"
+    },
+    {
+      "id": "0xB1D",
+      "table": "DYN_cyclist",
+      "column": "fkIDstaff_trainer",
+      "valueType": "外键",
+      "label": "车手关联教练",
+      "record": "staff-hire-fire-flow",
+      "status": "verified",
+      "evidence": "FireStaff 遍历车手并清除匹配的 trainer 关联。",
+      "boundary": "本条仅记录已有证据支持的字段身份/用途，不外推未确认的编码或枚举语义。"
+    },
+    {
+      "id": "0x2401",
+      "table": "DYN_scout",
+      "column": "firstname",
+      "valueType": "字符串",
+      "label": "侦察员名",
+      "record": "staff-hire-fire-flow",
+      "status": "partial",
+      "evidence": "表与列编号已在转换/招聘路径中使用；字段语义依据上下文，需补充 schema 校验证据。",
+      "boundary": "列编号已定位，但关联目标或语义仍需进一步核验。"
+    },
+    {
+      "id": "0x2402",
+      "table": "DYN_scout",
+      "column": "lastname",
+      "valueType": "字符串",
+      "label": "侦察员姓",
+      "record": "staff-hire-fire-flow",
+      "status": "partial",
+      "evidence": "表与列编号已在转换/招聘路径中使用；字段语义依据上下文，需补充 schema 校验证据。",
+      "boundary": "列编号已定位，但关联目标或语义仍需进一步核验。"
+    },
+    {
+      "id": "0x2403",
+      "table": "DYN_scout",
+      "column": "fkIDteam",
+      "valueType": "外键",
+      "label": "所属球队",
+      "record": "staff-hire-fire-flow",
+      "status": "verified",
+      "evidence": "侦察员球队关联字段。",
+      "boundary": "本条仅记录已有证据支持的字段身份/用途，不外推未确认的编码或枚举语义。"
+    },
+    {
+      "id": "0x2404",
+      "table": "DYN_scout",
+      "column": "fkIDfame",
+      "valueType": "外键",
+      "label": "名望等级",
+      "record": "staff-hire-fire-flow",
+      "status": "partial",
+      "evidence": "字段标识已确认；关联目标及业务语义尚需补齐。",
+      "boundary": "列编号已定位，但关联目标或语义仍需进一步核验。"
+    },
+    {
+      "id": "0x2405",
+      "table": "DYN_scout",
+      "column": "fkIDregion",
+      "valueType": "外键",
+      "label": "地区",
+      "record": "staff-hire-fire-flow",
+      "status": "partial",
+      "evidence": "字段标识已确认；完整关联校验证据待补。",
+      "boundary": "列编号已定位，但关联目标或语义仍需进一步核验。"
+    },
+    {
+      "id": "0x2406",
+      "table": "DYN_scout",
+      "column": "wage",
+      "valueType": "数值",
+      "label": "工资",
+      "record": "staff-hire-fire-flow",
+      "status": "verified",
+      "evidence": "ConvertToStaff / HireScout 路径涉及工资字段。",
+      "boundary": "本条仅记录已有证据支持的字段身份/用途，不外推未确认的编码或枚举语义。"
+    },
+    {
+      "id": "0x2413",
+      "table": "DYN_scout",
+      "column": "territory_scouted",
+      "valueType": "数值/标记",
+      "label": "已侦察区域",
+      "record": "staff-hire-fire-flow",
+      "status": "verified",
+      "evidence": "侦察员区域状态字段已定位。",
+      "boundary": "本条仅记录已有证据支持的字段身份/用途，不外推未确认的编码或枚举语义。"
+    },
+    {
+      "id": "0x2414",
+      "table": "DYN_scout",
+      "column": "birthdate",
+      "valueType": "日期/编码值",
+      "label": "出生日期",
+      "record": "staff-hire-fire-flow",
+      "status": "verified",
+      "evidence": "侦察员出生日期字段已定位。",
+      "boundary": "本条仅记录已有证据支持的字段身份/用途，不外推未确认的编码或枚举语义。"
+    },
+    {
+      "id": "0x904",
+      "table": "DYN_contract_cyclist",
+      "column": "wage",
+      "valueType": "数值",
+      "label": "合同工资",
+      "record": "staff-hire-fire-flow",
+      "status": "verified",
+      "evidence": "合同车手记录工资字段。",
+      "boundary": "本条仅记录已有证据支持的字段身份/用途，不外推未确认的编码或枚举语义。"
+    },
+    {
+      "id": "0x907",
+      "table": "DYN_contract_cyclist",
+      "column": "active",
+      "valueType": "布尔/标记",
+      "label": "合同是否有效",
+      "record": "staff-hire-fire-flow",
+      "status": "verified",
+      "evidence": "合同车手记录活动状态字段。",
+      "boundary": "本条仅记录已有证据支持的字段身份/用途，不外推未确认的编码或枚举语义。"
+    },
+    {
+      "id": "0x90C",
+      "table": "DYN_contract_cyclist",
+      "column": "iRole",
+      "valueType": "整数/枚举",
+      "label": "合同角色",
+      "record": "staff-hire-fire-flow",
+      "status": "verified",
+      "evidence": "合同车手记录角色字段；枚举取值含义未在本索引中展开。",
+      "boundary": "本条仅记录已有证据支持的字段身份/用途，不外推未确认的编码或枚举语义。"
+    }
+  ]
+}
