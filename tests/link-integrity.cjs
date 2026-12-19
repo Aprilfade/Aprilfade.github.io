@@ -113,8 +113,15 @@ for (const file of cssFiles) {
   for (const u of css.matchAll(/@import\s+["']([^"']+)["']/gi)) checkReference(file, u[1].trim(), 'CSS @import');
 }
 const sitemap = path.join(root, 'sitemap.xml');
+const requiredRoutes = [
+  '/', '/pcm26/', '/pcm26/progress/', '/pcm26/issues/', '/pcm26/timeline/',
+  '/pcm26/history/', '/pcm26/graph/', '/pcm26/functions/', '/pcm26/fields/',
+  '/pcm26/workbench/', '/pcm26/review/', '/pcm26/checkpoint/'
+];
+
 if (fs.existsSync(sitemap)) {
   const xml = fs.readFileSync(sitemap, 'utf8');
+  for (const route of requiredRoutes) if (!xml.includes('<loc>https://aprilfade.github.io' + route + '</loc>')) failures.push('sitemap.xml: missing required archive route ' + route);
   for (const m of xml.matchAll(/<loc>(https?:\/\/[^<]+)<\/loc>/gi)) {
     const url = new URL(m[1]);
     if (url.hostname !== 'aprilfade.github.io') continue;
