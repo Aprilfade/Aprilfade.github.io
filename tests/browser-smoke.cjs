@@ -325,6 +325,18 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     await archivePage.locator('#search').fill('no-such-research-entry');
     assert.equal(await archivePage.locator('#empty').isVisible(), true, 'empty state should appear when no records match');
     assert.deepEqual(archiveErrors, [], 'PCM26 archive should not emit uncaught JavaScript errors');
+    // Every archive record has a dedicated, stable detail page.
+    for (const record of researchIndex.records) {
+      const route = '/pcm26/records/' + record.id + '/';
+      const detailResponse = await archivePage.request.get(new URL(route, siteUrl).toString());
+      assert.equal(detailResponse.status(), 200, 'research detail page should return HTTP 200: ' + route);
+      const detailHtml = await detailResponse.text();
+      assert.ok(detailHtml.includes(record.title), 'detail page should show its research title: ' + record.id);
+      assert.ok(detailHtml.includes(record.evidence), 'detail page should preserve indexed evidence: ' + record.id);
+      assert.ok(detailHtml.includes(record.boundary), 'detail page should preserve evidence boundary: ' + record.id);
+      assert.ok(detailHtml.includes('record ID'), 'detail page should expose stable record identity: ' + record.id);
+    }
+    assert.equal(await archivePage.locator('#records .card a[href^="records/"]').count(), researchIndex.records.length, 'every archive card should link to a dedicated detail page');
     const graphResponse = await archivePage.request.get(new URL('/pcm26/data/research-graph.json', siteUrl).toString());
     assert.equal(graphResponse.ok(), true, 'research graph JSON should return HTTP 200');
     const graph = await graphResponse.json();
