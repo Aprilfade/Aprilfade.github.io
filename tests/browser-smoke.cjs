@@ -572,6 +572,12 @@ async function getWithTransientRetry(request, url, options = {}) {
     }));
     assert.ok(lifecycleState.activity.some(event => event.taskId === taskData.tasks[0].id && event.to === 'in_progress'), 'task status transition should persist locally');
     assert.equal(lifecycleState.tasks[taskData.tasks[0].id].outcomeNote, 'Smoke test: verification note saved separately from task status.', 'verification outcome note should persist independently');
+    const firstTaskHistory = lifecycleState.activity.filter(event => event.taskId === taskData.tasks[0].id);
+    for (const key of ['owner','dueDate','status','outcomeNote']) assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === key), 'task history should record '+key+' changes');
+    assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'owner' && event.to === 'PCM QA'), 'owner change should retain its new value');
+    assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'dueDate' && event.to === '2020-01-01'), 'deadline change should retain its new value');
+    assert.ok(firstTaskHistory.some(event => event.type === 'field' && event.key === 'outcomeNote'), 'verification note edits should be recorded');
+
     const exportPromise = workbenchPage.waitForEvent('download');
     await workbenchPage.locator('#export').click();
     const backupDownload = await exportPromise;
