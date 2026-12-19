@@ -118,6 +118,7 @@ const assert = require('node:assert/strict');
         assert.equal(await page.locator('#regionStatus').textContent(), '已切换至：' + name, region + ' selection should be announced');
         assert.equal(await page.evaluate(() => localStorage.getItem('teyvat-region')), region, region + ' selection should persist');
         assert.equal(await page.locator('.nation-motif [data-nation-motif="' + region + '"]').evaluate(el => getComputedStyle(el).display !== 'none'), true, region + ' should display its matching nation motif');
+        if (region === 'mondstadt') await page.evaluate(() => window.setPaimonSection('home'));
         await page.locator('#paimon').click();
         const spokenLine = await page.locator('#bubble').textContent();
         assert.ok(spokenLine.includes(paimonLinesByRegion[region]), region + ' should have a matching Paimon dialogue line');
