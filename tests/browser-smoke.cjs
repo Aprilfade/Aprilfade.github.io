@@ -469,6 +469,12 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     assert.equal(await archivePage.locator('#records .card[data-category~="staff"] a[href="staff/"]').count(), await archivePage.locator('#records .card[data-category~="staff"]').count(), 'every staff-related record should link to its topic');
     assert.equal(await archivePage.locator('#records .card[data-category~="vm"] a[href="vm/"]').count(), await archivePage.locator('#records .card[data-category~="vm"]').count(), 'every VM-related record should link to its topic');
     assert.equal(await archivePage.locator('#records .card[data-category~="gui"] a[href="gui/"]').count(), await archivePage.locator('#records .card[data-category~="gui"]').count(), 'every GUI-related record should link to its topic');
+    const timelineResponse = await archivePage.request.get(new URL('/pcm26/timeline/', siteUrl).toString());
+    assert.equal(timelineResponse.status(), 200, 'research timeline should return HTTP 200');
+    const timelineHtml = await timelineResponse.text();
+    assert.ok(timelineHtml.includes('研究时间线'), 'timeline should expose its title');
+    for (const record of researchIndex.records) assert.ok(timelineHtml.includes(record.id), 'timeline should include every research record: ' + record.id);
+    assert.ok(timelineHtml.includes('不代表真实日历时间'), 'timeline should disclose Phase-based ordering limitations');
     const progressResponse = await archivePage.request.get(new URL('/pcm26/progress/', siteUrl).toString());
     assert.equal(progressResponse.status(), 200, 'research progress dashboard should return HTTP 200');
     const progressHtml = await progressResponse.text();
