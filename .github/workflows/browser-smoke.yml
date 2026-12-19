@@ -38,6 +38,8 @@ jobs:
           exit 1
       - name: Exercise desktop and compatibility interactions
         run: node tests/browser-smoke.cjs
+      - name: Exercise evidence traceability page
+        run: node tests/traceability-browser.cjs
       - name: Upload desktop visual baselines
         if: always()
         uses: actions/upload-artifact@v4
