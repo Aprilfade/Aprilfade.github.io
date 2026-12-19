@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-19",
+  "description": "Function/API index. Entries summarize only existing research evidence and link to a supporting research record.",
+  "functions": [
+    {
+      "id": "HireStaff",
+      "category": "staff",
+      "phase": [],
+      "status": "verified",
+      "summary": "原生员工招聘入口，按员工角色分流并更新现有数据库记录。",
+      "evidence": "已确认参数读取、角色分支；角色 2 进入 HireScout 特殊路径。流程调用财务操作等相关逻辑。",
+      "boundary": "完整招聘业务的所有角色细节及 UI 触发链仍需进一步整理。",
+      "record": "staff-hire-fire-flow",
+      "keywords": [
+        "GM2_CGameProcess_Staff",
+        "HireScout",
+        "FinancialOperationWithDate"
+      ]
+    },
+    {
+      "id": "FireStaff",
+      "category": "staff",
+      "phase": [],
+      "status": "verified",
+      "summary": "解雇员工并清理车手 trainer 关联，不删除员工数据库行。",
+      "evidence": "读取 coach.fkIDteam 并更新球队关联；遍历 cyclist 0xB1D，清除匹配 trainer 链接。",
+      "boundary": "财务操作和新闻处理在调用方；不同参数路径仍需进一步核对。",
+      "record": "staff-hire-fire-flow",
+      "keywords": [
+        "GM2_CGameProcess_Staff",
+        "0x803",
+        "0xB1D"
+      ]
+    },
+    {
+      "id": "ConvertToStaff",
+      "category": "staff",
+      "phase": [],
+      "status": "verified",
+      "summary": "将车手转换为教练或侦察员，按目标表新增员工记录。",
+      "evidence": "已定位两个 AddRow：DYN_coach 与 DYN_scout；教练姓名来自 cyclist 0xB02/0xB01。",
+      "boundary": "部分列语义尚未解决，随机参数和完整字段映射需继续整理。",
+      "record": "phase-25-26-coach-schema",
+      "keywords": [
+        "AddRow",
+        "DYN_coach",
+        "DYN_scout",
+        "ComputeCoachCaracsWage"
+      ]
+    },
+    {
+      "id": "ManageContractEnding",
+      "category": "staff",
+      "phase": [],
+      "status": "verified",
+      "summary": "员工合同到期管理路径，是 FireStaff 的已确认调用方之一。",
+      "evidence": "已确认多个路径调用 GM2_CGameProcess_Staff::FireStaff；财务操作和新闻流程位于调用方。",
+      "boundary": "玩家主动发起解约入口尚未完整闭环。",
+      "record": "staff-hire-fire-flow",
+      "keywords": [
+        "contract",
+        "FireStaff",
+        "FinancialOperationWithDate"
+      ]
+    },
+    {
+      "id": "GetThis",
+      "category": "gui",
+      "phase": [],
+      "status": "partial",
+      "summary": "脚本 VM 外部函数，返回当前 GUI 组件指针。",
+      "evidence": "已定位 GetThis 注册索引 482，且观察到它被大量 GUI 脚本调用。",
+      "boundary": "调用上下文和组件生命周期仍需结合具体界面继续确认。",
+      "record": "gui-script-data-binding",
+      "keywords": [
+        "VM external 482",
+        "GUI component",
+        "context"
+      ]
+    },
+    {
+      "id": "GetData",
+      "category": "gui",
+      "phase": [],
+      "status": "partial",
+      "summary": "从当前 GUI 组件选中索引获取 DataItem。",
+      "evidence": "已定位外部函数索引 366；组件数据数组位于 +0x198，当前索引位于 +0x25C。",
+      "boundary": "DataItem 完整布局和不同页面数据语义仍需继续闭环。",
+      "record": "gui-script-data-binding",
+      "keywords": [
+        "VM external 366",
+        "DataItem",
+        "0x198",
+        "0x25C"
+      ]
+    },
+    {
+      "id": "AddInterface",
+      "category": "gui",
+      "phase": [
+        91
+      ],
+      "status": "verified",
+      "summary": "扩展 GUI 组件的数据项与接口对象容器，不是业务对象工厂。",
+      "evidence": "外部函数索引 351；已恢复 A/B 两组数组容量扩展、realloc、旧数组释放和元素迁移。",
+      "boundary": "接口对象的完整生命周期与业务层创建来源仍需验证。",
+      "record": "phase-91-addinterface",
+      "keywords": [
+        "VM external 351",
+        "realloc",
+        "0x198",
+        "0x250",
+        "0x258"
+      ]
+    },
+    {
+      "id": "Join_iGet",
+      "category": "database",
+      "phase": [
+        135
+      ],
+      "status": "partial",
+      "summary": "数据库 Join 系列外部函数之一，已定位注册入口与实现地址。",
+      "evidence": "Phase 135 定位 Join_iGet 注册点和实现 RVA，位于 LinkExternalFunction 注册路径。",
+      "boundary": "完整参数语义及运行时数据访问行为仍需继续验证。",
+      "record": "phase-135-join-registration",
+      "keywords": [
+        "VM external registration",
+        "Join",
+        "0x7D5230"
+      ]
+    }
+  ]
+}
