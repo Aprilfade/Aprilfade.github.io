@@ -7,7 +7,7 @@ const historyPath = path.join(root, 'pcm26', 'data', 'research-history.json');
 const history = JSON.parse(fs.readFileSync(historyPath, 'utf8'));
 const errors = [];
 const shaPattern = /^[0-9a-f]{40}$/;
-const isoPattern = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$/;
+const isoPattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/;
 const repoUrl = 'https://github.com/Aprilfade/Aprilfade.github.io/commit/';
 if (!Array.isArray(history.records) || !history.records.length) errors.push('history must contain records');
 const seenRecords = new Set();
@@ -15,7 +15,7 @@ for (const entry of history.records || []) {
   if (!entry || typeof entry.record !== 'string' || !entry.record) { errors.push('history entry has no record ID'); continue; }
   if (seenRecords.has(entry.record)) errors.push('duplicate history record ' + entry.record);
   seenRecords.add(entry.record);
-  if (typeof entry.path !== 'string' || !/^pcm26\\/records\\/[a-z0-9-]+\\/index\\.html$/.test(entry.path)) {
+  if (typeof entry.path !== 'string' || !/^pcm26\/records\/[a-z0-9-]+\/index\.html$/.test(entry.path)) {
     errors.push('history record ' + entry.record + ': invalid detail-page path');
     continue;
   }
@@ -34,7 +34,7 @@ for (const entry of history.records || []) {
     if (exists.status !== 0) { errors.push('history record ' + entry.record + ': commit does not exist in repository: ' + revision.sha); continue; }
     const changed = spawnSync('git', ['diff-tree', '--no-commit-id', '--name-only', '-r', revision.sha], { cwd: root, encoding: 'utf8' });
     if (changed.status !== 0) { errors.push('history record ' + entry.record + ': cannot inspect commit ' + revision.sha); continue; }
-    if (!changed.stdout.split(/\\r?\\n/).includes(entry.path)) {
+    if (!changed.stdout.split(/\r?\n/).includes(entry.path)) {
       errors.push('history record ' + entry.record + ': cited commit did not modify ' + entry.path + ' (' + revision.sha + ')');
     }
     const actualDate = spawnSync('git', ['show', '-s', '--format=%cI', revision.sha], { cwd: root, encoding: 'utf8' });
@@ -44,7 +44,7 @@ for (const entry of history.records || []) {
   }
 }
 if (errors.length) {
-  console.error('Research revision history validation failed:\\n' + errors.map((item, i) => (i + 1) + '. ' + item).join('\\n'));
+  console.error('Research revision history validation failed:\n' + errors.map((item, i) => (i + 1) + '. ' + item).join('\n'));
   process.exit(1);
 }
 console.log('Research revision history validated: ' + seenRecords.size + ' records; all listed commits exist and modify their cited detail pages.');
