@@ -1,6 +1,6 @@
 # PCM26 Research Archive v0.5.0
 
-> 发布候选说明。当前 main 已通过本轮桌面端自动化、质量门禁、Lighthouse Desktop、GitHub Pages 部署及真实域名桌面端回归；正式 Tag / GitHub Release 尚未创建。
+> 正式发布说明。v0.5.0 已于 2026-12-19 发布，Tag 与 GitHub Release 均已创建；发布工作流及生产环境桌面端验收通过。
 
 ## 研究任务工作台
 
@@ -27,6 +27,6 @@
 ## 发布信息
 
 - 目标版本：`v0.5.0`
-- Git Tag：待创建。
-- GitHub Release：待创建。
-- 功能冻结基线：`f04542bf82d05bf71b30a19e721319b3d1291293`（2026-12-19）。该提交已通过 Site Quality、Desktop Browser Smoke、Desktop Lighthouse、Pages Build/Deployment 与真实域名桌面端回归。正式 Tag 将指向包含本发布说明、并在合并后再次通过全部门禁的最终 main 提交。
+- Git Tag：`v0.5.0`（指向 `f7e5ab45480f9bee55923aaf4e7c39ab14ef589e`）。
+- GitHub Release：已正式发布，非 Pre-release。
+- 发布提交：`f7e5ab45480f9bee55923aaf4e7c39ab14ef589e`（2026-12-19）。Tag `v0.5.0` 精确指向该提交；该提交通过 Site Quality、Desktop Browser Smoke、Desktop Lighthouse、Pages Build/Deployment 与真实域名桌面端回归。

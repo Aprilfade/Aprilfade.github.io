@@ -1,6 +1,6 @@
 # TODO · v0.5.0 发布门禁与后续路线图
 
-> 当前目标：完成 v0.5.0 正式发布。除明确列为 v1.0 的项目外，不扩大本版本功能范围。\n> 最近一次 main 验收：`bf2899f7671f3aa7d7988d254c18ecf7229147d1`；Site Quality、Desktop Browser Smoke、Desktop Lighthouse、Pages Build/Deployment 与 Live Pages Browser Smoke 均通过。
+> v0.5.0 已于 2026-12-19 正式发布。后续工作转入 v0.6.0 规划；除明确列为 v1.0 的项目外，不提前开展移动端专项适配。\n> 最近一次 main 验收：`bf2899f7671f3aa7d7988d254c18ecf7229147d1`；Site Quality、Desktop Browser Smoke、Desktop Lighthouse、Pages Build/Deployment 与 Live Pages Browser Smoke 均通过。
 
 ## v0.5.0 发布门禁
 
@@ -10,9 +10,9 @@
 - [x] 复核研究索引、函数/字段索引、证据图谱、审阅队列和任务之间的引用一致性（Site Quality 数据完整性检查：通过）。
 - [x] 核对 README、CHANGELOG、发布说明、Sitemap 与正式版本记录（v0.4.0 归档说明已纠正；v0.5.0 仍明确标记为未发布）。
 - [x] 完成 v0.5.0 功能冻结：基线 `f04542bf82d05bf71b30a19e721319b3d1291293`；最终 Release Tag 将指向本 PR 合并后、重新通过全部门禁的 main 提交。冻结后不再加入功能。
-- [ ] 冻结提交通过 Site Quality、Desktop Browser Smoke、Desktop Lighthouse、Pages Build/Deployment 和真实域名桌面端回归。
-- [ ] 通过仓库 Publish GitHub Release 工作流创建 v0.5.0 正式 Tag 与 Release。
-- [ ] 发布后核对 Tag 指向、Release 类型、生产站点和发布说明。
+- [x] 冻结提交 `f7e5ab45480f9bee55923aaf4e7c39ab14ef589e` 通过 Site Quality、Desktop Browser Smoke、Desktop Lighthouse、Pages Build/Deployment 和真实域名桌面端回归。
+- [x] 通过 Publish GitHub Release 工作流创建 v0.5.0 正式 Tag 与 Release（Run #50485097261：success）。
+- [x] 发布后核对 Tag 指向、Release 类型与发布说明：`v0.5.0` 为正式版，Tag 指向 `f7e5ab45480f9bee55923aaf4e7c39ab14ef589e`；生产部署及 Live Pages Browser Smoke 已通过。
 
 ## v1.0 以后
 
