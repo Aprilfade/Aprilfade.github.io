@@ -40,6 +40,8 @@ jobs:
         run: node tests/browser-smoke.cjs
       - name: Exercise evidence traceability page
         run: node tests/traceability-browser.cjs
+      - name: Exercise function-field coverage report
+        run: node tests/function-field-coverage-browser.cjs
       - name: Upload desktop visual baselines
         if: always()
         uses: actions/upload-artifact@v4
