@@ -1001,3 +1001,13 @@ body[data-mode="night"] .chronicle-count {
 body[data-mode="night"] .project-status-footnote span {
   color: #e0c98f;
 }
+
+body[data-mode="night"] .timeline-toggle {
+  color: #c9d9c4;
+  border-color: rgba(169,199,173,.28);
+}
+body[data-mode="night"] .timeline-toggle:hover,
+body[data-mode="night"] .timeline-toggle:focus-visible {
+  color: #f0dfb1;
+  border-color: rgba(224,201,143,.55);
+}
