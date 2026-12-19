@@ -504,9 +504,7 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
     const taskData = await tasksResponse.json();
     assert.equal(taskData.tasks.length, 6, 'all unresolved research boundaries should produce a task');
     for (const task of taskData.tasks) assert.ok(recordIdSet.has(task.recordId), 'research task must link to an existing research record');
-    const graphResponse = await archivePage.request.get(new URL('/pcm26/data/research-graph.json', siteUrl).toString());
-    assert.equal(graphResponse.status(), 200, 'research evidence graph should return HTTP 200');
-    const graphData = await graphResponse.json();
+    const graphData = graph; // Reuse the graph JSON already loaded and validated above.
     for (const task of taskData.tasks) {
       for (const relation of task.relationships || []) {
         const edge = graphData.relationships.find(item => item.id === relation.id);
