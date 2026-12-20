@@ -1771,3 +1771,15 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     white-space: nowrap;
   }
 }
+
+
+/* Homepage P0 · keep the frame ornaments clear of the desktop masthead. */
+@media (min-width: 1101px) {
+  .wing {
+    top: 10px;
+    width: clamp(64px, 6vw, 96px);
+    opacity: .34;
+  }
+  .wing.left { left: -58px; }
+  .wing.right { right: -58px; }
+}
