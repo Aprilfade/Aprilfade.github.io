@@ -80,6 +80,23 @@ async function getWithTransientRetry(request, url, options = {}) {
       }));
       assert.ok(overflow.content <= overflow.viewport, 'page should not overflow horizontally at ' + testCase.name);
 
+      const linkGroups = page.locator('#groups > .group');
+      assert.equal(await linkGroups.count(), 3, 'homepage should render the three configured link groups');
+      assert.equal(await linkGroups.nth(0).getAttribute('data-group-index'), '0');
+      assert.ok(await linkGroups.nth(0).evaluate(node => node.classList.contains('group-primary')), 'personal destinations should be the primary link group');
+      assert.deepEqual(await linkGroups.evaluateAll(nodes => nodes.map(node => node.querySelectorAll('.link').length)), [4, 3, 4], 'personal, common and tool link counts should remain intact');
+      if (!testCase.mobile && testCase.viewport.width >= 901) {
+        const primaryLinks = linkGroups.nth(0).locator('.link');
+        const primaryBoxes = await primaryLinks.evaluateAll(nodes => nodes.map(node => {
+          const box = node.getBoundingClientRect();
+          return { width: box.width, height: box.height, top: box.top, bottom: box.bottom };
+        }));
+        assert.ok(primaryBoxes.every(box => box.width > 0 && box.height >= 100), 'personal destination cards should use the larger desktop presentation');
+        assert.ok(Math.max(...primaryBoxes.map(box => box.height)) - Math.min(...primaryBoxes.map(box => box.height)) <= 1, 'personal destination cards should have a consistent height');
+        const columns = await linkGroups.nth(0).locator('.links').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+        assert.equal(columns, 4, 'personal destination cards should form a four-column desktop row');
+      }
+
       const projectCards = page.locator('.archive-card');
       assert.equal(await projectCards.count(), 3, 'homepage should present three project cards');
       for (let index = 0; index < 3; index += 1) {
