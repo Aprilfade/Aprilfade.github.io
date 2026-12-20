@@ -1042,8 +1042,8 @@ body[data-mode="night"] .timeline-toggle:focus-visible {
   .hero .bio { font-size: clamp(17px, 1.05vw, 20px); max-width: 620px; }
   .art { min-height: clamp(560px, 43vh, 820px); }
   .lumine { height: clamp(560px, 43vh, 820px); max-width: 88%; }
-  .paimon { width: clamp(100px, 6vw, 136px); }
-  .paimon-hint { top: calc(clamp(100px, 6vw, 136px) + 12px); max-width: 150px; font-size: 12px; }
+  .paimon { left: clamp(-44px, -2.3vw, -32px); width: clamp(100px, 6vw, 136px); }
+  .paimon-hint { left: clamp(-44px, -2.3vw, -32px); top: calc(clamp(100px, 6vw, 136px) + 12px); max-width: 150px; font-size: 12px; }
   .dossier { gap: clamp(28px, 2vw, 42px); padding: clamp(26px, 2vw, 40px); }
   .dossier-name { font-size: clamp(22px, 1.3vw, 28px); }
   .dossier-copy { font-size: clamp(13px, .8vw, 16px); max-width: 560px; }
