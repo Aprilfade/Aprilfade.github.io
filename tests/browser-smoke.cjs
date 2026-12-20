@@ -902,6 +902,7 @@ async function getWithTransientRetry(request, url, options = {}) {
           const box = node.getBoundingClientRect();
           return { left: box.left, right: box.right, top: box.top, bottom: box.bottom, width: box.width, height: box.height };
         };
+        const frame = rect('.frame');
         const hero = rect('#home');
         const text = rect('#home .hero-text');
         const art = rect('#home .art');
@@ -910,11 +911,15 @@ async function getWithTransientRetry(request, url, options = {}) {
         return {
           viewport: document.documentElement.clientWidth,
           document: document.documentElement.scrollWidth,
-          hero, text, art, title,
+          frame, hero, text, art, title,
           archiveColumns: archive.split(' ').filter(Boolean).length,
         };
       });
       assert.ok(layout.document <= layout.viewport, 'desktop page must not overflow horizontally at ' + viewport.width + 'px');
+      const frameRatio = layout.frame.width / layout.viewport;
+      if (viewport.width === 1920) assert.ok(frameRatio >= 0.72, '1920px desktop frame should use the available canvas instead of staying at the 1120px base width');
+      if (viewport.width === 2560) assert.ok(frameRatio >= 0.65, '2560px desktop frame should scale beyond the standard desktop width');
+      if (viewport.width === 3840) assert.ok(frameRatio >= 0.54, '4K desktop frame should remain comfortably readable and not collapse into a narrow centered column');
       for (const [name, box] of Object.entries({ hero: layout.hero, text: layout.text, art: layout.art, title: layout.title })) {
         assert.ok(box && box.width > 0 && box.height > 0, name + ' must have a visible layout box at ' + viewport.width + 'px');
       }
