@@ -133,6 +133,23 @@ async function getWithTransientRetry(request, url, options = {}) {
 
       const projectCards = page.locator('.archive-card');
       assert.equal(await projectCards.count(), 3, 'homepage should present three project cards');
+      if (!testCase.mobile && testCase.viewport.width >= 1101) {
+        const cardMetrics = await projectCards.evaluateAll(nodes => nodes.map(node => {
+          const rail = getComputedStyle(node, '::before');
+          const type = getComputedStyle(node.querySelector('.archive-type'));
+          return {
+            height: node.getBoundingClientRect().height,
+            railOpacity: Number.parseFloat(rail.opacity),
+            railWidth: Number.parseFloat(rail.width),
+            typeBorder: type.borderLeftWidth,
+            actionArrow: getComputedStyle(node.querySelector('.project-open'), '::after').content
+          };
+        }));
+        assert.ok(Math.max(...cardMetrics.map(item => item.height)) - Math.min(...cardMetrics.map(item => item.height)) <= 2, 'desktop project cards should share one consistent height');
+        assert.ok(cardMetrics.every(item => item.railOpacity >= .5 && item.railWidth >= 2), 'desktop project cards should retain visible category accent rails');
+        assert.ok(cardMetrics.every(item => item.typeBorder !== '0px'), 'desktop project category labels should read as compact category markers');
+        assert.ok(cardMetrics.every(item => item.actionArrow.includes('↗')), 'desktop project actions should communicate that they open a project dossier');
+      }
       for (let index = 0; index < 3; index += 1) {
         assert.equal(await projectCards.nth(index).locator('.project-open').count(), 1, 'each project card should have one consistent primary action');
         assert.equal(await projectCards.nth(index).locator('.project-link').count(), 0, 'generic developer links should not clutter project-specific card actions');

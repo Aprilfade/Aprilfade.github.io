@@ -1827,3 +1827,51 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     border-left-color: rgba(154, 183, 151, .25);
   }
 }
+
+
+/* Homepage P0 · give the three project cards distinct, persistent category accents. */
+@media (min-width: 1101px) {
+  .archive-card::before {
+    width: 3px;
+    opacity: .62;
+  }
+  .archive-card:nth-child(1)::before {
+    background: linear-gradient(180deg, transparent, #83aa91 18%, #83aa91 82%, transparent);
+  }
+  .archive-card:nth-child(2)::before {
+    background: linear-gradient(180deg, transparent, #c3a36b 18%, #c3a36b 82%, transparent);
+  }
+  .archive-card:nth-child(3)::before {
+    background: linear-gradient(180deg, transparent, #8c9fc0 18%, #8c9fc0 82%, transparent);
+  }
+  .archive-card:hover::before {
+    opacity: 1;
+  }
+  .archive-card .archive-type {
+    display: inline-flex;
+    align-self: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px 7px;
+    border-left: 2px solid currentColor;
+    background: rgba(157, 183, 157, .075);
+    letter-spacing: 1.7px;
+  }
+  .archive-card:nth-child(2) .archive-type {
+    color: #a88a55;
+    background: rgba(195, 163, 107, .08);
+  }
+  .archive-card:nth-child(3) .archive-type {
+    color: #8293b2;
+    background: rgba(140, 159, 192, .09);
+  }
+  .archive-card .project-open::after {
+    content: "↗";
+    margin-left: 3px;
+    font-size: 11px;
+    opacity: .72;
+  }
+  body[data-mode="night"] .archive-card .archive-type {
+    background: rgba(255, 255, 255, .035);
+  }
+}
