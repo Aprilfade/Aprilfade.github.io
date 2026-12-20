@@ -1122,6 +1122,8 @@ async function getWithTransientRetry(request, url, options = {}) {
           frame, hero, text, art, title, nav, navBrand, navActions, leftWing, rightWing, visualToggle, paimon, paimonHint, timeline, timelineCard, timelineTags,
           titleFontSize: parseFloat(getComputedStyle(document.querySelector('#home .name')).fontSize),
           titleLineHeight: parseFloat(getComputedStyle(document.querySelector('#home .name')).lineHeight),
+          navLinkFontSize: parseFloat(getComputedStyle(document.querySelector('.nav-links a')).fontSize),
+          sectionHeadingFontSize: parseFloat(getComputedStyle(document.querySelector('.section-heading')).fontSize),
           archiveColumns: archive.split(' ').filter(Boolean).length,
         };
       });
@@ -1133,8 +1135,8 @@ async function getWithTransientRetry(request, url, options = {}) {
       if (viewport.width === 3840) {
         assert.ok(frameRatio >= 0.64, '4K desktop frame should use a balanced share of the available canvas');
         assert.ok(layout.timeline && layout.timeline.width / layout.frame.width >= 0.68, '4K research chronology should scale with the wider content frame');
-        assert.ok(parseFloat(getComputedStyle(document.querySelector('.nav-links a')).fontSize) >= 13, '4K navigation typography should scale with the ultrawide frame');
-        assert.ok(parseFloat(getComputedStyle(document.querySelector('.section-heading')).fontSize) >= 34, '4K section headings should retain clear hierarchy');
+        assert.ok(layout.navLinkFontSize >= 13, '4K navigation typography should scale with the ultrawide frame');
+        assert.ok(layout.sectionHeadingFontSize >= 34, '4K section headings should retain clear hierarchy');
       }
       if (viewport.width >= 2560) assert.ok(layout.title.height <= layout.titleLineHeight * 1.15, 'ultrawide hero title should remain on one line instead of breaking into a narrow two-line stack');
       for (const [name, box] of Object.entries({ hero: layout.hero, text: layout.text, art: layout.art, title: layout.title })) {
