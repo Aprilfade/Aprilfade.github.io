@@ -1048,8 +1048,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       if (viewport.width >= 1101) {
         assert.ok(layout.paimon.left >= layout.art.left + layout.art.width * 0.07, 'desktop Paimon badge should sit inside the artwork composition instead of touching its left edge at ' + viewport.width + 'px');
         assert.ok(layout.paimon.left + layout.paimon.width / 2 > layout.art.left + layout.art.width * 0.07 && layout.paimon.left + layout.paimon.width / 2 < layout.art.left + layout.art.width * 0.32, 'desktop Paimon badge should sit in the upper-left companion zone, above the wing silhouette at ' + viewport.width + 'px');
-        assert.ok(Math.abs(layout.paimonHint.left - layout.paimon.left) <= 20, 'Paimon hint should remain visually grouped with the badge at ' + viewport.width + 'px');
-        assert.ok(layout.paimonHint.top >= layout.paimon.bottom, 'Paimon hint should sit below the badge without covering it at ' + viewport.width + 'px');
+        assert.equal(await introPage.locator('#home .paimon-hint').evaluate(element => getComputedStyle(element).display), 'none', 'desktop Paimon label should stay out of the artwork; the badge remains keyboard accessible');
       }
       if (viewport.width >= 1600) assert.ok(layout.titleFontSize >= 78, 'large desktop hero title should scale with the wider canvas at ' + viewport.width + 'px');
       const overlaps = layout.text.left < layout.art.right && layout.text.right > layout.art.left && layout.text.top < layout.art.bottom && layout.text.bottom > layout.art.top;
