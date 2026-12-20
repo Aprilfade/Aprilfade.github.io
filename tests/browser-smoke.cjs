@@ -175,6 +175,22 @@ async function getWithTransientRetry(request, url, options = {}) {
         assert.ok(Math.max(...buttonBoxes.map(box => box.top)) - Math.min(...buttonBoxes.map(box => box.top)) <= 2, 'all seven desktop elements should stay aligned in one row');
       }
 
+      const footerLink = page.locator('footer a[href="https://github.com/Aprilfade"]');
+      assert.equal(await footerLink.count(), 1, 'homepage footer should retain its official GitHub destination');
+      assert.equal(await footerLink.getAttribute('target'), '_blank', 'footer GitHub destination should open separately');
+      assert.ok((await footerLink.getAttribute('rel') || '').includes('noopener'), 'footer external link should retain noopener protection');
+      if (!testCase.mobile && testCase.viewport.width >= 901) {
+        const footerVisual = await footerLink.evaluate(node => {
+          const box = node.getBoundingClientRect();
+          const style = getComputedStyle(node);
+          const arrow = getComputedStyle(node, '::after');
+          return { width: box.width, height: box.height, border: style.borderTopWidth, background: style.backgroundColor, arrow: arrow.content };
+        });
+        assert.ok(footerVisual.width >= 112 && footerVisual.height >= 40, 'desktop footer destination should have a deliberate, comfortable hit area');
+        assert.notEqual(footerVisual.border, '0px', 'desktop footer destination should read as a distinct closing action');
+        assert.ok(footerVisual.arrow.includes('↗'), 'desktop footer destination should communicate external navigation');
+      }
+
       const statusBoard = page.locator('.project-status-board');
       assert.equal(await statusBoard.count(), 1, 'research archive should expose one project status board');
       assert.equal(await statusBoard.locator('.status-entry').count(), 6, 'project status board should distinguish six evidence areas');

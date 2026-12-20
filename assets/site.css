@@ -1950,3 +1950,53 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     background: rgba(129, 151, 188, .14);
   }
 }
+
+
+/* Homepage P0 · give the final GitHub destination a clear, accessible closing treatment. */
+@media (min-width: 901px) {
+  footer {
+    min-height: 66px;
+    margin-top: clamp(38px, 4vw, 54px);
+    padding: 18px 8px 8px;
+    gap: 16px;
+  }
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 112px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid rgba(110, 155, 131, .34);
+    background: rgba(157, 183, 157, .07);
+    color: #638d75;
+    font-size: 10px;
+    letter-spacing: 1.7px;
+    transition: background .2s, border-color .2s, color .2s, transform .2s, box-shadow .2s;
+  }
+  footer a::after {
+    content: "↗";
+    font-family: sans-serif;
+    font-size: 12px;
+    line-height: 1;
+    opacity: .78;
+  }
+  footer a:hover {
+    transform: translateY(-2px);
+    border-color: rgba(110, 155, 131, .68);
+    background: rgba(157, 183, 157, .15);
+    color: #456f59;
+    box-shadow: 0 4px 12px rgba(91, 119, 91, .1);
+  }
+  body[data-mode="night"] footer a {
+    border-color: rgba(164, 184, 148, .3);
+    background: rgba(164, 184, 148, .06);
+    color: #b5cdb5;
+  }
+  body[data-mode="night"] footer a:hover {
+    border-color: rgba(189, 169, 123, .58);
+    background: rgba(189, 169, 123, .12);
+    color: #e4d3a9;
+  }
+}
