@@ -113,6 +113,14 @@ async function getWithTransientRetry(request, url, options = {}) {
         assert.ok(Math.max(...fields) - Math.min(...fields) <= 1, 'desktop profile attribute tiles should align to a shared height');
       }
 
+      if (!testCase.mobile && testCase.viewport.width >= 901) {
+        const profileBottom = (await travelerProfile.boundingBox()).y + (await travelerProfile.boundingBox()).height;
+        const firstDestinationHeading = await page.locator('#groups .group').first().locator('.group-title').boundingBox();
+        assert.ok(firstDestinationHeading, 'personal destination directory should render after the traveler dossier');
+        const transitionGap = firstDestinationHeading.y - profileBottom;
+        assert.ok(transitionGap >= 30 && transitionGap <= 72, `desktop profile-to-destination transition should feel connected without crowding (actual ${transitionGap.toFixed(1)}px)`);
+      }
+
       const projectCards = page.locator('.archive-card');
       assert.equal(await projectCards.count(), 3, 'homepage should present three project cards');
       for (let index = 0; index < 3; index += 1) {
