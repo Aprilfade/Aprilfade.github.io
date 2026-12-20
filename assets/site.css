@@ -1679,3 +1679,45 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     padding-top: clamp(16px, 1.8vw, 24px);
   }
 }
+
+
+/* Homepage P0 · pair Paimon with the traveler and scale the title with the desktop canvas. */
+@media (min-width: 1101px) {
+  .hero {
+    min-height: clamp(550px, 56vw, 680px);
+  }
+  .paimon {
+    left: 12%;
+    right: auto;
+    top: 2%;
+    width: clamp(76px, 7vw, 96px);
+    margin-left: 0;
+    filter: drop-shadow(0 4px 10px rgba(90, 100, 73, .22))
+      drop-shadow(0 10px 20px rgba(90, 100, 73, .14));
+  }
+  .paimon-hint {
+    display: none;
+    left: 12%;
+    right: auto;
+    top: calc(2% + clamp(76px, 7vw, 96px) + 8px);
+    width: max-content;
+    transform: none;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-align: center;
+  }
+  .bubble {
+    left: 12%;
+    right: auto;
+    top: calc(2% + clamp(76px, 7vw, 96px) + 30px);
+    width: 210px;
+    margin-left: 0;
+  }
+}
+@media (min-width: 1600px) {
+  .hero .name {
+    font-size: clamp(78px, 4.5vw, 86px);
+    letter-spacing: clamp(7px, .6vw, 10px);
+    line-height: 1.06;
+  }
+}

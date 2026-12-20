@@ -1022,11 +1022,13 @@ async function getWithTransientRetry(request, url, options = {}) {
         const text = rect('#home .hero-text');
         const art = rect('#home .art');
         const title = rect('#home .name');
+        const paimon = rect('#home .paimon');
+        const paimonHint = rect('#home .paimon-hint');
         const archive = getComputedStyle(document.querySelector('.archive-grid')).gridTemplateColumns;
         return {
           viewport: document.documentElement.clientWidth,
           document: document.documentElement.scrollWidth,
-          frame, hero, text, art, title,
+          frame, hero, text, art, title, paimon, paimonHint,
           titleFontSize: parseFloat(getComputedStyle(document.querySelector('#home .name')).fontSize),
           titleLineHeight: parseFloat(getComputedStyle(document.querySelector('#home .name')).lineHeight),
           archiveColumns: archive.split(' ').filter(Boolean).length,
@@ -1043,6 +1045,12 @@ async function getWithTransientRetry(request, url, options = {}) {
       }
       assert.ok(layout.text.left >= layout.hero.left - 1 && layout.text.right <= layout.hero.right + 1, 'hero copy must remain inside the hero at ' + viewport.width + 'px');
       assert.ok(layout.art.left >= layout.hero.left - 1 && layout.art.right <= layout.hero.right + 1, 'hero artwork must remain inside the hero at ' + viewport.width + 'px');
+      if (viewport.width >= 1101) {
+        assert.ok(layout.paimon.left >= layout.art.left + layout.art.width * 0.07, 'desktop Paimon badge should sit inside the artwork composition instead of touching its left edge at ' + viewport.width + 'px');
+        assert.ok(layout.paimon.left + layout.paimon.width / 2 > layout.art.left + layout.art.width * 0.07 && layout.paimon.left + layout.paimon.width / 2 < layout.art.left + layout.art.width * 0.32, 'desktop Paimon badge should sit in the upper-left companion zone, above the wing silhouette at ' + viewport.width + 'px');
+        assert.equal(await introPage.locator('#home .paimon-hint').evaluate(element => getComputedStyle(element).display), 'none', 'desktop Paimon label should stay out of the artwork; the badge remains keyboard accessible');
+      }
+      if (viewport.width >= 1600) assert.ok(layout.titleFontSize >= 78, 'large desktop hero title should scale with the wider canvas at ' + viewport.width + 'px');
       const overlaps = layout.text.left < layout.art.right && layout.text.right > layout.art.left && layout.text.top < layout.art.bottom && layout.text.bottom > layout.art.top;
       assert.equal(overlaps, false, 'hero copy and artwork must not overlap at ' + viewport.width + 'px');
       assert.ok(layout.archiveColumns >= 2, 'project archive must retain a multi-column desktop grid at ' + viewport.width + 'px');
