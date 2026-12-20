@@ -1025,13 +1025,14 @@ async function getWithTransientRetry(request, url, options = {}) {
         const nav = rect('.site-nav');
         const navBrand = rect('.nav-brand');
         const navActions = rect('.nav-actions');
+        const visualToggle = rect('#visualModeToggle');
         const paimon = rect('#home .paimon');
         const paimonHint = rect('#home .paimon-hint');
         const archive = getComputedStyle(document.querySelector('.archive-grid')).gridTemplateColumns;
         return {
           viewport: document.documentElement.clientWidth,
           document: document.documentElement.scrollWidth,
-          frame, hero, text, art, title, nav, navBrand, navActions, paimon, paimonHint,
+          frame, hero, text, art, title, nav, navBrand, navActions, visualToggle, paimon, paimonHint,
           titleFontSize: parseFloat(getComputedStyle(document.querySelector('#home .name')).fontSize),
           titleLineHeight: parseFloat(getComputedStyle(document.querySelector('#home .name')).lineHeight),
           archiveColumns: archive.split(' ').filter(Boolean).length,
@@ -1049,6 +1050,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       if (viewport.width >= 901 && viewport.width <= 1100) {
         assert.ok(layout.navBrand.left >= layout.nav.left - 1 && layout.navBrand.right <= layout.nav.right + 1, 'compact desktop brand must remain inside navigation at ' + viewport.width + 'px');
         assert.ok(layout.navActions.left >= layout.nav.left - 1 && layout.navActions.right <= layout.nav.right + 1, 'compact desktop controls must remain inside navigation at ' + viewport.width + 'px');
+        assert.ok(layout.visualToggle.left >= layout.nav.left + 4 && layout.visualToggle.right <= layout.nav.right - 4, 'compact desktop visual toggle must remain fully visible with safe side clearance at ' + viewport.width + 'px');
       }
       assert.ok(layout.text.left >= layout.hero.left - 1 && layout.text.right <= layout.hero.right + 1, 'hero copy must remain inside the hero at ' + viewport.width + 'px');
       assert.ok(layout.art.left >= layout.hero.left - 1 && layout.art.right <= layout.hero.right + 1, 'hero artwork must remain inside the hero at ' + viewport.width + 'px');
