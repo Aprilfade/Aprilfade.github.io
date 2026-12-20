@@ -912,6 +912,8 @@ async function getWithTransientRetry(request, url, options = {}) {
           viewport: document.documentElement.clientWidth,
           document: document.documentElement.scrollWidth,
           frame, hero, text, art, title,
+          titleFontSize: parseFloat(getComputedStyle(document.querySelector('#home .name')).fontSize),
+          titleLineHeight: parseFloat(getComputedStyle(document.querySelector('#home .name')).lineHeight),
           archiveColumns: archive.split(' ').filter(Boolean).length,
         };
       });
@@ -920,6 +922,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       if (viewport.width === 1920) assert.ok(frameRatio >= 0.72, '1920px desktop frame should use the available canvas instead of staying at the 1120px base width');
       if (viewport.width === 2560) assert.ok(frameRatio >= 0.65, '2560px desktop frame should scale beyond the standard desktop width');
       if (viewport.width === 3840) assert.ok(frameRatio >= 0.54, '4K desktop frame should remain comfortably readable and not collapse into a narrow centered column');
+      if (viewport.width >= 2560) assert.ok(layout.title.height <= layout.titleLineHeight * 1.15, 'ultrawide hero title should remain on one line instead of breaking into a narrow two-line stack');
       for (const [name, box] of Object.entries({ hero: layout.hero, text: layout.text, art: layout.art, title: layout.title })) {
         assert.ok(box && box.width > 0 && box.height > 0, name + ' must have a visible layout box at ' + viewport.width + 'px');
       }
