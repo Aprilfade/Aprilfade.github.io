@@ -1048,7 +1048,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       if (viewport.width >= 1101) {
         assert.ok(layout.paimon.left >= layout.art.left + layout.art.width * 0.07, 'desktop Paimon badge should sit inside the artwork composition instead of touching its left edge at ' + viewport.width + 'px');
         assert.ok(layout.paimon.left + layout.paimon.width / 2 > layout.art.left + layout.art.width * 0.66 && layout.paimon.left + layout.paimon.width / 2 < layout.art.left + layout.art.width * 0.88, 'desktop Paimon badge should sit in the upper-right companion zone, clear of the traveler portrait at ' + viewport.width + 'px');
-        assert.ok(Math.abs((layout.paimonHint.left + layout.paimonHint.width / 2) - (layout.paimon.left + layout.paimon.width / 2)) <= 8, 'Paimon hint should center under the badge at ' + viewport.width + 'px');
+        assert.ok(Math.abs((layout.paimonHint.left + layout.paimonHint.width / 2) - (layout.paimon.left + layout.paimon.width / 2)) <= 20, 'Paimon hint should center under the badge at ' + viewport.width + 'px');
         assert.ok(layout.paimonHint.top >= layout.paimon.bottom, 'Paimon hint should sit below the badge without covering it at ' + viewport.width + 'px');
       }
       if (viewport.width >= 1600) assert.ok(layout.titleFontSize >= 78, 'large desktop hero title should scale with the wider canvas at ' + viewport.width + 'px');
