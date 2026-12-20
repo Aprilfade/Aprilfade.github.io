@@ -212,6 +212,21 @@ async function getWithTransientRetry(request, url, options = {}) {
       assert.equal(await page.locator('body').getAttribute('data-mode'), 'night', 'night mode should activate');
       assert.equal(await page.getByRole('button', { name: '切换白昼' }).count(), 1, 'theme button accessible name should track its visible label');
 
+      if (!testCase.mobile && testCase.viewport.width >= 1200) {
+        const chronicleTimeline = page.locator('#chronicle .timeline');
+        const timelineWidth = await chronicleTimeline.evaluate(node => node.getBoundingClientRect().width);
+        assert.ok(timelineWidth >= 1040, 'wide desktop research chronicle should use the available reading width');
+        const firstTimelineItem = page.locator('#chronicle .timeline-item').first();
+        const phaseLabel = firstTimelineItem.locator('.timeline-phase');
+        const phaseStyle = await phaseLabel.evaluate(node => getComputedStyle(node));
+        assert.equal(phaseStyle.display, 'inline-flex', 'desktop Phase labels should use the editorial marker treatment');
+        assert.equal(phaseStyle.whiteSpace, 'nowrap', 'desktop Phase labels should not wrap');
+        const firstTimelineCard = firstTimelineItem.locator('.timeline-card');
+        const cardStyle = await firstTimelineCard.evaluate(node => getComputedStyle(node));
+        assert.ok(parseFloat(cardStyle.paddingLeft) >= 22, 'desktop research cards should have generous horizontal padding');
+        assert.ok(parseFloat(cardStyle.fontSize) >= 15, 'desktop research card headings should remain comfortably readable');
+      }
+
       for (const sectionId of ['archive', 'chronicle', 'elements']) {
         const section = page.locator('#' + sectionId);
         assert.equal(await section.evaluate(element => getComputedStyle(element).contentVisibility), 'auto', sectionId + ' should defer offscreen rendering');
