@@ -1011,3 +1011,62 @@ body[data-mode="night"] .timeline-toggle:focus-visible {
   color: #f0dfb1;
   border-color: rgba(224,201,143,.55);
 }
+
+/* Homepage P0 · scale the composition for large desktop and 4K displays.
+   The fixed 1120px frame looked balanced at 1440px but became undersized on
+   1920px–3840px monitors. Keep the established layout; give it room to breathe. */
+@media (min-width: 1800px) and (max-width: 2399px) {
+  .frame { max-width: min(92vw, 1480px); }
+}
+@media (min-width: 2400px) and (max-width: 3199px) {
+  .frame { max-width: min(90vw, 1760px); }
+}
+@media (min-width: 3200px) {
+  .frame { max-width: min(88vw, 2200px); }
+}
+@media (min-width: 1800px) {
+  .wrap {
+    padding: clamp(52px, 3.2vw, 72px) clamp(52px, 3.4vw, 76px) clamp(48px, 3vw, 68px);
+  }
+  .site-nav { gap: clamp(22px, 1.5vw, 34px); padding-bottom: 26px; margin-bottom: 28px; }
+  .nav-links { gap: clamp(22px, 1.35vw, 34px); }
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(36px, 3vw, 76px);
+    min-height: clamp(620px, 56vh, 900px);
+  }
+  .hero .name {
+    font-size: clamp(64px, 4.5vw, 104px);
+    letter-spacing: clamp(4px, .42vw, 9px);
+  }
+  .hero .bio { font-size: clamp(17px, 1.05vw, 20px); max-width: 620px; }
+  .art { min-height: clamp(560px, 43vh, 820px); }
+  .lumine { height: clamp(560px, 43vh, 820px); max-width: 88%; }
+  .paimon { width: clamp(100px, 6vw, 136px); }
+  .paimon-hint { top: calc(clamp(100px, 6vw, 136px) + 12px); max-width: 150px; font-size: 12px; }
+  .dossier { gap: clamp(28px, 2vw, 42px); padding: clamp(26px, 2vw, 40px); }
+  .dossier-name { font-size: clamp(22px, 1.3vw, 28px); }
+  .dossier-copy { font-size: clamp(13px, .8vw, 16px); max-width: 560px; }
+  .dossier-stat { padding: clamp(14px, 1vw, 20px); }
+  .dossier-stat b { font-size: clamp(14px, .85vw, 17px); }
+  .dossier-stat span { font-size: clamp(11px, .65vw, 13px); }
+  .traveler-profile { padding: clamp(36px, 2.6vw, 56px); column-gap: clamp(42px, 4vw, 84px); }
+  .profile-name { font-size: clamp(27px, 1.7vw, 36px); }
+  .profile-desc { font-size: clamp(14px, .9vw, 17px); }
+  .profile-field { min-height: clamp(104px, 7vw, 136px); padding: clamp(18px, 1.3vw, 26px); }
+  .profile-field strong { font-size: clamp(16px, .95vw, 19px); }
+  .profile-field span { font-size: clamp(12px, .75vw, 15px); }
+  .archive-grid { gap: clamp(22px, 1.6vw, 34px); }
+  .archive-card { min-height: clamp(360px, 22vw, 480px); padding: clamp(30px, 2vw, 44px); }
+  .archive-title { font-size: clamp(21px, 1.35vw, 27px); }
+  .archive-desc { font-size: clamp(14px, .9vw, 17px); }
+  .project-chip { font-size: clamp(10px, .65vw, 12px); }
+  .timeline { max-width: min(100%, 1600px); }
+  .timeline-item { grid-template-columns: clamp(110px, 8vw, 150px) minmax(0, 1fr); gap: clamp(44px, 3vw, 68px); padding-bottom: clamp(22px, 1.5vw, 32px); }
+  .timeline::before { left: clamp(132px, 9vw, 172px); }
+  .timeline-item::before { left: calc(clamp(132px, 9vw, 172px) - 5px); }
+  .timeline-card { padding: clamp(22px, 1.5vw, 32px) clamp(26px, 1.8vw, 38px); }
+  .timeline-card h3 { font-size: clamp(16px, .95vw, 19px); }
+  .timeline-card p, .timeline-more p { font-size: clamp(14px, .82vw, 17px); }
+  #elements { margin-top: clamp(52px, 4vw, 76px); }
+}
