@@ -2126,6 +2126,7 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     font-size: 12px;
   }
   .hero .name {
+    white-space: nowrap;
     font-size: clamp(86px, 2.45vw, 96px);
     letter-spacing: clamp(8px, .3vw, 11px);
   }
