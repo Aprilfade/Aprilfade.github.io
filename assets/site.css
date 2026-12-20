@@ -1144,3 +1144,54 @@ body[data-mode="night"] .archive-detail-link:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .archive-detail-link { transition: none !important; }
 }
+
+
+/* Homepage P0 · desktop navigation rhythm at compact laptop widths.
+   Keep the full navigation visible on desktop; use a deliberate second row
+   rather than allowing links and controls to collide or wrap unpredictably. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .site-nav {
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 14px;
+    padding-bottom: 16px;
+  }
+  .nav-brand {
+    flex: 1 1 100%;
+    min-height: 34px;
+    justify-content: center;
+  }
+  .nav-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .nav-links {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    gap: clamp(10px, 1.35vw, 16px);
+  }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: .45px;
+    white-space: nowrap;
+  }
+  .mode-toggle {
+    flex: 0 0 auto;
+    padding: 7px 9px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1280px) {
+  .site-nav { gap: 14px; }
+  .nav-brand { gap: 8px; font-size: 9px; letter-spacing: 2px; white-space: nowrap; }
+  .nav-brand-mark { width: 27px; height: 27px; flex: 0 0 27px; }
+  .nav-links { gap: clamp(10px, 1.15vw, 15px); }
+  .nav-links a { font-size: 11px; letter-spacing: .55px; white-space: nowrap; }
+  .nav-actions { gap: 7px; }
+  .mode-toggle { padding: 6px 8px; font-size: 10px; white-space: nowrap; }
+}
+@media (min-width: 901px) and (max-width: 1100px) and (prefers-reduced-motion: reduce) {
+  .nav-links a::after { transition: none; }
+}
