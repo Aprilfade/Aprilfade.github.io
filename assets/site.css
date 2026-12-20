@@ -1875,3 +1875,78 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     background: rgba(255, 255, 255, .035);
   }
 }
+
+
+/* Homepage P0 · make evidence states legible at a glance on wide desktop. */
+@media (min-width: 1101px) {
+  .project-status-grid {
+    align-items: stretch;
+    gap: 14px;
+  }
+  .status-entry {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 196px;
+    padding: 19px 19px 17px 22px;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .status-entry::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: #719b7a;
+  }
+  .status-entry.is-partial::before { background: #bd9957; }
+  .status-entry.is-next::before { background: #8197bc; }
+  .status-label {
+    align-self: flex-start;
+    padding: 5px 8px;
+    border: 1px solid rgba(113, 155, 122, .28);
+    border-radius: 3px;
+    background: rgba(113, 155, 122, .09);
+    color: #527c5b;
+    font-size: .65rem;
+    letter-spacing: .075em;
+    line-height: 1.35;
+  }
+  .status-entry.is-partial .status-label {
+    color: #98743a;
+    border-color: rgba(189, 153, 87, .32);
+    background: rgba(189, 153, 87, .11);
+  }
+  .status-entry.is-next .status-label {
+    color: #687fa6;
+    border-color: rgba(129, 151, 188, .32);
+    background: rgba(129, 151, 188, .11);
+  }
+  .status-entry h4 {
+    margin-top: 13px;
+    margin-bottom: 8px;
+  }
+  .status-entry p {
+    line-height: 1.8;
+  }
+  .status-evidence {
+    margin-top: auto;
+    padding-top: 11px;
+    line-height: 1.55;
+  }
+  body[data-mode="night"] .status-entry.is-verified .status-label {
+    color: #a8c9ae;
+    border-color: rgba(137, 181, 145, .3);
+    background: rgba(113, 155, 122, .13);
+  }
+  body[data-mode="night"] .status-entry.is-partial .status-label {
+    color: #d8bd83;
+    border-color: rgba(189, 153, 87, .34);
+    background: rgba(189, 153, 87, .14);
+  }
+  body[data-mode="night"] .status-entry.is-next .status-label {
+    color: #b2c1df;
+    border-color: rgba(129, 151, 188, .34);
+    background: rgba(129, 151, 188, .14);
+  }
+}
