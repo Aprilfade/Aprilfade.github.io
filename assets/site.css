@@ -1723,27 +1723,51 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
 }
 
 
-/* Homepage P0 · keep the compact desktop navigation on one visual line where space allows. */
-@media (min-width: 981px) and (max-width: 1100px) {
-  .site-nav { gap: 10px; padding-inline: 0; }
+
+/* Homepage P0 · give compact desktop navigation a deliberate two-row hierarchy. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .site-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 16px;
+    padding-inline: 0;
+  }
   .nav-brand {
-    flex: 0 0 auto; gap: 7px; font-size: 9px;
-    letter-spacing: 1.5px; white-space: nowrap;
+    flex: 1 0 100%;
+    justify-content: center;
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 1.8px;
   }
-  .nav-brand-mark { width: 25px; height: 25px; }
+  .nav-brand-mark {
+    width: 27px;
+    height: 27px;
+  }
   .nav-actions {
-    flex: 1 1 auto; min-width: 0; justify-content: flex-end; gap: 6px;
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
-  .nav-links { flex-wrap: nowrap; gap: 9px; }
-  .nav-links a { font-size: 10px; letter-spacing: 0; white-space: nowrap; }
+  .nav-links {
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: clamp(8px, 1vw, 12px);
+  }
+  .nav-links a {
+    font-size: 10px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
   .mode-toggle {
-    gap: 5px; padding: 6px 8px; font-size: 9px;
-    letter-spacing: 0; white-space: nowrap;
+    flex: 0 0 auto;
+    gap: 5px;
+    padding: 6px 8px;
+    font-size: 9px;
+    letter-spacing: 0;
+    white-space: nowrap;
   }
-}
-@media (min-width: 901px) and (max-width: 980px) {
-  .site-nav { flex-wrap: wrap; gap: 10px 14px; }
-  .nav-brand { flex: 1 0 100%; justify-content: center; }
-  .nav-actions { flex: 1 0 100%; justify-content: center; flex-wrap: wrap; }
-  .nav-links { flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
 }
