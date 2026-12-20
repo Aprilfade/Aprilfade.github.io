@@ -1398,11 +1398,12 @@ body[data-mode="night"] .group-title .group-count { color: #a9b9a8; }
   }
   .constellation {
     position: relative;
+    flex-wrap: wrap;
     padding-top: 22px;
     gap: clamp(18px, 3vw, 38px);
   }
   .constellation-heading {
-    grid-column: 1 / -1;
+    flex: 0 0 100%;
     color: #a28a59;
     font: 10px/1.5 var(--serif);
     letter-spacing: 2.4px;
