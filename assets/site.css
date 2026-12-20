@@ -1651,3 +1651,14 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
   .element-btn { transition: none !important; }
   .element-btn:hover, .element-btn[aria-pressed="true"] { transform: none !important; }
 }
+
+
+/* Homepage P0 · tighten the handoff from the traveler dossier to destinations. */
+@media (min-width: 901px) {
+  #groups {
+    margin-top: clamp(16px, 1.5vw, 24px);
+  }
+  #groups::before {
+    margin-bottom: 8px;
+  }
+}
