@@ -1696,6 +1696,7 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
       drop-shadow(0 10px 20px rgba(90, 100, 73, .14));
   }
   .paimon-hint {
+    display: none;
     left: 12%;
     right: auto;
     top: calc(2% + clamp(76px, 7vw, 96px) + 8px);
