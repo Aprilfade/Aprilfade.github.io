@@ -1709,7 +1709,7 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
 }
 @media (min-width: 1600px) {
   .name {
-    font-size: clamp(76px, 4.2vw, 84px);
+    font-size: clamp(78px, 4.5vw, 86px);
     letter-spacing: clamp(7px, .6vw, 10px);
     line-height: 1.06;
   }
