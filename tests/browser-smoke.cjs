@@ -181,6 +181,26 @@ async function getWithTransientRetry(request, url, options = {}) {
       assert.equal(await statusBoard.getByText('已验证 · VERIFIED').count(), 4, 'four research areas should be marked verified');
       assert.equal(await statusBoard.getByText('部分闭环 · IN PROGRESS').count(), 1, 'contract path should remain explicitly partial');
       assert.equal(await statusBoard.getByText('待验证 · NEXT').count(), 1, 'native UI implementation should remain a future validation item');
+      if (!testCase.mobile && testCase.viewport.width >= 1101) {
+        const statusVisuals = await statusBoard.locator('.status-entry').evaluateAll(nodes => nodes.map(node => {
+          const label = getComputedStyle(node.querySelector('.status-label'));
+          const rail = getComputedStyle(node, '::before');
+          const evidence = node.querySelector('.status-evidence').getBoundingClientRect();
+          return {
+            labelBackground: label.backgroundColor,
+            labelBorder: label.borderTopWidth,
+            railWidth: Number.parseFloat(rail.width),
+            railColor: rail.backgroundColor,
+            evidenceBottom: evidence.bottom
+          };
+        }));
+        assert.ok(statusVisuals.every(item => item.labelBackground !== 'rgba(0, 0, 0, 0)' && item.labelBorder !== '0px'), 'desktop evidence states should render as distinct compact badges');
+        assert.ok(statusVisuals.every(item => item.railWidth >= 3), 'desktop evidence cards should retain a visible state rail');
+        assert.notEqual(statusVisuals[0].railColor, statusVisuals[4].railColor, 'verified and partial evidence rails should use different colors');
+        assert.notEqual(statusVisuals[4].railColor, statusVisuals[5].railColor, 'partial and next evidence rails should use different colors');
+        const firstRowEvidence = statusVisuals.slice(0, 3).map(item => item.evidenceBottom);
+        assert.ok(Math.max(...firstRowEvidence) - Math.min(...firstRowEvidence) <= 3, 'desktop evidence references should align along the bottom of the first card row');
+      }
       const lumine = page.locator('img.lumine');
       assert.equal(await lumine.evaluate(image => image.naturalWidth > 0), true, 'Lumine hero image should load');
       const halo = await page.locator('.art').evaluate(element => {
