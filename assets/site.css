@@ -1202,3 +1202,117 @@ body[data-mode="night"] .archive-detail-link:focus-visible {
   .nav-links { padding: 0 70px; }
   .nav-actions > .mode-toggle { margin-top: 1px; }
 }
+
+
+/* Homepage P0 · give personal destinations a clear visual lead.
+   Personal links are the primary call-to-action set; common links and tools
+   remain quieter secondary directories with the same interaction language. */
+@media (min-width: 901px) {
+  #groups {
+    margin-top: clamp(42px, 4.2vw, 66px);
+  }
+  .group {
+    margin-bottom: clamp(34px, 3vw, 46px);
+  }
+  .group-title {
+    align-items: baseline;
+    gap: 13px;
+    margin-bottom: 17px;
+    font-size: 14px;
+    letter-spacing: 4.5px;
+  }
+  .group-title .group-count {
+    margin-left: auto;
+    color: var(--ink-3);
+    font: 500 10px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: 1.2px;
+    white-space: nowrap;
+  }
+  .group-primary .links {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 1.1vw, 16px);
+  }
+  .group-primary .link {
+    min-height: 106px;
+    align-items: center;
+    gap: 14px;
+    padding: 19px clamp(14px, 1.25vw, 20px);
+    border-radius: 6px;
+    border-color: rgba(139, 174, 145, .48);
+    background:
+      linear-gradient(145deg, rgba(255,255,252,.96), rgba(239,246,237,.86));
+    box-shadow: 0 1px 0 rgba(255,255,255,.95) inset,
+      0 5px 16px rgba(91,126,99,.075);
+  }
+  .group-primary .link-icon {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 7px;
+    font-size: 19px;
+    background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(232,241,230,.9));
+    border-color: rgba(143,174,146,.42);
+  }
+  .group-primary .link-name {
+    margin-bottom: 5px;
+    font-size: 16px;
+    letter-spacing: .8px;
+  }
+  .group-primary .link-desc {
+    font-size: 12px;
+    letter-spacing: .15px;
+  }
+  .group-primary .link-arrow {
+    flex: 0 0 auto;
+    margin-left: 2px;
+    opacity: .42;
+    transform: none;
+  }
+  .group-primary .link:hover .link-arrow,
+  .group-primary .link:focus-visible .link-arrow {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+  .group-secondary .links {
+    gap: 12px;
+  }
+  .group-secondary .link {
+    min-height: 84px;
+    align-items: center;
+    padding: 14px 16px;
+    background: linear-gradient(150deg, rgba(255,255,251,.76), rgba(242,246,237,.68));
+    box-shadow: 0 1px 0 rgba(255,255,255,.82) inset,
+      0 2px 8px rgba(140,110,65,.055);
+  }
+  .group-secondary .link-icon {
+    flex-basis: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  .group-secondary .link-name { font-size: 14px; }
+  .group-secondary .link-desc { font-size: 11.5px; }
+  .group-secondary .link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 1px 0 rgba(255,255,255,.95) inset,
+      0 8px 20px rgba(91,126,99,.12);
+  }
+}
+body[data-mode="night"] .group-primary .link {
+  border-color: rgba(145,183,151,.42);
+  background: linear-gradient(145deg, rgba(48,68,60,.97), rgba(37,55,51,.94));
+  box-shadow: 0 1px 0 rgba(210,231,204,.08) inset,
+    0 6px 18px rgba(0,0,0,.12);
+}
+body[data-mode="night"] .group-primary .link-icon {
+  background: linear-gradient(145deg, rgba(69,91,78,.9), rgba(45,65,59,.95));
+  border-color: rgba(160,193,158,.34);
+}
+body[data-mode="night"] .group-secondary .link {
+  background: linear-gradient(150deg, rgba(43,62,55,.82), rgba(34,51,48,.78));
+  border-color: rgba(145,175,146,.25);
+}
+body[data-mode="night"] .group-title .group-count { color: #a9b9a8; }
+@media (prefers-reduced-motion: reduce) {
+  .group-primary .link,
+  .group-secondary .link { transition: none !important; }
+}
