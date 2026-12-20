@@ -1025,6 +1025,8 @@ async function getWithTransientRetry(request, url, options = {}) {
         const nav = rect('.site-nav');
         const navBrand = rect('.nav-brand');
         const navActions = rect('.nav-actions');
+        const leftWing = rect('.wing.left');
+        const rightWing = rect('.wing.right');
         const visualToggle = rect('#visualModeToggle');
         const paimon = rect('#home .paimon');
         const paimonHint = rect('#home .paimon-hint');
@@ -1032,7 +1034,7 @@ async function getWithTransientRetry(request, url, options = {}) {
         return {
           viewport: document.documentElement.clientWidth,
           document: document.documentElement.scrollWidth,
-          frame, hero, text, art, title, nav, navBrand, navActions, visualToggle, paimon, paimonHint,
+          frame, hero, text, art, title, nav, navBrand, navActions, leftWing, rightWing, visualToggle, paimon, paimonHint,
           titleFontSize: parseFloat(getComputedStyle(document.querySelector('#home .name')).fontSize),
           titleLineHeight: parseFloat(getComputedStyle(document.querySelector('#home .name')).lineHeight),
           archiveColumns: archive.split(' ').filter(Boolean).length,
@@ -1046,6 +1048,10 @@ async function getWithTransientRetry(request, url, options = {}) {
       if (viewport.width >= 2560) assert.ok(layout.title.height <= layout.titleLineHeight * 1.15, 'ultrawide hero title should remain on one line instead of breaking into a narrow two-line stack');
       for (const [name, box] of Object.entries({ hero: layout.hero, text: layout.text, art: layout.art, title: layout.title })) {
         assert.ok(box && box.width > 0 && box.height > 0, name + ' must have a visible layout box at ' + viewport.width + 'px');
+      }
+      if (viewport.width >= 1101) {
+        assert.ok(layout.leftWing.right <= layout.navBrand.left - 4, 'left frame ornament must clear the desktop brand at ' + viewport.width + 'px');
+        assert.ok(layout.rightWing.left >= layout.navActions.right + 4, 'right frame ornament must clear desktop navigation controls at ' + viewport.width + 'px');
       }
       if (viewport.width >= 901 && viewport.width <= 1100) {
         assert.ok(layout.navBrand.left >= layout.nav.left - 1 && layout.navBrand.right <= layout.nav.right + 1, 'compact desktop brand must remain inside navigation at ' + viewport.width + 'px');
