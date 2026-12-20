@@ -917,6 +917,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     // Capture viewport baselines and assert the hero's two-column layout stays
     // contained, readable and non-overlapping at every tested desktop size.
     const desktopViewports = [
+      { width: 1024, height: 900 },
       { width: 1280, height: 800 },
       { width: 1366, height: 768 },
       { width: 1920, height: 1080 },
@@ -970,7 +971,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     // Capture the entire night-mode page, not just the hero.
     await introPage.getByRole('button', { name: '切换夜晚' }).click();
     assert.equal(await introPage.locator('body').getAttribute('data-mode'), 'night');
-    for (const viewport of [{ width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
+    for (const viewport of [{ width: 1024, height: 900 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
       await introPage.setViewportSize(viewport);
       await introPage.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       await introPage.waitForTimeout(750);
