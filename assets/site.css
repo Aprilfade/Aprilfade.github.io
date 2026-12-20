@@ -1031,13 +1031,13 @@ body[data-mode="night"] .timeline-toggle:focus-visible {
   .site-nav { gap: clamp(22px, 1.5vw, 34px); padding-bottom: 26px; margin-bottom: 28px; }
   .nav-links { gap: clamp(22px, 1.35vw, 34px); }
   .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
     gap: clamp(36px, 3vw, 76px);
     min-height: clamp(620px, 56vh, 900px);
   }
   .hero .name {
-    font-size: clamp(64px, 4.5vw, 104px);
-    letter-spacing: clamp(4px, .42vw, 9px);
+    font-size: clamp(60px, 3.8vw, 88px);
+    letter-spacing: clamp(3px, .34vw, 7px);
   }
   .hero .bio { font-size: clamp(17px, 1.05vw, 20px); max-width: 620px; }
   .art { min-height: clamp(560px, 43vh, 820px); }
