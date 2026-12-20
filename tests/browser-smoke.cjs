@@ -221,6 +221,8 @@ async function getWithTransientRetry(request, url, options = {}) {
         const phaseStyle = await phaseLabel.evaluate(node => getComputedStyle(node));
         assert.equal(phaseStyle.display, 'flex', 'desktop Phase labels should use the editorial marker treatment');
         assert.equal(phaseStyle.whiteSpace, 'nowrap', 'desktop Phase labels should not wrap');
+        const phaseHeight = await phaseLabel.evaluate(node => node.getBoundingClientRect().height);
+        assert.ok(phaseHeight <= 32, 'desktop Phase markers should hug their label rather than stretch to the card height');
         const firstTimelineCard = firstTimelineItem.locator('.timeline-card');
         const cardStyle = await firstTimelineCard.evaluate(node => getComputedStyle(node));
         assert.ok(parseFloat(cardStyle.paddingLeft) >= 22, 'desktop research cards should have generous horizontal padding');
