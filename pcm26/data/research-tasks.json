@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "Derived verbatim from research-index.json boundary fields",
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "policy": "Task status, priority, owner and due date are workspace defaults, not historical facts. User edits are stored in this browser only and can be exported/imported as JSON.",
   "tasks": [
     {
@@ -112,8 +112,8 @@
     {
       "id": "research-phase-130-vm-stack-count",
       "recordId": "phase-130-vm-stack-count",
-      "title": "VM 栈槽类型与 count 写入追踪：验证遗留边界",
-      "description": "栈槽引用对象的完整身份及更广泛的类型语义仍未解决。",
+      "title": "VM 栈槽对象模型与 count 驱动索引：验证剩余业务语义",
+      "description": "VM 栈槽指针身份、type-5 setter/getter、数据区基址与 0x10 步长元素布局已由后续阶段闭环；count=3→index[2] 与 count=6→index[5] 的访问行为已观察。2864 的业务含义、外部函数 #218 的业务语义、B/C 路径及 Value[2] 的完整类型/来源仍未确认；不得把索引行为外推为 GUI DataItem 或 FireStaff 参数语义。",
       "sourceStatus": "partial",
       "phase": [
         130
@@ -122,7 +122,7 @@
       "priority": "untriaged",
       "owner": "",
       "dueDate": "",
-      "nextStep": "补取 0x6F7EE8 跳转后从 0x6F7EFB 开始的完整指令，闭合 r9 指针与类型写入；确认 type 5 解引用分支和 0x6F7EBF 的 +0xA count 写入是否引用同一对象。未取得后续指令和指针身份闭环前维持 Partial。",
+      "nextStep": "沿 Phase 133 的 0x4C537 写入追踪 globals[0x39F] 的 2864 如何参与外部函数 #218 与容器索引组合；并分别闭合 B/C 调用路径及 Value[2] 的类型、来源和消费者。保留已验证边界：Phase 132 的 type-5 setter/getter 与 0x10 槽布局已确认，Phase 133 的 count=3→index[2]（126/126）及 count=6→index[5] 已观察；不得将 2864 的出现直接解释为员工 ID、GUI 项目 ID 或 FireStaff 参数。",
       "references": [],
       "relationships": []
     },

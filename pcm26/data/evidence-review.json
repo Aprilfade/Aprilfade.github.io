@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "policy": "Read-only review queue derived from current research/function/field indexes. This queue does not modify evidence status or imply review completion.",
   "items": [
     {
@@ -55,9 +55,9 @@
       "label": "VM 栈槽类型与 count 写入追踪",
       "record": "phase-130-vm-stack-count",
       "status": "partial",
-      "summary": "取得 0x06 类型分支后半段，并确认 count 写入目标对象偏移；指针身份仍未闭环。",
-      "evidence": "观察到 bit 8 测试；al 为 5 时执行一次指针解引用；word [rdx+0xA] 写入 count。",
-      "boundary": "栈槽引用对象的完整身份及更广泛的类型语义仍未解决。",
+      "summary": "Phase 131–133 已闭合 VM 栈槽指针与 type-5 访问模型，并验证 count 驱动的末元素索引；业务参数语义仍待确认。",
+      "evidence": "Phase 130 直接观察到 0x6F7EBF 将 count 写入目标对象 +0xA，并在 0x6F7ED8–0x6F7EE8 检查栈槽类型、type 5 分支解引用。Phase 131 补齐 0x6F7EFB 路径：rdx=r9=P，随后调用 0x1800C6180 将 P 写入 type-5 VM 槽；0x6F5440 返回数据区基址 P=block+8，分配块头部 count 与数据区内的槽 count 分开。Phase 132 通过辅助函数直接确认 0x1800C6180 为 type-5 指针 setter、0x1800C6120 为 getter；槽布局为 +0=P、+8=type 5、+0xA=count，0xB3CADC 按 0x10 步长默认构造元素。Phase 133 观察到 126/126 个 count=3 后紧接 0x07，因此该读取命中 index[2]；另在 0x4C537 观察到 count=6 后写入 index[5]=0xB30（2864），且 2864 来自 globals[0x39F]。",
+      "boundary": "VM 栈槽指针身份、type-5 setter/getter、数据区基址与 0x10 步长元素布局已由后续阶段闭环；count=3→index[2] 与 count=6→index[5] 的访问行为已观察。2864 的业务含义、外部函数 #218 的业务语义、B/C 路径及 Value[2] 的完整类型/来源仍未确认；不得把索引行为外推为 GUI DataItem 或 FireStaff 参数语义。",
       "phase": [
         130
       ],
