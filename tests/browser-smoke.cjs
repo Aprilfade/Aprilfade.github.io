@@ -1030,11 +1030,13 @@ async function getWithTransientRetry(request, url, options = {}) {
         const visualToggle = rect('#visualModeToggle');
         const paimon = rect('#home .paimon');
         const paimonHint = rect('#home .paimon-hint');
+        const timelineCard = rect('.timeline-item .timeline-card');
+        const timelineTags = rect('.timeline-item .timeline-tags');
         const archive = getComputedStyle(document.querySelector('.archive-grid')).gridTemplateColumns;
         return {
           viewport: document.documentElement.clientWidth,
           document: document.documentElement.scrollWidth,
-          frame, hero, text, art, title, nav, navBrand, navActions, leftWing, rightWing, visualToggle, paimon, paimonHint,
+          frame, hero, text, art, title, nav, navBrand, navActions, leftWing, rightWing, visualToggle, paimon, paimonHint, timelineCard, timelineTags,
           titleFontSize: parseFloat(getComputedStyle(document.querySelector('#home .name')).fontSize),
           titleLineHeight: parseFloat(getComputedStyle(document.querySelector('#home .name')).lineHeight),
           archiveColumns: archive.split(' ').filter(Boolean).length,
@@ -1052,6 +1054,11 @@ async function getWithTransientRetry(request, url, options = {}) {
       if (viewport.width >= 1101) {
         assert.ok(layout.leftWing.right <= layout.navBrand.left - 4, 'left frame ornament must clear the desktop brand at ' + viewport.width + 'px');
         assert.ok(layout.rightWing.left >= layout.navActions.right + 4, 'right frame ornament must clear desktop navigation controls at ' + viewport.width + 'px');
+      }
+      if (viewport.width >= 1101) {
+        assert.ok(layout.timelineCard && layout.timelineTags, 'desktop research chronicle metadata rail should render at ' + viewport.width + 'px');
+        assert.ok(layout.timelineTags.left >= layout.timelineCard.left + layout.timelineCard.width * 0.65, 'desktop chronicle tags should occupy the card metadata rail at ' + viewport.width + 'px');
+        assert.ok(layout.timelineTags.right <= layout.timelineCard.right - 8, 'desktop chronicle tags should remain inside the card at ' + viewport.width + 'px');
       }
       if (viewport.width >= 901 && viewport.width <= 1100) {
         assert.ok(layout.navBrand.left >= layout.nav.left - 1 && layout.navBrand.right <= layout.nav.right + 1, 'compact desktop brand must remain inside navigation at ' + viewport.width + 'px');

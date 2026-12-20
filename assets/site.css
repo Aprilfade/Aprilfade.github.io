@@ -1784,3 +1784,46 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
   .wing.left { left: 0; }
   .wing.right { right: 0; }
 }
+
+
+/* Homepage P0 · give research chronicle cards a compact metadata rail on desktop. */
+@media (min-width: 1101px) {
+  .timeline-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 132px;
+    column-gap: 18px;
+    align-items: start;
+  }
+  .timeline-card > .timeline-status,
+  .timeline-card > h3,
+  .timeline-card > p,
+  .timeline-card > .timeline-toggle,
+  .timeline-card > .timeline-more {
+    grid-column: 1;
+  }
+  .timeline-card > .timeline-tags {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 7px;
+    min-height: 100%;
+    margin-top: 0;
+    padding-left: 14px;
+    border-left: 1px solid rgba(157, 183, 157, .28);
+  }
+  .timeline-card > .timeline-status {
+    justify-self: start;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .timeline-card > .timeline-tags span {
+    white-space: nowrap;
+  }
+  body[data-mode="night"] .timeline-card > .timeline-tags {
+    border-left-color: rgba(154, 183, 151, .25);
+  }
+}
