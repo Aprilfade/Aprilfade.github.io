@@ -1316,3 +1316,146 @@ body[data-mode="night"] .group-title .group-count { color: #a9b9a8; }
   .group-primary .link,
   .group-secondary .link { transition: none !important; }
 }
+
+
+/* Homepage P0 · consolidate the duplicated traveler identity into one dossier. */
+@media (min-width: 901px) {
+  .traveler-profile {
+    margin: clamp(28px, 3vw, 42px) 0 18px;
+    padding: clamp(34px, 3.6vw, 50px);
+    min-height: 350px;
+    grid-template-columns: minmax(300px, .9fr) minmax(0, 1.1fr);
+    gap: 30px clamp(42px, 5vw, 72px);
+    border-color: rgba(151, 176, 145, .58);
+    background:
+      radial-gradient(ellipse 48% 90% at 4% 100%, rgba(174, 204, 168, .14), transparent 76%),
+      linear-gradient(122deg, rgba(255,254,248,.97), rgba(235,244,232,.9));
+    box-shadow: 0 18px 48px rgba(75, 104, 78, .085),
+      inset 0 1px rgba(255,255,255,.95);
+  }
+  .traveler-profile::before {
+    inset: 10px;
+    border-color: rgba(177,151,98,.24);
+  }
+  .traveler-profile::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 13%;
+    bottom: 13%;
+    width: 3px;
+    background: linear-gradient(180deg, transparent, rgba(177,151,98,.8), rgba(137,177,143,.7), transparent);
+  }
+  .profile-identity {
+    align-self: center;
+    padding: 8px 0 8px 4px;
+  }
+  .profile-rarity {
+    font-size: 11px;
+    letter-spacing: 2.8px;
+  }
+  .profile-name {
+    margin: 15px 0 7px;
+    font-size: clamp(32px, 3.1vw, 42px);
+    letter-spacing: 5px;
+  }
+  .profile-title {
+    font-size: 11px;
+    letter-spacing: 2.4px;
+  }
+  .profile-desc {
+    max-width: 390px;
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 2;
+  }
+  .profile-details {
+    gap: 14px 16px;
+    align-content: center;
+  }
+  .profile-field {
+    min-height: 104px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 17px 19px;
+    border-left-width: 3px;
+    background: rgba(255,255,255,.66);
+    box-shadow: 0 1px 0 rgba(255,255,255,.8) inset;
+  }
+  .profile-field small {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+  .profile-field strong {
+    margin-top: 8px;
+    font-size: 16px;
+    letter-spacing: .8px;
+  }
+  .profile-field span {
+    margin-top: 5px;
+    font-size: 11px;
+  }
+  .constellation {
+    position: relative;
+    flex-wrap: wrap;
+    padding-top: 22px;
+    gap: clamp(18px, 3vw, 38px);
+  }
+  .constellation-heading {
+    flex: 0 0 100%;
+    color: #a28a59;
+    font: 10px/1.5 var(--serif);
+    letter-spacing: 2.4px;
+    text-align: center;
+  }
+  .constellation-heading span {
+    margin-left: 10px;
+    color: #899989;
+    letter-spacing: 1px;
+  }
+  .constellation-node {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,.72);
+  }
+  .constellation-caption {
+    margin-top: 2px;
+    font-size: 11px;
+  }
+}
+body[data-mode="night"] .traveler-profile {
+  background:
+    radial-gradient(ellipse 48% 90% at 4% 100%, rgba(107,145,112,.12), transparent 76%),
+    linear-gradient(122deg, rgba(42,61,53,.98), rgba(31,48,45,.96));
+  border-color: rgba(145,177,143,.48);
+}
+body[data-mode="night"] .traveler-profile::after {
+  background: linear-gradient(180deg, transparent, rgba(196,173,121,.78), rgba(126,166,132,.7), transparent);
+}
+body[data-mode="night"] .profile-field {
+  background: rgba(255,255,255,.055);
+  box-shadow: 0 1px 0 rgba(255,255,255,.045) inset;
+}
+body[data-mode="night"] .constellation-heading { color: #c7ad78; }
+body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
+@media (max-width: 900px) {
+  .constellation-heading {
+    flex: 0 0 100%;
+    text-align: center;
+    color: #a28a59;
+    font: 9px/1.5 var(--serif);
+    letter-spacing: 1.6px;
+    margin-bottom: 4px;
+  }
+  .constellation-heading span {
+    margin-left: 7px;
+    color: #899989;
+    letter-spacing: .5px;
+  }
+  body[data-mode="night"] .constellation-heading { color: #c7ad78; }
+  body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .traveler-profile, .profile-field, .constellation-node { transition: none !important; }
+}
