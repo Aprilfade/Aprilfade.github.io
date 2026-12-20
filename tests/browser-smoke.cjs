@@ -1086,6 +1086,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       { width: 1366, height: 768 },
       { width: 1920, height: 1080 },
       { width: 2560, height: 1440 },
+      { width: 3200, height: 1800 },
       { width: 3840, height: 2160 },
     ];
     for (const viewport of desktopViewports) {
@@ -1111,13 +1112,14 @@ async function getWithTransientRetry(request, url, options = {}) {
         const visualToggle = rect('#visualModeToggle');
         const paimon = rect('#home .paimon');
         const paimonHint = rect('#home .paimon-hint');
+        const timeline = rect('.timeline');
         const timelineCard = rect('.timeline-item .timeline-card');
         const timelineTags = rect('.timeline-item .timeline-tags');
         const archive = getComputedStyle(document.querySelector('.archive-grid')).gridTemplateColumns;
         return {
           viewport: document.documentElement.clientWidth,
           document: document.documentElement.scrollWidth,
-          frame, hero, text, art, title, nav, navBrand, navActions, leftWing, rightWing, visualToggle, paimon, paimonHint, timelineCard, timelineTags,
+          frame, hero, text, art, title, nav, navBrand, navActions, leftWing, rightWing, visualToggle, paimon, paimonHint, timeline, timelineCard, timelineTags,
           titleFontSize: parseFloat(getComputedStyle(document.querySelector('#home .name')).fontSize),
           titleLineHeight: parseFloat(getComputedStyle(document.querySelector('#home .name')).lineHeight),
           archiveColumns: archive.split(' ').filter(Boolean).length,
@@ -1127,7 +1129,13 @@ async function getWithTransientRetry(request, url, options = {}) {
       const frameRatio = layout.frame.width / layout.viewport;
       if (viewport.width === 1920) assert.ok(frameRatio >= 0.72, '1920px desktop frame should use the available canvas instead of staying at the 1120px base width');
       if (viewport.width === 2560) assert.ok(frameRatio >= 0.65, '2560px desktop frame should scale beyond the standard desktop width');
-      if (viewport.width === 3840) assert.ok(frameRatio >= 0.54, '4K desktop frame should remain comfortably readable and not collapse into a narrow centered column');
+      if (viewport.width === 3200) assert.ok(frameRatio >= 0.72, '3200px desktop frame should scale smoothly with the available canvas');
+      if (viewport.width === 3840) {
+        assert.ok(frameRatio >= 0.64, '4K desktop frame should use a balanced share of the available canvas');
+        assert.ok(layout.timeline && layout.timeline.width / layout.frame.width >= 0.68, '4K research chronology should scale with the wider content frame');
+        assert.ok(parseFloat(getComputedStyle(document.querySelector('.nav-links a')).fontSize) >= 13, '4K navigation typography should scale with the ultrawide frame');
+        assert.ok(parseFloat(getComputedStyle(document.querySelector('.section-heading')).fontSize) >= 34, '4K section headings should retain clear hierarchy');
+      }
       if (viewport.width >= 2560) assert.ok(layout.title.height <= layout.titleLineHeight * 1.15, 'ultrawide hero title should remain on one line instead of breaking into a narrow two-line stack');
       for (const [name, box] of Object.entries({ hero: layout.hero, text: layout.text, art: layout.art, title: layout.title })) {
         assert.ok(box && box.width > 0 && box.height > 0, name + ' must have a visible layout box at ' + viewport.width + 'px');
