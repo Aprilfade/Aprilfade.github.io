@@ -1070,3 +1070,77 @@ body[data-mode="night"] .timeline-toggle:focus-visible {
   .timeline-card p, .timeline-more p { font-size: clamp(14px, .82vw, 17px); }
   #elements { margin-top: clamp(52px, 4vw, 76px); }
 }
+
+
+/* Homepage P0 · make the three project cards read as one coherent set.
+   Keep project-specific navigation inside the relevant detail disclosure;
+   reserve the card footer for one consistent primary action. */
+@media (min-width: 901px) {
+  .archive-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .archive-card details {
+    margin-top: auto;
+    min-height: 52px;
+    padding-top: 12px;
+  }
+  .archive-card details[open] {
+    min-height: 0;
+  }
+  .archive-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 48px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(157,183,157,.22);
+  }
+  .archive-actions .project-open {
+    min-width: 148px;
+    min-height: 40px;
+    padding: 9px 15px;
+    font-size: 12px;
+    letter-spacing: .2px;
+  }
+  .archive-detail-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    margin-top: 12px;
+    padding: 7px 11px;
+    border: 1px solid rgba(143,174,146,.38);
+    color: #557d65;
+    font-size: 12px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .archive-detail-link:hover,
+  .archive-detail-link:focus-visible {
+    border-color: rgba(184,154,97,.7);
+    background: rgba(232,240,231,.72);
+    color: #365f4d;
+  }
+}
+body[data-mode="night"] .archive-actions {
+  border-top-color: rgba(154,183,151,.22);
+}
+body[data-mode="night"] .archive-detail-link {
+  border-color: rgba(169,199,173,.32);
+  color: #c0d4bf;
+}
+body[data-mode="night"] .archive-detail-link:hover,
+body[data-mode="night"] .archive-detail-link:focus-visible {
+  border-color: rgba(224,201,143,.6);
+  background: rgba(169,199,173,.1);
+  color: #f0dfb1;
+}
+@media (max-width: 900px) {
+  .archive-detail-link { display: inline-flex; margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .archive-detail-link { transition: none !important; }
+}

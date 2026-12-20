@@ -78,6 +78,18 @@ async function getWithTransientRetry(request, url, options = {}) {
       }));
       assert.ok(overflow.content <= overflow.viewport, 'page should not overflow horizontally at ' + testCase.name);
 
+      const projectCards = page.locator('.archive-card');
+      assert.equal(await projectCards.count(), 3, 'homepage should present three project cards');
+      for (let index = 0; index < 3; index += 1) {
+        assert.equal(await projectCards.nth(index).locator('.project-open').count(), 1, 'each project card should have one consistent primary action');
+        assert.equal(await projectCards.nth(index).locator('.project-link').count(), 0, 'generic developer links should not clutter project-specific card actions');
+      }
+      assert.equal(await projectCards.nth(0).locator('.archive-detail-link').getAttribute('href'), './pcm26/', 'the PCM26 archive destination should remain available inside its project details');
+      if (!testCase.mobile && testCase.viewport.width >= 901) {
+        const actionTops = await projectCards.locator('.archive-actions').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top));
+        assert.ok(Math.max(...actionTops) - Math.min(...actionTops) <= 2, 'project-card primary actions should align on one desktop baseline');
+      }
+
       const statusBoard = page.locator('.project-status-board');
       assert.equal(await statusBoard.count(), 1, 'research archive should expose one project status board');
       assert.equal(await statusBoard.locator('.status-entry').count(), 6, 'project status board should distinguish six evidence areas');
