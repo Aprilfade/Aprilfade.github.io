@@ -117,13 +117,16 @@ window.PAIMON_LINES = CONFIG.paimonLines;
 
   const groupsEl = $("groups");
   const groupsFragment = document.createDocumentFragment();
-  (CONFIG.groups || []).forEach(g => {
+  (CONFIG.groups || []).forEach((g, groupIndex) => {
     const section = document.createElement("section");
-    section.className = "group";
+    section.className = "group " + (groupIndex === 0 ? "group-primary" : "group-secondary");
+    section.dataset.groupIndex = String(groupIndex);
+    section.setAttribute("aria-label", g.title + "链接");
 
     const h = document.createElement("h2");
     h.className = "group-title";
-    h.innerHTML = GEM + `<span>${escapeHtml(g.title)}</span>`;
+    const itemCount = (g.items || []).filter(item => isSafeExternalUrl(item.url)).length;
+    h.innerHTML = GEM + `<span>${escapeHtml(g.title)}</span><small class="group-count">${itemCount} 个入口</small>`;
     section.appendChild(h);
 
     const grid = document.createElement("div");
