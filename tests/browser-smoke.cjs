@@ -95,6 +95,22 @@ async function getWithTransientRetry(request, url, options = {}) {
         assert.ok(Math.max(...primaryBoxes.map(box => box.height)) - Math.min(...primaryBoxes.map(box => box.height)) <= 1, 'personal destination cards should have a consistent height');
         const columns = await linkGroups.nth(0).locator('.links').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
         assert.equal(columns, 4, 'personal destination cards should form a four-column desktop row');
+        const groupHeadingStyles = await linkGroups.evaluateAll(nodes => nodes.map(node => {
+          const label = getComputedStyle(node.querySelector('.group-title > span'), '::after');
+          const count = getComputedStyle(node.querySelector('.group-count'));
+          return { descriptor: label.content, countBorder: count.borderTopWidth, countBackground: count.backgroundColor };
+        }));
+        assert.deepEqual(groupHeadingStyles.map(item => item.descriptor), ['"PERSONAL DESTINATIONS"', '"QUICK ACCESS"', '"CREATOR TOOLKIT"'], 'desktop link groups should expose their distinct navigation roles');
+        assert.ok(groupHeadingStyles.every(item => item.countBorder !== '0px' && item.countBackground !== 'rgba(0, 0, 0, 0)'), 'desktop link counts should read as compact metadata badges');
+        const linkAccents = await linkGroups.evaluateAll(nodes => nodes.map(node => {
+          const link = node.querySelector('.link');
+          const rail = getComputedStyle(link, '::before');
+          const arrow = getComputedStyle(link.querySelector('.link-arrow'), '::after');
+          return { railWidth: Number.parseFloat(rail.width), arrow: arrow.content };
+        }));
+        assert.ok(linkAccents.every(item => item.railWidth >= 2), 'desktop link cards should carry a visible category accent');
+        assert.ok(linkAccents.every(item => item.arrow.includes('↗')), 'desktop external destinations should communicate outbound navigation');
+
       }
 
       if (!testCase.mobile && testCase.viewport.width >= 1101) {
