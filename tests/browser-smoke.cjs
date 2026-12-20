@@ -125,6 +125,21 @@ async function getWithTransientRetry(request, url, options = {}) {
         assert.ok(Math.max(...actionTops) - Math.min(...actionTops) <= 2, 'project-card primary actions should align on one desktop baseline');
       }
 
+      const elementDock = page.locator('.element-dock');
+      const elementButtons = elementDock.locator('.element-btn');
+      assert.equal(await elementButtons.count(), 7, 'elemental resonance should retain all seven elements');
+      assert.equal(await elementButtons.locator('svg').count(), 7, 'each element should retain its own icon');
+      if (!testCase.mobile && testCase.viewport.width >= 901) {
+        const dockBox = await elementDock.boundingBox();
+        const buttonBoxes = await elementButtons.evaluateAll(nodes => nodes.map(node => {
+          const box = node.getBoundingClientRect();
+          return { top: box.top, height: box.height, width: box.width };
+        }));
+        assert.ok(dockBox && dockBox.width >= 600, 'desktop elemental dock should read as a substantial closing interaction');
+        assert.ok(buttonBoxes.every(box => box.height >= 42 && box.width >= 70), 'desktop element controls should have comfortable visual and pointer targets');
+        assert.ok(Math.max(...buttonBoxes.map(box => box.top)) - Math.min(...buttonBoxes.map(box => box.top)) <= 2, 'all seven desktop elements should stay aligned in one row');
+      }
+
       const statusBoard = page.locator('.project-status-board');
       assert.equal(await statusBoard.count(), 1, 'research archive should expose one project status board');
       assert.equal(await statusBoard.locator('.status-entry').count(), 6, 'project status board should distinguish six evidence areas');
