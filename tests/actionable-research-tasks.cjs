@@ -19,6 +19,6 @@ for(const [id,phrases] of Object.entries(expected)){
  for(const phrase of phrases)assert.ok(task.nextStep.includes(phrase),'missing evidence-bound phrase '+phrase+' in '+id);
 }
 const vmTask=tasks.find(item=>item.id==='research-phase-130-vm-stack-count');
-assert.ok(vmTask.description.includes('Phase 131–133'),'VM task must record the superseding Phase 131–133 closure');
+assert.ok(vmTask.description.includes('2864 的业务含义'),'VM task must retain the unresolved business-semantic boundary from the canonical record');
 assert.ok(vmTask.nextStep.includes('不得将 2864'),'VM task must prohibit unsupported business-meaning inference');
 console.log('Actionable research task review passed: all six tasks remain open, retain explicit evidence boundaries, and have concrete verification steps.');
