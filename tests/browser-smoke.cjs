@@ -97,6 +97,16 @@ async function getWithTransientRetry(request, url, options = {}) {
         assert.equal(columns, 4, 'personal destination cards should form a four-column desktop row');
       }
 
+      if (!testCase.mobile && testCase.viewport.width >= 1101) {
+        const waypointBox = await page.locator('.waypoint-trigger').boundingBox();
+        const heroBox = await page.locator('.hero').boundingBox();
+        const rightWingBox = await page.locator('.wing.right').boundingBox();
+        assert.ok(waypointBox && heroBox && rightWingBox, 'desktop hero, waypoint utility and frame ornament should render');
+        assert.ok(waypointBox.x > heroBox.x + heroBox.width * 0.55, 'desktop waypoint utility should align with the hero visual side, not float at page center');
+        assert.ok(waypointBox.x + waypointBox.width < rightWingBox.x - 8, 'desktop waypoint utility should not collide with the upper-right frame ornament');
+        assert.ok(heroBox.y - (waypointBox.y + waypointBox.height) >= 0 && heroBox.y - (waypointBox.y + waypointBox.height) <= 34, 'desktop waypoint utility should sit close to the hero without creating a second masthead gap');
+      }
+
       const travelerProfile = page.locator('#profile');
       assert.equal(await page.locator('.dossier').count(), 0, 'homepage should not repeat the traveler identity in a second dossier panel');
       assert.equal(await travelerProfile.locator('.profile-name').textContent().then(value => value.trim()), '伴星不摸鱼', 'the consolidated traveler dossier should retain the profile identity');
