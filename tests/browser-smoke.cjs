@@ -128,7 +128,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       const elementDock = page.locator('.element-dock');
       const elementButtons = elementDock.locator('.element-btn');
       assert.equal(await elementButtons.count(), 7, 'elemental resonance should retain all seven elements');
-      assert.equal(await elementButtons.filter({ has: page.locator('svg') }).count(), 7, 'each element should retain its own icon');
+      assert.equal(await elementButtons.locator('svg').count(), 7, 'each element should retain its own icon');
       if (!testCase.mobile && testCase.viewport.width >= 901) {
         const dockBox = await elementDock.boundingBox();
         const buttonBoxes = await elementButtons.evaluateAll(nodes => nodes.map(node => {
