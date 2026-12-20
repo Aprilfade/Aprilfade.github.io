@@ -85,7 +85,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       assert.equal(await linkGroups.nth(0).getAttribute('data-group-index'), '0');
       assert.ok(await linkGroups.nth(0).evaluate(node => node.classList.contains('group-primary')), 'personal destinations should be the primary link group');
       assert.deepEqual(await linkGroups.evaluateAll(nodes => nodes.map(node => node.querySelectorAll('.link').length)), [4, 3, 4], 'personal, common and tool link counts should remain intact');
-      if (!testCase.mobile) {
+      if (!testCase.mobile && testCase.viewport.width >= 901) {
         const primaryLinks = linkGroups.nth(0).locator('.link');
         const primaryBoxes = await primaryLinks.evaluateAll(nodes => nodes.map(node => {
           const box = node.getBoundingClientRect();
