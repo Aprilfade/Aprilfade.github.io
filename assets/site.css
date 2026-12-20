@@ -1697,9 +1697,9 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
   }
   .paimon-hint {
     left: auto;
-    right: 18%;
+    right: calc(18% + clamp(76px, 7vw, 96px) / 2 - 80px);
     top: calc(3% + clamp(76px, 7vw, 96px) + 8px);
-    width: max-content;
+    width: 160px;
     transform: none;
     font-size: 9px;
     letter-spacing: 1.5px;
@@ -1707,7 +1707,7 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
   }
   .bubble {
     left: auto;
-    right: calc(18% - 56px);
+    right: calc(18% + clamp(76px, 7vw, 96px) / 2 - 105px);
     top: calc(3% + clamp(76px, 7vw, 96px) + 30px);
     width: 210px;
     margin-left: 0;
