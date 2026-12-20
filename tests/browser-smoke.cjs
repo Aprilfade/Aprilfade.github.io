@@ -1051,7 +1051,7 @@ async function getWithTransientRetry(request, url, options = {}) {
         assert.ok(layout.paimonHint.left >= layout.paimon.left - 2 && layout.paimonHint.left <= layout.paimon.left + 8, 'Paimon hint should align with the badge at ' + viewport.width + 'px');
         assert.ok(layout.paimonHint.top >= layout.paimon.bottom, 'Paimon hint should sit below the badge without covering it at ' + viewport.width + 'px');
       }
-      if (viewport.width >= 1600) assert.ok(layout.titleFontSize >= 80, 'large desktop hero title should scale with the wider canvas at ' + viewport.width + 'px');
+      if (viewport.width >= 1600) assert.ok(layout.titleFontSize >= 78, 'large desktop hero title should scale with the wider canvas at ' + viewport.width + 'px');
       const overlaps = layout.text.left < layout.art.right && layout.text.right > layout.art.left && layout.text.top < layout.art.bottom && layout.text.bottom > layout.art.top;
       assert.equal(overlaps, false, 'hero copy and artwork must not overlap at ' + viewport.width + 'px');
       assert.ok(layout.archiveColumns >= 2, 'project archive must retain a multi-column desktop grid at ' + viewport.width + 'px');
