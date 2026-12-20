@@ -1656,9 +1656,9 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
 /* Homepage P0 · tighten the handoff from the traveler dossier to destinations. */
 @media (min-width: 901px) {
   #groups {
-    margin-top: clamp(18px, 1.8vw, 28px);
+    margin-top: clamp(16px, 1.5vw, 24px);
   }
   #groups::before {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
 }
