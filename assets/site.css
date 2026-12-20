@@ -2000,3 +2000,19 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     color: #e4d3a9;
   }
 }
+
+
+/* Homepage P0 · unify the desktop evidence panel with the site's compact frame language. */
+@media (min-width: 1101px) {
+  .project-status-board {
+    border-radius: 6px;
+    border-color: rgba(158, 184, 157, .42);
+    background: linear-gradient(145deg, rgba(255, 255, 251, .72), rgba(236, 244, 233, .56));
+    box-shadow: 0 8px 24px rgba(83, 117, 93, .045);
+  }
+  body[data-mode="night"] .project-status-board {
+    border-color: rgba(164, 184, 148, .28);
+    background: linear-gradient(145deg, rgba(39, 58, 51, .7), rgba(32, 48, 46, .58));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+  }
+}
