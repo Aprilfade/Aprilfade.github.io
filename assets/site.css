@@ -1721,3 +1721,53 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     line-height: 1.06;
   }
 }
+
+
+
+/* Homepage P0 · give compact desktop navigation a deliberate two-row hierarchy. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .site-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 16px;
+    padding-inline: 0;
+  }
+  .nav-brand {
+    flex: 1 0 100%;
+    justify-content: center;
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+  }
+  .nav-brand-mark {
+    width: 27px;
+    height: 27px;
+  }
+  .nav-actions {
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .nav-links {
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: clamp(8px, 1vw, 12px);
+  }
+  .nav-links a {
+    font-size: 10px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .mode-toggle {
+    flex: 0 0 auto;
+    gap: 5px;
+    padding: 6px 8px;
+    font-size: 9px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+}
