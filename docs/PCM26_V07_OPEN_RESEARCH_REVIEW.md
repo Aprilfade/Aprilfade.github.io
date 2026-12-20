@@ -7,7 +7,7 @@ Scope: six open tasks in `pcm26/data/research-tasks.json`. This review converts 
 
 | Priority | Task | Current evidence boundary | Next verification action |
 |---|---|---|---|
-| P0 | VM stack slot / count | Partial; stack-slot referenced-object identity and wider type semantics remain unresolved. | Retrieve the full instruction tail from 0x6F7EFB onward; close the r9 pointer/type write and test whether the type-5 dereference branch and +0xA count write reference the same object. |
+| P0 | VM stack slot / count (Phase 130–133) | Partial; Phase 131–132 closed the type-5 pointer slot, setter/getter and 0x10-stride data layout; Phase 133 verified count-driven last-element indexing. Business meaning of 2864, external function #218, B/C and Value[2] remain unresolved. | Trace globals[0x39F] → 2864 → external function #218/container-index composition at 0x4C537; independently close B/C and Value[2] type/source/consumer. Do not infer employee, GUI-item or FireStaff semantics from the numeric value. |
 | P0 | Staff hire / fire | Core HireStaff, FireStaff and ManageContractEnding paths are verified; player-initiated termination entry point remains unresolved. | Trace backward from the three ManageContractEnding → FireStaff call sites to the user-facing GUI/script entry; distinguish manual termination from automatic contract expiry and record financial/news call order. |
 | P1 | GUI / script data binding | GetThis/GetData/AddInterface paths are partially reconstructed; interface object lifecycle and native GUI extension feasibility remain open. | Trace AddInterface/SetInterface/GetNumInterface/RemoveInterface/GetDataFromInterface through component load/unload, including ownership and lifetime of interface and business-data objects; require runtime evidence before claiming native GUI extension. |
 | P1 | Coach schema residuals | Core coach columns and ConvertToStaff writes are verified; coach selectors 0x805 and 0x806 remain unnamed. | Compare ConvertToStaff Join/Access uses with FireStaff's 0x806 state read; only name a field after independent schema or read/write evidence. |
@@ -24,3 +24,10 @@ Priority is a suggested research order, not a statement of technical certainty. 
 - Unknown selectors, pointer identities, call paths and object lifetimes remain explicitly unresolved until supported by direct evidence.
 
 The task workbench reads these next-step descriptions from the authoritative task index. This update makes the next action visible where work is tracked without creating duplicate issue records.
+
+
+## Phase 130–133 continuation update (2026-12-20)
+
+The Phase 130 next-step request to recover the `0x6F7EFB` tail is superseded by the user's subsequent Phase 131–133 findings. The VM slot object model is now closed by direct helper-function confirmation: `0x1800C6180` setter, `0x1800C6120` getter, slot `+0=P`, `+8=type 5`, `+0xA=count`, and `0x10`-byte element construction at `0xB3CADC`. Phase 133 observed 126/126 `count=3` paths followed by `0x07` (therefore `index[2]`) and a `count=6` path at `0x4C537` writing `index[5]=2864`, sourced from `globals[0x39F]`.
+
+The task remains open and the research record remains Partial because the business meaning of 2864, external function `#218`, B/C call paths, and `Value[2]` type/source/consumer are not closed. This update records prior-phase evidence; it does not claim a new binary experiment in this website repository.
