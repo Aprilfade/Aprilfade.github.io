@@ -97,6 +97,22 @@ async function getWithTransientRetry(request, url, options = {}) {
         assert.equal(columns, 4, 'personal destination cards should form a four-column desktop row');
       }
 
+      const travelerProfile = page.locator('#profile');
+      assert.equal(await page.locator('.dossier').count(), 0, 'homepage should not repeat the traveler identity in a second dossier panel');
+      assert.equal(await travelerProfile.locator('.profile-name').textContent().then(value => value.trim()), '伴星不摸鱼', 'the consolidated traveler dossier should retain the profile identity');
+      assert.equal(await travelerProfile.locator('.profile-field').count(), 4, 'the traveler dossier should retain its four profile attributes');
+      assert.equal(await travelerProfile.locator('.constellation-node').count(), 6, 'the traveler dossier should retain all six exploration directions');
+      assert.equal(await travelerProfile.locator('.constellation-heading').count(), 1, 'the exploration constellation should have a visible section label');
+      if (!testCase.mobile && testCase.viewport.width >= 901) {
+        const profileBox = await travelerProfile.boundingBox();
+        const profileColumns = await travelerProfile.evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+        assert.ok(profileBox && profileBox.height >= 330, 'desktop traveler dossier should have a deliberate full-card composition');
+        assert.equal(profileColumns, 2, 'desktop traveler dossier should balance identity and attribute columns');
+        const fields = await travelerProfile.locator('.profile-field').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().height));
+        assert.ok(fields.every(height => height >= 100), 'desktop profile attributes should have consistent spacious tiles');
+        assert.ok(Math.max(...fields) - Math.min(...fields) <= 1, 'desktop profile attribute tiles should align to a shared height');
+      }
+
       const projectCards = page.locator('.archive-card');
       assert.equal(await projectCards.count(), 3, 'homepage should present three project cards');
       for (let index = 0; index < 3; index += 1) {
