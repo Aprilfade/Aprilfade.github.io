@@ -1668,7 +1668,7 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
 @media (min-width: 1101px) {
   .waypoint-bar {
     justify-content: flex-end;
-    margin: 0 2.5% 4px;
+    margin: 0 clamp(116px, 9vw, 150px) 4px 2.5%;
   }
   .waypoint-trigger {
     padding: 8px 14px;
