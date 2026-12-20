@@ -198,6 +198,18 @@ async function getWithTransientRetry(request, url, options = {}) {
       assert.equal(await statusBoard.getByText('部分闭环 · IN PROGRESS').count(), 1, 'contract path should remain explicitly partial');
       assert.equal(await statusBoard.getByText('待验证 · NEXT').count(), 1, 'native UI implementation should remain a future validation item');
       if (!testCase.mobile && testCase.viewport.width >= 1101) {
+        const statusPanelStyle = await statusBoard.evaluate(node => {
+          const style = getComputedStyle(node);
+          return {
+            radius: Number.parseFloat(style.borderTopLeftRadius),
+            borderColor: style.borderTopColor,
+            background: style.backgroundImage,
+            shadow: style.boxShadow
+          };
+        });
+        assert.ok(statusPanelStyle.radius <= 8, 'desktop evidence panel should use the same compact corner language as project and chronology cards');
+        assert.ok(statusPanelStyle.borderColor !== 'rgba(164, 143, 101, 0.24)', 'desktop evidence panel should use the shared botanical border palette');
+        assert.ok(statusPanelStyle.background.includes('236, 244, 233') || statusPanelStyle.background.includes('39, 58, 51'), 'desktop evidence panel should use the shared light/night surface palette');
         const statusVisuals = await statusBoard.locator('.status-entry').evaluateAll(nodes => nodes.map(node => {
           const label = getComputedStyle(node.querySelector('.status-label'));
           const rail = getComputedStyle(node, '::before');
