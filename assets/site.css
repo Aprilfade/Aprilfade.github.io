@@ -1687,30 +1687,30 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     min-height: clamp(550px, 56vw, 680px);
   }
   .paimon {
-    left: 50%;
-    right: auto;
-    top: 2%;
+    left: auto;
+    right: 18%;
+    top: 3%;
     width: clamp(76px, 7vw, 96px);
-    margin-left: calc(clamp(76px, 7vw, 96px) / -2);
+    margin-left: 0;
     filter: drop-shadow(0 4px 10px rgba(90, 100, 73, .22))
       drop-shadow(0 10px 20px rgba(90, 100, 73, .14));
   }
   .paimon-hint {
-    left: 50%;
-    right: auto;
-    top: calc(2% + clamp(76px, 7vw, 96px) + 8px);
+    left: auto;
+    right: 18%;
+    top: calc(3% + clamp(76px, 7vw, 96px) + 8px);
     width: max-content;
-    transform: translateX(-50%);
+    transform: none;
     font-size: 9px;
     letter-spacing: 1.5px;
     text-align: center;
   }
   .bubble {
-    left: 50%;
-    right: auto;
-    top: calc(2% + clamp(76px, 7vw, 96px) + 30px);
+    left: auto;
+    right: calc(18% - 56px);
+    top: calc(3% + clamp(76px, 7vw, 96px) + 30px);
     width: 210px;
-    margin-left: -105px;
+    margin-left: 0;
   }
 }
 @media (min-width: 1600px) {
