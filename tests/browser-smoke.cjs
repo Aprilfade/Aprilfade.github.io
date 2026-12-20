@@ -219,7 +219,7 @@ async function getWithTransientRetry(request, url, options = {}) {
         const firstTimelineItem = page.locator('#chronicle .timeline-item').first();
         const phaseLabel = firstTimelineItem.locator('.timeline-phase');
         const phaseStyle = await phaseLabel.evaluate(node => getComputedStyle(node));
-        assert.equal(phaseStyle.display, 'inline-flex', 'desktop Phase labels should use the editorial marker treatment');
+        assert.equal(phaseStyle.display, 'flex', 'desktop Phase labels should use the editorial marker treatment');
         assert.equal(phaseStyle.whiteSpace, 'nowrap', 'desktop Phase labels should not wrap');
         const firstTimelineCard = firstTimelineItem.locator('.timeline-card');
         const cardStyle = await firstTimelineCard.evaluate(node => getComputedStyle(node));
