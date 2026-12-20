@@ -23,6 +23,8 @@ async function getWithTransientRetry(request, url, options = {}) {
   const browser = await chromium.launch({ headless: true });
   const cases = [
     { name: 'desktop', viewport: { width: 1440, height: 900 }, mobile: false, touch: false },
+    { name: 'desktop-compact', viewport: { width: 1024, height: 900 }, mobile: false, touch: false },
+    { name: 'desktop-medium', viewport: { width: 1280, height: 900 }, mobile: false, touch: false },
     { name: 'tablet', viewport: { width: 768, height: 1024 }, mobile: false, touch: true },
     { name: 'mobile', viewport: { width: 390, height: 844 }, mobile: true, touch: true },
     { name: 'compact-mobile', viewport: { width: 320, height: 700 }, mobile: true, touch: true },
@@ -276,6 +278,23 @@ async function getWithTransientRetry(request, url, options = {}) {
         const bubbleBox = await page.locator('#bubble').boundingBox();
         assert.ok(bubbleBox && bubbleBox.width <= testCase.viewport.width, 'responsive Paimon speech card should fit viewport width');
         assert.ok(await page.locator('#bubble').evaluate(element => Number.parseFloat(getComputedStyle(element).maxHeight) > 0), 'responsive speech card should have a height cap');
+      }
+
+      if (!testCase.mobile) {
+        const nav = page.locator('.site-nav');
+        const navBox = await nav.boundingBox();
+        const navChildren = await nav.locator('.nav-brand, .nav-actions').evaluateAll(nodes => nodes.map(node => {
+          const box = node.getBoundingClientRect();
+          return { left: box.left, right: box.right, top: box.top, bottom: box.bottom };
+        }));
+        assert.ok(navChildren.every(box => box.left >= navBox.x - 1 && box.right <= navBox.x + navBox.width + 1), 'desktop navigation rows should stay within the navigation frame at ' + testCase.name);
+        assert.ok(navChildren.every(box => box.top >= navBox.y - 1 && box.bottom <= navBox.y + navBox.height + 1), 'desktop navigation rows should not escape the navigation frame at ' + testCase.name);
+        const links = page.locator('#primaryNavLinks a');
+        assert.equal(await links.count(), 7, 'all seven primary destinations should remain visible in the desktop navigation');
+        for (let index = 0; index < await links.count(); index += 1) {
+          const box = await links.nth(index).boundingBox();
+          assert.ok(box && box.width > 0 && box.height > 0, 'desktop navigation destination ' + index + ' should be visible');
+        }
       }
 
       if (testCase.mobile) {
@@ -898,6 +917,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     // Capture viewport baselines and assert the hero's two-column layout stays
     // contained, readable and non-overlapping at every tested desktop size.
     const desktopViewports = [
+      { width: 1024, height: 900 },
       { width: 1280, height: 800 },
       { width: 1366, height: 768 },
       { width: 1920, height: 1080 },
@@ -951,7 +971,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     // Capture the entire night-mode page, not just the hero.
     await introPage.getByRole('button', { name: '切换夜晚' }).click();
     assert.equal(await introPage.locator('body').getAttribute('data-mode'), 'night');
-    for (const viewport of [{ width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
+    for (const viewport of [{ width: 1024, height: 900 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
       await introPage.setViewportSize(viewport);
       await introPage.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       await introPage.waitForTimeout(750);
