@@ -831,7 +831,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     await workbenchPage.waitForFunction(() => {
       const total = document.querySelector('#total')?.textContent?.trim() || '';
       const stalled = document.querySelector('#stalledCount')?.textContent?.trim() || '';
-      return /^\\d+$/.test(total) && /^\\d+$/.test(stalled);
+      return /^\d+$/.test(total) && /^\d+$/.test(stalled);
     }, null, { timeout: 10000 }).catch(async error => {
       const state = await workbenchPage.locator('#saveState').innerText().catch(() => '(missing)');
       throw new Error('workbench metrics did not finish loading after reload: ' + state + '; ' + error.message);
