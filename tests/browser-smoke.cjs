@@ -416,7 +416,8 @@ async function getWithTransientRetry(request, url, options = {}) {
       assert.match(await page.locator('#chronicleCount').textContent(), /显示 .* 条研究记录/, 'chronicle results should initialize after idle and respond to search');
       await chronicleSearch.fill('');
       const visualToggle = page.locator('#visualModeToggle');
-      assert.equal(await visualToggle.getAttribute('aria-label'), '极致视觉', 'ultra toggle should keep a stable accessible name');
+      assert.equal(await visualToggle.getAttribute('aria-label'), null, 'ultra toggle should derive its accessible name from the visible state label');
+      assert.equal(await page.getByRole('button', { name: '极致视觉：关闭' }).count(), 1, 'the visible off-state label should be the accessible name');
       assert.equal(await visualToggle.getAttribute('aria-describedby'), 'visualModeWarning', 'ultra toggle should reference its device-load warning');
       assert.match(await page.locator('#visualModeWarning').textContent(), /发热.*耗电.*掉帧/, 'the warning should explain the main device trade-offs');
       await visualToggle.click();
@@ -425,10 +426,12 @@ async function getWithTransientRetry(request, url, options = {}) {
       assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), true);
       assert.equal(await page.locator('#starfield .star').count(), 0, 'reduced-motion preference should suppress animated particles even in ultra mode');
       assert.equal(await visualToggle.locator('span').textContent(), '极致视觉：开启');
+      assert.equal(await page.getByRole('button', { name: '极致视觉：开启' }).count(), 1, 'the accessible name should follow the visible on-state label');
       assert.equal(await page.evaluate(() => localStorage.getItem('teyvat-visual-mode')), 'ultra', 'ultra visual preference should persist');
       await visualToggle.click();
       assert.equal(await page.locator('body').getAttribute('data-visual-mode'), 'standard', 'ultra visual mode should be switchable off');
       assert.equal(await visualToggle.getAttribute('aria-pressed'), 'false');
+      assert.equal(await page.getByRole('button', { name: '极致视觉：关闭' }).count(), 1, 'the accessible name should return to the visible off-state label');
       assert.equal(await page.evaluate(() => localStorage.getItem('teyvat-visual-mode')), 'standard');
 
       await page.locator('.element-btn[data-theme="hydro"]').click();
