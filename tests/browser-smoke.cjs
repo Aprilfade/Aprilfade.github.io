@@ -4,6 +4,12 @@ const fs = require('node:fs');
 fs.mkdirSync('artifacts', { recursive: true });
 const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765/').toString();
 
+function setPageTimeouts(page) {
+  page.setDefaultTimeout(10000);
+  page.setDefaultNavigationTimeout(20000);
+  return page;
+}
+
 // GitHub Pages can briefly return 502/503/504 while a deployment propagates
 // across its edge. Retry only those transient gateway responses; a 404 or any
 // other application response must fail immediately and remain visible to CI.
@@ -39,6 +45,7 @@ async function getWithTransientRetry(request, url, options = {}) {
         reducedMotion: 'reduce',
       });
       const page = await context.newPage();
+  setPageTimeouts(page);
       const fontRequests = [];
       page.on('request', request => {
         const host = new URL(request.url()).hostname;
@@ -47,7 +54,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       const pageErrors = [];
       page.on('pageerror', error => pageErrors.push(error.message));
 
-      const response = await page.goto(siteUrl, { waitUntil: 'networkidle' });
+      const response = await page.goto(siteUrl, { waitUntil: 'domcontentloaded' });
       assert.equal(response && response.ok(), true, 'homepage should return HTTP 200');
       assert.equal(await page.locator('html').evaluate(element => getComputedStyle(element).scrollBehavior), 'auto', 'reduced-motion preference should disable smooth scrolling');
       for (const selector of ['.lumine', '.region-choice', '#visualModeToggle']) {
@@ -313,7 +320,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       assert.equal(await page.locator('body').getAttribute('data-region'), 'mondstadt', 'Home should select the first nation');
 
       await page.locator('[data-region-choice="liyue"]').click();
-      await page.reload({ waitUntil: 'networkidle' });
+      await page.reload({ waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => document.body.dataset.region === 'liyue');
       assert.equal(await page.locator('[data-region-choice="liyue"]').getAttribute('aria-pressed'), 'true', 'restored non-default nation should expose its selected state');
       assert.equal(await page.locator('#regionStatus').textContent(), '当前国度氛围：璃月', 'restored nation should initialize the live status correctly');
@@ -484,7 +491,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       }, null, { timeout: 1500 });
       assert.equal(await projectButton.evaluate(button => button === document.activeElement), true, 'closing dossier should restore focus to its trigger');
 
-      await page.reload({ waitUntil: 'networkidle' });
+      await page.reload({ waitUntil: 'domcontentloaded' });
       assert.equal(await page.locator('body').getAttribute('data-mode'), 'night', 'night mode should persist after reload');
       assert.equal(await page.locator('body').getAttribute('data-element'), 'hydro', 'element selection should persist after reload');
       assert.equal(await page.locator('body').getAttribute('data-region'), 'fontaine', 'the selected Fontaine region should persist after reload');
@@ -501,9 +508,10 @@ async function getWithTransientRetry(request, url, options = {}) {
       reducedMotion: 'reduce',
     });
     const archivePage = await archiveContext.newPage();
+  setPageTimeouts(archivePage);
     const archiveErrors = [];
     archivePage.on('pageerror', error => archiveErrors.push(error.message));
-    const archiveResponse = await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'networkidle' });
+    const archiveResponse = await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     assert.equal(archiveResponse && archiveResponse.ok(), true, 'PCM26 archive should return HTTP 200');
     assert.equal(await archivePage.locator('.card').count(), 10, 'PCM26 archive should expose all ten published records');
     assert.equal(await archivePage.locator('#count').textContent(), '显示 10 / 10 条记录');
@@ -691,7 +699,8 @@ async function getWithTransientRetry(request, url, options = {}) {
       assert.ok(historyData.records.some(item => item.record === record.id), 'revision history data should cover every research record: ' + record.id);
     }
     const historyPage = await archiveContext.newPage();
-    await historyPage.goto(new URL('/pcm26/history/', siteUrl).toString(), { waitUntil: 'networkidle' });
+  setPageTimeouts(historyPage);
+    await historyPage.goto(new URL('/pcm26/history/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     for (const record of researchIndex.records) {
       await historyPage.locator('#record-' + record.id).waitFor({ state: 'attached' });
     }
@@ -730,7 +739,8 @@ async function getWithTransientRetry(request, url, options = {}) {
     assert.ok(workbenchHtml.includes('导出任务 JSON'), 'workbench should support task export');
     assert.ok(workbenchHtml.includes('只保存在当前浏览器'), 'workbench should disclose local-only persistence');
     const workbenchPage = await archiveContext.newPage();
-    await workbenchPage.goto(new URL('/pcm26/workbench/', siteUrl).toString(), { waitUntil: 'networkidle' });
+  setPageTimeouts(workbenchPage);
+    await workbenchPage.goto(new URL('/pcm26/workbench/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     for (const task of taskData.tasks) await workbenchPage.locator('#' + task.id).waitFor({ state: 'attached' });
     assert.ok(await workbenchPage.locator('.phasegroup').count() >= 1, 'workbench should group tasks into phase sections');
     assert.ok(await workbenchPage.locator('.phasegroup[data-phase-group="25"]').count() === 1, 'phase 25 should have its own group');
@@ -827,7 +837,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     assert.ok(backupData.activity.some(event => event.taskId === taskData.tasks[0].id && event.to === 'in_progress'), 'JSON backup should include status activity history');
     assert.equal(backupData.tasks.find(task => task.id === taskData.tasks[0].id).outcomeNote, 'Smoke test: verification note saved separately from task status.', 'JSON backup should include verification outcome note');
     await workbenchPage.evaluate(() => { localStorage.removeItem('pcm26-research-task-activity-v1'); localStorage.removeItem('pcm26-research-tasks-v1'); });
-    await workbenchPage.reload({ waitUntil: 'networkidle' });
+    await workbenchPage.reload({ waitUntil: 'domcontentloaded' });
     workbenchPage.on('dialog', dialog => dialog.accept());
     const preImportDownloadPromise = workbenchPage.waitForEvent('download');
     await workbenchPage.locator('#importFile').setInputFiles({ name: 'pcm26-task-backup.json', mimeType: 'application/json', buffer: Buffer.from(backupText) });
@@ -927,7 +937,8 @@ async function getWithTransientRetry(request, url, options = {}) {
       if (item.type === 'research_record') assert.ok(recordIdSet.has(item.record), 'review record must point to an existing research record');
     }
     const reviewPage = await archiveContext.newPage();
-    await reviewPage.goto(new URL('/pcm26/review/', siteUrl).toString(), { waitUntil: 'networkidle' });
+  setPageTimeouts(reviewPage);
+    await reviewPage.goto(new URL('/pcm26/review/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     await reviewPage.locator('.item').first().waitFor({ state: 'visible' });
     assert.equal(await reviewPage.locator('.item').count(), 41, 'review center should render all 31 indexed items plus 10 graph relationships');
     await reviewPage.locator('#type').selectOption('function');
@@ -1021,6 +1032,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       reducedMotion: 'no-preference',
     });
     const introPage = await introContext.newPage();
+  setPageTimeouts(introPage);
     await introPage.goto(siteUrl, { waitUntil: 'domcontentloaded' });
     const intro = introPage.locator('#introScreen');
     await intro.waitFor({ state: 'visible' });
@@ -1028,7 +1040,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     await introPage.keyboard.press('Enter');
     await intro.waitFor({ state: 'detached', timeout: 1200 });
     await introPage.evaluate(() => document.fonts.ready);
-    await introPage.waitForLoadState('networkidle');
+    await introPage.waitForLoadState('domcontentloaded');
 
     // Full-page screenshots do not naturally scroll through the document.
     // Activate every scroll-reveal section before capturing visual baselines.
@@ -1216,6 +1228,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       reducedMotion: 'reduce',
     });
     const contrastPage = await contrastContext.newPage();
+  setPageTimeouts(contrastPage);
     await contrastPage.goto(siteUrl, { waitUntil: 'domcontentloaded' });
     await contrastPage.keyboard.press('Tab');
     const keyboardFocused = contrastPage.locator(':focus');
