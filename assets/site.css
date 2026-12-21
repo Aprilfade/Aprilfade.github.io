@@ -2398,3 +2398,67 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     line-height: 1.5;
   }
 }
+
+
+/* Homepage P0 · connect the traveler dossier, personal destinations and project archive
+   as one desktop journey without changing link content or compact layouts. */
+@media (min-width: 901px) {
+  #groups {
+    padding: clamp(22px, 2.1vw, 34px);
+    border: 1px solid rgba(145, 176, 145, .42);
+    border-radius: 6px;
+    background:
+      radial-gradient(ellipse 44% 100% at 0% 0%, rgba(173, 203, 166, .10), transparent 74%),
+      linear-gradient(135deg, rgba(255, 255, 251, .72), rgba(237, 245, 234, .62));
+    box-shadow:
+      0 10px 30px rgba(75, 105, 78, .055),
+      inset 0 1px rgba(255, 255, 255, .82);
+  }
+
+  #groups::before {
+    content: "PERSONAL DESTINATIONS  ·  常用链接与探索工具";
+    display: block;
+    margin: 0 0 clamp(18px, 1.5vw, 24px);
+    padding: 0 0 13px;
+    border-bottom: 1px solid rgba(132, 164, 137, .25);
+    color: #718b75;
+    font: 600 11px/1.5 var(--serif);
+    letter-spacing: 2.4px;
+  }
+
+  #groups .group {
+    margin-bottom: clamp(18px, 1.5vw, 24px);
+  }
+
+  #groups .group + .group {
+    padding-top: clamp(16px, 1.3vw, 21px);
+    border-top: 1px solid rgba(132, 164, 137, .22);
+  }
+
+  #groups .group:last-child {
+    margin-bottom: 0;
+  }
+
+  #archive {
+    margin-top: clamp(48px, 4vw, 66px);
+  }
+
+  body[data-mode="night"] #groups {
+    border-color: rgba(154, 183, 151, .32);
+    background:
+      radial-gradient(ellipse 44% 100% at 0% 0%, rgba(125, 157, 125, .12), transparent 74%),
+      linear-gradient(135deg, rgba(39, 58, 51, .78), rgba(31, 48, 45, .72));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .14), inset 0 1px rgba(255, 255, 255, .035);
+  }
+
+  body[data-mode="night"] #groups::before,
+  body[data-mode="night"] #groups .group + .group {
+    border-bottom-color: rgba(154, 183, 151, .22);
+    border-top-color: rgba(154, 183, 151, .22);
+  }
+
+  body[data-mode="night"] #groups::before {
+    color: #b8cfb5;
+  }
+}
+
