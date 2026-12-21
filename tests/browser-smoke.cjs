@@ -104,10 +104,19 @@ async function getWithTransientRetry(request, url, options = {}) {
         const groupHeadingStyles = await linkGroups.evaluateAll(nodes => nodes.map(node => {
           const label = getComputedStyle(node.querySelector('.group-title > span'), '::after');
           const count = getComputedStyle(node.querySelector('.group-count'));
-          return { descriptor: label.content, countBorder: count.borderTopWidth, countBackground: count.backgroundColor };
+          return {
+            descriptor: label.content,
+            descriptorFontSize: Number.parseFloat(label.fontSize),
+            headingFontSize: Number.parseFloat(getComputedStyle(node.querySelector('.group-title')).fontSize),
+            headingHeight: node.querySelector('.group-title').getBoundingClientRect().height,
+            countBorder: count.borderTopWidth,
+            countBackground: count.backgroundColor
+          };
         }));
         assert.deepEqual(groupHeadingStyles.map(item => item.descriptor), ['"PERSONAL DESTINATIONS"', '"QUICK ACCESS"', '"CREATOR TOOLKIT"'], 'desktop link groups should expose their distinct navigation roles');
         assert.ok(groupHeadingStyles.every(item => item.countBorder !== '0px' && item.countBackground !== 'rgba(0, 0, 0, 0)'), 'desktop link counts should read as compact metadata badges');
+        assert.ok(groupHeadingStyles.every(item => item.headingFontSize >= 13 && item.headingHeight >= 24), 'desktop link-group headings should have a clear, consistent visual anchor');
+        assert.ok(groupHeadingStyles.every(item => item.descriptorFontSize >= 9), 'desktop link-group role labels should remain legible secondary metadata');
         const linkAccents = await linkGroups.evaluateAll(nodes => nodes.map(node => {
           const link = node.querySelector('.link');
           const rail = getComputedStyle(link, '::before');
