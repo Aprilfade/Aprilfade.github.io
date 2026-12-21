@@ -44,8 +44,7 @@ async function getWithTransientRetry(request, url, options = {}) {
         hasTouch: testCase.touch,
         reducedMotion: 'reduce',
       });
-      const page = await context.newPage();
-  setPageTimeouts(page);
+      const page = setPageTimeouts(await context.newPage());
       const fontRequests = [];
       page.on('request', request => {
         const host = new URL(request.url()).hostname;
@@ -434,6 +433,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       await page.locator('.region-choice[data-region-choice="mondstadt"]').click();
 
       await page.locator('.region-choice[data-region-choice="fontaine"]').click();
+      assert.equal(await page.evaluate(() => localStorage.getItem('teyvat-region')), 'fontaine', 'Fontaine selection should be persisted before reload');
       const paimon = page.locator('#paimon');
       await paimon.focus();
       await page.keyboard.press('Enter');
@@ -494,7 +494,11 @@ async function getWithTransientRetry(request, url, options = {}) {
       await page.reload({ waitUntil: 'domcontentloaded' });
       assert.equal(await page.locator('body').getAttribute('data-mode'), 'night', 'night mode should persist after reload');
       assert.equal(await page.locator('body').getAttribute('data-element'), 'hydro', 'element selection should persist after reload');
-      assert.equal(await page.locator('body').getAttribute('data-region'), 'fontaine', 'the selected Fontaine region should persist after reload');
+      // Region controls are initialized by the deferred enhancements bundle.
+      // Wait for that bundle to restore the saved value instead of asserting
+      // before its idle-loaded script has attached and applied the state.
+      await page.waitForFunction(() => document.body.dataset.region === 'fontaine', null, { timeout: 10000 });
+      assert.equal(await page.evaluate(() => localStorage.getItem('teyvat-region')), 'fontaine', 'the selected Fontaine region should remain stored after reload');
 
       if (testCase.mobile) assert.deepEqual(fontRequests, [], 'mobile interactions and reload should not request remote fonts');
       assert.deepEqual(pageErrors, [], 'page should not emit uncaught JavaScript errors');
@@ -508,7 +512,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       reducedMotion: 'reduce',
     });
     const archivePage = await archiveContext.newPage();
-  setPageTimeouts(archivePage);
+      setPageTimeouts(archivePage);
     const archiveErrors = [];
     archivePage.on('pageerror', error => archiveErrors.push(error.message));
     const archiveResponse = await archivePage.goto(new URL('/pcm26/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
@@ -699,7 +703,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       assert.ok(historyData.records.some(item => item.record === record.id), 'revision history data should cover every research record: ' + record.id);
     }
     const historyPage = await archiveContext.newPage();
-  setPageTimeouts(historyPage);
+      setPageTimeouts(historyPage);
     await historyPage.goto(new URL('/pcm26/history/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     for (const record of researchIndex.records) {
       await historyPage.locator('#record-' + record.id).waitFor({ state: 'attached' });
@@ -739,7 +743,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     assert.ok(workbenchHtml.includes('导出任务 JSON'), 'workbench should support task export');
     assert.ok(workbenchHtml.includes('只保存在当前浏览器'), 'workbench should disclose local-only persistence');
     const workbenchPage = await archiveContext.newPage();
-  setPageTimeouts(workbenchPage);
+      setPageTimeouts(workbenchPage);
     await workbenchPage.goto(new URL('/pcm26/workbench/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     for (const task of taskData.tasks) await workbenchPage.locator('#' + task.id).waitFor({ state: 'attached' });
     assert.ok(await workbenchPage.locator('.phasegroup').count() >= 1, 'workbench should group tasks into phase sections');
@@ -937,7 +941,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       if (item.type === 'research_record') assert.ok(recordIdSet.has(item.record), 'review record must point to an existing research record');
     }
     const reviewPage = await archiveContext.newPage();
-  setPageTimeouts(reviewPage);
+      setPageTimeouts(reviewPage);
     await reviewPage.goto(new URL('/pcm26/review/', siteUrl).toString(), { waitUntil: 'domcontentloaded' });
     await reviewPage.locator('.item').first().waitFor({ state: 'visible' });
     assert.equal(await reviewPage.locator('.item').count(), 41, 'review center should render all 31 indexed items plus 10 graph relationships');
@@ -1032,7 +1036,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       reducedMotion: 'no-preference',
     });
     const introPage = await introContext.newPage();
-  setPageTimeouts(introPage);
+      setPageTimeouts(introPage);
     await introPage.goto(siteUrl, { waitUntil: 'domcontentloaded' });
     const intro = introPage.locator('#introScreen');
     await intro.waitFor({ state: 'visible' });
@@ -1228,7 +1232,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       reducedMotion: 'reduce',
     });
     const contrastPage = await contrastContext.newPage();
-  setPageTimeouts(contrastPage);
+      setPageTimeouts(contrastPage);
     await contrastPage.goto(siteUrl, { waitUntil: 'domcontentloaded' });
     await contrastPage.keyboard.press('Tab');
     const keyboardFocused = contrastPage.locator(':focus');
