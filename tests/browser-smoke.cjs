@@ -160,8 +160,8 @@ async function getWithTransientRetry(request, url, options = {}) {
         const directoryBox = await directory.boundingBox();
         const firstDestinationHeading = await directory.locator('.group').first().locator('.group-title').boundingBox();
         assert.ok(profileBox && directoryBox && firstDestinationHeading, 'traveler dossier and personal destination panel should both occupy desktop layout space');
-        const transitionGap = firstDestinationHeading.y - (profileBox.y + profileBox.height);
-        assert.ok(transitionGap >= 30 && transitionGap <= 72, `desktop profile-to-destination content transition should feel connected without crowding (actual ${transitionGap.toFixed(1)}px)`);
+        const transitionGap = directoryBox.y - (profileBox.y + profileBox.height);
+        assert.ok(transitionGap >= 12 && transitionGap <= 36, `desktop profile-to-destination panel transition should feel connected without crowding (actual ${transitionGap.toFixed(1)}px)`);
         const directoryMetrics = await directory.evaluate(node => {
           const style = getComputedStyle(node);
           const heading = getComputedStyle(node, '::before');
