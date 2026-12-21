@@ -336,6 +336,12 @@ async function getWithTransientRetry(request, url, options = {}) {
         const chronicleTimeline = page.locator('#chronicle .timeline');
         const timelineWidth = await chronicleTimeline.evaluate(node => node.getBoundingClientRect().width);
         assert.ok(timelineWidth >= 1040, 'wide desktop research chronicle should use the available reading width');
+        if (testCase.viewport.width >= 1800 && testCase.viewport.width < 3200) {
+          const toolsWidth = await page.locator('#chronicle .chronicle-tools').evaluate(node => node.getBoundingClientRect().width);
+          const expectedMinimum = testCase.viewport.width >= 2400 ? 1400 : 1200;
+          assert.ok(timelineWidth >= expectedMinimum, 'large desktop research chronology should expand with the available canvas');
+          assert.ok(Math.abs(timelineWidth - toolsWidth) <= 2, 'research search and chronology should share the same desktop content width');
+        }
         const firstTimelineItem = page.locator('#chronicle .timeline-item').first();
         const phaseLabel = firstTimelineItem.locator('.timeline-phase');
         const phaseStyle = await phaseLabel.evaluate(node => getComputedStyle(node));
