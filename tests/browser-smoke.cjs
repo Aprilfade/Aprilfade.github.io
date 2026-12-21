@@ -156,11 +156,13 @@ async function getWithTransientRetry(request, url, options = {}) {
 
       if (!testCase.mobile && testCase.viewport.width >= 901) {
         const profileBox = await travelerProfile.boundingBox();
-        const directoryBox = await page.locator('#groups').boundingBox();
-        assert.ok(profileBox && directoryBox, 'traveler dossier and personal destination panel should both occupy desktop layout space');
-        const transitionGap = directoryBox.y - (profileBox.y + profileBox.height);
-        assert.ok(transitionGap >= 30 && transitionGap <= 72, `desktop profile-to-destination transition should feel connected without crowding (actual ${transitionGap.toFixed(1)}px)`);
-        const directoryMetrics = await page.locator('#groups').evaluate(node => {
+        const directory = page.locator('#groups');
+        const directoryBox = await directory.boundingBox();
+        const firstDestinationHeading = await directory.locator('.group').first().locator('.group-title').boundingBox();
+        assert.ok(profileBox && directoryBox && firstDestinationHeading, 'traveler dossier and personal destination panel should both occupy desktop layout space');
+        const transitionGap = firstDestinationHeading.y - (profileBox.y + profileBox.height);
+        assert.ok(transitionGap >= 30 && transitionGap <= 72, `desktop profile-to-destination content transition should feel connected without crowding (actual ${transitionGap.toFixed(1)}px)`);
+        const directoryMetrics = await directory.evaluate(node => {
           const style = getComputedStyle(node);
           const heading = getComputedStyle(node, '::before');
           const groups = [...node.querySelectorAll(':scope > .group')];
