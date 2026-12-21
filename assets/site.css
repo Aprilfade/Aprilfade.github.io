@@ -2324,3 +2324,46 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     max-width: 1100px;
   }
 }
+
+/* Homepage P0 · make the three desktop link-directory groups easier to scan.
+   Preserve destinations, ordering, card geometry and compact/mobile styling. */
+@media (min-width: 901px) {
+  #groups > .group {
+    margin-bottom: clamp(30px, 2.2vw, 38px);
+  }
+  #groups .group-title {
+    min-height: 26px;
+    margin-bottom: 17px;
+    gap: 12px;
+    color: #718b75;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: 2.8px;
+  }
+  #groups .group-title > span::after {
+    margin-left: 9px;
+    color: #94a795;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.7px;
+  }
+  #groups .group-count {
+    padding: 3px 8px;
+    border-color: rgba(132, 164, 137, .38);
+    background: rgba(132, 164, 137, .09);
+    color: #718b75;
+    font-size: 10px;
+    letter-spacing: .4px;
+  }
+  body[data-mode="night"] #groups .group-title {
+    color: #b8cfb5;
+  }
+  body[data-mode="night"] #groups .group-title > span::after {
+    color: #91aa96;
+  }
+  body[data-mode="night"] #groups .group-count {
+    border-color: rgba(154, 183, 151, .32);
+    background: rgba(154, 183, 151, .09);
+    color: #c0d2bc;
+  }
+}
