@@ -825,7 +825,17 @@ async function getWithTransientRetry(request, url, options = {}) {
       localStorage.setItem(key,JSON.stringify(events));
     }, taskData.tasks.map(task=>task.id));
     await workbenchPage.reload();
-    await workbenchPage.waitForSelector('#stalledCount');
+    // The metrics container is part of the static HTML, so waitForSelector only
+    // proves that the placeholder exists. Wait for the asynchronous task fetch
+    // and render to finish before asserting the seeded stale-activity fixture.
+    await workbenchPage.waitForFunction(() => {
+      const total = document.querySelector('#total')?.textContent?.trim() || '';
+      const stalled = document.querySelector('#stalledCount')?.textContent?.trim() || '';
+      return /^\d+$/.test(total) && /^\d+$/.test(stalled);
+    }, null, { timeout: 10000 }).catch(async error => {
+      const state = await workbenchPage.locator('#saveState').innerText().catch(() => '(missing)');
+      throw new Error('workbench metrics did not finish loading after reload: ' + state + '; ' + error.message);
+    });
     assert.equal(Number(await workbenchPage.locator('#stalledCount').innerText()), taskData.tasks.length, 'unfinished tasks with only 20-day-old events should all be classified as stalled');
     await workbenchPage.locator('#activityFilter').selectOption('stalled');
     assert.equal(await workbenchPage.locator('#tasks [data-task]').count(), taskData.tasks.length, 'stalled filter should show all fixture tasks');
