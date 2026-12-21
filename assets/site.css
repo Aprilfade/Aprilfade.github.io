@@ -2470,3 +2470,80 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     margin-top: 48px !important;
   }
 }
+
+
+/* Homepage P0 · give the 4K research chronology the same deliberate reading scale as the evidence board. */
+@media (min-width: 3200px) {
+  .chronicle-tools,
+  .timeline {
+    width: 100%;
+    max-width: min(100%, clamp(1760px, 54vw, 2200px));
+  }
+
+  .timeline {
+    margin-top: clamp(44px, 1.4vw, 56px);
+  }
+
+  .timeline-item {
+    grid-template-columns: clamp(132px, 4vw, 156px) minmax(0, 1fr);
+    gap: clamp(58px, 1.8vw, 76px);
+    padding-bottom: clamp(28px, .9vw, 36px);
+  }
+
+  .timeline::before {
+    left: clamp(154px, 4.8vw, 184px);
+  }
+
+  .timeline-item::before {
+    left: calc(clamp(154px, 4.8vw, 184px) - 5px);
+    top: clamp(12px, .4vw, 16px);
+    width: 12px;
+    height: 12px;
+  }
+
+  .timeline-phase {
+    min-width: 110px;
+    min-height: 34px;
+    padding: 6px 11px;
+    font-size: 14px;
+  }
+
+  .timeline-card {
+    grid-template-columns: minmax(0, 1fr) 168px;
+    column-gap: 28px;
+    padding: clamp(28px, .85vw, 34px) clamp(34px, 1vw, 40px);
+  }
+
+  .timeline-card h3 {
+    font-size: clamp(19px, .52vw, 21px);
+    line-height: 1.55;
+  }
+
+  .timeline-card p,
+  .timeline-more p {
+    max-width: 1450px;
+    font-size: clamp(16px, .45vw, 18px);
+    line-height: 1.95;
+  }
+
+  .timeline-card .timeline-toggle {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .timeline-status {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .timeline-card > .timeline-tags {
+    gap: 10px;
+    padding-left: 18px;
+  }
+
+  .timeline-tags span {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}

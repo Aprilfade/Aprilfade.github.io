@@ -1,4 +1,6 @@
 const { chromium } = require('playwright');
+const fs = require('node:fs');
+fs.mkdirSync('artifacts', { recursive: true });
 const assert = require('node:assert/strict');
 
 const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765/').toString();
@@ -26,6 +28,22 @@ const viewports = [1600, 1920, 2560, 3840];
           actionsRight: actions.right,
           viewport: document.documentElement.clientWidth,
           document: document.documentElement.scrollWidth,
+          chronicle: (() => {
+            const timeline = document.querySelector('.timeline');
+            const card = document.querySelector('.timeline-card');
+            const body = card?.querySelector('p');
+            const heading = card?.querySelector('h3');
+            const tag = card?.querySelector('.timeline-tags span');
+            const phase = document.querySelector('.timeline-phase');
+            return timeline && card && body && heading && tag && phase ? {
+              width: timeline.getBoundingClientRect().width,
+              bodyFont: parseFloat(getComputedStyle(body).fontSize),
+              headingFont: parseFloat(getComputedStyle(heading).fontSize),
+              tagFont: parseFloat(getComputedStyle(tag).fontSize),
+              phaseFont: parseFloat(getComputedStyle(phase).fontSize),
+              cardPadding: parseFloat(getComputedStyle(card).paddingTop)
+            } : null;
+          })(),
           evidence: (() => {
             const entry = document.querySelector('.status-entry');
             const heading = document.querySelector('.project-status-heading > p');
@@ -55,6 +73,11 @@ const viewports = [1600, 1920, 2560, 3840];
       }
       if (width >= 3200) {
         assert.ok(metrics.evidence.minHeight >= 260 && metrics.evidence.bodyFont >= 15, '4K evidence cards should scale their reading area and body type with the wider canvas');
+        assert.ok(metrics.chronicle && metrics.chronicle.width >= 1760, '4K research chronology should use a wider reading canvas: ' + JSON.stringify(metrics.chronicle));
+        assert.ok(metrics.chronicle.bodyFont >= 16 && metrics.chronicle.headingFont >= 19, '4K chronology body and heading typography should scale for the wider canvas: ' + JSON.stringify(metrics.chronicle));
+        assert.ok(metrics.chronicle.tagFont >= 11 && metrics.chronicle.phaseFont >= 14, '4K chronology metadata should remain readable: ' + JSON.stringify(metrics.chronicle));
+        await page.locator('.chronicle').scrollIntoViewIfNeeded();
+        await page.screenshot({ path: 'artifacts/desktop-3840x1080-chronicle.png', animations: 'disabled' });
       }
       await page.close();
     }
