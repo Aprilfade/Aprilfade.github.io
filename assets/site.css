@@ -2151,3 +2151,32 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     margin-top: 48px;
   }
 }
+
+
+/* Homepage P0 · scale desktop navigation with the wider composition. */
+@media (min-width: 1600px) {
+  .nav-brand {
+    font-size: clamp(12px, .42vw, 14px);
+  }
+
+  .nav-links {
+    gap: clamp(20px, 1.1vw, 32px);
+  }
+
+  .nav-links a {
+    font-size: clamp(13px, .72vw, 16px);
+  }
+
+  .nav-actions {
+    gap: clamp(9px, .45vw, 16px);
+  }
+
+  .mode-toggle {
+    font-size: clamp(12px, .58vw, 14px);
+  }
+
+  .mode-toggle svg {
+    width: clamp(14px, .72vw, 18px);
+    height: clamp(14px, .72vw, 18px);
+  }
+}
