@@ -155,11 +155,29 @@ async function getWithTransientRetry(request, url, options = {}) {
       }
 
       if (!testCase.mobile && testCase.viewport.width >= 901) {
-        const profileBottom = (await travelerProfile.boundingBox()).y + (await travelerProfile.boundingBox()).height;
-        const firstDestinationHeading = await page.locator('#groups .group').first().locator('.group-title').boundingBox();
-        assert.ok(firstDestinationHeading, 'personal destination directory should render after the traveler dossier');
-        const transitionGap = firstDestinationHeading.y - profileBottom;
-        assert.ok(transitionGap >= 30 && transitionGap <= 72, `desktop profile-to-destination transition should feel connected without crowding (actual ${transitionGap.toFixed(1)}px)`);
+        const profileBox = await travelerProfile.boundingBox();
+        const directory = page.locator('#groups');
+        const directoryBox = await directory.boundingBox();
+        const firstDestinationHeading = await directory.locator('.group').first().locator('.group-title').boundingBox();
+        assert.ok(profileBox && directoryBox && firstDestinationHeading, 'traveler dossier and personal destination panel should both occupy desktop layout space');
+        const transitionGap = directoryBox.y - (profileBox.y + profileBox.height);
+        assert.ok(transitionGap >= 12 && transitionGap <= 36, `desktop profile-to-destination panel transition should feel connected without crowding (actual ${transitionGap.toFixed(1)}px)`);
+        const directoryMetrics = await directory.evaluate(node => {
+          const style = getComputedStyle(node);
+          const heading = getComputedStyle(node, '::before');
+          const groups = [...node.querySelectorAll(':scope > .group')];
+          return {
+            border: Number.parseFloat(style.borderTopWidth),
+            padding: Number.parseFloat(style.paddingTop),
+            heading: heading.content,
+            groupCount: groups.length,
+            separators: groups.slice(1).map(group => Number.parseFloat(getComputedStyle(group).borderTopWidth))
+          };
+        });
+        assert.ok(directoryMetrics.border >= 1 && directoryMetrics.padding >= 20, 'desktop personal links should read as one framed destination panel');
+        assert.ok(directoryMetrics.heading.includes('PERSONAL DESTINATIONS'), 'the destination panel should have a distinct editorial heading');
+        assert.equal(directoryMetrics.groupCount, 3, 'the destination panel should retain all three link groups');
+        assert.ok(directoryMetrics.separators.every(width => width >= 1), 'link groups should remain distinct inside the shared panel');
       }
 
       const projectCards = page.locator('.archive-card');
