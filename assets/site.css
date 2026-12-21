@@ -2462,3 +2462,11 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
   }
 }
 
+
+
+/* Homepage P0 · keep the desktop section rhythm authoritative after legacy breakpoint rules. */
+@media (min-width: 901px) {
+  .premium-section {
+    margin-top: 48px !important;
+  }
+}
