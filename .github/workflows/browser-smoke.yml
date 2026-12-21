@@ -38,6 +38,8 @@ jobs:
           exit 1
       - name: Exercise desktop and compatibility interactions
         run: node tests/browser-smoke.cjs
+      - name: Audit homepage section rhythm
+        run: node tests/layout-rhythm-browser.cjs
       - name: Exercise evidence traceability page
         run: node tests/traceability-browser.cjs
       - name: Exercise function-field coverage report
