@@ -2306,3 +2306,21 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
 @media (prefers-reduced-motion: reduce) {
   .timeline-card .timeline-toggle { transition: none !important; }
 }
+
+/* Homepage P0 · align the research search and chronology with the wider desktop canvas.
+   Keep the 1440px composition and all compact/mobile breakpoints unchanged. */
+@media (min-width: 1800px) and (max-width: 3199px) {
+  .chronicle-tools,
+  .timeline {
+    width: 100%;
+    max-width: min(100%, clamp(1240px, 74vw, 1480px));
+  }
+  .timeline-card {
+    grid-template-columns: minmax(0, 1fr) 144px;
+    column-gap: 24px;
+  }
+  .timeline-card > p,
+  .timeline-card > .timeline-more {
+    max-width: 1100px;
+  }
+}
