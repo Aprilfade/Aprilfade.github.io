@@ -2141,3 +2141,13 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     max-width: min(100%, clamp(1600px, 48vw, 1840px));
   }
 }
+
+
+/* Homepage P0 · establish one measured desktop section rhythm after the full-page composition audit. */
+@media (min-width: 901px) {
+  .premium-section,
+  .chronicle,
+  #elements {
+    margin-top: 48px;
+  }
+}

@@ -1,0 +1,42 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+
+const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765/').toString();
+
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    for (const width of [1024, 1280, 1440, 1920]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+      await page.goto(siteUrl, { waitUntil: 'networkidle' });
+      if (width >= 901) {
+        const rhythm = await page.evaluate(() => Object.fromEntries(
+          ['.premium-section', '.chronicle', '#elements'].map(selector => {
+            const node = document.querySelector(selector);
+            return [selector, node ? getComputedStyle(node).marginTop : null];
+          })
+        ));
+        for (const [section, margin] of Object.entries(rhythm)) {
+          assert.equal(margin, '48px', section + ' should share the 48px desktop section rhythm at ' + width + 'px');
+        }
+      }
+      const bounds = await page.evaluate(() => {
+        const box = selector => {
+          const node = document.querySelector(selector);
+          if (!node) return null;
+          const r = node.getBoundingClientRect();
+          return { top: r.top + window.scrollY, bottom: r.bottom + window.scrollY };
+        };
+        return { profile: box('.traveler-profile'), groups: box('#groups'), archive: box('#archive'), chronicle: box('.chronicle'), elements: box('#elements') };
+      });
+      assert.ok(bounds.profile && bounds.groups && bounds.archive && bounds.chronicle && bounds.elements, 'all homepage sections should remain present at ' + width + 'px');
+      assert.ok(bounds.archive.top > bounds.groups.bottom, 'destination navigation should precede the project archive at ' + width + 'px');
+      assert.ok(bounds.chronicle.top > bounds.archive.top, 'research chronology should follow the project archive at ' + width + 'px');
+      assert.ok(bounds.elements.top > bounds.chronicle.top, 'element selector should close the content sequence at ' + width + 'px');
+      await page.close();
+    }
+    console.log('PASS: homepage section order and desktop vertical rhythm at 1024, 1280, 1440 and 1920px');
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });
