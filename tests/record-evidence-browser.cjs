@@ -10,12 +10,17 @@ const tasks=JSON.parse(fs.readFileSync('pcm26/data/research-tasks.json','utf8'))
  const browser=await chromium.launch({headless:true});
  try{
   const page=await browser.newPage({viewport:{width:1440,height:900}});
+  page.setDefaultTimeout(10000);
+  page.setDefaultNavigationTimeout(20000);
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   for(const record of records){
-   const response=await page.goto(new URL('pcm26/records/'+encodeURIComponent(record.id)+'/',base).toString(),{waitUntil:'networkidle'});
+   // These are static GitHub Pages documents. Waiting for networkidle adds no
+   // evidence to the assertions and can hang on unrelated persistent requests.
+   const response=await page.goto(new URL('pcm26/records/'+encodeURIComponent(record.id)+'/',base).toString(),{waitUntil:'domcontentloaded',timeout:20000});
    assert.equal(response&&response.status(),200,'record page should load: '+record.id);
    const panel=page.locator('[data-record-evidence-panel]');
-   await panel.locator('.evidence-panel-grid').waitFor();
+   await panel.waitFor({state:'visible',timeout:10000});
+   await panel.locator('.evidence-panel-grid').waitFor({state:'visible',timeout:10000});
    assert.equal(await panel.locator('.badge').innerText(),({
     verified:'直接证据 · VERIFIED',
     partial:'部分闭环 · PARTIAL',
