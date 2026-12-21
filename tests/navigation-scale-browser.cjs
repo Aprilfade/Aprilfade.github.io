@@ -31,9 +31,9 @@ const viewports = [1600, 1920, 2560, 3840];
       assert.ok(metrics.brand >= 12 && metrics.brand <= 14, 'brand scale should stay within 12–14px at ' + width + 'px: ' + JSON.stringify(metrics));
       assert.ok(metrics.link >= 13 && metrics.link <= 16, 'navigation links should scale within 13–16px at ' + width + 'px: ' + JSON.stringify(metrics));
       assert.ok(metrics.control >= 12 && metrics.control <= 14, 'navigation controls should stay within 12–14px at ' + width + 'px: ' + JSON.stringify(metrics));
-      assert.ok(metrics.links.right <= metrics.actions.right + 1, 'navigation links should remain inside the actions row at ' + width + 'px');
-      assert.ok(metrics.actions.right <= metrics.frameRight + 1, 'navigation controls should remain inside the page frame at ' + width + 'px');
-      assert.ok(metrics.document <= metrics.viewport, 'desktop page should not gain horizontal overflow at ' + width + 'px');
+      assert.ok(metrics.linksRight <= metrics.actionsRight + 1, 'navigation links should remain inside the actions row at ' + width + 'px');
+      assert.ok(metrics.actionsRight <= metrics.frameRight + 1, 'navigation controls should remain inside the page frame at ' + width + 'px');
+      assert.ok(metrics.document <= metrics.viewport, 'desktop page should not gain horizontal overflow at ' + width + 'px: ' + JSON.stringify(metrics));
       await page.close();
     }
     console.log('PASS: desktop navigation scale and frame fit at 1600, 1920, 2560 and 3840px');
