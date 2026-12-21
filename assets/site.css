@@ -2367,3 +2367,34 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     color: #c0d2bc;
   }
 }
+
+/* Homepage P0 · scale the research evidence board for ultra-wide desktop reading.
+   Keep the established 1440–1920 composition and every compact/mobile breakpoint intact. */
+@media (min-width: 1800px) {
+  .project-status-heading > p {
+    max-width: clamp(420px, 28vw, 680px);
+    font-size: clamp(.9rem, .42vw, 1rem);
+    line-height: 1.85;
+  }
+  .status-entry {
+    min-height: clamp(196px, 7vw, 270px);
+    padding: clamp(19px, 1vw, 28px) clamp(19px, 1.1vw, 30px) clamp(17px, .9vw, 26px);
+  }
+  .status-entry h4 {
+    font-size: clamp(16px, .5vw, 19px);
+    line-height: 1.6;
+  }
+  .status-entry p {
+    font-size: clamp(13px, .42vw, 16px);
+    line-height: 1.85;
+  }
+  .status-evidence {
+    font-size: clamp(10px, .34vw, 13px);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .status-label {
+    font-size: clamp(10px, .32vw, 12px);
+    line-height: 1.5;
+  }
+}

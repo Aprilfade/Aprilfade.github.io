@@ -26,6 +26,20 @@ const viewports = [1600, 1920, 2560, 3840];
           actionsRight: actions.right,
           viewport: document.documentElement.clientWidth,
           document: document.documentElement.scrollWidth,
+          evidence: (() => {
+            const entry = document.querySelector('.status-entry');
+            const heading = document.querySelector('.project-status-heading > p');
+            const paragraph = entry?.querySelector('p');
+            const evidence = entry?.querySelector('.status-evidence');
+            return entry && heading && paragraph && evidence ? {
+              minHeight: parseFloat(getComputedStyle(entry).minHeight),
+              paddingTop: parseFloat(getComputedStyle(entry).paddingTop),
+              headingWidth: heading.getBoundingClientRect().width,
+              headingFont: parseFloat(getComputedStyle(heading).fontSize),
+              bodyFont: parseFloat(getComputedStyle(paragraph).fontSize),
+              evidenceFont: parseFloat(getComputedStyle(evidence).fontSize)
+            } : null;
+          })(),
         };
       });
       assert.ok(metrics.brand >= 12 && metrics.brand <= 14, 'brand scale should stay within 12–14px at ' + width + 'px: ' + JSON.stringify(metrics));
@@ -34,6 +48,14 @@ const viewports = [1600, 1920, 2560, 3840];
       assert.ok(metrics.linksRight <= metrics.actionsRight + 1, 'navigation links should remain inside the actions row at ' + width + 'px');
       assert.ok(metrics.actionsRight <= metrics.frameRight + 1, 'navigation controls should remain inside the page frame at ' + width + 'px');
       assert.ok(metrics.document <= metrics.viewport, 'desktop page should not gain horizontal overflow at ' + width + 'px: ' + JSON.stringify(metrics));
+      if (width >= 1800) {
+        assert.ok(metrics.evidence && metrics.evidence.minHeight >= 196, 'wide desktop evidence cards should retain a deliberate minimum reading area at ' + width + 'px');
+        assert.ok(metrics.evidence.bodyFont >= 13 && metrics.evidence.evidenceFont >= 10, 'wide desktop evidence text and technical labels should remain legible at ' + width + 'px');
+        assert.ok(metrics.evidence.headingWidth >= 420, 'wide desktop evidence introduction should use a comfortable line length at ' + width + 'px');
+      }
+      if (width >= 3200) {
+        assert.ok(metrics.evidence.minHeight >= 260 && metrics.evidence.bodyFont >= 15, '4K evidence cards should scale their reading area and body type with the wider canvas');
+      }
       await page.close();
     }
     console.log('PASS: desktop navigation scale and frame fit at 1600, 1920, 2560 and 3840px');
