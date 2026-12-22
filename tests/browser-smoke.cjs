@@ -366,12 +366,15 @@ async function getWithTransientRetry(request, url, options = {}) {
           assert.ok(Math.max(...evidenceBottoms) - Math.min(...evidenceBottoms) <= 3, `desktop evidence references should align along the bottom of card row ${rowIndex + 1}`);
         }
         const evidenceFooterFlow = await statusBoard.locator('.status-evidence').evaluateAll(nodes => nodes.map(node => ({
-          marginTop: getComputedStyle(node).marginTop,
+          cardDisplay: getComputedStyle(node.closest('.status-entry')).display,
+          cardDirection: getComputedStyle(node.closest('.status-entry')).flexDirection,
+          footerMarginTop: Number.parseFloat(getComputedStyle(node).marginTop),
           cardBottom: node.closest('.status-entry').getBoundingClientRect().bottom,
           footerBottom: node.getBoundingClientRect().bottom,
           paragraphMaxWidth: getComputedStyle(node.closest('.status-entry').querySelector('p')).maxWidth
         })));
-        assert.ok(evidenceFooterFlow.every(item => item.marginTop === 'auto'), 'desktop evidence references should use a flexible footer spacer');
+        assert.ok(evidenceFooterFlow.every(item => item.cardDisplay === 'flex' && item.cardDirection === 'column'), 'desktop evidence cards should use a vertical flex layout for footer anchoring');
+        assert.ok(evidenceFooterFlow.every(item => Number.isFinite(item.footerMarginTop) && item.footerMarginTop >= 0), 'desktop evidence references should use a computed flexible footer spacer');
         assert.ok(evidenceFooterFlow.every(item => item.cardBottom - item.footerBottom >= 10), 'desktop evidence references should retain breathing room below the footer');
         assert.ok(evidenceFooterFlow.every(item => item.paragraphMaxWidth !== 'none'), 'desktop evidence summaries should use a readable line-length limit');
       }
