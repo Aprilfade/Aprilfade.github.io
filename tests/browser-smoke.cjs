@@ -490,7 +490,9 @@ async function getWithTransientRetry(request, url, options = {}) {
             headingFontSize: parseFloat(card?.querySelector('h3') ? getComputedStyle(card.querySelector('h3')).fontSize : '0'),
             statusFontSize: parseFloat(status ? getComputedStyle(status).fontSize : '0'),
             railLabelContent: railLabel?.content,
-            metadataSizes
+            metadataSizes,
+            railBounds: rail ? rail.getBoundingClientRect().toJSON() : null,
+            tagBounds: rail ? [...rail.querySelectorAll('span')].map(node => node.getBoundingClientRect().toJSON()) : []
           };
         }));
         assert.ok(timelineHierarchy.length >= 10, 'desktop research chronology should render all records');
@@ -501,6 +503,7 @@ async function getWithTransientRetry(request, url, options = {}) {
         assert.ok(timelineHierarchy.every(item => item.statusFontSize >= 11), 'desktop chronology status labels should be at least 11px');
         assert.ok(timelineHierarchy.every(item => item.railLabelContent === '"研究主题"'), 'desktop metadata rail should identify its contents as research topics');
         assert.ok(timelineHierarchy.every(item => item.metadataSizes.length >= 1 && item.metadataSizes.every(size => size >= 11)), 'desktop chronology metadata tags should be at least 11px');
+        assert.ok(timelineHierarchy.every(item => item.tagBounds.every(rect => rect.left >= item.railBounds.left - 1 && rect.right <= item.railBounds.right + 1)), 'desktop research topic chips should stay inside the metadata rail without horizontal overflow');
       }
 
       for (const sectionId of ['archive', 'chronicle', 'elements']) {

@@ -2830,3 +2830,18 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
     color: #b8c9b1;
   }
 }
+
+
+/* Homepage P0 · keep long research-topic chips inside the desktop metadata rail. */
+@media (min-width: 1101px) {
+  .timeline-card > .timeline-tags span {
+    max-width: 100%;
+    padding: 3px 6px;
+    font-size: 11px;
+    letter-spacing: .25px;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    text-align: center;
+  }
+}
