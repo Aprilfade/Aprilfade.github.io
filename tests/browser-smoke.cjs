@@ -395,6 +395,12 @@ async function getWithTransientRetry(request, url, options = {}) {
         const cardStyle = await firstTimelineCard.evaluate(node => getComputedStyle(node));
         assert.ok(parseFloat(cardStyle.paddingLeft) >= 22, 'desktop research cards should have generous horizontal padding');
         assert.ok(parseFloat(cardStyle.fontSize) >= 15, 'desktop research card headings should remain comfortably readable');
+        const statusLabel = firstTimelineCard.locator('.timeline-status');
+        const metadataTags = firstTimelineCard.locator('.timeline-tags span');
+        const statusFontSize = await statusLabel.evaluate(node => parseFloat(getComputedStyle(node).fontSize));
+        const metadataFontSizes = await metadataTags.evaluateAll(nodes => nodes.map(node => parseFloat(getComputedStyle(node).fontSize)));
+        assert.ok(statusFontSize >= 11, 'desktop chronology status labels should be at least 11px');
+        assert.ok(metadataFontSizes.length >= 1 && metadataFontSizes.every(size => size >= 11), 'desktop chronology metadata tags should be at least 11px');
       }
 
       for (const sectionId of ['archive', 'chronicle', 'elements']) {
