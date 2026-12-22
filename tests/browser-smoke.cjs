@@ -188,8 +188,12 @@ async function getWithTransientRetry(request, url, options = {}) {
           const type = getComputedStyle(node.querySelector('.archive-type'));
           const description = node.querySelector('.archive-desc');
           const descriptionStyle = getComputedStyle(description);
+          const titleStyle = getComputedStyle(node.querySelector('.archive-title'));
           return {
             height: node.getBoundingClientRect().height,
+            titleFontSize: Number.parseFloat(titleStyle.fontSize),
+            titleLineHeight: Number.parseFloat(titleStyle.lineHeight),
+            titleColor: titleStyle.color,
             railOpacity: Number.parseFloat(rail.opacity),
             railWidth: Number.parseFloat(rail.width),
             typeBorder: type.borderLeftWidth,
@@ -201,6 +205,9 @@ async function getWithTransientRetry(request, url, options = {}) {
         }));
         assert.ok(Math.max(...cardMetrics.map(item => item.height)) - Math.min(...cardMetrics.map(item => item.height)) <= 2, 'desktop project cards should share one consistent height');
         assert.ok(cardMetrics.every(item => item.railOpacity >= .5 && item.railWidth >= 2), 'desktop project cards should retain visible category accent rails');
+        assert.ok(cardMetrics.every(item => item.titleFontSize >= 17 && item.titleFontSize <= 19.1), 'desktop project titles should have a deliberate, bounded heading size');
+        assert.ok(cardMetrics.every(item => item.titleLineHeight / item.titleFontSize >= 1.4), 'desktop project titles should retain comfortable multi-line leading');
+        assert.equal(new Set(cardMetrics.map(item => item.titleColor)).size, 3, 'desktop project titles should reinforce the distinct category palette in both themes');
         assert.ok(cardMetrics.every(item => item.typeBorder !== '0px'), 'desktop project category labels should read as compact category markers');
         assert.ok(cardMetrics.every(item => item.actionArrow.includes('↗')), 'desktop project actions should communicate that they open a project dossier');
         assert.ok(cardMetrics.every(item => item.descriptionMaxWidth > 0 && item.descriptionMaxWidth <= item.descriptionFontSize * 26), 'desktop project summaries should use a restrained line length instead of spanning the full wide card');
