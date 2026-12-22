@@ -360,8 +360,20 @@ async function getWithTransientRetry(request, url, options = {}) {
         assert.ok(evidenceTypeSizes.every(item => item.evidence >= 11), 'desktop evidence reference metadata should be at least 11px');
         assert.notEqual(statusVisuals[0].railColor, statusVisuals[4].railColor, 'verified and partial evidence rails should use different colors');
         assert.notEqual(statusVisuals[4].railColor, statusVisuals[5].railColor, 'partial and next evidence rails should use different colors');
-        const firstRowEvidence = statusVisuals.slice(0, 3).map(item => item.evidenceBottom);
-        assert.ok(Math.max(...firstRowEvidence) - Math.min(...firstRowEvidence) <= 3, 'desktop evidence references should align along the bottom of the first card row');
+        const evidenceRows = [statusVisuals.slice(0, 3), statusVisuals.slice(3, 6)];
+        for (const [rowIndex, row] of evidenceRows.entries()) {
+          const evidenceBottoms = row.map(item => item.evidenceBottom);
+          assert.ok(Math.max(...evidenceBottoms) - Math.min(...evidenceBottoms) <= 3, `desktop evidence references should align along the bottom of card row ${rowIndex + 1}`);
+        }
+        const evidenceFooterFlow = await statusBoard.locator('.status-evidence').evaluateAll(nodes => nodes.map(node => ({
+          marginTop: getComputedStyle(node).marginTop,
+          cardBottom: node.closest('.status-entry').getBoundingClientRect().bottom,
+          footerBottom: node.getBoundingClientRect().bottom,
+          paragraphMaxWidth: getComputedStyle(node.closest('.status-entry').querySelector('p')).maxWidth
+        })));
+        assert.ok(evidenceFooterFlow.every(item => item.marginTop === 'auto'), 'desktop evidence references should use a flexible footer spacer');
+        assert.ok(evidenceFooterFlow.every(item => item.cardBottom - item.footerBottom >= 10), 'desktop evidence references should retain breathing room below the footer');
+        assert.ok(evidenceFooterFlow.every(item => item.paragraphMaxWidth !== 'none'), 'desktop evidence summaries should use a readable line-length limit');
       }
       const lumine = page.locator('img.lumine');
       assert.equal(await lumine.evaluate(image => image.naturalWidth > 0), true, 'Lumine hero image should load');
