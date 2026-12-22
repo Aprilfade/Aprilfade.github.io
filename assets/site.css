@@ -2547,3 +2547,9 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     font-size: 11px;
   }
 }
+
+
+/* Night-mode readability · restore WCAG AA contrast for small project category labels. */
+body[data-mode="night"] .archive-card .archive-type {
+  color: #d2bd86;
+}

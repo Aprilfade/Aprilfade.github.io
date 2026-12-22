@@ -42,6 +42,8 @@ jobs:
         run: node tests/layout-rhythm-browser.cjs
       - name: Audit desktop navigation scale
         run: node tests/navigation-scale-browser.cjs
+      - name: Audit night-mode project label contrast
+        run: node tests/night-mode-contrast-browser.cjs
       - name: Exercise evidence traceability page
         run: node tests/traceability-browser.cjs
       - name: Exercise function-field coverage report
