@@ -2930,3 +2930,16 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
   body[data-mode="night"] .archive-card:nth-child(2) .archive-title { color: #b9d7bb; }
   body[data-mode="night"] .archive-card:nth-child(3) .archive-title { color: #c0cde8; }
 }
+
+/* Homepage P0 · improve traveler profile metadata legibility at standard desktop widths. */
+@media (min-width: 1101px) and (max-width: 3199px) {
+  .profile-field small {
+    font-size: clamp(10px, .62vw, 12px);
+    line-height: 1.5;
+    letter-spacing: clamp(1px, .1vw, 1.8px);
+  }
+  .profile-field span {
+    font-size: clamp(11px, .68vw, 13px);
+    line-height: 1.55;
+  }
+}
