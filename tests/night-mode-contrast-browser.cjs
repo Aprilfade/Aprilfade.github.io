@@ -9,7 +9,7 @@ function channel(value) {
 }
 
 function luminance(color) {
-  const values = color.match(/[\d.]++/g);
+  const values = color.match(/[0-9.]+/g);
   assert.ok(values && values.length >= 3, 'computed text color should be an RGB color: ' + color);
   const [r, g, b] = values.slice(0, 3).map(channel).map(value =>
     value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
