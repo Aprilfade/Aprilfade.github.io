@@ -204,6 +204,21 @@ async function getWithTransientRetry(request, url, options = {}) {
         assert.equal(await projectCards.nth(index).locator('.project-link').count(), 0, 'generic developer links should not clutter project-specific card actions');
       }
       assert.equal(await projectCards.nth(0).locator('.archive-detail-link').getAttribute('href'), './pcm26/', 'the PCM26 archive destination should remain available inside its project details');
+      for (let index = 0; index < 3; index += 1) {
+        const details = projectCards.nth(index).locator('details');
+        const summary = details.locator('summary');
+        const disclosure = details.locator('.archive-more');
+        assert.equal(await details.count(), 1, 'each project card should expose one native disclosure');
+        assert.equal(await details.evaluate(node => node.open), false, 'project disclosures should start collapsed');
+        await summary.click();
+        assert.equal(await details.evaluate(node => node.open), true, 'project disclosure should open from its summary');
+        assert.equal(await disclosure.isVisible(), true, 'expanded project guidance should be visible');
+        if (index === 0) {
+          assert.equal(await disclosure.locator('.archive-detail-link').getAttribute('href'), './pcm26/', 'expanded research details should preserve the archive link');
+        }
+        await summary.click();
+        assert.equal(await details.evaluate(node => node.open), false, 'project disclosure should close from its summary');
+      }
       if (!testCase.mobile && testCase.viewport.width >= 901) {
         const actionTops = await projectCards.locator('.archive-actions').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top));
         assert.ok(Math.max(...actionTops) - Math.min(...actionTops) <= 2, 'project-card primary actions should align on one desktop baseline');
