@@ -2550,6 +2550,6 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
 
 
 /* Night-mode readability · restore WCAG AA contrast for small project category labels. */
-body[data-mode="night"] .archive-type {
+body[data-mode="night"] .archive-card .archive-type {
   color: #d2bd86;
 }
