@@ -2685,9 +2685,9 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
     outline-offset: 3px;
   }
   body[data-mode="night"] .archive-card .project-open {
-    border-color: #718c73;
-    background: #2b4036;
-    color: #d0e2c9;
+    border-color: #718c73 !important;
+    background: #2b4036 !important;
+    color: #d0e2c9 !important;
   }
   body[data-mode="night"] .archive-card .project-open:hover {
     border-color: #c3a96e;
