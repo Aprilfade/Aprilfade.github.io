@@ -2567,3 +2567,35 @@ body[data-mode="night"] .archive-card .archive-type {
     box-shadow: 0 1px 0 rgba(255, 255, 255, .72) inset;
   }
 }
+
+
+/* Homepage P0 · give expanded project-card disclosures a clear, readable content state. */
+.archive-card summary {
+  min-height: 40px;
+  transition: color .18s ease;
+}
+.archive-card summary:hover,
+.archive-card details[open] > summary {
+  color: #4f7658;
+  font-weight: 600;
+}
+.archive-card details[open] > .archive-more {
+  margin-top: 5px;
+  padding: 12px 14px;
+  border-left: 2px solid rgba(112, 157, 121, .72);
+  border-radius: 0 4px 4px 0;
+  background: rgba(132, 164, 137, .09);
+  color: #536d59;
+}
+body[data-mode="night"] .archive-card summary:hover,
+body[data-mode="night"] .archive-card details[open] > summary {
+  color: #e2d3a4;
+}
+body[data-mode="night"] .archive-card details[open] > .archive-more {
+  border-left-color: rgba(173, 194, 151, .7);
+  background: rgba(154, 183, 151, .09);
+  color: #d0ddca;
+}
+@media (prefers-reduced-motion: reduce) {
+  .archive-card summary { transition: none !important; }
+}
