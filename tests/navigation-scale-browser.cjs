@@ -41,7 +41,22 @@ const viewports = [1600, 1920, 2560, 3840];
               headingFont: parseFloat(getComputedStyle(heading).fontSize),
               tagFont: parseFloat(getComputedStyle(tag).fontSize),
               phaseFont: parseFloat(getComputedStyle(phase).fontSize),
-              cardPadding: parseFloat(getComputedStyle(card).paddingTop)
+              cardPadding: parseFloat(getComputedStyle(card).paddingTop),
+              detailAction: (() => {
+                const button = card.querySelector('.timeline-toggle');
+                if (!button) return null;
+                const rect = button.getBoundingClientRect();
+                const cardRect = card.getBoundingClientRect();
+                const style = getComputedStyle(button);
+                return {
+                  width: rect.width,
+                  height: rect.height,
+                  cardWidth: cardRect.width,
+                  justifySelf: style.justifySelf,
+                  display: style.display,
+                  text: button.textContent.trim()
+                };
+              })()
             } : null;
           })(),
           evidence: (() => {
@@ -66,6 +81,12 @@ const viewports = [1600, 1920, 2560, 3840];
       assert.ok(metrics.linksRight <= metrics.actionsRight + 1, 'navigation links should remain inside the actions row at ' + width + 'px');
       assert.ok(metrics.actionsRight <= metrics.frameRight + 1, 'navigation controls should remain inside the page frame at ' + width + 'px');
       assert.ok(metrics.document <= metrics.viewport, 'desktop page should not gain horizontal overflow at ' + width + 'px: ' + JSON.stringify(metrics));
+      if (width >= 1200) {
+        assert.ok(metrics.chronicle && metrics.chronicle.detailAction, 'desktop research cards should expose a detail action at ' + width + 'px');
+        assert.ok(metrics.chronicle.detailAction.width <= 240, 'research detail action should remain compact instead of stretching across the card at ' + width + 'px: ' + JSON.stringify(metrics.chronicle.detailAction));
+        assert.ok(metrics.chronicle.detailAction.justifySelf === 'start', 'research detail action should align to the content edge at ' + width + 'px');
+        assert.ok(metrics.chronicle.detailAction.height >= 32, 'research detail action should retain a comfortable hit target at ' + width + 'px');
+      }
       if (width >= 1800) {
         assert.ok(metrics.evidence && metrics.evidence.minHeight >= 196, 'wide desktop evidence cards should retain a deliberate minimum reading area at ' + width + 'px');
         assert.ok(metrics.evidence.bodyFont >= 13 && metrics.evidence.evidenceFont >= 10, 'wide desktop evidence text and technical labels should remain legible at ' + width + 'px');
