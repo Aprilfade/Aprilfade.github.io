@@ -2684,9 +2684,10 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
     outline: 2px solid #8a6b35;
     outline-offset: 3px;
   }
-  body[data-mode="night"] .archive-card .project-open {
+  html body[data-mode="night"] .archive-card .archive-actions > button.project-open {
     border-color: #718c73 !important;
-    background: #2b4036 !important;
+    background-color: #2b4036 !important;
+    background-image: none !important;
     color: #d0e2c9 !important;
   }
   body[data-mode="night"] .archive-card .project-open:hover {
