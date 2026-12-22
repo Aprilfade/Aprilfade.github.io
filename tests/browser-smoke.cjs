@@ -275,10 +275,10 @@ async function getWithTransientRetry(request, url, options = {}) {
           })).flat();
         });
         assert.ok(projectChipContrast.length === 9 && projectChipContrast.every(ratio => ratio >= 4.5), 'desktop project technology chips must meet WCAG AA contrast in day mode');
-        const projectActionContrast = await page.locator(' .archive-card .project-open').evaluateAll(nodes => nodes.map(node => {
+        const projectActionContrast = await page.locator('.archive-card .project-open').evaluateAll(nodes => nodes.map(node => {
           const style = getComputedStyle(node);
           const luminance = color => {
-            const channels = color.match(/[\\d.]+/g).slice(0, 3).map(Number).map(value => {
+            const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => {
               const channel = value / 255;
               return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
             });
@@ -1313,10 +1313,10 @@ async function getWithTransientRetry(request, url, options = {}) {
       })).flat();
     });
     assert.ok(nightChipContrast.length === 9 && nightChipContrast.every(ratio => ratio >= 4.5), 'desktop project technology chips must meet WCAG AA contrast in night mode');
-    const nightProjectActionContrast = await page.locator('.archive-card .project-open').evaluateAll(nodes => nodes.map(node => {
+    const nightProjectActionContrast = await introPage.locator('.archive-card .project-open').evaluateAll(nodes => nodes.map(node => {
       const style = getComputedStyle(node);
       const luminance = color => {
-        const channels = color.match(/[\\d.]+/g).slice(0, 3).map(Number).map(value => {
+        const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => {
           const channel = value / 255;
           return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
         });
