@@ -258,6 +258,23 @@ async function getWithTransientRetry(request, url, options = {}) {
       const statusBoard = page.locator('.project-status-board');
       assert.equal(await statusBoard.count(), 1, 'research archive should expose one project status board');
       assert.equal(await statusBoard.locator('.status-entry').count(), 6, 'project status board should distinguish six evidence areas');
+      const projectChipContrast = await page.locator('.archive-card').evaluateAll(cards => {
+        const luminance = color => {
+          const channels = color.match(/[\\d.]+/g).slice(0, 3).map(Number).map(value => {
+            const channel = value / 255;
+            return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+        };
+        return cards.map(card => [...card.querySelectorAll('.project-chip')].map(chip => {
+          const style = getComputedStyle(chip);
+          const foreground = luminance(style.color);
+          const background = luminance(style.backgroundColor);
+          return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+        })).flat();
+      });
+      assert.ok(projectChipContrast.length === 9 && projectChipContrast.every(ratio => ratio >= 4.5), 'desktop project technology chips must meet WCAG AA contrast in day mode');
+
       assert.equal(await statusBoard.getByText('已验证 · VERIFIED').count(), 4, 'four research areas should be marked verified');
       assert.equal(await statusBoard.getByText('部分闭环 · IN PROGRESS').count(), 1, 'contract path should remain explicitly partial');
       assert.equal(await statusBoard.getByText('待验证 · NEXT').count(), 1, 'native UI implementation should remain a future validation item');
@@ -1264,6 +1281,22 @@ async function getWithTransientRetry(request, url, options = {}) {
     // Capture the entire night-mode page, not just the hero.
     await introPage.getByRole('button', { name: '切换夜晚' }).click();
     assert.equal(await introPage.locator('body').getAttribute('data-mode'), 'night');
+    const nightChipContrast = await introPage.locator('.archive-card').evaluateAll(cards => {
+      const luminance = color => {
+        const channels = color.match(/[\\d.]+/g).slice(0, 3).map(Number).map(value => {
+          const channel = value / 255;
+          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+      };
+      return cards.map(card => [...card.querySelectorAll('.project-chip')].map(chip => {
+        const style = getComputedStyle(chip);
+        const foreground = luminance(style.color);
+        const background = luminance(style.backgroundColor);
+        return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+      })).flat();
+    });
+    assert.ok(nightChipContrast.length === 9 && nightChipContrast.every(ratio => ratio >= 4.5), 'desktop project technology chips must meet WCAG AA contrast in night mode');
     for (const viewport of [{ width: 1024, height: 900 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
       await introPage.setViewportSize(viewport);
       await introPage.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
