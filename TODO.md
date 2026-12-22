@@ -90,4 +90,5 @@
 - [x] 修复桌面研究时间线右侧元数据栏的长标签溢出：允许较长英文技术标签在窄栏内自然换行，并以 Chromium 断言所有标签均处于栏内；检查 1200–3840px 日间/夜间布局，不改变研究内容、顺序或移动端样式。（PR #171；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K、Pages Deployment 与生产 Live Pages Browser Smoke 全部通过。）
 - [x] 优化桌面研究时间线展开详情的阅读体验：为展开内容建立清晰的证据说明面板层级，提升展开控件辨识度；Chromium 验证展开/收起、ARIA 状态与键盘可访问性，不改变研究内容与移动端样式。（PR #172；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K、Pages Deployment 与生产 Live Pages Browser Smoke 全部通过。）
 - [x] 优化桌面项目卡片摘要的阅读行长：在宽屏下限制摘要最大行宽并改善自然换行，保持三张卡片等高、主操作基线一致；Chromium 检查 1101–3840px 无横向溢出，不改项目文案、标签、链接或移动端布局。（PR #173；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K 全部通过。） 
-- [ ] 强化桌面项目卡片标题层级：提升标题字号与行距，并让标题色彩呼应各项目类别；Chromium 检查日间/夜间标题层级和三类颜色区分，保持卡片等高、操作位置与移动端样式不变。（进行中：PR #174）
+- [x] 强化桌面项目卡片标题层级：提升标题字号与行距，并让标题色彩呼应各项目类别；Chromium 检查日间/夜间标题层级和三类颜色区分，保持卡片等高、操作位置与移动端样式不变。（PR #174；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K、Pages Deployment 与生产 Live Pages Browser Smoke 全部通过。）
+- [ ] 提升桌面旅者档案属性元数据的可读性：适度提高四项属性标签与辅助说明字号、行距，保持档案卡片结构、等高与星图交互；Chromium 检查 1101–3199px 日间/夜间字号与溢出，3840px 保留既有超宽屏规则，不改移动端。（进行中：PR #175）
