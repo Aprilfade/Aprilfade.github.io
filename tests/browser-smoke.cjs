@@ -210,9 +210,40 @@ async function getWithTransientRetry(request, url, options = {}) {
         const disclosure = details.locator('.archive-more');
         assert.equal(await details.count(), 1, 'each project card should expose one native disclosure');
         assert.equal(await details.evaluate(node => node.open), false, 'project disclosures should start collapsed');
+        if (!testCase.mobile && testCase.viewport.width >= 901) {
+          const summaryStyle = await summary.evaluate(node => {
+            const style = getComputedStyle(node);
+            const marker = getComputedStyle(node, '::after');
+            return {
+              display: style.display,
+              minHeight: Number.parseFloat(style.minHeight),
+              width: node.getBoundingClientRect().width,
+              markerWidth: Number.parseFloat(marker.width),
+              markerHeight: Number.parseFloat(marker.height),
+              markerBorder: marker.borderTopWidth
+            };
+          });
+          assert.equal(summaryStyle.display, 'flex', 'desktop project disclosure should use a full-width aligned control row');
+          assert.ok(summaryStyle.minHeight >= 42 && summaryStyle.width > 140, 'desktop project disclosure should have a comfortable full-width hit area');
+          assert.ok(summaryStyle.markerWidth >= 20 && summaryStyle.markerHeight >= 20 && summaryStyle.markerBorder !== '0px', 'desktop project disclosure should show a distinct circular state indicator');
+        }
         await summary.click();
         assert.equal(await details.evaluate(node => node.open), true, 'project disclosure should open from its summary');
         assert.equal(await disclosure.isVisible(), true, 'expanded project guidance should be visible');
+        if (!testCase.mobile && testCase.viewport.width >= 901) {
+          const panelStyle = await disclosure.evaluate(node => {
+            const style = getComputedStyle(node);
+            return {
+              marginTop: Number.parseFloat(style.marginTop),
+              paddingTop: Number.parseFloat(style.paddingTop),
+              paddingLeft: Number.parseFloat(style.paddingLeft),
+              borderLeftWidth: Number.parseFloat(style.borderLeftWidth),
+              borderTopLeftRadius: Number.parseFloat(style.borderTopLeftRadius)
+            };
+          });
+          assert.ok(panelStyle.marginTop >= 8 && panelStyle.paddingTop >= 12 && panelStyle.paddingLeft >= 14, 'expanded desktop project guidance should have a clearly separated padded content panel');
+          assert.ok(panelStyle.borderLeftWidth >= 2 && panelStyle.borderTopLeftRadius >= 6, 'expanded desktop project guidance should retain a visible accent edge and softened corner');
+        }
         if (index === 0) {
           assert.equal(await disclosure.locator('.archive-detail-link').getAttribute('href'), './pcm26/', 'expanded research details should preserve the archive link');
         }
