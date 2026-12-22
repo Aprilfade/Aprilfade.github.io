@@ -79,4 +79,6 @@
 
 - [x] 提升研究时间线桌面端状态标签与右侧元数据标签的阅读尺寸；以 Chromium 在 1440/1920/2560/3840px 断言最小字号，复查日间/夜间整页截图，不改动研究内容、状态语义或移动端布局。（PR #164；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K 全部通过。）
 
-- [ ] 统一研究证据板桌面端状态徽标与来源元数据的阅读尺寸；保持 VERIFIED / IN PROGRESS / NEXT 语义、卡片结构与内容不变，以 Chromium 检查所有证据卡字号及底部来源对齐，复查日间/夜间截图。（进行中：PR #165）
+- [x] 统一研究证据板桌面端状态徽标与来源元数据的阅读尺寸；保持 VERIFIED / IN PROGRESS / NEXT 语义、卡片结构与内容不变，以 Chromium 检查所有证据卡字号及底部来源对齐，复查日间/夜间截图。（PR #165；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K 全部通过。）
+
+- [ ] 提升桌面项目卡片技术标签与所属项目类别的色彩关联和文字对比度；日间/夜间均达到 WCAG AA 4.5:1，并以 Chromium 检查全部九个标签，不改项目内容、链接或移动端布局。（进行中：PR #166）
