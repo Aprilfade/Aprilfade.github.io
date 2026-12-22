@@ -260,7 +260,7 @@ async function getWithTransientRetry(request, url, options = {}) {
       assert.equal(await statusBoard.locator('.status-entry').count(), 6, 'project status board should distinguish six evidence areas');
       const projectChipContrast = await page.locator('.archive-card').evaluateAll(cards => {
         const luminance = color => {
-          const channels = color.match(/[\\d.]+/g).slice(0, 3).map(Number).map(value => {
+          const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => {
             const channel = value / 255;
             return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
           });
@@ -1283,7 +1283,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     assert.equal(await introPage.locator('body').getAttribute('data-mode'), 'night');
     const nightChipContrast = await introPage.locator('.archive-card').evaluateAll(cards => {
       const luminance = color => {
-        const channels = color.match(/[\\d.]+/g).slice(0, 3).map(Number).map(value => {
+        const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => {
           const channel = value / 255;
           return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
         });
