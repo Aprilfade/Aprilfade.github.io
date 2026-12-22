@@ -1337,10 +1337,12 @@ async function getWithTransientRetry(request, url, options = {}) {
       const walk = rules => {
         for (const rule of rules) {
           if (rule.cssRules) walk(rule.cssRules);
-          if (rule.selectorText && rule.selectorText.includes('project-open')) {
+          if (rule.selectorText) {
             let applies = false;
             try { applies = button.matches(rule.selectorText); } catch {}
-            matches.push({ selector: rule.selectorText, applies, cssText: rule.cssText });
+            if (applies && (rule.cssText.includes('background') || rule.cssText.includes('color:'))) {
+              matches.push({ selector: rule.selectorText, cssText: rule.cssText });
+            }
           }
         }
       };
@@ -1350,8 +1352,9 @@ async function getWithTransientRetry(request, url, options = {}) {
       return {
         bodyMode: document.body.getAttribute('data-mode'),
         viewportWidth: innerWidth,
+        inlineStyle: button.getAttribute('style'),
         stylesheets: [...document.styleSheets].map(sheet => ({ href: sheet.href, disabled: sheet.disabled })),
-        matchingRules: matches.filter(rule => rule.applies)
+        matchingRules: matches
       };
     });
     console.log('NIGHT PROJECT ACTION CASCADE: ' + JSON.stringify(nightActionCascade));
