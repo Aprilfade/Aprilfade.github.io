@@ -1331,6 +1331,30 @@ async function getWithTransientRetry(request, url, options = {}) {
         minHeight: style.minHeight
       };
     }));
+    const nightActionCascade = await introPage.evaluate(() => {
+      const button = document.querySelector('.archive-card .project-open');
+      const matches = [];
+      const walk = rules => {
+        for (const rule of rules) {
+          if (rule.cssRules) walk(rule.cssRules);
+          if (rule.selectorText && rule.selectorText.includes('project-open')) {
+            let applies = false;
+            try { applies = button.matches(rule.selectorText); } catch {}
+            matches.push({ selector: rule.selectorText, applies, cssText: rule.cssText });
+          }
+        }
+      };
+      for (const sheet of document.styleSheets) {
+        try { walk(sheet.cssRules); } catch {}
+      }
+      return {
+        bodyMode: document.body.getAttribute('data-mode'),
+        viewportWidth: innerWidth,
+        stylesheets: [...document.styleSheets].map(sheet => ({ href: sheet.href, disabled: sheet.disabled })),
+        matchingRules: matches.filter(rule => rule.applies)
+      };
+    });
+    console.log('NIGHT PROJECT ACTION CASCADE: ' + JSON.stringify(nightActionCascade));
     assert.ok(
       nightProjectActionContrast.length === 3 && nightProjectActionContrast.every(item => item.ratio >= 4.5),
       'desktop project primary actions must meet WCAG AA contrast in night mode; computed styles: ' + JSON.stringify(nightProjectActionContrast)
