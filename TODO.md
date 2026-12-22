@@ -84,4 +84,5 @@
 - [x] 提升桌面项目卡片技术标签与所属项目类别的色彩关联和文字对比度；日间/夜间均达到 WCAG AA 4.5:1，并以 Chromium 检查全部九个标签，不改项目内容、链接或移动端布局。（PR #166；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K 全部通过；日间/夜间真实截图复核完成。）
 
 - [x] 提升桌面项目卡片主操作按钮的文字对比度、字号与键盘焦点可见性；日间/夜间均达到 WCAG AA 4.5:1，Chromium 覆盖三个项目按钮，不改变按钮动作、文案或移动端样式。（PR #167；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K、Pages Deployment 与生产 Live Pages Browser Smoke 全部通过。）
-- [ ] 优化桌面项目卡片展开区的视觉层级：将摘要操作明确为完整宽度的展开控件，强化展开状态指示与说明面板的留白、边缘和日间/夜间层次；保留原生 details 交互、内容、链接与移动端布局。（进行中：PR #168）
+- [x] 优化桌面项目卡片展开区的视觉层级：将摘要操作明确为完整宽度的展开控件，强化展开状态指示与说明面板的留白、边缘和日间/夜间层次；保留原生 details 交互、内容、链接与移动端布局。（PR #168；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K、Pages Deployment 与生产 Live Pages Browser Smoke 全部通过。）
+- [ ] 优化桌面研究证据板的卡片信息节奏：将来源元数据稳定锚定为卡片底部，统一两行卡片的来源基线，并限制超宽屏正文行长；不改证据内容、状态语义或移动端布局。（进行中：PR #169）
