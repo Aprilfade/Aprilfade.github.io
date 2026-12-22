@@ -2626,3 +2626,38 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
     line-height: 1.6;
   }
 }
+
+
+/* Homepage P0 · give project-card technology chips category-linked, accessible contrast. */
+@media (min-width: 901px) {
+  .archive-card:nth-child(1) .project-chip {
+    color: #725b32;
+    border-color: rgba(114, 91, 50, .28);
+    background: #f3eee2;
+  }
+  .archive-card:nth-child(2) .project-chip {
+    color: #426a50;
+    border-color: rgba(66, 106, 80, .26);
+    background: #eaf2e9;
+  }
+  .archive-card:nth-child(3) .project-chip {
+    color: #526b8d;
+    border-color: rgba(82, 107, 141, .26);
+    background: #edf1f7;
+  }
+  body[data-mode="night"] .archive-card:nth-child(1) .project-chip {
+    color: #e7d19c;
+    border-color: rgba(231, 209, 156, .34);
+    background: #493f2e;
+  }
+  body[data-mode="night"] .archive-card:nth-child(2) .project-chip {
+    color: #b9d7bb;
+    border-color: rgba(185, 215, 187, .32);
+    background: #294237;
+  }
+  body[data-mode="night"] .archive-card:nth-child(3) .project-chip {
+    color: #c0cde8;
+    border-color: rgba(192, 205, 232, .32);
+    background: #303d53;
+  }
+}
