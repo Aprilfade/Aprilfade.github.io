@@ -9,7 +9,7 @@ function channel(value) {
 }
 
 function luminance(color) {
-  const values = color.match(/[\\d.]+/g);
+  const values = color.match(/[\d.]++/g);
   assert.ok(values && values.length >= 3, 'computed text color should be an RGB color: ' + color);
   const [r, g, b] = values.slice(0, 3).map(channel).map(value =>
     value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
@@ -43,6 +43,7 @@ function contrastRatio(foreground, background) {
       assert.ok(ratio >= 4.5, 'night-mode project category label should meet WCAG AA normal-text contrast: ' + JSON.stringify({ ...label, ratio }));
     }
 
+    await page.locator('#archive').scrollIntoViewIfNeeded();
     await page.screenshot({ path: 'artifacts/night-mode-project-labels.png', animations: 'disabled' });
     console.log('PASS: night-mode project category labels meet WCAG AA contrast on the dark archive surface');
     await page.close();
