@@ -288,6 +288,12 @@ async function getWithTransientRetry(request, url, options = {}) {
         }));
         assert.ok(statusVisuals.every(item => item.labelBackground !== 'rgba(0, 0, 0, 0)' && item.labelBorder !== '0px'), 'desktop evidence states should render as distinct compact badges');
         assert.ok(statusVisuals.every(item => item.railWidth >= 3), 'desktop evidence cards should retain a visible state rail');
+        const evidenceTypeSizes = await statusBoard.locator('.status-entry').evaluateAll(nodes => nodes.map(node => ({
+          label: parseFloat(getComputedStyle(node.querySelector('.status-label')).fontSize),
+          evidence: parseFloat(getComputedStyle(node.querySelector('.status-evidence')).fontSize)
+        })));
+        assert.ok(evidenceTypeSizes.every(item => item.label >= 11), 'desktop evidence status labels should be at least 11px');
+        assert.ok(evidenceTypeSizes.every(item => item.evidence >= 11), 'desktop evidence reference metadata should be at least 11px');
         assert.notEqual(statusVisuals[0].railColor, statusVisuals[4].railColor, 'verified and partial evidence rails should use different colors');
         assert.notEqual(statusVisuals[4].railColor, statusVisuals[5].railColor, 'partial and next evidence rails should use different colors');
         const firstRowEvidence = statusVisuals.slice(0, 3).map(item => item.evidenceBottom);

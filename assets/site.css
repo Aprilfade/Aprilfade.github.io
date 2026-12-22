@@ -2613,3 +2613,16 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
     line-height: 1.4;
   }
 }
+
+
+/* Homepage P0 · unify desktop evidence-board status and source-reference typography. */
+@media (min-width: 901px) {
+  .project-status-board .status-label {
+    font-size: clamp(11px, .32vw, 12px);
+    line-height: 1.5;
+  }
+  .project-status-board .status-evidence {
+    font-size: clamp(11px, .34vw, 13px);
+    line-height: 1.6;
+  }
+}
