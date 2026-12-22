@@ -2698,3 +2698,85 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
     outline-color: #e4d2a1;
   }
 }
+
+
+/* Homepage P0 · give project-card disclosures a distinct desktop control and content panel. */
+@media (min-width: 901px) {
+  .archive-card details {
+    padding-top: 14px;
+  }
+  .archive-card summary {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 11px;
+    border: 1px solid rgba(112, 145, 116, .28);
+    border-radius: 8px;
+    background: rgba(132, 164, 137, .075);
+    color: #526f58;
+    font-family: var(--serif);
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: .35px;
+    text-align: left;
+  }
+  .archive-card summary::after {
+    display: inline-grid;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    place-items: center;
+    margin-left: auto;
+    border: 1px solid rgba(140, 116, 69, .38);
+    border-radius: 50%;
+    color: #8c7445;
+    font: 600 14px/1 sans-serif;
+  }
+  .archive-card summary:hover {
+    border-color: rgba(112, 145, 116, .52);
+    background: rgba(132, 164, 137, .13);
+  }
+  .archive-card details[open] > summary {
+    border-color: rgba(112, 145, 116, .48);
+    background: rgba(132, 164, 137, .14);
+  }
+  .archive-card details[open] > summary::after {
+    background: rgba(140, 116, 69, .08);
+  }
+  .archive-card details[open] > .archive-more {
+    margin-top: 9px;
+    padding: 13px 15px;
+    border-left-width: 3px;
+    border-radius: 0 8px 8px 0;
+    background: #f2f6ef;
+    box-shadow: inset 0 0 0 1px rgba(112, 145, 116, .12);
+    color: #4f6553;
+    font-size: 12.5px;
+    line-height: 1.85;
+  }
+  body[data-mode="night"] .archive-card summary {
+    border-color: rgba(173, 194, 151, .28);
+    background: rgba(154, 183, 151, .075);
+    color: #d0ddca;
+  }
+  body[data-mode="night"] .archive-card summary::after {
+    border-color: rgba(226, 211, 164, .42);
+    color: #e2d3a4;
+  }
+  body[data-mode="night"] .archive-card summary:hover,
+  body[data-mode="night"] .archive-card details[open] > summary {
+    border-color: rgba(173, 194, 151, .56);
+    background: rgba(154, 183, 151, .14);
+    color: #e2d3a4;
+  }
+  body[data-mode="night"] .archive-card details[open] > .archive-more {
+    border-left-color: rgba(173, 194, 151, .72);
+    background: #26372f;
+    box-shadow: inset 0 0 0 1px rgba(173, 194, 151, .14);
+    color: #d0ddca;
+  }
+}
