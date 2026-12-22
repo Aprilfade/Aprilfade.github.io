@@ -275,6 +275,20 @@ async function getWithTransientRetry(request, url, options = {}) {
           })).flat();
         });
         assert.ok(projectChipContrast.length === 9 && projectChipContrast.every(ratio => ratio >= 4.5), 'desktop project technology chips must meet WCAG AA contrast in day mode');
+        const projectActionContrast = await page.locator('.archive-card .project-open').evaluateAll(nodes => nodes.map(node => {
+          const style = getComputedStyle(node);
+          const luminance = color => {
+            const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => {
+              const channel = value / 255;
+              return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+            });
+            return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+          };
+          const foreground = luminance(style.color);
+          const background = luminance(style.backgroundColor);
+          return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+        }));
+        assert.ok(projectActionContrast.length === 3 && projectActionContrast.every(ratio => ratio >= 4.5), 'desktop project primary actions must meet WCAG AA contrast in day mode');
       }
 
       assert.equal(await statusBoard.getByText('已验证 · VERIFIED').count(), 4, 'four research areas should be marked verified');
@@ -1299,6 +1313,37 @@ async function getWithTransientRetry(request, url, options = {}) {
       })).flat();
     });
     assert.ok(nightChipContrast.length === 9 && nightChipContrast.every(ratio => ratio >= 4.5), 'desktop project technology chips must meet WCAG AA contrast in night mode');
+    // The theme change intentionally transitions the button background for 200ms.
+    // Wait for the final night-mode color before measuring contrast, not an intermediate frame.
+    await introPage.waitForFunction(() => {
+      const buttons = [...document.querySelectorAll('.archive-card .project-open')];
+      return buttons.length === 3 && buttons.every(button => {
+        const style = getComputedStyle(button);
+        return style.backgroundColor === 'rgb(43, 64, 54)' && style.color === 'rgb(208, 226, 201)';
+      });
+    }, { timeout: 1500 });
+    const nightProjectActionContrast = await introPage.locator('.archive-card .project-open').evaluateAll(nodes => nodes.map(node => {
+      const style = getComputedStyle(node);
+      const luminance = color => {
+        const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => {
+          const channel = value / 255;
+          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+      };
+      const foreground = luminance(style.color);
+      const background = luminance(style.backgroundColor);
+      return {
+        ratio: (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05),
+        color: style.color,
+        backgroundColor: style.backgroundColor,
+        minHeight: style.minHeight
+      };
+    }));
+    assert.ok(
+      nightProjectActionContrast.length === 3 && nightProjectActionContrast.every(item => item.ratio >= 4.5),
+      'desktop project primary actions must meet WCAG AA contrast in night mode; computed styles: ' + JSON.stringify(nightProjectActionContrast)
+    );
     for (const viewport of [{ width: 1024, height: 900 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
       await introPage.setViewportSize(viewport);
       await introPage.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));

@@ -81,4 +81,6 @@
 
 - [x] 统一研究证据板桌面端状态徽标与来源元数据的阅读尺寸；保持 VERIFIED / IN PROGRESS / NEXT 语义、卡片结构与内容不变，以 Chromium 检查所有证据卡字号及底部来源对齐，复查日间/夜间截图。（PR #165；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K 全部通过。）
 
-- [ ] 提升桌面项目卡片技术标签与所属项目类别的色彩关联和文字对比度；日间/夜间均达到 WCAG AA 4.5:1，并以 Chromium 检查全部九个标签，不改项目内容、链接或移动端布局。（进行中：PR #166）
+- [x] 提升桌面项目卡片技术标签与所属项目类别的色彩关联和文字对比度；日间/夜间均达到 WCAG AA 4.5:1，并以 Chromium 检查全部九个标签，不改项目内容、链接或移动端布局。（PR #166；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K 全部通过；日间/夜间真实截图复核完成。）
+
+- [ ] 提升桌面项目卡片主操作按钮的文字对比度、字号与键盘焦点可见性；日间/夜间均达到 WCAG AA 4.5:1，Chromium 覆盖三个项目按钮，不改变按钮动作、文案或移动端样式。（进行中：PR #167）
