@@ -2837,7 +2837,7 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
   .timeline-card > .timeline-tags span {
     max-width: 100%;
     padding: 3px 6px;
-    font-size: clamp(10px, .28vw, 11px);
+    font-size: 11px;
     letter-spacing: .25px;
     white-space: normal;
     overflow-wrap: normal;
