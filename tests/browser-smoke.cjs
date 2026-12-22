@@ -1313,6 +1313,15 @@ async function getWithTransientRetry(request, url, options = {}) {
       })).flat();
     });
     assert.ok(nightChipContrast.length === 9 && nightChipContrast.every(ratio => ratio >= 4.5), 'desktop project technology chips must meet WCAG AA contrast in night mode');
+    // The theme change intentionally transitions the button background for 200ms.
+    // Wait for the final night-mode color before measuring contrast, not an intermediate frame.
+    await introPage.waitForFunction(() => {
+      const buttons = [...document.querySelectorAll('.archive-card .project-open')];
+      return buttons.length === 3 && buttons.every(button => {
+        const style = getComputedStyle(button);
+        return style.backgroundColor === 'rgb(43, 64, 54)' && style.color === 'rgb(208, 226, 201)';
+      });
+    }, { timeout: 1500 });
     const nightProjectActionContrast = await introPage.locator('.archive-card .project-open').evaluateAll(nodes => nodes.map(node => {
       const style = getComputedStyle(node);
       const luminance = color => {
@@ -1331,33 +1340,6 @@ async function getWithTransientRetry(request, url, options = {}) {
         minHeight: style.minHeight
       };
     }));
-    const nightActionCascade = await introPage.evaluate(() => {
-      const button = document.querySelector('.archive-card .project-open');
-      const matches = [];
-      const walk = rules => {
-        for (const rule of rules) {
-          if (rule.cssRules) walk(rule.cssRules);
-          if (rule.selectorText) {
-            let applies = false;
-            try { applies = button.matches(rule.selectorText); } catch {}
-            if (applies && (rule.cssText.includes('background') || rule.cssText.includes('color:'))) {
-              matches.push({ selector: rule.selectorText, cssText: rule.cssText });
-            }
-          }
-        }
-      };
-      for (const sheet of document.styleSheets) {
-        try { walk(sheet.cssRules); } catch {}
-      }
-      return {
-        bodyMode: document.body.getAttribute('data-mode'),
-        viewportWidth: innerWidth,
-        inlineStyle: button.getAttribute('style'),
-        stylesheets: [...document.styleSheets].map(sheet => ({ href: sheet.href, disabled: sheet.disabled })),
-        matchingRules: matches
-      };
-    });
-    console.log('NIGHT PROJECT ACTION CASCADE: ' + JSON.stringify(nightActionCascade));
     assert.ok(
       nightProjectActionContrast.length === 3 && nightProjectActionContrast.every(item => item.ratio >= 4.5),
       'desktop project primary actions must meet WCAG AA contrast in night mode; computed styles: ' + JSON.stringify(nightProjectActionContrast)
