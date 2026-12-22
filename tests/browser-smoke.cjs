@@ -238,11 +238,11 @@ async function getWithTransientRetry(request, url, options = {}) {
               paddingTop: Number.parseFloat(style.paddingTop),
               paddingLeft: Number.parseFloat(style.paddingLeft),
               borderLeftWidth: Number.parseFloat(style.borderLeftWidth),
-              borderTopLeftRadius: Number.parseFloat(style.borderTopLeftRadius)
+              borderTopRightRadius: Number.parseFloat(style.borderTopRightRadius)
             };
           });
           assert.ok(panelStyle.marginTop >= 8 && panelStyle.paddingTop >= 12 && panelStyle.paddingLeft >= 14, 'expanded desktop project guidance should have a clearly separated padded content panel');
-          assert.ok(panelStyle.borderLeftWidth >= 2 && panelStyle.borderTopLeftRadius >= 6, 'expanded desktop project guidance should retain a visible accent edge and softened corner');
+          assert.ok(panelStyle.borderLeftWidth >= 2 && panelStyle.borderTopRightRadius >= 6, 'expanded desktop project guidance should retain a visible accent edge and softened corner');
         }
         if (index === 0) {
           assert.equal(await disclosure.locator('.archive-detail-link').getAttribute('href'), './pcm26/', 'expanded research details should preserve the archive link');
