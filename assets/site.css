@@ -2553,3 +2553,17 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
 body[data-mode="night"] .archive-card .archive-type {
   color: #d2bd86;
 }
+
+
+/* Homepage P0 · make research-detail actions read as compact controls, not full-width input bars. */
+@media (min-width: 1101px) {
+  .timeline-card > .timeline-toggle {
+    justify-self: start;
+    align-self: start;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    white-space: nowrap;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .72) inset;
+  }
+}
