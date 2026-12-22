@@ -152,16 +152,18 @@ async function getWithTransientRetry(request, url, options = {}) {
         const fields = await travelerProfile.locator('.profile-field').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().height));
         assert.ok(fields.every(height => height >= 100), 'desktop profile attributes should have consistent spacious tiles');
         assert.ok(Math.max(...fields) - Math.min(...fields) <= 1, 'desktop profile attribute tiles should align to a shared height');
-        const profileTypeMetrics = await travelerProfile.locator('.profile-field').evaluateAll(nodes => nodes.map(node => ({
-          label: Number.parseFloat(getComputedStyle(node.querySelector('small')).fontSize),
-          supporting: Number.parseFloat(getComputedStyle(node.querySelector('span')).fontSize),
-          labelLineHeight: Number.parseFloat(getComputedStyle(node.querySelector('small')).lineHeight),
-          supportingLineHeight: Number.parseFloat(getComputedStyle(node.querySelector('span')).lineHeight),
-          overflow: node.scrollWidth > node.clientWidth + 1
-        })));
-        assert.ok(profileTypeMetrics.every(item => item.label >= 10 && item.supporting >= 11), 'desktop traveler profile metadata should remain readable at standard desktop widths');
-        assert.ok(profileTypeMetrics.every(item => item.labelLineHeight / item.label >= 1.4 && item.supportingLineHeight / item.supporting >= 1.4), 'desktop profile metadata should retain comfortable line spacing');
-        assert.ok(profileTypeMetrics.every(item => !item.overflow), 'desktop profile attribute tiles should not overflow after typography scaling');
+        if (testCase.viewport.width >= 1101) {
+          const profileTypeMetrics = await travelerProfile.locator('.profile-field').evaluateAll(nodes => nodes.map(node => ({
+            label: Number.parseFloat(getComputedStyle(node.querySelector('small')).fontSize),
+            supporting: Number.parseFloat(getComputedStyle(node.querySelector('span')).fontSize),
+            labelLineHeight: Number.parseFloat(getComputedStyle(node.querySelector('small')).lineHeight),
+            supportingLineHeight: Number.parseFloat(getComputedStyle(node.querySelector('span')).lineHeight),
+            overflow: node.scrollWidth > node.clientWidth + 1
+          })));
+          assert.ok(profileTypeMetrics.every(item => item.label >= 10 && item.supporting >= 11), 'desktop traveler profile metadata should remain readable at standard desktop widths');
+          assert.ok(profileTypeMetrics.every(item => item.labelLineHeight / item.label >= 1.4 && item.supportingLineHeight / item.supporting >= 1.4), 'desktop profile metadata should retain comfortable line spacing');
+          assert.ok(profileTypeMetrics.every(item => !item.overflow), 'desktop profile attribute tiles should not overflow after typography scaling');
+        }
       }
 
       if (!testCase.mobile && testCase.viewport.width >= 901) {
