@@ -504,6 +504,28 @@ async function getWithTransientRetry(request, url, options = {}) {
         assert.ok(timelineHierarchy.every(item => item.railLabelContent === '"研究主题"'), 'desktop metadata rail should identify its contents as research topics');
         assert.ok(timelineHierarchy.every(item => item.metadataSizes.length >= 1 && item.metadataSizes.every(size => size >= 11)), 'desktop chronology metadata tags should be at least 11px');
         assert.ok(timelineHierarchy.every(item => item.tagBounds.every(rect => rect.left >= item.railBounds.left - 1 && rect.right <= item.railBounds.right + 1)), 'desktop research topic chips should stay inside the metadata rail without horizontal overflow');
+
+        const detailItem = page.locator('#chronicle .timeline-item').first();
+        const detailButton = detailItem.locator('.timeline-toggle');
+        const detailPanel = detailItem.locator('.timeline-more');
+        await detailButton.click();
+        await page.waitForFunction(() => {
+          const panel = document.querySelector('#chronicle .timeline-item .timeline-more');
+          return panel && panel.getBoundingClientRect().height > 0;
+        });
+        assert.equal(await detailButton.getAttribute('aria-expanded'), 'true', 'opening a chronology detail panel should update the expanded state');
+        assert.equal(await detailPanel.getAttribute('aria-hidden'), 'false', 'opened chronology details should be exposed to assistive technology');
+        assert.equal(await detailPanel.evaluate(node => node.inert), false, 'opened chronology details should no longer be inert');
+        const detailStyle = await detailPanel.evaluate(node => {
+          const inner = node.firstElementChild;
+          const style = getComputedStyle(inner);
+          return { background: style.backgroundColor, borderLeftWidth: style.borderLeftWidth, paddingTop: style.paddingTop };
+        });
+        assert.ok(parseFloat(detailStyle.borderLeftWidth) >= 3, 'desktop expanded chronology details should have a distinct visual edge');
+        assert.ok(parseFloat(detailStyle.paddingTop) >= 12, 'desktop expanded chronology details should have readable internal spacing');
+        await detailButton.click();
+        assert.equal(await detailButton.getAttribute('aria-expanded'), 'false', 'closing chronology details should restore the collapsed state');
+        assert.equal(await detailPanel.getAttribute('aria-hidden'), 'true', 'closed chronology details should be hidden from assistive technology');
       }
 
       for (const sectionId of ['archive', 'chronicle', 'elements']) {
