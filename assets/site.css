@@ -2661,3 +2661,40 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
     background: #303d53;
   }
 }
+
+
+/* Homepage P0 · ensure project-card primary actions remain readable and keyboard-visible. */
+@media (min-width: 901px) {
+  .archive-card .project-open {
+    min-height: 40px;
+    padding: 8px 13px;
+    border-color: #78927b;
+    background: #f4f7f1;
+    color: #426a50;
+    font-size: 12px;
+    letter-spacing: .2px;
+    line-height: 1.4;
+  }
+  .archive-card .project-open:hover {
+    border-color: #69866e;
+    background: #e9f0e5;
+    color: #355b43;
+  }
+  .archive-card .project-open:focus-visible {
+    outline: 2px solid #8a6b35;
+    outline-offset: 3px;
+  }
+  body[data-mode="night"] .archive-card .project-open {
+    border-color: #718c73;
+    background: #2b4036;
+    color: #d0e2c9;
+  }
+  body[data-mode="night"] .archive-card .project-open:hover {
+    border-color: #c3a96e;
+    background: #354b3f;
+    color: #e4d2a1;
+  }
+  body[data-mode="night"] .archive-card .project-open:focus-visible {
+    outline-color: #e4d2a1;
+  }
+}
