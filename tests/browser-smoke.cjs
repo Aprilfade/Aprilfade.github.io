@@ -469,23 +469,38 @@ async function getWithTransientRetry(request, url, options = {}) {
           assert.ok(timelineWidth >= expectedMinimum, 'large desktop research chronology should expand with the available canvas');
           assert.ok(Math.abs(timelineWidth - toolsWidth) <= 2, 'research search and chronology should share the same desktop content width');
         }
-        const firstTimelineItem = page.locator('#chronicle .timeline-item').first();
-        const phaseLabel = firstTimelineItem.locator('.timeline-phase');
-        const phaseStyle = await phaseLabel.evaluate(node => getComputedStyle(node));
-        assert.equal(phaseStyle.display, 'flex', 'desktop Phase labels should use the editorial marker treatment');
-        assert.equal(phaseStyle.whiteSpace, 'nowrap', 'desktop Phase labels should not wrap');
-        const phaseHeight = await phaseLabel.evaluate(node => node.getBoundingClientRect().height);
-        assert.ok(phaseHeight <= 32, 'desktop Phase markers should hug their label rather than stretch to the card height');
-        const firstTimelineCard = firstTimelineItem.locator('.timeline-card');
-        const cardStyle = await firstTimelineCard.evaluate(node => getComputedStyle(node));
-        assert.ok(parseFloat(cardStyle.paddingLeft) >= 22, 'desktop research cards should have generous horizontal padding');
-        assert.ok(parseFloat(cardStyle.fontSize) >= 15, 'desktop research card headings should remain comfortably readable');
-        const statusLabel = firstTimelineCard.locator('.timeline-status');
-        const metadataTags = firstTimelineCard.locator('.timeline-tags span');
-        const statusFontSize = await statusLabel.evaluate(node => parseFloat(getComputedStyle(node).fontSize));
-        const metadataFontSizes = await metadataTags.evaluateAll(nodes => nodes.map(node => parseFloat(getComputedStyle(node).fontSize)));
-        assert.ok(statusFontSize >= 11, 'desktop chronology status labels should be at least 11px');
-        assert.ok(metadataFontSizes.length >= 1 && metadataFontSizes.every(size => size >= 11), 'desktop chronology metadata tags should be at least 11px');
+        const timelineItems = page.locator('#chronicle .timeline-item');
+        const timelineHierarchy = await timelineItems.evaluateAll(items => items.map(item => {
+          const phase = item.querySelector('.timeline-phase');
+          const card = item.querySelector('.timeline-card');
+          const status = card?.querySelector('.timeline-status');
+          const rail = card?.querySelector('.timeline-tags');
+          const phaseRect = phase?.getBoundingClientRect();
+          const statusRect = status?.getBoundingClientRect();
+          const phaseStyle = phase ? getComputedStyle(phase) : null;
+          const cardStyle = card ? getComputedStyle(card) : null;
+          const railLabel = rail ? getComputedStyle(rail, '::before') : null;
+          const metadataSizes = rail ? [...rail.querySelectorAll('span')].map(node => parseFloat(getComputedStyle(node).fontSize)) : [];
+          return {
+            phaseDisplay: phaseStyle?.display,
+            phaseWhiteSpace: phaseStyle?.whiteSpace,
+            phaseHeight: phaseRect?.height,
+            phaseStatusTopDelta: phaseRect && statusRect ? Math.abs(phaseRect.top - statusRect.top) : Infinity,
+            cardPaddingLeft: parseFloat(cardStyle?.paddingLeft || '0'),
+            headingFontSize: parseFloat(card?.querySelector('h3') ? getComputedStyle(card.querySelector('h3')).fontSize : '0'),
+            statusFontSize: parseFloat(status ? getComputedStyle(status).fontSize : '0'),
+            railLabelContent: railLabel?.content,
+            metadataSizes
+          };
+        }));
+        assert.ok(timelineHierarchy.length >= 10, 'desktop research chronology should render all records');
+        assert.ok(timelineHierarchy.every(item => item.phaseDisplay === 'flex' && item.phaseWhiteSpace === 'nowrap'), 'desktop Phase labels should use the compact editorial marker treatment');
+        assert.ok(timelineHierarchy.every(item => item.phaseHeight <= 38), 'desktop Phase markers should hug their label rather than stretch to the card height');
+        assert.ok(timelineHierarchy.every(item => item.phaseStatusTopDelta <= 3), 'desktop Phase markers should align with the status eyebrow on every timeline card');
+        assert.ok(timelineHierarchy.every(item => item.cardPaddingLeft >= 22 && item.headingFontSize >= 15), 'desktop research cards should retain generous padding and readable headings');
+        assert.ok(timelineHierarchy.every(item => item.statusFontSize >= 11), 'desktop chronology status labels should be at least 11px');
+        assert.ok(timelineHierarchy.every(item => item.railLabelContent === '"研究主题"'), 'desktop metadata rail should identify its contents as research topics');
+        assert.ok(timelineHierarchy.every(item => item.metadataSizes.length >= 1 && item.metadataSizes.every(size => size >= 11)), 'desktop chronology metadata tags should be at least 11px');
       }
 
       for (const sectionId of ['archive', 'chronicle', 'elements']) {
