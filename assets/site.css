@@ -2913,3 +2913,20 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
     text-wrap: pretty;
   }
 }
+
+
+/* Homepage P0 · strengthen desktop project-title hierarchy and echo each card's category accent. */
+@media (min-width: 1101px) {
+  .archive-card .archive-title {
+    margin: 9px 0 7px;
+    font-size: clamp(17px, .48vw, 19px);
+    line-height: 1.45;
+    letter-spacing: .8px;
+  }
+  .archive-card:nth-child(1) .archive-title { color: #725b32; }
+  .archive-card:nth-child(2) .archive-title { color: #426a50; }
+  .archive-card:nth-child(3) .archive-title { color: #526b8d; }
+  body[data-mode="night"] .archive-card:nth-child(1) .archive-title { color: #e7d19c; }
+  body[data-mode="night"] .archive-card:nth-child(2) .archive-title { color: #b9d7bb; }
+  body[data-mode="night"] .archive-card:nth-child(3) .archive-title { color: #c0cde8; }
+}
