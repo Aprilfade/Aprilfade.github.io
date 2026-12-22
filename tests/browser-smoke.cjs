@@ -1316,7 +1316,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     const nightProjectActionContrast = await introPage.locator('.archive-card .project-open').evaluateAll(nodes => nodes.map(node => {
       const style = getComputedStyle(node);
       const luminance = color => {
-        const channels = color.match(/[\\d.]+/g).slice(0, 3).map(Number).map(value => {
+        const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => {
           const channel = value / 255;
           return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
         });
