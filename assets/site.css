@@ -2845,3 +2845,62 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
     text-align: center;
   }
 }
+
+
+/* Homepage P0 · make expanded desktop research details read as a distinct evidence panel. */
+@media (min-width: 1200px) {
+  .timeline-toggle {
+    min-height: 36px;
+    margin-top: 10px;
+    padding: 6px 12px;
+    border: 1px solid rgba(132, 159, 127, .38);
+    border-radius: 4px;
+    background: rgba(139, 171, 139, .08);
+    color: #607b62;
+    font-size: 11px;
+    letter-spacing: .35px;
+    transition: background .18s ease, border-color .18s ease, color .18s ease;
+  }
+  .timeline-toggle:hover {
+    border-color: rgba(112, 145, 116, .65);
+    background: rgba(132, 164, 137, .16);
+    color: #3f6549;
+  }
+  .timeline-item.is-open .timeline-more > div {
+    margin-top: 10px;
+    padding: 14px 17px;
+    border-left: 3px solid rgba(137, 174, 139, .78);
+    border-radius: 0 7px 7px 0;
+    background: rgba(135, 165, 132, .09);
+    box-shadow: inset 0 0 0 1px rgba(132, 159, 127, .12);
+  }
+  .timeline-item.is-open .timeline-more p {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #536b58;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  body[data-mode="night"] .timeline-toggle {
+    border-color: rgba(173, 194, 151, .34);
+    background: rgba(154, 183, 151, .08);
+    color: #c0d4b9;
+  }
+  body[data-mode="night"] .timeline-toggle:hover {
+    border-color: rgba(173, 194, 151, .62);
+    background: rgba(154, 183, 151, .16);
+    color: #e1e9d8;
+  }
+  body[data-mode="night"] .timeline-item.is-open .timeline-more > div {
+    border-left-color: rgba(173, 194, 151, .76);
+    background: rgba(154, 183, 151, .09);
+    box-shadow: inset 0 0 0 1px rgba(173, 194, 151, .12);
+  }
+  body[data-mode="night"] .timeline-item.is-open .timeline-more p {
+    color: #c2d0c1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-toggle { transition: none; }
+  }
+}
