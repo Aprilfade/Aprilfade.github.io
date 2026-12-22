@@ -2938,3 +2938,16 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
     row-gap: clamp(18px, .75vw, 28px);
   }
 }
+
+/* Homepage P0 · improve traveler profile metadata legibility at standard desktop widths. */
+@media (min-width: 1101px) and (max-width: 3199px) {
+  .profile-field small {
+    font-size: clamp(10px, .62vw, 12px);
+    line-height: 1.5;
+    letter-spacing: clamp(1px, .1vw, 1.8px);
+  }
+  .profile-field span {
+    font-size: clamp(11px, .68vw, 13px);
+    line-height: 1.55;
+  }
+}
