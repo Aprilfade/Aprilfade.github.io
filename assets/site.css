@@ -2930,3 +2930,11 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
   body[data-mode="night"] .archive-card:nth-child(2) .archive-title { color: #b9d7bb; }
   body[data-mode="night"] .archive-card:nth-child(3) .archive-title { color: #c0cde8; }
 }
+
+/* Homepage P0 · give the six-card evidence board a calmer desktop rhythm. */
+@media (min-width: 1101px) {
+  .project-status-grid {
+    column-gap: clamp(16px, .7vw, 24px);
+    row-gap: clamp(18px, .75vw, 28px);
+  }
+}
