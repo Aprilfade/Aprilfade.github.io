@@ -2904,3 +2904,12 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
     .timeline-toggle { transition: none; }
   }
 }
+
+
+/* Homepage P0 · keep project-card summaries at a comfortable reading measure on wide desktops. */
+@media (min-width: 1101px) {
+  .archive-card .archive-desc {
+    max-width: 44ch;
+    text-wrap: pretty;
+  }
+}
