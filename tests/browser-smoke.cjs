@@ -352,6 +352,23 @@ async function getWithTransientRetry(request, url, options = {}) {
         assert.ok(statusPanelStyle.radius <= 8, 'desktop evidence panel should use the same compact corner language as project and chronology cards');
         assert.ok(statusPanelStyle.borderColor !== 'rgba(164, 143, 101, 0.24)', 'desktop evidence panel should use the shared botanical border palette');
         assert.ok(statusPanelStyle.background.includes('236, 244, 233') || statusPanelStyle.background.includes('39, 58, 51'), 'desktop evidence panel should use the shared light/night surface palette');
+        const statusGridMetrics = await statusBoard.locator('.project-status-grid').evaluate(node => {
+          const style = getComputedStyle(node);
+          const cards = [...node.querySelectorAll('.status-entry')];
+          const rects = cards.map(card => card.getBoundingClientRect());
+          return {
+            columns: style.gridTemplateColumns.split(' ').length,
+            columnGap: parseFloat(style.columnGap),
+            rowGap: parseFloat(style.rowGap),
+            cardsInside: rects.every(rect => rect.left >= node.getBoundingClientRect().left - 1 && rect.right <= node.getBoundingClientRect().right + 1),
+            firstRowHeight: Math.max(...rects.slice(0, 3).map(rect => rect.height)) - Math.min(...rects.slice(0, 3).map(rect => rect.height)),
+            secondRowHeight: Math.max(...rects.slice(3, 6).map(rect => rect.height)) - Math.min(...rects.slice(3, 6).map(rect => rect.height))
+          };
+        });
+        assert.equal(statusGridMetrics.columns, 3, 'desktop evidence board should preserve its three-column composition');
+        assert.ok(statusGridMetrics.columnGap >= 16 && statusGridMetrics.rowGap >= 18, 'desktop evidence board should have deliberate horizontal and vertical card separation');
+        assert.ok(statusGridMetrics.cardsInside, 'desktop evidence cards should remain within the board without horizontal overflow');
+        assert.ok(statusGridMetrics.firstRowHeight <= 2 && statusGridMetrics.secondRowHeight <= 2, 'cards in each evidence row should remain equal height');
         const statusVisuals = await statusBoard.locator('.status-entry').evaluateAll(nodes => nodes.map(node => {
           const label = getComputedStyle(node.querySelector('.status-label'));
           const rail = getComputedStyle(node, '::before');
