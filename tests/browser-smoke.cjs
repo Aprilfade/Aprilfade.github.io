@@ -186,18 +186,25 @@ async function getWithTransientRetry(request, url, options = {}) {
         const cardMetrics = await projectCards.evaluateAll(nodes => nodes.map(node => {
           const rail = getComputedStyle(node, '::before');
           const type = getComputedStyle(node.querySelector('.archive-type'));
+          const description = node.querySelector('.archive-desc');
+          const descriptionStyle = getComputedStyle(description);
           return {
             height: node.getBoundingClientRect().height,
             railOpacity: Number.parseFloat(rail.opacity),
             railWidth: Number.parseFloat(rail.width),
             typeBorder: type.borderLeftWidth,
-            actionArrow: getComputedStyle(node.querySelector('.project-open'), '::after').content
+            actionArrow: getComputedStyle(node.querySelector('.project-open'), '::after').content,
+            descriptionMaxWidth: Number.parseFloat(descriptionStyle.maxWidth),
+            descriptionFontSize: Number.parseFloat(descriptionStyle.fontSize),
+            descriptionOverflow: description.scrollWidth > description.clientWidth + 1
           };
         }));
         assert.ok(Math.max(...cardMetrics.map(item => item.height)) - Math.min(...cardMetrics.map(item => item.height)) <= 2, 'desktop project cards should share one consistent height');
         assert.ok(cardMetrics.every(item => item.railOpacity >= .5 && item.railWidth >= 2), 'desktop project cards should retain visible category accent rails');
         assert.ok(cardMetrics.every(item => item.typeBorder !== '0px'), 'desktop project category labels should read as compact category markers');
         assert.ok(cardMetrics.every(item => item.actionArrow.includes('↗')), 'desktop project actions should communicate that they open a project dossier');
+        assert.ok(cardMetrics.every(item => item.descriptionMaxWidth > 0 && item.descriptionMaxWidth <= item.descriptionFontSize * 26), 'desktop project summaries should use a restrained line length instead of spanning the full wide card');
+        assert.ok(cardMetrics.every(item => !item.descriptionOverflow), 'desktop project summaries should not clip horizontally');
       }
       for (let index = 0; index < 3; index += 1) {
         assert.equal(await projectCards.nth(index).locator('.project-open').count(), 1, 'each project card should have one consistent primary action');
