@@ -2780,3 +2780,19 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
     color: #d0ddca;
   }
 }
+
+
+/* Homepage P0 · align evidence references as a consistent card footer on desktop. */
+@media (min-width: 901px) {
+  .project-status-grid > .status-entry {
+    display: flex;
+    flex-direction: column;
+  }
+  .project-status-grid .status-entry p {
+    max-width: 62ch;
+  }
+  .project-status-grid .status-entry .status-evidence {
+    margin-top: auto;
+    padding-top: 12px;
+  }
+}
