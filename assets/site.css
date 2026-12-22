@@ -2599,3 +2599,17 @@ body[data-mode="night"] .archive-card details[open] > .archive-more {
 @media (prefers-reduced-motion: reduce) {
   .archive-card summary { transition: none !important; }
 }
+
+
+/* Homepage P0 · make chronology status and metadata labels readable at desktop scale. */
+@media (min-width: 901px) {
+  .timeline-card > .timeline-status {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  .timeline-tags span {
+    padding: 4px 9px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+}
