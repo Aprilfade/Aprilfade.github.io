@@ -1316,7 +1316,7 @@ async function getWithTransientRetry(request, url, options = {}) {
     const nightProjectActionContrast = await introPage.locator('.archive-card .project-open').evaluateAll(nodes => nodes.map(node => {
       const style = getComputedStyle(node);
       const luminance = color => {
-        const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => {
+        const channels = color.match(/[\\d.]+/g).slice(0, 3).map(Number).map(value => {
           const channel = value / 255;
           return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
         });
@@ -1324,9 +1324,17 @@ async function getWithTransientRetry(request, url, options = {}) {
       };
       const foreground = luminance(style.color);
       const background = luminance(style.backgroundColor);
-      return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+      return {
+        ratio: (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05),
+        color: style.color,
+        backgroundColor: style.backgroundColor,
+        minHeight: style.minHeight
+      };
     }));
-    assert.ok(nightProjectActionContrast.length === 3 && nightProjectActionContrast.every(ratio => ratio >= 4.5), 'desktop project primary actions must meet WCAG AA contrast in night mode');
+    assert.ok(
+      nightProjectActionContrast.length === 3 && nightProjectActionContrast.every(item => item.ratio >= 4.5),
+      'desktop project primary actions must meet WCAG AA contrast in night mode; computed styles: ' + JSON.stringify(nightProjectActionContrast)
+    );
     for (const viewport of [{ width: 1024, height: 900 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
       await introPage.setViewportSize(viewport);
       await introPage.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
