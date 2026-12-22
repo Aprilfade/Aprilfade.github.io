@@ -87,4 +87,5 @@
 - [x] 优化桌面项目卡片展开区的视觉层级：将摘要操作明确为完整宽度的展开控件，强化展开状态指示与说明面板的留白、边缘和日间/夜间层次；保留原生 details 交互、内容、链接与移动端布局。（PR #168；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K、Pages Deployment 与生产 Live Pages Browser Smoke 全部通过。）
 - [x] 优化桌面研究证据板的卡片信息节奏：将来源元数据稳定锚定为卡片底部，统一两行卡片的来源基线，并限制超宽屏正文行长；不改证据内容、状态语义或移动端布局。（PR #169；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K、Pages Deployment 与生产 Live Pages Browser Smoke 全部通过。）
 - [x] 优化桌面研究时间线的信息层级：Phase 标记与状态眉题纵向对齐，明确右侧技术标签栏为研究主题；检查 1200–3840px 日间/夜间截图，保留研究记录、交互与移动端布局。（PR #170；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K 全部通过；日间/夜间全页与时间线截图复核完成。）
-- [ ] 修复桌面研究时间线右侧元数据栏的长标签溢出：允许较长英文技术标签在窄栏内自然换行，并以 Chromium 断言所有标签均处于栏内；检查 1200–3840px 日间/夜间布局，不改变研究内容、顺序或移动端样式。（进行中：PR #171）
+- [x] 修复桌面研究时间线右侧元数据栏的长标签溢出：允许较长英文技术标签在窄栏内自然换行，并以 Chromium 断言所有标签均处于栏内；检查 1200–3840px 日间/夜间布局，不改变研究内容、顺序或移动端样式。（PR #171；Site Quality、Chromium Desktop Smoke、Lighthouse Desktop/4K 全部通过；生产 Pages 部署完成，生产浏览器验收进行中。）
+- [ ] 优化桌面研究时间线展开详情的阅读体验：为展开内容建立清晰的证据说明面板层级，提升展开控件辨识度；Chromium 验证展开/收起、ARIA 状态与键盘可访问性，复查日间/夜间截图，不改变研究内容与移动端样式。（进行中：PR #172）
