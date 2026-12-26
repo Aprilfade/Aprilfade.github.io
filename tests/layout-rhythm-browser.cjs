@@ -35,6 +35,15 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       assert.ok(bounds.elements.top > bounds.chronicle.top, 'element selector should close the content sequence at ' + width + 'px');
       for (const mode of ['day', 'night']) {
         if (mode === 'night') await page.click('#modeToggle');
+        const repos = await page.locator('.repo-link').evaluateAll(links => links.map(link => ({
+          url: link.href, top: link.offsetTop, overflow: link.scrollWidth > link.clientWidth + 1,
+          safe: link.target === '_blank' && link.relList.contains('noopener')
+        })));
+        assert.deepEqual(repos.map(repo => repo.url), [
+          'teyvat-archive', 'EXEsystem', 'ds-proxy', 'pcm2026-zh'
+        ].map(name => 'https://github.com/Aprilfade/' + name));
+        assert.ok(repos.every(repo => repo.safe && !repo.overflow), mode + ' repository links should fit at ' + width);
+        assert.equal(new Set(repos.map(repo => repo.top)).size, 2, 'desktop repositories should form two rows');
         const heading = await page.locator('#groups').evaluate(node => {
           const style = getComputedStyle(node, '::before');
           return {

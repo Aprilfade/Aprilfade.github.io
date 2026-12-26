@@ -2011,6 +2011,49 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
 }
 
 
+/* Selected repositories share one ruled list below the ongoing projects. */
+.repo-shelf {
+  --repo-ink: #304f40;
+  --repo-muted: #506657;
+  --repo-line: rgba(115, 147, 118, .36);
+  --repo-wash: rgba(122, 162, 124, .09);
+  margin-top: clamp(30px, 2.5vw, 54px);
+  text-align: left;
+  color: var(--repo-ink);
+  font-size: clamp(14px, .82vw, 18px);
+}
+body[data-mode="night"] .repo-shelf {
+  --repo-ink: #e0edda;
+  --repo-muted: #bdcebf;
+  --repo-line: rgba(166, 192, 165, .29);
+  --repo-wash: rgba(180, 211, 174, .075);
+}
+.repo-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+.repo-heading h3 { font: 700 1.45em/1.5 var(--serif); letter-spacing: .08em; }
+.repo-heading::before { content: ""; width: 8px; height: 8px; background: #b79b61; transform: rotate(45deg); }
+.repo-heading a { margin-left: auto; font-size: .94em; }
+.repo-shelf a { color: inherit; text-decoration: none; }
+.repo-heading a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.repo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3%; }
+.repo-link {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: .28em;
+  border-top: 1px solid var(--repo-line);
+  padding: 1.25em 2.6em 1.25em .85em;
+}
+.repo-link code { font: .92em/1.5 ui-monospace, Consolas, monospace; color: var(--repo-muted); }
+.repo-link strong { font: 700 1.22em/1.6 var(--serif); }
+.repo-link span { color: var(--repo-muted); line-height: 1.7; }
+.repo-link::after { content: "↗"; position: absolute; top: 1em; right: .75em; font-size: 1.25em; }
+.repo-link:is(:hover, :focus-visible) { background: var(--repo-wash); }
+.repo-shelf a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 900px) {
+  .repo-grid { grid-template-columns: 1fr; }
+  .repo-link { padding-left: 0; }
+}
+
 /* Homepage P0 · unify the desktop evidence panel with the site's compact frame language. */
 @media (min-width: 1101px) {
   .project-status-board {
