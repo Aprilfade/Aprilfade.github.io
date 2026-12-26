@@ -65,10 +65,21 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
           assert.ok(entries.every(e => Math.abs(e.left - entries[0].left) <= 1),
             'chronology titles should align across different status lengths');
         }
+        // The project archive defers rendering offscreen with content-visibility: auto.
+        await page.locator('.repo-shelf').scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => [...document.querySelectorAll('.repo-meta small')].every(tag => tag.innerText.length > 0));
         const repos = await page.locator('.repo-link').evaluateAll(links => links.map(link => ({
+          iconWidth: link.querySelector('.repo-icon[aria-hidden="true"]').getBoundingClientRect().width,
+          accent: getComputedStyle(link.querySelector('.repo-icon')).color,
+          tags: [...link.querySelectorAll('.repo-meta small')].map(tag => tag.innerText),
           url: link.href, top: link.offsetTop, overflow: link.scrollWidth > link.clientWidth + 1,
           safe: link.target === '_blank' && link.relList.contains('noopener')
         })));
+        assert.ok(repos.every(repo => repo.iconWidth >= 40), mode + ' repository icons should remain visible');
+        assert.equal(new Set(repos.map(repo => repo.accent)).size, 4, 'each repository should have a distinct accent');
+        assert.deepEqual(repos.map(repo => repo.tags), [
+          ['Node.js', '零依赖'], ['Spring Boot', 'Vue'], ['Node.js', 'DeepSeek'], ['Python', 'Pillow']
+        ]);
         assert.deepEqual(repos.map(repo => repo.url), [
           'teyvat-archive', 'EXEsystem', 'ds-proxy', 'pcm2026-zh'
         ].map(name => 'https://github.com/Aprilfade/' + name));
