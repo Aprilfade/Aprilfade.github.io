@@ -1383,6 +1383,20 @@ async function getWithTransientRetry(request, url, options = {}) {
       if (viewport.width === 1920) assert.ok(frameRatio >= 0.72, '1920px desktop frame should use the available canvas instead of staying at the 1120px base width');
       if (viewport.width === 2560) assert.ok(frameRatio >= 0.65, '2560px desktop frame should scale beyond the standard desktop width');
       if (viewport.width === 3200) assert.ok(frameRatio >= 0.72, '3200px desktop frame should scale smoothly with the available canvas');
+      if (viewport.width >= 3200) {
+        const tiles = await introPage.locator('#profile .profile-field').evaluateAll(nodes => nodes.map(node => {
+          const size = tag => parseFloat(getComputedStyle(node.querySelector(tag)).fontSize);
+          return {
+            label: size('small'), value: size('strong'), description: size('span'),
+            height: node.offsetHeight, overflow: node.scrollWidth > node.clientWidth + 1
+          };
+        }));
+        assert.equal(tiles.length, 4);
+        assert.ok(tiles.every(t => t.label >= 14 && t.description >= 15 && t.value >= 19),
+          'ultrawide profile should scale labels, descriptions and primary values together');
+        assert.ok(tiles.every(t => !t.overflow && t.height === tiles[0].height && t.height >= 136),
+          'ultrawide attributes should stay aligned without clipping');
+      }
       if (viewport.width === 3840) {
         assert.ok(frameRatio >= 0.64, '4K desktop frame should use a balanced share of the available canvas');
         assert.ok(layout.timeline && layout.timeline.width / layout.frame.width >= 0.68, '4K research chronology should scale with the wider content frame');
