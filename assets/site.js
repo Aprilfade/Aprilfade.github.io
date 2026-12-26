@@ -32,9 +32,9 @@ const CONFIG = {
   name: "伴星不摸鱼",
   en:   "PAIMON & LUMINE",
 
-  bio:  "B站主播 · 经常摸鱼 · 牛群 902146376",
+  bio:  "B站主播，写代码、玩游戏，也经常摸鱼。",
 
-  tags: ["B站主播", "直播摸鱼", "牛群 902146376"],
+  tags: ["游戏汉化", "直播工具", "牛群 902146376"],
 
   socials: [
     { icon: "📺", name: "B站空间", url: "https://space.bilibili.com/277755428" },
