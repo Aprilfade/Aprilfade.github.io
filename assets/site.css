@@ -756,14 +756,20 @@ body[data-mode="night"] .archive-actions{border-color:rgba(154,183,151,.18)}
   margin: clamp(34px, 4.8vw, 58px) auto;
   opacity: 1;
 }
-#groups::before {
-  content: "";
-  display: block;
-  width: min(68%, 680px);
-  height: 1px;
-  margin: 0 auto 28px;
-  background: linear-gradient(90deg, transparent, rgba(145,181,155,.42), rgba(197,166,107,.68), rgba(145,181,155,.42), transparent);
-  pointer-events: none;
+/* Only compact layouts use a decorative rule in place of the directory heading. */
+@media (width < 901px) {
+  #groups::before {
+    content: "";
+    display: block;
+    width: min(68%, 680px);
+    height: 1px;
+    margin: 0 auto 28px;
+    background: linear-gradient(90deg, transparent, rgba(145,181,155,.42), rgba(197,166,107,.68), rgba(145,181,155,.42), transparent);
+    pointer-events: none;
+  }
+  body[data-mode="night"] #groups::before {
+    background: linear-gradient(90deg, transparent, rgba(164,184,148,.35), rgba(208,183,124,.58), rgba(164,184,148,.35), transparent);
+  }
 }
 #groups:focus {
   outline-offset: 8px;
@@ -790,9 +796,6 @@ body[data-mode="night"] .archive-actions{border-color:rgba(154,183,151,.18)}
 }
 .scroll-progress span {
   transition: background .35s ease, box-shadow .35s ease;
-}
-body[data-mode="night"] #groups::before {
-  background: linear-gradient(90deg, transparent, rgba(164,184,148,.35), rgba(208,183,124,.58), rgba(164,184,148,.35), transparent);
 }
 body[data-mode="night"] .section-heading::before,
 body[data-mode="night"] .section-heading::after {
@@ -2427,9 +2430,10 @@ body[data-mode="night"] .constellation-heading span { color: #a9bba9; }
     margin: 0 0 clamp(18px, 1.5vw, 24px);
     padding: 0 0 13px;
     border-bottom: 1px solid rgba(132, 164, 137, .25);
-    color: #718b75;
-    font: 600 11px/1.5 var(--serif);
-    letter-spacing: 2.4px;
+    color: #48644f;
+    font: 600 clamp(13px, .85vw, 17px)/24px var(--serif);
+    letter-spacing: 2px;
+    pointer-events: none;
   }
 
   #groups .group {
