@@ -824,6 +824,44 @@ body[data-mode="night"] .section-heading::after {
   }
 }
 
+/* Separate the traveler facts from the three outbound actions. */
+@media (min-width: 1101px) {
+  .hero .bio { margin-bottom: 12px; }
+  .hero .tags { gap: 8px; margin-bottom: clamp(26px, 2vw, 36px); }
+  #home .tag {
+    background: rgba(97, 141, 107, .09);
+    border: 0;
+    box-shadow: none;
+    padding: .23em .85em;
+    border-radius: 2em;
+    color: #455f50;
+    font-size: clamp(13px, .8vw, 16px);
+  }
+  .hero .socials { gap: clamp(10px, .8vw, 16px); }
+  .hero .social {
+    justify-content: center;
+    min-height: 46px;
+    padding: .75em 1em;
+    min-width: 8em;
+    font-size: clamp(13px, .85vw, 17px);
+    font-weight: 600;
+    border-color: #94ad99;
+    color: #345741;
+  }
+  .hero .social:first-child { background: #3e604f; box-shadow: none; border-color: #3e604f; color: #fffef6; }
+  .hero .social:first-child:hover { background: #2d4c3d; }
+  body[data-mode="night"] .hero .social:first-child { background: #c4dbc2; border-color: #c4dbc2; color: #20382e; }
+  body[data-mode="night"] .hero .social:first-child:hover { background: #e1efd8; }
+  .hero .social:focus-visible {
+    outline: 3px solid #365845;
+    outline-offset: 4px;
+  }
+  .hero .social:hover { border-color: currentColor; }
+  body[data-mode="night"] .hero .social:focus-visible { outline-color: #e4cd92; }
+  body[data-mode="night"] #home .tag { background: rgba(178, 205, 179, .09); color: #ccdccd; }
+  body[data-mode="night"] .hero .social { color: #e3efdf; box-shadow: none; }
+}
+
 /* Homepage P0 · readable hierarchy across desktop widths and themes. */
 @media (min-width: 901px) {
   .hero .name { font-size: clamp(44px, 4.8vw, 76px); letter-spacing: clamp(3px, .45vw, 7px); text-wrap: balance; }

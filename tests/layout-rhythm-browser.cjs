@@ -35,6 +35,20 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       assert.ok(bounds.elements.top > bounds.chronicle.top, 'element selector should close the content sequence at ' + width + 'px');
       for (const mode of ['day', 'night']) {
         if (mode === 'night') await page.click('#modeToggle');
+        if (width >= 1101) {
+          const actions = await page.locator('#socials a').evaluateAll(links => links.map(link => ({
+            host: link.hostname, top: link.offsetTop, height: link.offsetHeight,
+            fill: getComputedStyle(link).backgroundColor
+          })));
+          assert.deepEqual(actions.map(a => a.host), ['space.bilibili.com', 'live.bilibili.com', 'github.com']);
+          assert.ok(actions.every(a => a.top === actions[0].top && a.height >= 46),
+            mode + ' hero actions should share a row at ' + width);
+          assert.notEqual(actions[0].fill, actions[1].fill, 'Bilibili profile should be the primary action');
+          const labels = await page.locator('#tags .tag').evaluateAll(tags => tags.map(t => t.innerText));
+          assert.equal(labels.length, 3);
+          const bio = await page.locator('#bio').innerText();
+          assert.ok(labels.every(label => !bio.includes(label)), 'hero tags should add information to the introduction');
+        }
         const repos = await page.locator('.repo-link').evaluateAll(links => links.map(link => ({
           url: link.href, top: link.offsetTop, overflow: link.scrollWidth > link.clientWidth + 1,
           safe: link.target === '_blank' && link.relList.contains('noopener')
