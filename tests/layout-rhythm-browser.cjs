@@ -49,6 +49,22 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
           const bio = await page.locator('#bio').innerText();
           assert.ok(labels.every(label => !bio.includes(label)), 'hero tags should add information to the introduction');
         }
+        if (width >= 1200) {
+          const entries = await page.locator('.timeline-card').evaluateAll(cards => cards.map(card => {
+            const box = selector => card.querySelector(selector).getBoundingClientRect();
+            const title = box('h3');
+            const status = box('.timeline-status');
+            return {
+              left: title.left,
+              sharedRow: title.top < status.bottom && status.top < title.bottom && title.left >= status.right,
+              clear: title.right <= box('.timeline-tags').left && title.bottom <= box('p').top
+            };
+          }));
+          assert.ok(entries.length >= 10 && entries.every(e => e.sharedRow && e.clear),
+            mode + ' chronology headings should share the status row without overlap at ' + width);
+          assert.ok(entries.every(e => Math.abs(e.left - entries[0].left) <= 1),
+            'chronology titles should align across different status lengths');
+        }
         const repos = await page.locator('.repo-link').evaluateAll(links => links.map(link => ({
           url: link.href, top: link.offsetTop, overflow: link.scrollWidth > link.clientWidth + 1,
           safe: link.target === '_blank' && link.relList.contains('noopener')
