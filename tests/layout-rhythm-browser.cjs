@@ -33,6 +33,23 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
       assert.ok(bounds.archive.top > bounds.groups.bottom, 'destination navigation should precede the project archive at ' + width + 'px');
       assert.ok(bounds.chronicle.top > bounds.archive.top, 'research chronology should follow the project archive at ' + width + 'px');
       assert.ok(bounds.elements.top > bounds.chronicle.top, 'element selector should close the content sequence at ' + width + 'px');
+      for (const mode of ['day', 'night']) {
+        if (mode === 'night') await page.click('#modeToggle');
+        const heading = await page.locator('#groups').evaluate(node => {
+          const style = getComputedStyle(node, '::before');
+          return {
+            mode: document.body.dataset.mode,
+            background: style.backgroundImage,
+            height: parseFloat(style.height),
+            line: parseFloat(style.lineHeight),
+            padding: parseFloat(style.paddingBottom)
+          };
+        });
+        assert.equal(heading.mode, mode);
+        assert.equal(heading.background, 'none', mode + ' directory heading must be free of the compact gradient');
+        assert.ok(heading.height >= heading.line && heading.padding >= 10,
+          mode + ' directory heading should clear its underline at ' + width + 'px');
+      }
       await page.close();
     }
     console.log('PASS: homepage section order and desktop vertical rhythm at 1024, 1280, 1440 and 1920px');
