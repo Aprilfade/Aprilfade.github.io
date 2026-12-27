@@ -1,29 +1,3 @@
-(function(){
- const desktop=matchMedia('(min-width: 641px)');
- let scheduled=false;
- const loadFont=()=>{
-  scheduled=false;
-  if(!desktop.matches||document.hidden||document.getElementById('optionalSerifFont'))return;
-  const link=document.createElement('link');
-  link.id='optionalSerifFont';
-  link.rel='stylesheet';
-  link.media='(min-width: 641px)';
-  link.href='https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap';
-  document.head.appendChild(link);
- };
- const scheduleFont=()=>{
-  if(!desktop.matches||scheduled||document.getElementById('optionalSerifFont'))return;
-  scheduled=true;
-  if('requestIdleCallback' in window)requestIdleCallback(loadFont,{timeout:3000});
-  else setTimeout(loadFont,1200);
- };
- if(document.readyState==='complete')scheduleFont();
- else window.addEventListener('load',scheduleFont,{once:true});
- if(desktop.addEventListener)desktop.addEventListener('change',scheduleFont);
- else if(desktop.addListener)desktop.addListener(scheduleFont);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleFont()});
-})();
-;
 /* =========================================================================
    配置区 —— 只需要改这一段
    ========================================================================= */
@@ -96,6 +70,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   $("bio").textContent = CONFIG.bio || "";
 
   const tagsEl = $("tags");
+  tagsEl.replaceChildren();
   (CONFIG.tags || []).forEach(t => {
     const s = document.createElement("span");
     s.className = "tag";
@@ -104,6 +79,7 @@ window.PAIMON_LINES = CONFIG.paimonLines;
   });
 
   const socialsEl = $("socials");
+  socialsEl.replaceChildren();
   (CONFIG.socials || []).forEach(s => {
     if (!isSafeExternalUrl(s.url)) return;
     const a = document.createElement("a");
