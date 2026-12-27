@@ -37,6 +37,14 @@ async function getWithTransientRetry(request, url, options = {}) {
   ];
 
   try {
+    const staticPage = setPageTimeouts(await browser.newPage({ javaScriptEnabled: false }));
+    await staticPage.goto(siteUrl, { waitUntil: 'domcontentloaded' });
+    assert.ok((await staticPage.locator('#bio').textContent()).trim(), 'profile should be readable without scripts');
+    const staticLinks = await staticPage.locator('#socials a').evaluateAll(links => links.map(link => link.href));
+    const staticTags = await staticPage.locator('#tags .tag').allTextContents();
+    assert.ok(staticLinks.length && staticTags.length, 'profile links and tags should be present in HTML');
+    await staticPage.close();
+
     for (const testCase of cases) {
       const context = await browser.newContext({
         viewport: testCase.viewport,
@@ -63,14 +71,12 @@ async function getWithTransientRetry(request, url, options = {}) {
         });
         assert.ok(motion.every(seconds => seconds <= 0.001), selector + ' should not retain long animation or transition durations under reduced motion');
       }
-      if (testCase.mobile) {
-        assert.equal(await page.locator('#optionalSerifFont').count(), 0, 'narrow screens should not create the remote stylesheet');
-        assert.deepEqual(fontRequests, [], 'mobile should not request remote font CSS or subsets');
-      } else {
-        await page.waitForFunction(() => document.querySelector('#optionalSerifFont') !== null, { timeout: 5000 });
-        assert.equal(await page.locator('#optionalSerifFont').getAttribute('media'), '(min-width: 641px)', 'optional serif font should load only on wider screens');
-      }
+      assert.equal(await page.locator('#optionalSerifFont').count(), 0, 'homepage should not create a remote stylesheet');
+      assert.deepEqual(fontRequests, [], 'homepage should not request remote font CSS or subsets');
 
+      assert.deepEqual(await page.locator('#socials a').evaluateAll(links => links.map(link => link.href)), staticLinks);
+      assert.deepEqual(await page.locator('#tags .tag').allTextContents(), staticTags);
+      assert.equal(await page.locator('meta[name="referrer"]').getAttribute('content'), 'no-referrer');
       const allImages = page.locator('img');
       const imageCount = await allImages.count();
       for (let index = 0; index < imageCount; index += 1) {
