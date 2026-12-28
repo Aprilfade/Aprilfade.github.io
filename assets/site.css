@@ -3262,7 +3262,7 @@ body[data-mode="night"] :is(.site-nav, .waypoint-bar, .waypoint-panel) {
   --nav-fill: #d7e6c8;
   --nav-on: #233b2d;
 }
-.site-nav .nav-brand { font-size: clamp(11px, .42vw, 14px); letter-spacing: 1.5px; }
+.site-nav .nav-brand { font-size: clamp(12px, .42vw, 14px); letter-spacing: 1.5px; }
 .nav-brand-mark {
   flex: none;
   width: 22px;
@@ -3281,7 +3281,7 @@ body[data-mode="night"] :is(.site-nav, .waypoint-bar, .waypoint-panel) {
   align-items: center;
   justify-content: center;
   min-width: 44px;
-  font-size: clamp(12px, .72vw, 16px);
+  font-size: clamp(13px, .72vw, 16px);
   transition-property: color;
 }
 .site-nav .nav-links a:is(:hover,[aria-current]) { color: var(--nav-gold); }
