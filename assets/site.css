@@ -3805,3 +3805,334 @@ body:not([data-mode]) #groups a { display: inline-flex; align-items: center; min
   }
   body:not([data-mode]) #primaryNavLinks a { font-size: 12px; padding-inline: 0; }
 }
+
+/* ==========================================================================
+   Ultra stage · 方向 1 舞台光位 / 方向 3 专属排版 / 方向 4 主视觉舞台化
+   仅在手动开启极致视觉时生效；减少动效由全局 reduce 规则统一归零。
+   ========================================================================== */
+body[data-visual-mode="ultra"] {
+  --ultra-key: rgba(255, 231, 178, .58);
+  --ultra-rim: color-mix(in srgb, var(--region-accent, #82a98c) 46%, transparent);
+  --ultra-mist: color-mix(in srgb, var(--region-accent, #82a98c) 14%, transparent);
+  --ultra-vignette: rgba(66, 54, 36, .20);
+  --ultra-gold: #9b763c;
+  --ultra-gold-soft: rgba(155, 118, 60, .26);
+  --ultra-gold-line: rgba(155, 118, 60, .50);
+}
+body[data-mode="night"][data-visual-mode="ultra"] {
+  --ultra-key: rgba(158, 200, 208, .18);
+  --ultra-rim: color-mix(in srgb, var(--region-accent, #82a98c) 56%, transparent);
+  --ultra-mist: color-mix(in srgb, var(--region-accent, #82a98c) 18%, transparent);
+  --ultra-vignette: rgba(4, 10, 14, .48);
+  --ultra-gold: #e2cb96;
+  --ultra-gold-soft: rgba(226, 203, 150, .26);
+  --ultra-gold-line: rgba(226, 203, 150, .42);
+}
+
+/* 1 · 烫金双描边画框 + 舞台主光 / 国度轮廓光 / 底部雾气与暗角 */
+body[data-visual-mode="ultra"] .frame {
+  border-color: transparent;
+  background:
+    linear-gradient(170deg, rgba(255, 253, 246, .88), rgba(246, 240, 225, .74)) padding-box,
+    linear-gradient(135deg, var(--ultra-gold-line), rgba(255, 255, 255, .85) 24%, var(--region-accent, #82a98c) 52%, var(--ultra-gold-line) 78%, rgba(255, 255, 255, .65)) border-box;
+  box-shadow:
+    0 0 0 1px var(--ultra-gold-soft) inset,
+    0 0 0 8px rgba(255, 255, 255, .16),
+    0 0 46px var(--ultra-rim),
+    0 28px 92px var(--ultra-vignette);
+}
+body[data-mode="night"][data-visual-mode="ultra"] .frame {
+  background:
+    linear-gradient(170deg, rgba(36, 48, 44, .92), rgba(24, 34, 34, .86)) padding-box,
+    linear-gradient(135deg, var(--ultra-gold-line), rgba(205, 226, 207, .20) 24%, var(--region-accent, #82a98c) 52%, var(--ultra-gold-line) 78%, rgba(205, 226, 207, .18)) border-box;
+  box-shadow:
+    0 0 0 1px rgba(205, 226, 207, .14) inset,
+    0 0 0 8px rgba(125, 158, 145, .08),
+    0 0 58px var(--ultra-rim),
+    0 28px 96px rgba(0, 0, 0, .48);
+}
+body[data-visual-mode="ultra"] .frame::before {
+  border-color: var(--ultra-gold-soft);
+  box-shadow: 0 0 18px var(--ultra-gold-soft) inset;
+}
+body[data-visual-mode="ultra"] .hero::before {
+  inset: 1% -1% 1%;
+  border-color: var(--ultra-gold-soft);
+  background:
+    radial-gradient(ellipse 46% 62% at 16% 12%, var(--ultra-key), transparent 72%),
+    radial-gradient(ellipse 42% 80% at 84% 48%, var(--ultra-rim), transparent 74%),
+    radial-gradient(ellipse 72% 34% at 50% 100%, var(--ultra-mist), transparent 72%),
+    linear-gradient(118deg, rgba(255, 255, 255, .16), transparent 48%, rgba(145, 180, 158, .12));
+  box-shadow: inset 0 0 96px var(--ultra-vignette);
+}
+body[data-visual-mode="ultra"] .hero::after {
+  text-shadow: 0 0 12px var(--ultra-key), 0 0 32px var(--ultra-rim);
+}
+
+/* 3 · 专属排版层级：展示字阶、金箔标题、小型大写英文、编号边注、数字等宽 */
+body[data-visual-mode="ultra"] .eyebrow {
+  letter-spacing: 6px;
+  color: var(--ultra-gold);
+  text-shadow: 0 0 14px var(--ultra-gold-soft);
+}
+body[data-visual-mode="ultra"] .name {
+  letter-spacing: 7px;
+  background: linear-gradient(118deg, #3d3220 0%, #634a24 30%, #8f6c35 50%, #5b4322 72%, #3d3220 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: none;
+  text-shadow: none;
+}
+body[data-mode="night"][data-visual-mode="ultra"] .name {
+  background: linear-gradient(118deg, #f6e7c1 0%, #d8b672 32%, #fff3d4 52%, #c8a25f 72%, #efe0bb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: none;
+  text-shadow: none;
+}
+body[data-visual-mode="ultra"] .en {
+  font-variant: small-caps;
+  text-transform: uppercase;
+  letter-spacing: 7px;
+  color: var(--ultra-gold);
+}
+body[data-visual-mode="ultra"] .divider {
+  width: 140px;
+  background: linear-gradient(90deg, var(--ultra-gold), var(--ultra-gold-line) 45%, transparent);
+}
+body[data-visual-mode="ultra"] .bio {
+  font-size: 16px;
+  padding-left: 14px;
+  border-left: 2px solid var(--ultra-gold-line);
+}
+body[data-visual-mode="ultra"] .tag {
+  background: linear-gradient(145deg, rgba(255, 253, 246, .9), rgba(238, 227, 202, .65));
+  border-color: var(--ultra-gold-line);
+  box-shadow: 0 0 14px var(--ultra-gold-soft), 0 1px 0 rgba(255, 255, 255, .8) inset;
+}
+body[data-mode="night"][data-visual-mode="ultra"] .tag {
+  background: linear-gradient(145deg, rgba(50, 66, 60, .85), rgba(34, 48, 46, .82));
+}
+body[data-visual-mode="ultra"] .hero-text::before {
+  content: "01 / TRAVELER DOSSIER";
+  position: absolute;
+  left: 4px;
+  top: -30px;
+  font-family: var(--serif);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--ultra-gold);
+  opacity: .85;
+  pointer-events: none;
+}
+body[data-visual-mode="ultra"] :is(.timeline-phase, .status-evidence, .timeline-tags) {
+  font-variant-numeric: tabular-nums;
+}
+body[data-visual-mode="ultra"] .section-kicker {
+  letter-spacing: 3px;
+  color: var(--ultra-gold);
+}
+@media (max-width: 900px) {
+  body[data-visual-mode="ultra"] .hero-text::before { display: none; }
+}
+
+/* 4 · 主视觉舞台化：国度色星盘光环、轮廓光与接触阴影、短时错峰入场 */
+body[data-visual-mode="ultra"] .art::before {
+  width: 88%;
+  height: 104%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 40%, var(--ultra-mist) 56%, transparent 72%),
+    repeating-conic-gradient(from 0deg, var(--ultra-gold-soft) 0deg 1.2deg, transparent 1.2deg 30deg),
+    radial-gradient(ellipse at 50% 52%, var(--ultra-rim), transparent 68%);
+  box-shadow:
+    0 0 0 1px var(--ultra-gold-line),
+    0 0 0 22px var(--ultra-mist),
+    0 0 74px 18px var(--ultra-rim),
+    inset 0 0 46px var(--ultra-gold-soft);
+  opacity: .85;
+}
+body[data-visual-mode="ultra"] .art::after {
+  border-color: var(--ultra-gold-line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .12), var(--ultra-mist));
+  box-shadow:
+    0 0 0 8px var(--ultra-mist),
+    0 0 44px var(--ultra-rim),
+    inset 0 0 34px var(--ultra-gold-soft);
+}
+body[data-visual-mode="ultra"] .art .lumine {
+  filter:
+    drop-shadow(0 16px 20px rgba(48, 66, 52, .34))
+    drop-shadow(0 0 22px var(--ultra-rim))
+    drop-shadow(0 0 34px var(--ultra-gold-soft));
+}
+body[data-visual-mode="ultra"] .paimon {
+  filter:
+    drop-shadow(0 6px 12px rgba(90, 68, 35, .42))
+    drop-shadow(0 0 22px var(--ultra-gold-line));
+}
+@keyframes ultra-rise {
+  from { opacity: .25; transform: translateY(8px); }
+  to   { opacity: 1;   transform: translateY(0); }
+}
+body[data-visual-mode="ultra"] .hero-text > :is(.eyebrow, .name, .en, .divider, .bio, .tags, .socials) {
+  animation: ultra-rise .42s cubic-bezier(.2, .7, .2, 1) both;
+}
+body[data-visual-mode="ultra"] .hero-text > .eyebrow  { animation-delay: .04s; }
+body[data-visual-mode="ultra"] .hero-text > .name     { animation-delay: .10s; }
+body[data-visual-mode="ultra"] .hero-text > .en       { animation-delay: .16s; }
+body[data-visual-mode="ultra"] .hero-text > .divider  { animation-delay: .21s; }
+body[data-visual-mode="ultra"] .hero-text > .bio      { animation-delay: .26s; }
+body[data-visual-mode="ultra"] .hero-text > .tags     { animation-delay: .31s; }
+body[data-visual-mode="ultra"] .hero-text > .socials  { animation-delay: .36s; }
+
+/* ==========================================================================
+   Teyvat starfield · 提瓦特星空感（仅极致视觉）
+   十字星芒、星轨刻度、星座连线与低频流星；零外部请求，减少动效全归零。
+   ========================================================================== */
+body[data-visual-mode="ultra"] .ultra-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .34;
+  background-image:
+    radial-gradient(circle at 76% 12%, rgba(255, 248, 225, .95) 0 1.4px, rgba(255, 248, 225, .28) 2px 5px, transparent 7px),
+    radial-gradient(circle at 23% 47%, rgba(255, 248, 225, .9) 0 1.2px, rgba(164, 205, 220, .26) 2px 5px, transparent 7px),
+    radial-gradient(circle at 7% 16%, rgba(255,244,214,.9) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 14% 34%, rgba(255,244,214,.6) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 21% 11%, rgba(255,244,214,.8) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 29% 27%, rgba(255,244,214,.5) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 36% 9%, rgba(255,244,214,.7) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 44% 22%, rgba(255,244,214,.9) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 52% 13%, rgba(255,244,214,.6) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 59% 31%, rgba(255,244,214,.8) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 66% 8%, rgba(255,244,214,.9) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 73% 24%, rgba(255,244,214,.6) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 81% 15%, rgba(255,244,214,.8) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 89% 32%, rgba(255,244,214,.7) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 95% 12%, rgba(255,244,214,.6) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 11% 58%, rgba(255,244,214,.7) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 25% 72%, rgba(255,244,214,.5) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 38% 63%, rgba(255,244,214,.8) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 55% 78%, rgba(255,244,214,.6) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 69% 56%, rgba(255,244,214,.9) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 84% 68%, rgba(255,244,214,.7) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 93% 52%, rgba(255,244,214,.6) 0 1.6px, transparent 2.4px),
+    linear-gradient(122deg, transparent 28%, rgba(158, 188, 228, .10) 48%, transparent 64%);
+}
+body[data-mode="night"][data-visual-mode="ultra"] .ultra-sky {
+  opacity: 1;
+  background-image:
+    radial-gradient(circle at 76% 12%, rgba(255, 248, 225, .95) 0 1.4px, rgba(255, 248, 225, .28) 2px 5px, transparent 7px),
+    radial-gradient(circle at 23% 47%, rgba(255, 248, 225, .9) 0 1.2px, rgba(164, 205, 220, .26) 2px 5px, transparent 7px),
+    radial-gradient(circle at 7% 16%, rgba(255,244,214,.9) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 14% 34%, rgba(255,244,214,.6) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 21% 11%, rgba(255,244,214,.8) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 29% 27%, rgba(255,244,214,.5) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 36% 9%, rgba(255,244,214,.7) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 44% 22%, rgba(255,244,214,.9) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 52% 13%, rgba(255,244,214,.6) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 59% 31%, rgba(255,244,214,.8) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 66% 8%, rgba(255,244,214,.9) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 73% 24%, rgba(255,244,214,.6) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 81% 15%, rgba(255,244,214,.8) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 89% 32%, rgba(255,244,214,.7) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 95% 12%, rgba(255,244,214,.6) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 11% 58%, rgba(255,244,214,.7) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 25% 72%, rgba(255,244,214,.5) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 38% 63%, rgba(255,244,214,.8) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 55% 78%, rgba(255,244,214,.6) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 69% 56%, rgba(255,244,214,.9) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 84% 68%, rgba(255,244,214,.7) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 93% 52%, rgba(255,244,214,.6) 0 1.6px, transparent 2.4px),
+    linear-gradient(122deg, transparent 26%, rgba(150, 178, 226, .22) 48%, transparent 66%);
+}
+body[data-visual-mode="ultra"] .ultra-sky > i { position: absolute; display: block; pointer-events: none; }
+
+/* 星轨刻度环：极慢旋转，低负载 */
+body[data-visual-mode="ultra"] .sky-track {
+  left: 48%;
+  top: -22%;
+  width: min(78%, 640px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, var(--ultra-gold-line) 0deg .35deg, transparent .35deg 6deg);
+  -webkit-mask: radial-gradient(circle, transparent 63%, #000 64%, #000 65.5%, transparent 66.5%);
+  mask: radial-gradient(circle, transparent 63%, #000 64%, #000 65.5%, transparent 66.5%);
+  opacity: .48;
+  animation: ultra-sky-spin 160s linear infinite;
+}
+@keyframes ultra-sky-spin { to { transform: rotate(360deg); } }
+
+/* 星座连线：纯内联 SVG，无外链 */
+body[data-visual-mode="ultra"] .sky-constellation {
+  inset: 2% 0 auto 0;
+  height: 78%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cg fill='none' stroke='%23e8d5a0' stroke-opacity='.5' stroke-width='1'%3E%3Cpath d='M300 84L356 54L410 98L466 62L520 118'/%3E%3Cpath d='M432 278L480 244L524 288L568 252'/%3E%3Cpath d='M44 326L92 298L136 336'/%3E%3C/g%3E%3Cg fill='%23fff4d6'%3E%3Ccircle cx='300' cy='84' r='2'/%3E%3Ccircle cx='356' cy='54' r='2.6'/%3E%3Ccircle cx='410' cy='98' r='1.8'/%3E%3Ccircle cx='466' cy='62' r='2.4'/%3E%3Ccircle cx='520' cy='118' r='2'/%3E%3Ccircle cx='432' cy='278' r='2'/%3E%3Ccircle cx='480' cy='244' r='2.6'/%3E%3Ccircle cx='524' cy='288' r='1.8'/%3E%3Ccircle cx='568' cy='252' r='2.2'/%3E%3Ccircle cx='44' cy='326' r='1.8'/%3E%3Ccircle cx='92' cy='298' r='2.4'/%3E%3Ccircle cx='136' cy='336' r='1.8'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+  opacity: .5;
+}
+body[data-mode="night"][data-visual-mode="ultra"] .sky-constellation { opacity: .85; }
+
+/* 十字星芒：挑出部分星点拉出四角光针 */
+body[data-visual-mode="ultra"] .starfield .star:nth-child(7n) {
+  width: 2px;
+  height: 2px;
+  border-radius: 0;
+  background: #fff4d6;
+  box-shadow: 0 0 10px 2px rgba(255, 244, 214, .8), 0 0 24px 6px var(--ultra-rim);
+}
+body[data-visual-mode="ultra"] .starfield .star:nth-child(7n)::before,
+body[data-visual-mode="ultra"] .starfield .star:nth-child(7n)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(transparent, rgba(255, 244, 214, .92), transparent);
+  pointer-events: none;
+}
+body[data-visual-mode="ultra"] .starfield .star:nth-child(7n)::before { width: 1px; height: 16px; }
+body[data-visual-mode="ultra"] .starfield .star:nth-child(7n)::after  { width: 16px; height: 1px; }
+
+/* 夜空星云加深：靛蓝与紫金，不破坏文字对比度 */
+body[data-mode="night"][data-visual-mode="ultra"] .starfield::before {
+  background:
+    conic-gradient(from 20deg at 52% 44%, transparent 0 18%, rgba(118, 148, 214, .20) 24%, transparent 32% 56%, rgba(157, 128, 198, .16) 62%, transparent 70% 92%, rgba(201, 168, 106, .12) 96%, transparent);
+  filter: blur(22px);
+}
+body[data-mode="night"][data-visual-mode="ultra"] .starfield::after {
+  background:
+    radial-gradient(ellipse at 24% 26%, rgba(116, 165, 214, .22), transparent 42%),
+    radial-gradient(ellipse at 78% 34%, rgba(160, 134, 206, .18), transparent 40%),
+    radial-gradient(ellipse at 58% 78%, rgba(214, 184, 118, .15), transparent 38%);
+  filter: blur(18px);
+}
+
+/* 低频流星：绝大多数时间不可见 */
+body[data-visual-mode="ultra"] .meteor {
+  top: 8%;
+  left: 12%;
+  width: 130px;
+  height: 1px;
+  opacity: 0;
+  transform: rotate(-26deg);
+  transform-origin: right center;
+  background: linear-gradient(90deg, transparent, rgba(255, 246, 220, .95));
+  box-shadow: 0 0 8px 1px rgba(255, 246, 220, .55);
+  animation: ultra-meteor 14s ease-out infinite;
+}
+body[data-visual-mode="ultra"] .meteor-b {
+  top: 18%;
+  left: 54%;
+  width: 96px;
+  animation-duration: 19s;
+  animation-delay: 8s;
+}
+@keyframes ultra-meteor {
+  0%, 82%    { opacity: 0; transform: translate3d(-40px, 18px, 0) rotate(-26deg); }
+  86%        { opacity: .9; }
+  94%, 100%  { opacity: 0; transform: translate3d(220px, -100px, 0) rotate(-26deg); }
+}
+body[data-mode="day"][data-visual-mode="ultra"] .meteor { opacity: 0; animation: none; }
