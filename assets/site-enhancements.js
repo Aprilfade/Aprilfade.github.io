@@ -33,46 +33,6 @@
 })();
 ;
 (function(){
- const trigger=document.getElementById('waypointTrigger');
- const panel=document.getElementById('waypointPanel');
- if(!trigger||!panel)return;
- const close=returnFocus=>{
-  panel.classList.remove('is-open');
-  panel.setAttribute('aria-hidden','true');
-  trigger.setAttribute('aria-expanded','false');
-  if(returnFocus)trigger.focus();
- };
- trigger.addEventListener('click',()=>{
-  const open=!panel.classList.contains('is-open');
-  panel.classList.toggle('is-open',open);
-  panel.setAttribute('aria-hidden',String(!open));
-  trigger.setAttribute('aria-expanded',String(open));
- });
- panel.querySelectorAll('[data-waypoint]').forEach(link=>link.addEventListener('click',()=>{
-  const target=document.getElementById(link.dataset.waypoint);
-  const destination=target&&(target.matches('h1,h2,h3')?target:target.querySelector('h1,h2,h3')||target);
-  if(destination){
-   if(!destination.hasAttribute('tabindex'))destination.setAttribute('tabindex','-1');
-   destination.focus({preventScroll:true});
-  }
-  close();
- }));
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('is-open'))close(true)});
- const targets=[...document.querySelectorAll('[data-waypoint]')].map(link=>({link,el:document.getElementById(link.dataset.waypoint)})).filter(x=>x.el);
- const setActive=id=>{
-  targets.forEach(({link})=>{if(link.dataset.waypoint===id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
- };
- // The page's primary section tracker is the single source of truth.
- // This avoids two observers racing and giving Paimon/navigation different sections.
- document.addEventListener('teyvat:section',event=>{
-  const id=event.detail&&event.detail.id;
-  if(id&&targets.some(({el})=>el.id===id))setActive(id);
- });
- if(window.currentTeyvatSection)setActive(window.currentTeyvatSection);
-
-})();
-;
-(function(){
  document.addEventListener('teyvat:section',e=>{
   if(typeof window.setPaimonSection==='function')window.setPaimonSection(e.detail.id);
  });
@@ -84,22 +44,33 @@
  const names={mondstadt:'蒙德',liyue:'璃月',inazuma:'稻妻',sumeru:'须弥',fontaine:'枫丹',natlan:'纳塔',snezhnaya:'至冬'};
  const status=document.getElementById('regionStatus');
  const valid=buttons.map(b=>b.dataset.regionChoice);
- let current='mondstadt';try{current=localStorage.getItem('teyvat-region')||'mondstadt'}catch(e){}
- if(!valid.includes(current))current='mondstadt';
+ const storageKey='teyvat-region';
+  const hasModifier=event=>event.altKey||event.ctrlKey||event.metaKey||event.shiftKey;
+ let storage;
+ try{storage=window.localStorage}catch(e){}
+ const readRegion=()=>{
+  let value;
+  try{value=storage?.getItem(storageKey)}catch(e){}
+  return valid.includes(value)?value:valid[0];
+ };
  const apply=(region,announce=false)=>{
   document.body.dataset.region=region;
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.regionChoice===region)));
   if(status)status.textContent=(announce?'已切换至：':'当前国度氛围：')+(names[region]||region);
  };
- apply(current);
+  apply(readRegion());
  const selectRegion=region=>{
   if(!valid.includes(region))return;
-  current=region;apply(current,true);
-  try{localStorage.setItem('teyvat-region',current)}catch(e){}
+  apply(region,true);
+  try{storage?.setItem(storageKey,region)}catch(e){}
  };
  buttons.forEach((b,index)=>{
-  b.addEventListener('click',()=>selectRegion(b.dataset.regionChoice));
+   b.addEventListener('click',event=>{
+    if(hasModifier(event))return;
+    selectRegion(b.dataset.regionChoice);
+   });
   b.addEventListener('keydown',event=>{
+    if(hasModifier(event))return;
    const moves={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};
    let nextIndex=index;
    if(event.key in moves)nextIndex=(index+moves[event.key]+buttons.length)%buttons.length;
@@ -113,44 +84,58 @@
   });
  });
  window.addEventListener('storage',event=>{
-  if(event.key!=='teyvat-region'||!valid.includes(event.newValue))return;
-  current=event.newValue;apply(current);
+  if(!storage||event.storageArea!==storage)return;
+  if(event.key===null||event.key===storageKey)apply(readRegion());
  });
 })();
 ;
 (function(){
- const search=document.getElementById('chronicleSearch');
- const filters=[...document.querySelectorAll('[data-filter]')];
- const items=[...document.querySelectorAll('.timeline-item')];
- const count=document.getElementById('chronicleCount');
- const empty=document.createElement('div');empty.className='chronicle-empty';empty.textContent='没有找到符合条件的研究记录。试试其他关键词或切换筛选分类。';
- const status=document.createElement('span');status.className='chronicle-sr-only';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');
- let announceTimer=0,lastAnnounced='';
- const timeline=document.querySelector('#chronicle .timeline');if(!search||!timeline)return;timeline.after(empty);if(count)count.after(status);
- let category='all';
- const update=()=>{const tokens=search.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);let visible=0;
-  items.forEach(item=>{const cats=(item.dataset.categories||'').split(/\s+/);const hay=((item.dataset.search||'')+' '+item.textContent).normalize('NFKC').toLowerCase();const show=(category==='all'||cats.includes(category))&&tokens.every(token=>hay.includes(token));if(!show&&item.contains(document.activeElement))search.focus({preventScroll:true});item.hidden=!show;if(show)visible++});
-  const message='显示 '+visible+' / '+items.length+' 条研究记录';if(count&&count.textContent!==message)count.textContent=message;empty.classList.toggle('is-visible',visible===0);
-  if(message!==lastAnnounced){clearTimeout(announceTimer);announceTimer=setTimeout(()=>{status.textContent=message;lastAnnounced=message},300)}
- };
- filters.forEach(button=>button.addEventListener('click',()=>{category=button.dataset.filter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));update()}));
- let composing=false;
- search.addEventListener('compositionstart',()=>{composing=true});
- search.addEventListener('compositionend',()=>{composing=false;update()});
- search.addEventListener('input',event=>{if(!composing&&!event.isComposing)update()});
- document.addEventListener('keydown',event=>{
-  if(composing||event.isComposing||event.keyCode===229||event.defaultPrevented||document.body.classList.contains('modal-open'))return;
-  const target=event.target;
-  const editing=target instanceof HTMLElement&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-  if(event.key==='/'&&!editing&&!event.ctrlKey&&!event.metaKey&&!event.altKey){event.preventDefault();search.focus()}
-  if(event.key==='Escape'&&document.activeElement===search&&search.value){search.value='';update()}
- });
- const initializeResults=()=>{
-  if('requestIdleCallback' in window)requestIdleCallback(update,{timeout:1000});
-  else setTimeout(update,250);
- };
- if(document.readyState==='complete')initializeResults();
- else window.addEventListener('load',initializeResults,{once:true});
+  const field=document.getElementById('starfield');
+  if(field){
+    const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const renderStars=()=>{
+      if(motionPreference.matches||document.hidden||!field.isConnected){
+        field.replaceChildren();
+        return;
+      }
+      const fragment=document.createDocumentFragment();
+      const total=document.body.dataset.visualMode==='ultra'?88:24;
+      for(let i=0;i<total;i++){
+        const star=document.createElement('i');star.className='star';
+        star.style.left=(Math.random()*100)+'%';
+        star.style.top=(35+Math.random()*65)+'%';
+        star.style.setProperty('--duration',(9+Math.random()*12)+'s');
+        star.style.setProperty('--delay',(-Math.random()*18)+'s');
+        star.style.setProperty('--drift',((Math.random()-.5)*90)+'px');
+        fragment.appendChild(star);
+      }
+      field.replaceChildren(fragment);
+    };
+    let pending=null;
+    const idleSupported=typeof window.requestIdleCallback==='function'&&typeof window.cancelIdleCallback==='function';
+    const cancelStars=()=>{
+      if(pending===null)return;
+      if(idleSupported)window.cancelIdleCallback(pending);
+      else clearTimeout(pending);
+      pending=null;
+    };
+    const scheduleStars=()=>{
+      cancelStars();
+      if(motionPreference.matches||document.hidden){
+        field.replaceChildren();
+        return;
+      }
+      const total=document.body.dataset.visualMode==='ultra'?88:24;
+      if(field.childElementCount===total)return;
+      const run=()=>{pending=null;renderStars()};
+      pending=idleSupported?window.requestIdleCallback(run,{timeout:1200}):setTimeout(run,120);
+    };
+    scheduleStars();
+    document.addEventListener('teyvat:visual-mode-change',scheduleStars);
+    document.addEventListener('visibilitychange',scheduleStars);
+    if(typeof motionPreference.addEventListener==='function')motionPreference.addEventListener('change',scheduleStars);
+    else if(typeof motionPreference.addListener==='function')motionPreference.addListener(scheduleStars);
+  }
 })();
 ;
 (function(){
@@ -239,67 +224,6 @@
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bubble.classList.contains('is-visible')){close();if(button.classList.contains('is-visible'))button.focus()}});
  document.addEventListener('click',e=>{if(!button.contains(e.target)&&!bubble.contains(e.target))close()});
-})();
-;
-(function(){
- const toggle=document.getElementById('navMenuToggle');
- const nav=document.getElementById('primaryNavLinks');
- if(!toggle||!nav)return;
- const mobile=window.matchMedia('(max-width: 640px)');
- const icon=toggle.querySelector('.nav-menu-icon');
- const links=[...nav.querySelectorAll('a[href]')];
- const isOpen=()=>toggle.getAttribute('aria-expanded')==='true';
- const setExpanded=open=>{
-  const expanded=Boolean(open&&mobile.matches);
-  nav.classList.toggle('is-open',expanded);
-  nav.setAttribute('aria-hidden',String(!expanded&&mobile.matches));
-  nav.inert=Boolean(!expanded&&mobile.matches);
-  toggle.setAttribute('aria-expanded',String(expanded));
-  toggle.setAttribute('aria-label',expanded?'关闭探索目录':'打开探索目录');
-  if(icon)icon.textContent=expanded?'✕':'☰';
- };
- const close=returnFocus=>{
-  setExpanded(false);
-  if(returnFocus&&mobile.matches)toggle.focus();
- };
- setExpanded(false);
- toggle.addEventListener('click',()=>setExpanded(!isOpen()));
- toggle.addEventListener('keydown',event=>{
-  if(event.key==='ArrowDown'&&mobile.matches&&!isOpen()){
-   event.preventDefault();
-   setExpanded(true);
-   if(links[0])links[0].focus();
-  }
- });
- links.forEach(link=>link.addEventListener('click',()=>{
-  if(!mobile.matches)return;
-  close(false);
-  const hash=link.getAttribute('href');
-  const target=hash&&hash.startsWith('#')?document.getElementById(hash.slice(1)):null;
-  const destination=target&&(target.matches('h1,h2,h3,[tabindex]')?target:target.querySelector('h1,h2,h3'));
-  if(destination){
-   if(!destination.hasAttribute('tabindex'))destination.setAttribute('tabindex','-1');
-   destination.focus({preventScroll:true});
-  }
- }));
- nav.addEventListener('focusout',event=>{
-  if(mobile.matches&&isOpen()&&!nav.contains(event.relatedTarget)&&event.relatedTarget!==toggle)close(false);
- });
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&isOpen())close(true)});
- document.addEventListener('click',event=>{
-  if(mobile.matches&&isOpen()&&!nav.contains(event.target)&&!toggle.contains(event.target))close(false);
- });
- mobile.addEventListener('change',()=>setExpanded(false));
-})();
-;
-(function(){
- const meta=document.getElementById('themeColorMeta');
- if(!meta)return;
- const colors={day:'#f6f0e1',night:'#263b35'};
- const update=()=>{const night=document.body.dataset.mode==='night';meta.setAttribute('content',night?colors.night:colors.day)};
- update();
- const observer=new MutationObserver(update);
- observer.observe(document.body,{attributes:true,attributeFilter:['data-mode']});
 })();
 ;
 (function(){
