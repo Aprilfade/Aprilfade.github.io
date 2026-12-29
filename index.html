@@ -54,7 +54,7 @@
 <link rel="preload" as="image" href="./assets/lumine.webp" fetchpriority="high">
 <link rel="apple-touch-icon" href="./avatar.jpg">
 
-<link rel="stylesheet" href="./assets/site.css?v=1002" fetchpriority="high">
+<link rel="stylesheet" href="./assets/site.css?v=1009" fetchpriority="high">
 <style>
   /* Keep the document usable even if neither external bundle arrives. */
   #introScreen[hidden],
@@ -71,7 +71,8 @@
   body:not([data-mode]) .timeline-more { grid-template-rows: 1fr; }
   body:not([data-mode]) :is(#navMenuToggle,.mode-toggle,#waypointTrigger) { visibility: hidden; }
 </style>
-<script src="./assets/site.js?v=1012" defer></script>
+    <script src="./assets/integration.js?v=2" defer></script>
+    <script src="./assets/site.js?v=1035" defer></script>
 </head>
 <body>
 <a class="skip-to-content" href="#main-content">跳至主要内容</a>
@@ -167,8 +168,12 @@
         <h1 class="name" id="name">伴星不摸鱼</h1>
         <div class="en" id="en">PAIMON &amp; LUMINE</div>
         <div class="divider"></div>
-        <p class="bio" id="bio">B站主播，写代码、玩游戏，也经常摸鱼。</p>
-        <div class="tags" id="tags"><span class="tag">游戏汉化</span><span class="tag">直播工具</span><span class="tag">牛群</span></div>
+        <p class="bio" id="bio">B站主播，写代码、玩游戏，也经常摸鱼。GitHub 上叫 Aprilfade。</p>
+        <div class="tags" id="tags">
+          <a class="tag" href="#repoTranslation" aria-label="游戏汉化，定位 pcm2026-zh 仓库">游戏汉化</a>
+          <a class="tag" href="#repoLive" aria-label="直播工具，定位 ds-proxy 仓库">直播工具</a>
+          <span class="tag">牛群</span>
+        </div>
 <nav class="socials" id="socials" tabindex="-1" aria-label="站主链接"><a class="social" href="https://space.bilibili.com/277755428" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📺</span><span>B站空间</span></a><a class="social" href="https://live.bilibili.com/1868172701" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🔴</span><span>直播间</span></a><a class="social" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🐙</span><span>GitHub</span></a></nav>
       </div>
 
@@ -193,7 +198,7 @@
     <div class="profile-rarity">TRAVELER DOSSIER</div>
     <h2 class="profile-name"><img class="profile-avatar" src="./avatar.jpg" alt="" width="52" height="52" loading="lazy" decoding="async">伴星不摸鱼</h2>
     <div class="profile-title">星海旅者 · Teyvat Explorer</div>
-    <p class="profile-desc">穿行于游戏世界与代码深处。以好奇心为罗盘，以证据为路标，记录每一次值得留下的探索。</p>
+    <p class="profile-desc">我是 Aprilfade，穿行于游戏世界与代码深处。以好奇心为罗盘，以证据为路标，记录每一次值得留下的探索。</p>
   </div>
   <div class="profile-details">
     <div class="profile-field"><small>ELEMENTAL AFFINITY</small><strong id="profileElement">风 · ANEMO</strong><span>当前共鸣元素</span></div>
@@ -203,14 +208,17 @@
   </div>
   <div class="constellation" role="group" aria-label="命之座式探索方向">
     <div class="constellation-heading">EXPLORATION CONSTELLATION <span>探索星图</span></div>
-    <button class="constellation-node" type="button" aria-pressed="false" data-caption="数据库结构与关系" aria-label="数据库结构与关系"><span>✦</span></button>
-    <button class="constellation-node" type="button" aria-pressed="false" data-caption="C++ 与原生调用链" aria-label="C++ 与原生调用链"><span>✦</span></button>
-    <button class="constellation-node" type="button" aria-pressed="false" data-caption="脚本虚拟机与字节码" aria-label="脚本虚拟机与字节码"><span>✦</span></button>
-    <button class="constellation-node" type="button" aria-pressed="false" data-caption="原生 GUI 与数据绑定" aria-label="原生 GUI 与数据绑定"><span>✦</span></button>
-    <button class="constellation-node" type="button" aria-pressed="false" data-caption="游戏 Mod 与机制扩展" aria-label="游戏 Mod 与机制扩展"><span>✦</span></button>
-    <button class="constellation-node" type="button" aria-pressed="false" data-caption="AI 工具链与自动化" aria-label="AI 工具链与自动化"><span>✦</span></button>
+    <button class="constellation-node" type="button" aria-pressed="false" data-caption="数据库结构与关系" data-work="research" aria-label="数据库结构与关系"><span>✦</span></button>
+    <button class="constellation-node" type="button" aria-pressed="false" data-caption="C++ 与原生调用链" data-work="research" aria-label="C++ 与原生调用链"><span>✦</span></button>
+    <button class="constellation-node" type="button" aria-pressed="false" data-caption="脚本虚拟机与字节码" data-work="research" aria-label="脚本虚拟机与字节码"><span>✦</span></button>
+    <button class="constellation-node" type="button" aria-pressed="false" data-caption="原生 GUI 与数据绑定" data-work="research" aria-label="原生 GUI 与数据绑定"><span>✦</span></button>
+    <button class="constellation-node" type="button" aria-pressed="false" data-caption="游戏 Mod 与机制扩展" data-work="mod" aria-label="游戏 Mod 与机制扩展"><span>✦</span></button>
+    <button class="constellation-node" type="button" aria-pressed="false" data-caption="AI 工具链与自动化" data-work="ai" aria-label="AI 工具链与自动化"><span>✦</span></button>
   </div>
-  <div class="constellation-caption" id="constellationCaption" aria-live="polite">点亮一枚星座，查看探索方向</div>
+  <div class="constellation-caption" aria-live="polite" aria-atomic="true">
+    <span id="constellationCaption">点亮一枚星座，查看探索方向与相关作品</span>
+    <button type="button" id="constellationProject" hidden>查看关联项目</button>
+  </div>
 </section>
 
     <!-- ==================== 导航 ==================== -->
@@ -241,6 +249,16 @@
         <h2 class="section-heading" id="archiveHeading">冒险记录</h2>
         <a href="#projectNotes">阅读项目档案 <span aria-hidden="true"></span></a>
       </div>
+      <div id="archiveTools" role="search" aria-label="查找仓库和项目" hidden>
+        <label for="archiveSearch">查找仓库和项目</label>
+        <div class="archive-field">
+          <input id="archiveSearch" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="名称、用途、技术或进度" aria-describedby="archiveHint">
+          <button type="button" id="archiveClear">清空</button>
+        </div>
+        <span id="archiveCount" role="status" aria-atomic="true"></span>
+        <button type="button" id="archiveMore" hidden>查看更多项目</button>
+        <span id="archiveHint">试试 Aprilfade、Aprilfade/EXEsystem 或粘贴仓库地址 · 可查星图方向和项目档案内容 · 按 / 聚焦项目查找 · 回车定位首项 · Esc 清空 · 在阅读项目档案按钮间按 ↑ ↓ 移动</span>
+      </div>
       <section class="repo-shelf" aria-labelledby="repoHeading">
         <div class="repo-heading">
           <h3 id="repoHeading">精选仓库</h3>
@@ -259,13 +277,13 @@
             <strong>在线考试与学习管理</strong>
             <span>支持智能组卷、AI 批改与错题追踪。</span>
           </a>
-          <a class="repo-link repo-chat" href="https://github.com/Aprilfade/ds-proxy" target="_blank" rel="noopener noreferrer">
+          <a class="repo-link repo-chat" href="https://github.com/Aprilfade/ds-proxy" target="_blank" rel="noopener noreferrer" id="repoLive">
             <svg class="repo-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H10l-5 4v-4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM7 10v2m3-4v6m4-5v4m3-3v2"/></svg>
             <span class="repo-meta"><code>ds-proxy</code><small>Node.js</small><small>DeepSeek</small></span>
             <strong>鱼鱼猫代理</strong>
             <span>为 B 站直播间提供弹幕管理与 AI 自动回复</span>
           </a>
-          <a class="repo-link repo-ride" href="https://github.com/Aprilfade/pcm2026-zh" target="_blank" rel="noopener noreferrer">
+          <a class="repo-link repo-ride" href="https://github.com/Aprilfade/pcm2026-zh" target="_blank" rel="noopener noreferrer" id="repoTranslation">
             <svg class="repo-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 4-8h7l-5 8H5Zm6 0L8 5H6m13 11L15 4h4"/></svg>
             <span class="repo-meta"><code>pcm2026-zh</code><small>Python</small><small>Pillow</small></span>
             <strong>PCM 2026 汉化与派蒙助手</strong>
@@ -275,31 +293,59 @@
       </section>
       <h3 class="section-heading" id="projectNotes" tabindex="-1">正在进行的冒险</h3>
       <p class="section-sub">每一次探索，都是通往未知的传送锚</p>
+      <div id="projectShelf" hidden>
+        <div class="shelf-controls">
+          <label>查看<select id="projectView" aria-label="查看项目范围">
+            <option value="">全部项目</option>
+            <option value="favorites">我的收藏</option>
+            <option value="recent">最近浏览</option>
+          </select></label>
+          <label>排序<select id="projectOrder" aria-label="排序方式">
+            <option value="">档案顺序</option>
+            <option value="name">名称升序</option>
+            <option value="name-desc">名称降序</option>
+          </select></label>
+          <button type="button" id="clearRecent" hidden>清空最近浏览</button>
+          <span id="shelfCount" role="status" aria-atomic="true"></span>
+        </div>
+        <p id="shelfNotice" role="status"></p>
+        <details id="projectDigest">
+          <summary>更新摘要</summary>
+          <p id="digestNotice"></p>
+          <dl id="digestEntries"></dl>
+        </details>
+      </div>
+      <script type="application/json" id="projectReleases">[]</script>
+      <a id="pcm26File" class="archive-detail-link" href="./pcm26/index.html">直接阅读 PCM26 研究档案（HTML）</a>
       <div class="archive-grid">
-        <article class="archive-card" data-mark="">
+        <article class="archive-card" data-mark="" data-group="PCM26">
           <div class="archive-type">01 · RESEARCH <span class="project-state">部分机制已验证</span></div>
           <h4 class="archive-title">PCM26 逆向研究</h4>
-          <p class="archive-desc">已定位员工招聘与解雇流程，玩家主动解约的完整入口仍待确认</p>
+          <p class="archive-desc">追踪员工招聘与解雇流程。已定位 HireStaff 和 FireStaff，玩家主动解约的完整入口仍待确认。</p>
           <div class="project-meta"><span class="project-chip">PDB / DLL</span><span class="project-chip">C++ RE</span><span class="project-chip">SCRIPT VM</span></div>
           <details><summary>展开研究方向</summary><div class="archive-more">研究覆盖 Staff / Contract 业务链、数据库表与字段关系、脚本虚拟机外部函数注册，以及 GUI 数据绑定路径。以可验证证据理解原生机制。<a class="archive-detail-link" href="./pcm26/">进入 PCM26 研究档案</a></div></details>
           <div class="archive-actions"><button class="project-open" type="button" data-project="research" aria-haspopup="dialog" aria-label="阅读项目档案，PCM26 逆向研究">阅读项目档案</button></div>
+          <a class="project-evidence" id="staffEvidence" href="#timelineDetails9">查看招聘与解雇的调用证据</a>
         </article>
-        <article class="archive-card" data-mark="">
+        <article class="archive-card" data-mark="" data-group="PCM26">
           <div class="archive-type">02 · MODDING <span class="project-state">原生界面扩展待验证</span></div>
           <h4 class="archive-title">PCM26 新机制 Mod</h4>
-          <p class="archive-desc">以原生游戏体验为目标，探索员工招聘、能力成长与合同管理等机制扩展。</p>
+          <p class="archive-desc">探索在原生界面中扩展员工招聘、能力成长与合同管理。相关逆向研究已确认 GetThis 和 GetData 的数据路径。</p>
           <div class="project-meta"><span class="project-chip">UNREAL ENGINE 5.6</span><span class="project-chip">GAMEPLAY</span><span class="project-chip">NATIVE UI</span></div>
           <details><summary>展开项目目标</summary><div class="archive-more">优先研究员工招聘、员工能力与合同系统；尽可能融入游戏原生界面，先验证原生扩展路径，再考虑辅助式方案。</div></details>
           <div class="archive-actions"><button class="project-open" type="button" data-project="mod" aria-haspopup="dialog" aria-label="阅读项目档案，PCM26 新机制 Mod">阅读项目档案</button></div>
+          <a class="archive-detail-link" href="./pcm26/index.html#progress">查看 Mod 进度</a>
+          <a class="project-evidence" id="bindingEvidence" href="#timelineDetails10">查看相关研究 · 原生界面数据绑定</a>
         </article>
-        <article class="archive-card" data-mark="">
+        <article class="archive-card" data-mark="" data-group="AI 工具">
           <div class="archive-type">03 · WORKFLOW <span class="project-state">探索</span></div>
           <h4 class="archive-title">AI 工具与自动化</h4>
-          <p class="archive-desc">比较 Codex 与 DeepSeek API 在代码分析和重复任务中的效率与成本。</p>
+          <p class="archive-desc">比较 Codex 与 DeepSeek API 在代码分析和重复任务中的效率与成本。本页未列出实测数据。</p>
           <div class="project-meta"><span class="project-chip">CODEX</span><span class="project-chip">DEEPSEEK API</span><span class="project-chip">AUTOMATION</span></div>
           <details><summary>展开探索方向</summary><div class="archive-more">关注模型协作、代码研究、自动化工作流与工具链整合，并持续比较不同方案的效率与成本。</div></details>
           <div class="archive-actions"><button class="project-open" type="button" data-project="ai" aria-haspopup="dialog" aria-label="阅读项目档案，AI 工具与自动化">阅读项目档案</button></div>
         </article>
+        <button type="button" id="projectReset" hidden>没有匹配的项目档案，清空查找并显示全部</button>
       </div>
       <div class="project-status-board" aria-labelledby="projectStatusHeading">
         <div class="project-status-heading">
@@ -386,7 +432,7 @@
 
       </div>
       <label class="mode-choice">日夜模式
-        <select id="modePreference" aria-label="日夜模式">
+        <select id="modePreference" aria-label="显示模式偏好">
           <option value="system">跟随系统</option>
           <option value="day">白昼</option>
           <option value="night">夜晚</option>
@@ -401,6 +447,7 @@
   <section class="codex-panel" role="dialog" aria-modal="true" aria-labelledby="codexTitle" aria-describedby="codexLead" tabindex="-1">
     <div class="codex-head">
       <div class="codex-kicker" id="codexKicker">冒险记录</div>
+      <select id="projectReading" aria-label="阅读导航，跳至档案章节" hidden></select>
       <button class="codex-close" type="button" aria-label="关闭项目档案">×</button>
     </div>
     <h2 class="codex-title" id="codexTitle">项目档案</h2>
