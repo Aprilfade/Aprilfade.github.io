@@ -3267,7 +3267,6 @@ body[data-mode="night"] #profile {
 }
 
 @media (max-width: 640px) {
-  body[data-chart-visible] #top:not(:focus),
   body[data-chart-visible] #paimonCompanion:not(:focus),
   body[data-chart-visible] #companionBubble {
     visibility: hidden;
