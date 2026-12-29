@@ -6,7 +6,7 @@ const CONFIG = {
   name: "伴星不摸鱼",
   en:   "PAIMON & LUMINE",
 
-  bio:  "B站主播，写代码、玩游戏，也经常摸鱼。",
+  bio:  "B站主播，写代码、玩游戏，也经常摸鱼。GitHub 上叫 Aprilfade。",
 
   tags: ["游戏汉化", "直播工具", "牛群"],
 
@@ -240,7 +240,10 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
     button.setAttribute('aria-pressed',String(enabled));
 
     label.textContent=enabled?'极致视觉：开启':'极致视觉：关闭';
-    if(persist)try{localStorage.setItem(storageKey,enabled?'ultra':'standard')}catch(error){}
+    if(persist)try{
+      if(enabled)localStorage.setItem(storageKey,'ultra');
+      else localStorage.setItem(storageKey,'standard');
+    }catch(error){}
     document.dispatchEvent(new CustomEvent('teyvat:visual-mode-change',{detail:{enabled}}));
   };
   let enabled=false;
@@ -432,12 +435,6 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
 })();
 ;
 (function(){
- const nodes=[...document.querySelectorAll('.constellation-node')];
- const caption=document.getElementById('constellationCaption');
- nodes.forEach(node=>node.addEventListener('click',()=>{
-   nodes.forEach(n=>n.setAttribute('aria-pressed',String(n===node)));
-   if(caption)caption.textContent=node.dataset.caption||'';
- }));
  // Static records are readable until their disclosure buttons have handlers.
  document.querySelectorAll('.timeline-toggle').forEach(button=>{
    const details=document.getElementById(button.getAttribute('aria-controls'));
@@ -457,7 +454,128 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
  });
 })();
 ;
+// A same-URL project traversal must not also restore a section or search field.
+const homeHistory={};
+const dossierSections=['#archive','#projectNotes','#chronicle'];
+const localDossierSection=()=>location.protocol==='file:'&&!location.search&&dossierSections.includes(location.hash);
+// Native section links create entries with no state. Remember their position
+// before Back, Forward or reload can leave extra entries after them.
+const trackHomeStep=entry=>{
+ const saved=entry?.homeStep;
+ const step=Number.isInteger(saved)&&saved>0&&saved<=history.length?saved:history.length;
+ if(localDossierSection()&&history.state?.homeStep!==step){
+  try{history.replaceState({...history.state,homeStep:step},'')}catch{} // Native links still work.
+ }
+ return step;
+};
+let homeStep=trackHomeStep(history.state);
+const pushHome=(state,...url)=>{
+ history.pushState(state,'',...url);
+ // A new navigation discards Forward entries.
+ homeStep=history.length;
+};
+const projectDescriptions=new Map();
+const excerptOrigins={};
+// Leave modified link activations to the browser, including the current page's focus.
+const plainClick=event=>!(event.defaultPrevented||event.button||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey);
+// After native scroll restoration, reflow can leave the focused project control offscreen.
+const revealProjectFocus=target=>{
+ if(!target||document.activeElement!==target||document.body.classList.contains('modal-open'))return;
+ const box=target.getBoundingClientRect();
+ const style=getComputedStyle(target);
+ const ring=parseFloat(style.outlineWidth)+parseFloat(style.outlineOffset);
+ // A mobile search keyboard can cover part of the layout viewport.
+ const {offsetTop=0,offsetLeft=0,width=innerWidth,height=innerHeight}=window.visualViewport||{};
+ if(box.top-ring<offsetTop||box.bottom+ring>offsetTop+height||
+    box.left-ring<offsetLeft||box.right+ring>offsetLeft+width){
+  target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+ }
+};
+window.addEventListener('popstate',event=>{
+ if(!homeHistory.project?.(event))homeHistory.chronicle?.(event);
+});
 (function(){
+ // The script-free dossier links back to index.html even when the visit started at ./.
+ const visitKey='teyvat-pcm26-return:'+new URL('./',location.href).pathname;
+ const navigationType=window.performance?.getEntriesByType?.('navigation')?.[0]?.type;
+ const evidence=document.getElementById(location.hash.slice(1))?.matches('.timeline-more');
+ const discardVisit=()=>{
+  try{window.sessionStorage?.removeItem(visitKey)}catch{}
+ };
+ const saveVisit=visit=>{
+  try{window.sessionStorage?.setItem(visitKey,JSON.stringify(visit))}catch{discardVisit()}
+ };
+ let reviewing;
+ const rememberDossier=event=>{
+  if(!plainClick(event))return;
+  reviewing=null;
+  homeHistory.cancelSearchCommit?.();
+  const visit={version:1,address:location.href,sourceLength:homeStep,
+   ...homeHistory.archiveFilters,...homeHistory.currentFilters()};
+  // Mark the source entry without putting the project lookup in history or adding a step.
+  try{
+   const entry=Math.random().toString(36);
+   history.replaceState({...history.state,homeStep,homeDossier:entry},'');
+   visit.entry=entry;
+  }catch{} // A restricted file can still return through the dossier links.
+  saveVisit(visit);
+ };
+ const takeVisit=()=>{
+  try{
+   const raw=window.sessionStorage?.getItem(visitKey);
+   if(!raw)return;
+   window.sessionStorage.removeItem(visitKey);
+   const visit=JSON.parse(raw);
+   if(visit?.version!==1||typeof visit.project!=='string'||typeof visit.expanded!=='boolean'||typeof visit.query!=='string')return;
+   if(!Number.isInteger(visit.sourceLength)||visit.sourceLength<1)return;
+   if(![...document.querySelectorAll('[data-filter]')].some(b=>b.dataset.filter===visit.category))return;
+   // A rebuilt history entry retains its original query and may have its original referrer.
+   if(navigationType==='back_forward'){
+    if(visit.address===location.href&&typeof visit.entry==='string'&&visit.entry===history.state?.homeDossier){
+     return {...visit,fromHistory:true};
+    }
+    // Forward can also rebuild the evidence page without resuming the original filters there.
+    if(!evidence)return;
+   }
+   if(location.search||navigationType==='reload')return;
+   const dossier=new URL('./pcm26/',location.href);
+   if(document.referrer&&![dossier.href,new URL('index.html',dossier).href].includes(document.referrer))return;
+   // Even when the section changes, the dossier and its return link need two steps.
+   if(!document.referrer&&history.length<visit.sourceLength+2)return;
+   // Without a referrer, Back to the dossier followed by a link replaces the evidence entry.
+   if(!document.referrer&&visit.evidenceLength!==undefined&&visit.evidenceLength!==history.length)return;
+   return visit;
+  }catch{}
+ };
+ const visit=takeVisit();
+ if(visit?.fromHistory)homeStep=visit.sourceLength;
+ if(visit?.fromHistory||dossierSections.includes(location.hash)){
+  homeHistory.dossierReturn=visit;
+ }else if(visit&&evidence){
+  // Reading evidence temporarily suspends the original filters. Editing starts a new search.
+  const address=location.href;
+  reviewing=visit;
+  homeHistory.cancelReview=()=>{reviewing=null};
+  window.addEventListener('pagehide',()=>{
+   if(reviewing&&location.href===address)saveVisit({...reviewing,evidenceLength:history.length});
+  });
+ }
+ // Cached Forward to evidence can continue the same visit. Back to the original page ends it.
+ window.addEventListener('pageshow',event=>{
+  if(!event.persisted)return;
+  if(reviewing)reviewing=takeVisit();
+  else discardVisit();
+ });
+ // Keep the chapter fragment when choosing the local file or the hosted directory.
+ const dossierFile=document.getElementById('pcm26File');
+ if(dossierFile){
+  const base=location.protocol==='file:'?dossierFile.href:'./pcm26/';
+  for(const link of document.querySelectorAll('a[href="./pcm26/"], a[href^="./pcm26/index.html#"]')){
+   link.href=base+link.hash;
+   link.addEventListener('click',rememberDossier);
+  }
+  dossierFile.hidden=true;
+ }
  const modal=document.getElementById('codexModal');
  if(!modal)return;
  const panel=modal.querySelector('.codex-panel');
@@ -468,11 +586,21 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
  const tags=document.getElementById('codexTags');
  const kicker=document.getElementById('codexKicker');
   const projects={
-   research:{title:'PCM26 逆向研究',kicker:'研究手记',lead:'以可验证的静态与运行时证据，逐步还原 Pro Cycling Manager 2026 的底层机制。',html:`<h3>研究范围</h3><ul><li>PDB 符号、C++ 类结构与关键调用链</li><li>Staff / Contract 业务流程与数据库字段关系</li><li>PCM.cxe 脚本虚拟机、外部函数注册与 GUI 数据绑定</li><li>PAK 资源索引、数据库文件与脚本加载路径</li></ul><h3>已验证的技术成果</h3><ul><li><strong>符号与类型</strong> 已匹配游戏 DLL / PDB，确认 PDB 中的符号与类型记录。</li><li><strong>员工业务链</strong> 已定位 <code>GM2_CGameProcess_Staff</code>、<code>HireStaff</code>、<code>FireStaff</code>、<code>ConvertToStaff</code> 与合同到期处理路径。</li><li><strong>数据库关系</strong> 已确认 DYN_coach、DYN_scout、DYN_contract_cyclist、contract_offer 等表及 trainer 外键关系。</li><li><strong>脚本虚拟机</strong> 已解出 PAK v11 与 PCM.cxe 的加载路径，确认 VM 初始化、外部函数链接及 GUI 调用约定。</li><li><strong>GUI 数据绑定</strong> 已确认 GetThis / GetData 的组件数据路径、AddInterface 扩容职责与 FireStaff / HireStaff 入口。</li></ul><h3>研究边界</h3><p>上述偏移、表 ID 与外部函数索引均绑定当前研究的 PCM26 构建及脚本资源版本，不应视为跨版本稳定 ABI。尚未闭合的字段语义、玩家主动解约入口及原生 GUI 扩展可行性，仍作为待验证事项。</p>`,tags:['PDB / DLL','C++ RE','SCRIPT VM','DATABASE','GUI']},
+   research:{title:'PCM26 逆向研究',kicker:'研究手记',lead:'以可验证的静态与运行时证据，逐步还原 Pro Cycling Manager 2026 的底层机制。',html:`<h3>研究范围</h3><ul><li>PDB 符号、C++ 类结构与关键调用链</li><li>Staff / Contract 业务流程与数据库字段关系</li><li>PCM.cxe 脚本虚拟机、外部函数注册与 GUI 数据绑定</li><li>PAK 资源索引、数据库文件与脚本加载路径</li></ul><h3>已验证的技术成果</h3><ul><li><strong>符号与类型</strong> 已匹配游戏 DLL / PDB，确认 PDB 中的符号与类型记录。</li><li><strong>员工业务链</strong> 已定位 <code>GM2_CGameProcess_Staff</code>、<code>HireStaff</code>、<code>FireStaff</code> 与 <code>ConvertToStaff</code>。</li><li><strong>数据库关系</strong> 已确认 DYN_coach、DYN_scout、DYN_contract_cyclist、contract_offer 等表及 trainer 外键关系。</li><li><strong>脚本虚拟机</strong> 已解出 PAK v11 与 PCM.cxe 的加载路径，确认 VM 初始化、外部函数链接及 GUI 调用约定。</li><li><strong>GUI 数据绑定</strong> 已确认 GetThis / GetData 的组件数据路径、AddInterface 扩容职责与 FireStaff / HireStaff 入口。</li></ul><h3>研究边界</h3><p><strong>合同管理完整入口</strong>　我沿着员工招聘与解雇链找到了合同到期处理路径。调用方是 <code>ManageContractEnding</code>（合同到期管理）。玩家主动终止合同的完整入口仍待确认。</p><p>上述偏移、表 ID 与外部函数索引均绑定当前研究的 PCM26 构建及脚本资源版本，不应视为跨版本稳定 ABI。尚未闭合的字段语义及原生 GUI 扩展可行性，仍作为待验证事项。</p>`,tags:['PDB / DLL','C++ RE','SCRIPT VM','DATABASE','GUI']},
    mod:{title:'PCM26 新机制 Mod',kicker:'Mod 目标',lead:'以尽可能贴近原生游戏的方式，扩展车队管理与员工管理体验。',html:'<h3>机制目标</h3><ul><li>员工招聘与猎人管理</li><li>员工能力与岗位系统</li><li>员工合同、续约与终止流程</li><li>优先探索原生 GUI 扩展，保留辅助方案作为备选</li></ul><h3>技术路线</h3><p>基于 Unreal Engine 5.6 官方 Mod Template 研究资源打包与游戏接入，同时结合逆向结果验证原生机制可扩展性。</p>',tags:['UNREAL ENGINE 5.6','GAME MODDING','NATIVE UI','STAFF / CONTRACT']},
    ai:{title:'AI 工具与自动化',kicker:'工具笔记',lead:'围绕代码研究与开发工作流，组合不同模型和工具提升探索效率。',html:'<h3>关注方向</h3><ul><li>Codex 辅助代码分析、修改与验证</li><li>DeepSeek API 在长上下文研究中的协作</li><li>重复性研究步骤的自动化与结果整理</li><li>关注成本、效率与可复现性之间的平衡</li></ul><h3>工作原则</h3><p>保留证据来源，区分已验证结论与待验证假设，让研究过程可以持续交接和复查。</p>',tags:['CODEX','DEEPSEEK API','AUTOMATION','RESEARCH WORKFLOW']}
   };
- let previous=null;
+ const triggers=[...document.querySelectorAll('[data-project]')];
+ // Read the same static text the dialog displays, even before the first visit.
+ const template=document.createElement('template');
+ for(const button of triggers){
+  const data=projects[button.dataset.project];
+  if(!data)continue;
+  template.innerHTML=data.html;
+  const blocks=Array.from(template.content.querySelectorAll('h3, li, p'),block=>block.textContent);
+  projectDescriptions.set(button,[data.kicker,data.lead,...blocks,...data.tags]);
+ }
+ let previous=null,originUrl,returning=null,dialogStep=homeStep;
  let backgroundState=[];
  const isOpen=()=>modal.classList.contains('is-open');
  const focusables=()=>[...modal.querySelectorAll('a[href],area[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),iframe,[tabindex]:not([tabindex="-1"]),[contenteditable="true"]')]
@@ -480,13 +608,18 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
  modal.inert=true;
  const open=(key,trigger)=>{
   const data=projects[key];if(!data)return;
-  if(!isOpen())previous=trigger&&trigger.isConnected?trigger:document.activeElement;
+  homeHistory.cancelSearchCommit?.();
+  previous=trigger;
+  originUrl=location.href;
   const card=trigger.closest('.archive-card');
   title.textContent=data.title;lead.textContent=data.lead;
   kicker.textContent=data.kicker+' · '+card.querySelector('.project-state').textContent;
   content.innerHTML=data.html;
-  const link=card.querySelector('.archive-detail-link');
-  if(link)content.prepend(link.cloneNode(true));
+  const link=card.querySelector('.archive-detail-link')?.cloneNode(true);
+  if(link){
+   link.addEventListener('click',rememberDossier);
+   content.prepend(link);
+  }
   panel.scrollTop=0;
   tags.replaceChildren(...data.tags.map(t=>{const s=document.createElement('span');s.textContent=t;return s}));
   if(!isOpen()){
@@ -502,8 +635,9 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
   modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');
   document.body.classList.add('modal-open');closeButton.focus();
   backgroundState.forEach(({el})=>{el.inert=true;el.setAttribute('aria-hidden','true')});
+  homeHistory.shelf?.read(key);
  };
- const close=()=>{
+ const close=(restore=true)=>{
   if(!isOpen())return;
   modal.classList.remove('is-open');
   modal.inert=true;
@@ -513,29 +647,63 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
    if(ariaHidden===null)el.removeAttribute('aria-hidden');else el.setAttribute('aria-hidden',ariaHidden);
   });
   backgroundState=[];
-  const restoreTarget=previous;
+  // Forward can reopen a project after a new query has hidden its card.
+  const restoreTarget=previous.closest('.archive-card').hidden?document.getElementById('archiveSearch'):previous;
   previous=null;
-  if(restoreTarget?.isConnected&&!restoreTarget.closest('[inert],[aria-hidden="true"]')){
+  if(restore&&restoreTarget?.isConnected&&!restoreTarget.closest('[inert],[aria-hidden="true"]')){
    restoreTarget.focus({preventScroll:true});
-   // A resize can move the original card outside the viewport while reading.
-   const box=restoreTarget.getBoundingClientRect();
-   const style=getComputedStyle(restoreTarget);
-   const ring=parseFloat(style.outlineWidth)+parseFloat(style.outlineOffset);
-   if(box.top<ring||box.bottom+ring>innerHeight||box.left<ring||box.right+ring>innerWidth){
-    restoreTarget.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
-   }
+   requestAnimationFrame(()=>revealProjectFocus(restoreTarget));
   }
   modal.setAttribute('aria-hidden','true');
+  return restoreTarget;
  };
- document.querySelectorAll('[data-project]').forEach(btn=>btn.addEventListener('click',()=>open(btn.dataset.project,btn)));
- closeButton.addEventListener('click',close);
- modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ triggers.forEach(btn=>btn.addEventListener('click',()=>{
+  const key=btn.dataset.project;
+  if(isOpen()||!Object.hasOwn(projects,key))return;
+  returning=null;
+  // Keep the original entry (including search state and scroll position) untouched.
+  try{
+   pushHome({homeProject:key});
+   dialogStep=homeStep;
+  }catch{} // Local files may disallow history writes.
+  open(key,btn);
+ }));
+ const dismiss=()=>{
+  if(!isOpen())return;
+  const target=previous;
+  // Never leave the page inert while waiting for a possibly blocked history traversal.
+  const focusTarget=close();
+  if(history.state?.homeProject===target.dataset.project){
+   returning=focusTarget;
+   try{history.back()}catch{returning=null}
+  }
+ };
+ homeHistory.project=event=>{
+  const dismissed=returning;
+  returning=null;
+  const btn=triggers.find(el=>el.dataset.project===event.state?.homeProject);
+  if(btn){
+   homeStep=dialogStep;
+   open(btn.dataset.project,btn);
+   return true;
+  }
+  if(!isOpen()&&!dismissed)return false;
+  const sameLocation=location.href===originUrl;
+  // The dialog added one step without modifying the entry underneath it.
+  if(sameLocation)homeStep=Math.max(1,homeStep-1);
+  if(sameLocation&&dismissed)requestAnimationFrame(()=>revealProjectFocus(dismissed));
+  close(sameLocation);
+  return sameLocation;
+ };
+ if(history.state?.homeProject)homeHistory.project({state:history.state});
+ closeButton.addEventListener('click',dismiss);
+ modal.addEventListener('click',e=>{if(e.target===modal)dismiss()});
  document.addEventListener('focusin',e=>{
   if(isOpen()&&!modal.contains(e.target))closeButton.focus();
  });
  document.addEventListener('keydown',e=>{
   if(!isOpen())return;
-  if(e.key==='Escape'){e.preventDefault();close();return}
+  if(e.key==='Escape'){e.preventDefault();dismiss();return}
   if(e.key==='Tab'){
    const items=focusables();
    if(!items.length){e.preventDefault();panel.focus();return}
@@ -546,6 +714,223 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
  });
 })();
 ;
+
+// Filter the original cards in place. Only the chronicle uses URL search parameters.
+(function(){
+ const tools=document.getElementById('archiveTools');
+ if(!tools)return;
+ const search=document.getElementById('archiveSearch');
+ const archive=document.getElementById('archive');
+ const clear=document.getElementById('archiveClear');
+ const count=document.getElementById('archiveCount');
+ const reset=document.getElementById('projectReset');
+ const more=document.getElementById('archiveMore');
+ const resetLabel=reset.textContent;
+ const repos=[...document.querySelectorAll('#archive .repo-link')];
+ const topics=new Map();
+ const normalize=text=>text.normalize('NFKC').toLowerCase();
+ // Match whole identifiers. A shorter owner name can be a suffix of the real one.
+ const repoIds=new Map(repos.map(card=>{
+  const path=normalize(new URL(card.href).pathname.slice(1));
+  const owner=path.split('/')[0];
+  return [card,[owner,path,normalize(card.href)]];
+ }));
+ const staff=document.getElementById('staffEvidence');
+ const staffLabel=staff?.textContent;
+ // The board calls 解约 “终止合同”. Match the whole phrase so 终止 alone still finds the Mod workflow.
+ const introKey=text=>text.replaceAll('终止合同','解约').replace(/解约的?入口/g,'解约的完整入口');
+ const projects=Array.from(document.querySelectorAll('#archive .archive-card'),card=>{
+  const button=card.querySelector('.project-open');
+  // Snapshot the card before adding an excerpt so previous results cannot match a new query.
+  const summary=normalize(card.textContent);
+  const lines=(projectDescriptions.get(button)||[]).map(text=>({text,index:introKey(normalize(text))}));
+  const excerpt=document.createElement('span');
+  excerpt.className='archive-match';
+  excerpt.id='archiveMatch-'+button.dataset.project;
+  card.querySelector('.archive-desc').append(excerpt);
+  // Keep each destination stable for Back, even when the visitor changes the search.
+  const sources=[];
+  if(button.dataset.project==='research'){
+   for(const [id,words,topic] of [
+    ['timelineDetails1',['ConvertToStaff'],'员工数据写入'],
+    ['timelineDetails2',['PAK','PCM.cxe'],'脚本资源路径'],
+    ['timelineDetails4',['AddInterface'],'容器扩容'],
+    ['timelineDetails10',['GetThis','GetData'],'界面数据绑定']
+   ]){
+    if(!staff||!document.getElementById(id))continue;
+    const link=document.createElement('a');
+    link.className='project-evidence';
+    link.href='#'+id;
+    link.textContent='核对 '+words.join(' 与 ')+' · '+topic;
+    link.hidden=true;
+    staff.before(link);
+    excerptOrigins['excerpt-'+id]=link;
+    sources.push({link,keywords:words.map(normalize)});
+   }
+  }
+  return {card,button,summary,lines,excerpt,sources,directions:[]};
+ });
+ let first;
+ const update=(expanded=false)=>{
+  // The initial render is not an edit. Later updates also include tags, stars and Escape.
+  if(homeHistory.archiveFilters)homeHistory.cancelReview?.();
+  homeHistory.archiveFilters={project:search.value,expanded};
+  // Keep the year with PCM so a card number or a PAK version cannot satisfy it.
+  const query=normalize(search.value).trim();
+  const words=query.match(/pcm\s+(?:\d{2}|\d{4})(?=\s|$)|\S+/g)||[];
+  const pcm26=/^pcm\s*(?:20)?26$/;
+  // A name alone keeps the original result order and the "PCM 2026" research excerpt.
+  const terms=words.length===1&&pcm26.test(query)?query.split(/\s+/):words;
+  const matchesCard=(text,term)=>{
+   if(!/^pcm\s*(?:\d{2}|\d{4})$/.test(term))return text.includes(term);
+   const editions=text.match(/\bpcm\s*\d+\b/g)||[];
+   return editions.includes(term)||(terms.length>1&&pcm26.test(term)&&editions.some(name=>pcm26.test(name)));
+  };
+  // A copied repository home address may include a trailing slash, query or README fragment.
+  const repoTerms=terms.map(term=>term.startsWith('https://')?term.split(/[?#]/,1)[0].replace(/\/$/,''):term);
+  const links=repos.filter(card=>{
+   const text=normalize(card.textContent+' '+(topics.get(card)||''));
+   const ids=repoIds.get(card);
+   card.hidden=!repoTerms.every(term=>matchesCard(text,term)||ids.includes(term));
+   return !card.hidden;
+  });
+  const view=homeHistory.shelf?.filter(search.value);
+  const direct=[],additional=new Map(),cited=new Set();
+  for(const project of view?.projects||projects){
+   const quotes=new Set();
+   const matches=view?.matches.has(project)||terms.every(term=>{
+    if(matchesCard(project.summary,term))return true;
+    // Prefer the actual introduction when a direction shares a word with it.
+    const key=introKey(term);
+    const line=project.lines.find(entry=>entry.index.includes(key));
+    if(!line)return project.directions.some(direction=>direction.includes(term));
+    quotes.add(line.text);
+    // Match the same fragment in the quoted identifier, not other names in the passage.
+    for(const source of project.sources){
+     if(source.keywords.some(word=>word.includes(term)&&line.index.includes(word)))cited.add(source.link);
+    }
+    return true;
+   });
+   if(!matches)continue;
+   if(quotes.size)additional.set(project,[...quotes].join(' … '));
+   else direct.push(project);
+  }
+  // Preserve the original first result. Expand automatically only for an otherwise empty list.
+  const include=expanded||view?.filtered||(!links.length&&!direct.length);
+  const extra=include?additional.size:0;
+  for(const project of projects){
+   const {card,button,excerpt}=project;
+   const quote=include&&additional.get(project);
+   card.hidden=!quote&&!direct.includes(project);
+   excerpt.hidden=!quote;
+   excerpt.textContent=quote?'档案摘录 · '+quote:'';
+   // Contract expiry shares the recruitment record. Keep one link and one return point.
+   if(staff&&button.dataset.project==='research'){
+    const label=quote&&quote.includes('ManageContractEnding')?'查看合同到期、招聘与解雇的调用证据':staffLabel;
+    if(staff.textContent!==label)staff.textContent=label;
+   }
+   for(const {link} of project.sources)link.hidden=!quote||!cited.has(link);
+   if(quote)button.setAttribute('aria-describedby',excerpt.id);
+   else button.removeAttribute('aria-describedby');
+  }
+  const firstExtra=additional.keys().next().value?.button;
+  const scoped=view?.filtered&&view.projects.find(project=>!project.card.hidden);
+  first=scoped?.button||links[0]||direct[0]?.button||firstExtra;
+  clear.disabled=!search.value&&!view?.filtered&&!view?.sorted;
+  more.hidden=include||!additional.size;
+  more.textContent=more.hidden?'':'显示另外 '+additional.size+' 份匹配的档案';
+  const total=direct.length+extra;
+  reset.hidden=total>0;
+  reset.textContent=view?.filtered?(view.empty||'没有匹配的项目')+'，清空查找和筛选':more.hidden?resetLabel:more.textContent;
+  const message=first?links.length+' 个仓库 · '+total+' 个项目'+(extra?'（含档案摘录）':''):'没有匹配的仓库或项目';
+  if(count.textContent!==message)count.textContent=message;
+  return firstExtra;
+ };
+ const showAll=(target=search)=>{
+  homeHistory.shelf?.reset();
+  search.value='';
+  update();
+  target.focus();
+ };
+ const locate=target=>{
+  target.focus({preventScroll:true});
+  revealProjectFocus(target);
+ };
+ const showTopic=(topic,target)=>{
+  homeHistory.shelf?.reset();
+  search.value=topic;
+  update();
+  locate(target);
+ };
+ // Previewing a direction leaves the current search alone until the visitor chooses the project.
+ const nodes=[...document.querySelectorAll('.constellation-node')];
+ const caption=document.getElementById('constellationCaption');
+ const view=document.getElementById('constellationProject');
+ let selected;
+ for(const node of nodes){
+  const direction=node.dataset.caption;
+  const project=projects.find(item=>item.button.dataset.project===node.dataset.work);
+  if(project&&direction)project.directions.push(normalize(direction).replace(/\s+/g,''));
+  node.addEventListener('click',()=>{
+   nodes.forEach(n=>n.setAttribute('aria-pressed',String(n===node)));
+   if(caption)caption.textContent=direction||'';
+   selected=project&&direction?{direction,button:project.button}:null;
+   if(view){
+    view.hidden=!selected;
+    view.textContent=selected?'查看作品 · '+project.card.querySelector('.archive-title').textContent:'';
+   }
+  });
+ }
+ view?.addEventListener('click',()=>{
+  if(selected)showTopic(selected.direction,selected.button);
+ });
+ // The same local links provide native navigation and the searchable topic names.
+ for(const tag of document.querySelectorAll('#tags a[href^="#"]')){
+  const repo=document.getElementById(tag.hash.slice(1));
+  if(!repos.includes(repo))continue;
+  const topic=tag.textContent.trim();
+  topics.set(repo,topic);
+  tag.addEventListener('click',event=>{
+   if(!plainClick(event))return;
+   event.preventDefault();
+   showTopic(topic,repo);
+  });
+ }
+ clear.addEventListener('click',()=>showAll());
+ const expand=()=>locate(update(true)||search);
+ more.addEventListener('click',expand);
+ reset.addEventListener('click',()=>more.hidden?showAll(document.getElementById('projectNotes')):expand());
+ search.addEventListener('input',event=>{if(!event.isComposing)update()});
+ search.addEventListener('compositionend',()=>update());
+ search.addEventListener('keydown',event=>{
+  if(event.isComposing||event.keyCode===229||event.defaultPrevented)return;
+  if(event.key==='Escape'&&!clear.disabled){
+   event.preventDefault();
+   showAll();
+  }else if(event.key==='Enter'&&first){
+   event.preventDefault();
+   locate(first);
+  }
+ });
+ // Keep the project shortcut scoped to the adventure record. The chronicle owns / everywhere else.
+ document.addEventListener('keydown',event=>{
+  if(event.isComposing||event.keyCode===229||event.defaultPrevented||document.body.classList.contains('modal-open'))return;
+  if(event.key!=='/'||event.ctrlKey||event.metaKey||event.altKey)return;
+  const target=event.target;
+  const editing=target instanceof HTMLElement&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+  if(editing||!target||!archive?.contains(target))return;
+  event.preventDefault();
+  search.focus({preventScroll:true});
+  revealProjectFocus(search);
+ });
+ homeHistory.shelf=window.AprilfadeProjects?.mount({
+  projects,locate,refresh:()=>update(homeHistory.archiveFilters?.expanded)
+ });
+ if(history.state?.homeProject)homeHistory.shelf?.read(history.state.homeProject);
+ if(homeHistory.dossierReturn)search.value=homeHistory.dossierReturn.project;
+ update(homeHistory.dossierReturn?.expanded);
+ tools.hidden=false;
+})();
 
 /* Keep first mobile navigation and waypoint intent available while optional enhancements load. */
 (function(){
@@ -578,7 +963,9 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
    if(links[0])links[0].focus();
   }
  });
- links.forEach(link=>link.addEventListener('click',()=>{
+ links.forEach(link=>link.addEventListener('click',event=>{
+  if(!plainClick(event))return;
+  if(link.getAttribute('href').startsWith('#'))homeHistory.section?.(link);
   if(!mobile.matches)return;
   close(false);
   const hash=link.getAttribute('href');
@@ -589,13 +976,13 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
    destination.focus({preventScroll:true});
   }
  }));
- nav.addEventListener('focusout',event=>{
-  if(mobile.matches&&isOpen()&&!nav.contains(event.relatedTarget)&&event.relatedTarget!==toggle)close(false);
- });
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&isOpen())close(true)});
- document.addEventListener('click',event=>{
+ // A tab switch can blur the link without moving focus elsewhere on this page.
+ const closeOutside=event=>{
   if(mobile.matches&&isOpen()&&!nav.contains(event.target)&&!toggle.contains(event.target))close(false);
- });
+ };
+ document.addEventListener('focusin',closeOutside);
+ document.addEventListener('click',closeOutside);
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&isOpen())close(true)});
  // CSS can hide the focused control before the media query change is delivered.
  const actions=toggle.parentElement;
  const supportsFocusVisible=window.CSS&&CSS.supports('selector(:focus-visible)');
@@ -642,7 +1029,9 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
   trigger.setAttribute('aria-expanded',String(open));
   if(open)panel.querySelector('.waypoint-link')?.scrollIntoView({block:'nearest',behavior:'instant'});
  });
- panel.querySelectorAll('[data-waypoint]').forEach(link=>link.addEventListener('click',()=>{
+ panel.querySelectorAll('[data-waypoint]').forEach(link=>link.addEventListener('click',event=>{
+  if(!plainClick(event))return;
+  homeHistory.section?.(link);
   const target=document.getElementById(link.dataset.waypoint);
   const destination=target&&(target.matches('h1,h2,h3')?target:target.querySelector('h1,h2,h3')||target);
   if(destination){
@@ -735,11 +1124,16 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
  if(count)count.after(status);
 
  let category='all',composing=false,announceTimer,historyTimer;
+ // Keep the draft in the field without letting a delayed edit replace the return point.
+ const cancelCommit=()=>{clearTimeout(historyTimer);historyTimer=null};
+ homeHistory.cancelSearchCommit=cancelCommit;
  const selected=()=>filters.find(button=>button.dataset.filter===category);
- // A category change during IME composition may only reuse the committed query.
- const searchText=()=>composing?(new URLSearchParams(location.search).get('research')||''):search.value;
+ // The last confirmed input can be newer than the URL when composition starts.
+ let appliedQuery=search.value;
+ const searchText=()=>composing?appliedQuery:search.value;
  const update=()=>{
-  const terms=searchText().normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  appliedQuery=searchText();
+  const terms=appliedQuery.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
   let visible=0;
   filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===category)));
   items.forEach(item=>{
@@ -759,21 +1153,93 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
 
  // Keep filters in the URL, and the return point only in this history entry.
  const position=homeFocus=>({homeFocus,homeY:window.scrollY});
- const remember=focus=>history.replaceState({...history.state,...position(focus)},'');
- const commit=focus=>{
-  clearTimeout(historyTimer);
+ const currentFilters=()=>({category,query:searchText()});
+ homeHistory.currentFilters=currentFilters;
+ const fallbackStorageKey='teyvat-chronicle-filters:'+location.pathname;
+ const readFallback=()=>{
+  try{
+   const raw=window.sessionStorage?.getItem(fallbackStorageKey);
+   if(!raw)return null;
+   const saved=JSON.parse(raw);
+   if(saved?.version!==1||saved.search!==location.search||typeof saved.query!=='string')return null;
+   if(!filters.some(button=>button.dataset.filter===saved.category))return null;
+   return {category:saved.category,query:saved.query,search:saved.search};
+  }catch{return null}
+ };
+ let localFilters=readFallback();
+ const saveFallback=({category,query},source)=>{
+  const snapshot={version:1,category,query,search:location.search};
+  localFilters={...snapshot,source};
+  try{window.sessionStorage?.setItem(fallbackStorageKey,JSON.stringify(snapshot))}catch{}
+ };
+ const clearFallback=()=>{
+  localFilters=null;
+  try{window.sessionStorage?.removeItem(fallbackStorageKey)}catch{}
+ };
+ // Native fragment entries have no state of their own on Forward.
+ const nativeTrips=[];
+ let tripIndex=0;
+ const clearTrips=()=>{nativeTrips.length=tripIndex=0};
+ const rememberNative=(link,source)=>{
+  nativeTrips.length=tripIndex;
+  nativeTrips.push({from:location.href,to:new URL(link.hash,location.href).href,homeStep,...source});
+  tripIndex++;
+ };
+ const remember=(focus,homeFilters)=>{
+  history.replaceState({...history.state,...position(focus),homeStep,homeFilters},'');
+  clearTrips();
+ };
+ const filterURL=()=>{
   const url=new URL(location.href);
   const query=searchText().trim();
   if(query)url.searchParams.set('research',query);
   else url.searchParams.delete('research');
   if(category!=='all')url.searchParams.set('topic',category);
   else url.searchParams.delete('topic');
+  return url;
+ };
+ // A native fragment jump inherits the current query. Sync it without adding a history step.
+ const syncSection=()=>{
+  cancelCommit();
+  const url=filterURL();
+  // A new search can hide the detail we came from. Back should return to the results.
+  const source=document.getElementById(url.hash.slice(1));
+  if(source?.closest('.timeline-item')?.hidden)url.hash='chronicle';
+  if(url.href===location.href&&!history.state?.homeFilters){clearFallback();return}
+  try{
+   history.replaceState({...history.state,homeStep,homeFilters:undefined},'',url);
+   clearFallback();
+  }catch{
+   // A local file can reject a query change but still allow updating the source entry.
+   const homeFilters=currentFilters();
+   saveFallback(homeFilters,source);
+   try{history.replaceState({...history.state,homeStep,homeFilters},'')}catch{}
+  }
+ };
+ homeHistory.section=link=>{
+  clearTrips();
+  syncSection();
+  if(link&&link.hash!==location.hash&&history.state?.homeStep!==homeStep){
+   try{history.replaceState({...history.state,homeStep},'')}catch{rememberNative(link)}
+  }
+ };
+ const commit=focus=>{
+  homeHistory.cancelReview?.();
+  cancelCommit();
+  const url=filterURL();
   url.hash='chronicle';
-  if(url.href===location.href)return;
-  remember(focus);
-  history.pushState(position(focus),'',url);
+  if(url.href===location.href){clearFallback();return}
+  try{
+   remember(focus);
+   pushHome(position(focus),url);
+   clearFallback();
+  }catch{
+   // Filtering still works when a local file cannot change its query string.
+   saveFallback(currentFilters());
+  }
  };
  const edit=()=>{
+  homeHistory.cancelReview?.();
   update();
   clearTimeout(historyTimer);
   historyTimer=setTimeout(()=>commit('search'),500);
@@ -798,7 +1264,7 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
   search.focus();
   commit('search');
  });
- const startComposition=()=>{composing=true;clearTimeout(historyTimer)};
+ const startComposition=()=>{composing=true;cancelCommit()};
  search.addEventListener('compositionstart',startComposition);
  search.addEventListener('compositionend',()=>{composing=false;edit()});
  // Chromium can clear a search field on Escape without sending compositionend.
@@ -806,7 +1272,7 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
   if(!composing||!event.isTrusted||search.value!=='')return;
   composing=false;
   update();
-  if(new URLSearchParams(location.search).has('research'))commit('search');
+  if(localFilters?.query||new URLSearchParams(location.search).has('research'))commit('search');
  });
  search.addEventListener('input',event=>{
   if(event.isComposing)startComposition();
@@ -829,41 +1295,78 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
   }
  });
 
- const evidence=document.querySelector('.contract-evidence');
- const notes=document.querySelector('.archive-heading a');
- const restore=event=>{
-  clearTimeout(historyTimer);
+ // Several links can lead to the same record. Remember the source, not just the hash.
+ const origins={
+  ...excerptOrigins,
+  notes:document.querySelector('.archive-heading a'),
+  evidence:document.querySelector('.contract-evidence'),
+  staffEvidence:document.getElementById('staffEvidence'),
+  bindingEvidence:document.getElementById('bindingEvidence')
+ };
+ const nativeEntry=()=>{
+  if(!nativeTrips.length)return;
+  const back=nativeTrips[tripIndex-1];
+  if(back?.from===location.href){
+   tripIndex--;
+   return back;
+  }
+  const forward=nativeTrips[tripIndex];
+  if(forward?.to===location.href){
+   // A visitor may have edited the results since returning to the link.
+   forward.homeFilters=currentFilters();
+   tripIndex++;
+   // An intermediate stop (e.g. project notes) can have its own later selection.
+   const next=nativeTrips[tripIndex];
+   return {homeFilters:next?.homeFilters??forward.homeFilters,homeStep:next?.homeStep??forward.homeStep+1};
+  }
+  if(back?.to===location.href)return {homeFilters:back.homeFilters,homeStep:back.homeStep+1};
+  clearTrips();
+ };
+ const restore=entry=>{
+  cancelCommit();
   composing=false;
   const url=new URL(location.href);
   const target=document.getElementById(url.hash.slice(1));
-  category=url.searchParams.get('topic');
+  const focus=entry?.homeFocus;
+  const origin=Object.hasOwn(origins,focus)?origins[focus]:null;
+  if(localFilters?.search!==url.search)localFilters=null;
+  // Back can restore a different selection than the one last saved at the evidence.
+  if(origin&&localFilters&&entry.homeFilters)saveFallback(entry.homeFilters);
+  const saved=entry?.homeFilters??localFilters;
+  category=saved?.category??url.searchParams.get('topic');
   if(!selected())category='all';
-  search.value=url.searchParams.get('research')||'';
+  search.value=saved?.query??url.searchParams.get('research')??'';
   update();
-  const focus=event?.state?.homeFocus;
-  const previous={search,filter:selected(),evidence,notes};
+  const previous={search,filter:selected(),...origins};
   if(Object.hasOwn(previous,focus)){
    // Fragment navigation can refocus the section after popstate.
    const state=history.state;
    requestAnimationFrame(()=>{
-    if(history.state!==state)return;
-    if(Number.isFinite(state.homeY))window.scrollTo({top:state.homeY,behavior:'instant'});
+    if(history.state!==state||location.href!==url.href)return;
+    if(Number.isFinite(entry.homeY))window.scrollTo({top:entry.homeY,behavior:'instant'});
+    const hidden=origin?.hidden||origin?.closest('.archive-card')?.hidden;
+    const control=hidden?document.getElementById('archiveSearch'):previous[focus];
     // A restored scroll position can hide an already focused field after a resize.
     if(focus==='search'&&document.activeElement===search)revealSearch?.();
-    else previous[focus]?.focus({preventScroll:true});
+    else control?.focus({preventScroll:true});
+    if(origin)revealProjectFocus(control);
    });
    return;
   }
   if(target?.matches('.timeline-more')){
    const item=target.closest('.timeline-item');
+   if(item.hidden&&target===localFilters?.source){
+    search.focus();
+    return;
+   }
    // An explicit detail link takes precedence over filters hiding its evidence.
    if(item.hidden){
     category='all';
     search.value='';
     url.searchParams.delete('research');
     url.searchParams.delete('topic');
-    history.replaceState(history.state,'',url);
     update();
+    try{history.replaceState(history.state,'',url)}catch{} // Still expose the record on local files.
    }
    const toggle=item.querySelector('.timeline-toggle');
    if(!item.classList.contains('is-open'))toggle.click();
@@ -875,23 +1378,52 @@ if (focusedLink) [...groupsEl.querySelectorAll('a')].find(a => a.href === focuse
     toggle.focus({preventScroll:true});
     toggle.scrollIntoView({block:'center',behavior:'instant'});
    });
-  }else if(target?.matches('[tabindex="-1"]')&&(event||document.activeElement===document.body)){
+  }else if(target?.matches('[tabindex="-1"]')&&(entry||document.activeElement===document.body)){
    target.focus({preventScroll:true});
   }
  };
- for(const link of [notes,evidence]){
+ for(const [key,link] of Object.entries(origins)){
   link?.addEventListener('click',event=>{
-   if(event.defaultPrevented||event.button||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
-   if(link.hash!==location.hash)remember(link===notes?'notes':'evidence');
-   if(link===evidence){
-    event.preventDefault();
-    if(link.hash!==location.hash)history.pushState(null,'',link.hash);
-    restore();
+   if(!plainClick(event))return;
+   const notes=key==='notes';
+   if(notes)homeHistory.section();
+   else if(localFilters)localFilters.source=null;
+   if(notes&&link.hash===location.hash)return;
+   const homeFilters=currentFilters();
+   // Keep a pending edit when following evidence cancels the delayed URL write.
+   if(localFilters&&historyTimer!=null)saveFallback(homeFilters);
+   let saved=false;
+   try{
+    // The URL can lag behind the visible filters during a pending or refused write.
+    remember(key,homeFilters);
+    saved=true;
+   }catch{}
+   if(notes||!saved){
+    if(link.hash===location.hash)restore({homeFilters});
+    else rememberNative(link,{...position(key),homeFilters});
+    return;
    }
+   try{pushHome(null,link.hash)}catch{
+    // The source was saved. Let native navigation reach restore via popstate.
+    if(link.hash===location.hash)restore();
+    return;
+   }
+   event.preventDefault();
+   restore();
   });
  }
- window.addEventListener('popstate',restore);
- if(location.search||location.hash)restore();
+ homeHistory.chronicle=event=>{
+  const entry=nativeEntry()??event.state??{};
+  homeStep=trackHomeStep(entry);
+  restore(entry);
+ };
+ if(homeHistory.dossierReturn){
+  const visit=homeHistory.dossierReturn;
+  restore({homeFilters:visit});
+  homeHistory.dossierReturn=null;
+  // Only a new dossier link needs its URL synced. Keep the traversed entry intact.
+  if(!visit.fromHistory)homeHistory.section();
+ }else if(location.search||location.hash||localFilters)restore();
 })();
 ;
 (function(){
