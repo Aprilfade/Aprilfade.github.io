@@ -217,7 +217,7 @@
   </div>
   <div class="constellation-caption" aria-live="polite" aria-atomic="true">
     <span id="constellationCaption">点亮一枚星座，查看探索方向与相关作品</span>
-    <button type="button" id="constellationProject" hidden></button>
+    <button type="button" id="constellationProject" hidden>查看关联项目</button>
   </div>
 </section>
 
@@ -256,7 +256,7 @@
           <button type="button" id="archiveClear">清空</button>
         </div>
         <span id="archiveCount" role="status" aria-atomic="true"></span>
-        <button type="button" id="archiveMore" hidden></button>
+        <button type="button" id="archiveMore" hidden>查看更多项目</button>
         <span id="archiveHint">试试 Aprilfade、Aprilfade/EXEsystem 或粘贴仓库地址 · 可查星图方向和项目档案内容 · 按 / 聚焦项目查找 · 回车定位首项 · Esc 清空 · 在阅读项目档案按钮间按 ↑ ↓ 移动</span>
       </div>
       <section class="repo-shelf" aria-labelledby="repoHeading">
@@ -295,12 +295,12 @@
       <p class="section-sub">每一次探索，都是通往未知的传送锚</p>
       <div id="projectShelf" hidden>
         <div class="shelf-controls">
-          <label>查看<select id="projectView">
+          <label>查看<select id="projectView" aria-label="查看项目范围">
             <option value="">全部项目</option>
             <option value="favorites">我的收藏</option>
             <option value="recent">最近浏览</option>
           </select></label>
-          <label>排序<select id="projectOrder">
+          <label>排序<select id="projectOrder" aria-label="排序方式">
             <option value="">档案顺序</option>
             <option value="name">名称升序</option>
             <option value="name-desc">名称降序</option>
@@ -432,7 +432,7 @@
 
       </div>
       <label class="mode-choice">日夜模式
-        <select id="modePreference">
+        <select id="modePreference" aria-label="显示模式偏好">
           <option value="system">跟随系统</option>
           <option value="day">白昼</option>
           <option value="night">夜晚</option>
