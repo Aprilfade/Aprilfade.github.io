@@ -1,17 +1,31 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="RACE_CRASH_NATIONAL_TEAM — PCM26 研究文档">
+<meta name="description" content="进入 3D 比赛加载到 100% 时崩溃（不是卡死），堆栈： — PCM26 研究文档">
+<title>3D 比赛崩溃排查记录 · PCM26 研究文档</title>
+<link rel="canonical" href="https://aprilfade.github.io/pcm26/articles/race-crash-national-team.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D 比赛崩溃排查记录 · PCM26 研究文档">
+<meta property="og:description" content="进入 3D 比赛加载到 100% 时崩溃（不是卡死），堆栈： — PCM26 研究文档">
+<meta property="og:url" content="https://aprilfade.github.io/pcm26/articles/race-crash-national-team.html">
+<meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="3D 比赛崩溃排查记录 · PCM26 研究文档">
+<meta name="twitter:description" content="进入 3D 比赛加载到 100% 时崩溃（不是卡死），堆栈： — PCM26 研究文档">
+<meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
 <link rel="stylesheet" href="articles.css">
-<title>RACE_CRASH_NATIONAL_TEAM · PCM26 研究文档</title>
 </head>
 <body>
 <header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
 <main class="doc">
 <article>
-<p>﻿# 3D 比赛崩溃排查记录</p>
+<h1 id="3d-比赛崩溃排查记录">3D 比赛崩溃排查记录</h1>
 <h2 id="症状">症状</h2>
 <p>进入 3D 比赛加载到 100% 时崩溃（不是卡死），堆栈：</p>
 <pre><code>IRC2_CAbstractRace::InitCyclists()   IRC2_Race_Abstract.cpp:873

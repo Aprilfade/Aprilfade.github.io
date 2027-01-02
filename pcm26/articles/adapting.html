@@ -1,29 +1,43 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="新游戏版本的适配流程（维护者） — PCM26 研究文档">
-<link rel="stylesheet" href="articles.css">
+<meta name="description" content="本页把 README 的七步流程落成可执行清单。 — PCM26 研究文档">
 <title>新游戏版本的适配流程（维护者） · PCM26 研究文档</title>
+<link rel="canonical" href="https://aprilfade.github.io/pcm26/articles/adapting.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="新游戏版本的适配流程（维护者） · PCM26 研究文档">
+<meta property="og:description" content="本页把 README 的七步流程落成可执行清单。 — PCM26 研究文档">
+<meta property="og:url" content="https://aprilfade.github.io/pcm26/articles/adapting.html">
+<meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="新游戏版本的适配流程（维护者） · PCM26 研究文档">
+<meta name="twitter:description" content="本页把 README 的七步流程落成可执行清单。 — PCM26 研究文档">
+<meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+<link rel="stylesheet" href="articles.css">
 </head>
 <body>
 <header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
 <main class="doc">
 <article>
 <h1 id="新游戏版本的适配流程-维护者-">新游戏版本的适配流程（维护者）</h1>
-<p>本页把 <a href="../README.md#新游戏版本的汉化适配流程维护者">README</a> 的七步流程落成可执行清单。 适用于 Steam 更新了游戏 Build、本仓库尚未声明支持的情况。</p>
+<p>本页把 <span class="ref">README</span> 的七步流程落成可执行清单。 适用于 Steam 更新了游戏 Build、本仓库尚未声明支持的情况。</p>
 <p>先读一条原则：<strong>适配不是改版本号。</strong> 资源哈希、DLL 补丁位置、译文源文哈希三者 互相独立，任何一项没核对就发布，后果是中文变问号、界面错位或游戏崩溃。 本仓库的构建脚本会主动断言这些前提，失败是保护，不是障碍。</p>
 <h2 id="0-先跑诊断-别急着动手">0. 先跑诊断，别急着动手</h2>
 <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\Adapt.ps1 `
   -GamePath "D:\Steam\steamapps\common\Pro Cycling Manager 2026" `
   -Oodle "D:\Tools\oodle-data-shared.dll"</code></pre>
-<p><code>Adapt.ps1</code> 调用 <a href="../tools/adapt_check.py">tools/adapt_check.py</a>，全程<strong>只读游戏</strong>：</p>
+<p><code>Adapt.ps1</code> 调用 <span class="ref">tools/adapt_check.py</span>，全程<strong>只读游戏</strong>：</p>
 <ul>
 <li>读取同目录 <code>appmanifest_*.acf</code> 里的 Steam buildid</li>
 <li>取当前 DLL 与 <code>PCM26-ZH-Backup-*/</code> 里的原版 DLL 哈希，判断是否已知版本、是否已装汉化</li>
-<li>把 14 项受管资源解压到临时目录，逐个比对 <a href="../resources.json">resources.json</a></li>
-<li>用新版 <code>Local.cdb</code> 的英文原文与 <a href="../translations/zh-CN.json">translations/zh-CN.json</a> 逐条对齐：完全匹配 / 英文源文变化 / 文本键改名 / 未翻译保留（国家地区名等）/ 已失效</li>
+<li>把 14 项受管资源解压到临时目录，逐个比对 <span class="ref">resources.json</span></li>
+<li>用新版 <code>Local.cdb</code> 的英文原文与 <span class="ref">translations/zh-CN.json</span> 逐条对齐：完全匹配 / 英文源文变化 / 文本键改名 / 未翻译保留（国家地区名等）/ 已失效</li>
 <li>与上次构建的源文基线（<code>build/catalog.json</code>）对比：新增 / 源文变化 / 文本键改名 / 消失 条目。<code>catalog.json</code> 不存在时首次运行会写一份 <code>build-adapt/source-baseline.json</code>， 下次 Steam 更新后重跑即可看到新增条目</li>
 </ul>
 <p>退出码：<code>0</code> 可直接构建，<code>1</code> 需要适配，<code>2</code> 执行出错。报告写入 <code>build-adapt/report.json</code>。</p>
@@ -33,8 +47,8 @@
 <pre><code>Get-FileHash "&lt;游戏&gt;\PCM\Binaries\Win64\GameCyclingDLL_Master.dll" -Algorithm SHA256</code></pre>
 <p><strong>不要</strong>跳过这一步。后面的 <code>--original-dll</code> 参数、<code>PROFILES</code> 白名单、<code>Install.ps1</code> 的备份校验全都依赖这个哈希；丢了它就只能让 Steam 重新校验文件。</p>
 <h2 id="2-六处必须改的地方">2. 六处必须改的地方</h2>
-<div class="table-wrap"><table><thead><tr><th>#</th><th>位置</th><th>改什么</th><th>不改的后果</th></tr></thead><tbody><tr><td>1</td><td><a href="../resources.json">resources.json</a></td><td>14 项资源的新 SHA256</td><td>构建在 <code>Unsupported game resource</code> 处停止</td></tr><tr><td>2</td><td><a href="../tools/build.py#L19">tools/build.py:19</a></td><td><code>ORIGINAL</code> = 新版原版 DLL 的 SHA256</td><td>构建在 <code>Unsupported DLL version</code> 处停止</td></tr><tr><td>3</td><td><a href="../tools/pcm2026_cjk.py">tools/pcm2026_cjk.py</a></td><td><code>PROFILES</code> 增加 <code>sha -&gt; (unicode_delta, font_delta)</code>，并复核 5 个补丁点</td><td>补丁写到错误位置，中文变问号或游戏崩溃</td></tr><tr><td>4</td><td><a href="../translations/zh-CN.json">translations/zh-CN.json</a></td><td>补译新增与源文变化的条目</td><td>新文本显示英文，旧译文被静默丢弃</td></tr><tr><td>5</td><td><a href="../tools/build.py#L111">tools/build.py:111</a></td><td><code>version</code>、<code>game_build</code>、<code>replaces_overlay_sha256</code></td><td>安装器版本判断与 Repair 白名单错误</td></tr><tr><td>6</td><td><a href="../Install.ps1#L48">Install.ps1:48</a> 等 4 处</td><td>备份目录名 <code>PCM26-ZH-Backup-&lt;新 build&gt;</code></td><td>新旧备份混用，卸载恢复错文件</td></tr></tbody></table></div>
-<p>第 6 处的目录名是硬编码的，改一处要同步四处： <a href="../Install.ps1">Install.ps1</a>、<a href="../tests/test_project.py">tests/test_project.py</a>、 <a href="../tests/test_recovery.py">tests/test_recovery.py</a>、<a href="../tools/verify_release.py">tools/verify_release.py</a>。</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>位置</th><th>改什么</th><th>不改的后果</th></tr></thead><tbody><tr><td>1</td><td><span class="ref">resources.json</span></td><td>14 项资源的新 SHA256</td><td>构建在 <code>Unsupported game resource</code> 处停止</td></tr><tr><td>2</td><td><span class="ref">tools/build.py:19</span></td><td><code>ORIGINAL</code> = 新版原版 DLL 的 SHA256</td><td>构建在 <code>Unsupported DLL version</code> 处停止</td></tr><tr><td>3</td><td><span class="ref">tools/pcm2026_cjk.py</span></td><td><code>PROFILES</code> 增加 <code>sha -&gt; (unicode_delta, font_delta)</code>，并复核 5 个补丁点</td><td>补丁写到错误位置，中文变问号或游戏崩溃</td></tr><tr><td>4</td><td><span class="ref">translations/zh-CN.json</span></td><td>补译新增与源文变化的条目</td><td>新文本显示英文，旧译文被静默丢弃</td></tr><tr><td>5</td><td><span class="ref">tools/build.py:111</span></td><td><code>version</code>、<code>game_build</code>、<code>replaces_overlay_sha256</code></td><td>安装器版本判断与 Repair 白名单错误</td></tr><tr><td>6</td><td><span class="ref">Install.ps1:48</span> 等 4 处</td><td>备份目录名 <code>PCM26-ZH-Backup-&lt;新 build&gt;</code></td><td>新旧备份混用，卸载恢复错文件</td></tr></tbody></table></div>
+<p>第 6 处的目录名是硬编码的，改一处要同步四处： <span class="ref">Install.ps1</span>、<span class="ref">tests/test_project.py</span>、 <span class="ref">tests/test_recovery.py</span>、<span class="ref">tools/verify_release.py</span>。</p>
 <h3 id="关于第-3-处-dll-补丁位置怎么定">关于第 3 处：DLL 补丁位置怎么定</h3>
 <p><code>PROFILES</code> 的两个增量决定 <code>relocate()</code> 如何把补丁 RVA 映射到新版布局。新增一个版本要：</p>
 <ol>
@@ -42,7 +56,7 @@
 <li>确认 5 个补丁点（<code>0x6c421e</code>、<code>0x6c446a</code>、<code>0x67d4a9</code>、<code>0x67d7bc</code>、<code>0x67dc17</code>） 在新版中应有的原始字节；</li>
 <li>把新 SHA256 与增量写进 <code>PROFILES</code>。</li>
 </ol>
-<p>安全网：<a href="../tools/pcm2026_cjk.py">pcm2026_cjk.py</a> 的 <code>patch()</code> 会断言目标位置 「原本的机器码必须等于记录值」。偏移算错会直接构建失败，不会写坏 DLL。 此外 <code>.cjkext</code> 段会由 Capstone 完整反汇编并落盘到 <code>build/payload/patch-disassembly.txt</code>， 发布前值得扫一眼。</p>
+<p>安全网：<span class="ref">pcm2026_cjk.py</span> 的 <code>patch()</code> 会断言目标位置 「原本的机器码必须等于记录值」。偏移算错会直接构建失败，不会写坏 DLL。 此外 <code>.cjkext</code> 段会由 Capstone 完整反汇编并落盘到 <code>build/payload/patch-disassembly.txt</code>， 发布前值得扫一眼。</p>
 <p><strong>只改哈希、跳过断言</strong>是本项目明确禁止的做法，它能让构建"通过"，但产物是坏的。</p>
 <h3 id="关于第-4-处-译文只用三种字段定位">关于第 4 处：译文只用三种字段定位</h3>
 <p>每条译文只有 <code>idloc</code>、<code>strid</code>、<code>source_sha256</code> 三个定位字段，<strong>都不许动</strong>； <code>zh</code> 才是要编辑的内容。构建时：</p>
@@ -51,7 +65,7 @@
 <li><code>strid</code> 变了 → 视为改名</li>
 <li>英文源文 SHA256 变了 → 视为源文变化</li>
 </ul>
-<p>后两种会被丢进 <code>build/payload/pending.json</code> 并让构建失败（<code>Invalid translation formatting</code>）。 翻译规范见 <a href="BUILD.md#译文维护">BUILD.md</a>：保留 <code>$VARIABLE</code>、<code>&lt;style&gt;</code> 标记、<code>\n</code> 数量， 两条赛事说明的 <code>\t</code> 是特例，不要把格式检查整体关掉。</p>
+<p>后两种会被丢进 <code>build/payload/pending.json</code> 并让构建失败（<code>Invalid translation formatting</code>）。 翻译规范见 <a href="./build.html">BUILD.md</a>：保留 <code>$VARIABLE</code>、<code>&lt;style&gt;</code> 标记、<code>\n</code> 数量， 两条赛事说明的 <code>\t</code> 是特例，不要把格式检查整体关掉。</p>
 <h2 id="3-构建与验证">3. 构建与验证</h2>
 <pre><code># 构建（首次需 .venv，见 docs/BUILD.md）
 .\.venv\Scripts\python.exe tools\build.py `

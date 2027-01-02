@@ -1,18 +1,32 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="超级 Mod v0.1.0 使用与实机验证手册 — PCM26 研究文档">
-<link rel="stylesheet" href="articles.css">
+<meta name="description" content="超级 Mod = 一个 PCM26SuperP.pak（覆盖 VM 脚本 PCM.cxe），取代互斥的独立包。 — PCM26 研究文档">
 <title>超级 Mod v0.1.0 使用与实机验证手册 · PCM26 研究文档</title>
+<link rel="canonical" href="https://aprilfade.github.io/pcm26/articles/supermod-usage.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="超级 Mod v0.1.0 使用与实机验证手册 · PCM26 研究文档">
+<meta property="og:description" content="超级 Mod = 一个 PCM26SuperP.pak（覆盖 VM 脚本 PCM.cxe），取代互斥的独立包。 — PCM26 研究文档">
+<meta property="og:url" content="https://aprilfade.github.io/pcm26/articles/supermod-usage.html">
+<meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="超级 Mod v0.1.0 使用与实机验证手册 · PCM26 研究文档">
+<meta name="twitter:description" content="超级 Mod = 一个 PCM26SuperP.pak（覆盖 VM 脚本 PCM.cxe），取代互斥的独立包。 — PCM26 研究文档">
+<meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+<link rel="stylesheet" href="articles.css">
 </head>
 <body>
 <header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
 <main class="doc">
 <article>
 <h1 id="超级-mod-v0-1-0-使用与实机验证手册">超级 Mod v0.1.0 使用与实机验证手册</h1>
-<blockquote><p>适用 Steam Build <strong>27476508</strong>（游戏 1.12.0.706）。本地发布包：<code>build/releases/PCM26-Super-Mod-v0.1.0.zip</code>（<strong>尚未发布 GitHub Release</strong>）。 设计/构建细节见 <a href="../supermod/README.md"><code>supermod/README.md</code></a>、<a href="../supermod/RELEASE_NOTES.md"><code>supermod/RELEASE_NOTES.md</code></a>、<a href="../supermod/AUTHORING.md"><code>supermod/AUTHORING.md</code></a> 与 <a href="SUPERMOD_ACCEPTANCE.md"><code>docs/SUPERMOD_ACCEPTANCE.md</code></a>。</p></blockquote>
+<blockquote><p>适用 Steam Build <strong>27476508</strong>（游戏 1.12.0.706）。本地发布包：<code>build/releases/PCM26-Super-Mod-v0.1.0.zip</code>（<strong>尚未发布 GitHub Release</strong>）。 设计/构建细节见 <span class="ref"><code>supermod/README.md</code></span>、<a href="./release-notes.html"><code>supermod/RELEASE_NOTES.md</code></a>、<span class="ref"><code>supermod/AUTHORING.md</code></span> 与 <a href="./supermod-acceptance.html"><code>docs/SUPERMOD_ACCEPTANCE.md</code></a>。</p></blockquote>
 <h2 id="1-这是什么">1. 这是什么</h2>
 <p>超级 Mod = <strong>一个 <code>PCM26Super_P.pak</code></strong>（覆盖 VM 脚本 <code>PCM.cxe</code>），取代互斥的独立包。</p>
 <ul>

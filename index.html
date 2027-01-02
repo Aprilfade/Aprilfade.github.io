@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="referrer" content="no-referrer">
@@ -22,6 +22,8 @@
 <meta name="twitter:title" content="伴星不摸鱼 · 提瓦特旅者档案">
 <meta name="twitter:description" content="原神风格个人空间 · PCM26 逆向研究 · 游戏机制探索">
 <link rel="canonical" href="https://aprilfade.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="./">
+<link rel="alternate" hreflang="en" href="./en/">
 <title>伴星不摸鱼 · 提瓦特旅者档案</title>
 <script type="application/ld+json">
 {
@@ -124,7 +126,7 @@
     <nav class="site-nav" aria-label="主导航">
       <div class="nav-brand"><span class="nav-brand-mark"><span></span></span><span>TEYVAT · TRAVELER ARCHIVE</span></div>
       <div class="nav-actions"><button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNavLinks"><span class="nav-menu-icon" aria-hidden="true"></span><span class="nav-menu-label">探索目录</span></button><div class="nav-links" id="primaryNavLinks">
-        <a href="#home">首页</a><a href="#profile">角色档案</a><a href="#groups">传送锚点</a><a href="#archive">冒险记录</a><a href="#chronicle">研究年表</a><a href="./pcm26/">PCM26 档案</a><a href="#elements">元素共鸣</a>
+        <a href="#home">首页</a><a href="#profile">角色档案</a><a href="#groups">传送锚点</a><a href="#archive">冒险记录</a><a href="#chronicle">研究年表</a><a href="./pcm26/">PCM26 档案</a><a href="./qqbot/">QQBot</a><a href="./teyvat/">提瓦特</a><a href="./ai/">AI 工具</a><a href="#elements">元素共鸣</a>
       </div><button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>夜间模式</span></button><button class="mode-toggle visual-mode-toggle" id="visualModeToggle" type="button" aria-pressed="false"  aria-describedby="visualModeWarning" title="高负载视觉效果：可能增加设备发热、耗电与掉帧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 16l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z"/></svg><span>极致视觉：关闭</span></button><span id="visualModeWarning" hidden>高负载视觉效果，可能增加设备发热、耗电与掉帧，再次按下可关闭</span></div></nav>
     <div class="starfield" id="starfield" aria-hidden="true"></div>
 
@@ -249,6 +251,13 @@
         <h2 class="section-heading" id="archiveHeading">冒险记录</h2>
         <a href="#projectNotes">阅读项目档案 <span aria-hidden="true"></span></a>
       </div>
+      <nav class="section-sub" aria-label="子站与作品">
+        <a href="./qqbot/">QQBot · QQ 群机器人 <span aria-hidden="true">↗</span></a>
+        <a href="./teyvat/">提瓦特 · 主线剧情 <span aria-hidden="true">↗</span></a>
+        <a href="./works/catalog.html">作品目录 <span aria-hidden="true">↗</span></a>
+        <a href="./works/">微缩图鉴 · 代码建模 <span aria-hidden="true">↗</span></a>
+        <a href="https://aprilfade.github.io/bikes-and-teyvat-models/">建模子站 · 17 件 <span aria-hidden="true">↗</span></a>
+      </nav>
       <div id="archiveTools" role="search" aria-label="查找仓库和项目" hidden>
         <label for="archiveSearch">查找仓库和项目</label>
         <div class="archive-field">
@@ -339,10 +348,18 @@
         </article>
         <article class="archive-card" data-mark="" data-group="AI 工具">
           <div class="archive-type">03 · WORKFLOW <span class="project-state">探索</span></div>
-          <h4 class="archive-title">AI 工具与自动化</h4>
+          <h4 class="archive-title"><a href="./ai/">AI 工具与自动化 <span aria-hidden="true">↗</span></a></h4>
           <p class="archive-desc">比较 Codex 与 DeepSeek API 在代码分析和重复任务中的效率与成本。本页未列出实测数据。</p>
           <div class="project-meta"><span class="project-chip">CODEX</span><span class="project-chip">DEEPSEEK API</span><span class="project-chip">AUTOMATION</span></div>
-          <details><summary>展开探索方向</summary><div class="archive-more">关注模型协作、代码研究、自动化工作流与工具链整合，并持续比较不同方案的效率与成本。</div></details>
+          <details>
+            <summary>展开工具清单</summary>
+            <ul class="archive-more" id="aiTools">
+              <li><strong>Codex</strong> 帮我改代码并验证结果。</li>
+              <li><strong>DeepSeek API</strong> 帮我梳理长文。</li>
+              <li><strong>ds-proxy</strong> 自动回复直播间弹幕。</li>
+              <li><strong>EXEsystem</strong> 用 AI 批改试卷。</li>
+            </ul>
+          </details>
           <div class="archive-actions"><button class="project-open" type="button" data-project="ai" aria-haspopup="dialog" aria-label="阅读项目档案，AI 工具与自动化">阅读项目档案</button></div>
         </article>
         <button type="button" id="projectReset" hidden>没有匹配的项目档案，清空查找并显示全部</button>

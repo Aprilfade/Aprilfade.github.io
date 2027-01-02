@@ -1,11 +1,25 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="超级 Mod 下一批机制候选（Build 27476508） — PCM26 研究文档">
-<link rel="stylesheet" href="articles.css">
+<meta name="description" content="默认 challenge 提供经理赛季挑战、nego 提供个人合同谈判；按需启用的 configtweak 校验六个整数档位、skillassist 只读校验 PComp、trainingassist 编解码并校验排… — PCM26 研究文档">
 <title>超级 Mod 下一批机制候选（Build 27476508） · PCM26 研究文档</title>
+<link rel="canonical" href="https://aprilfade.github.io/pcm26/articles/supermod-next-modules.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="超级 Mod 下一批机制候选（Build 27476508） · PCM26 研究文档">
+<meta property="og:description" content="默认 challenge 提供经理赛季挑战、nego 提供个人合同谈判；按需启用的 configtweak 校验六个整数档位、skillassist 只读校验 PComp、trainingassist 编解码并校验排… — PCM26 研究文档">
+<meta property="og:url" content="https://aprilfade.github.io/pcm26/articles/supermod-next-modules.html">
+<meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="超级 Mod 下一批机制候选（Build 27476508） · PCM26 研究文档">
+<meta name="twitter:description" content="默认 challenge 提供经理赛季挑战、nego 提供个人合同谈判；按需启用的 configtweak 校验六个整数档位、skillassist 只读校验 PComp、trainingassist 编解码并校验排… — PCM26 研究文档">
+<meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+<link rel="stylesheet" href="articles.css">
 </head>
 <body>
 <header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
@@ -15,7 +29,7 @@
 <h2 id="1-已接入机制">1. 已接入机制</h2>
 <p>默认 <code>challenge</code> 提供经理赛季挑战、<code>nego</code> 提供个人合同谈判；按需启用的 <code>config_tweak</code> 校验六个整数档位、<code>skill_assist</code> 只读校验 PComp、<code>training_assist</code> 编解码并校验排程，三个原型均不写库、尚待分别实机验收。</p>
 <h2 id="2-候选机制清单">2. 候选机制清单</h2>
-<p>依据：<a href="NATIVE_RESEARCH_DIGEST.md">原生摘要</a>（M/N、EXT 字典与纠错）、本地 <code>build/research_notes/2026-12-31_农场1k篇报告可用Mod成果核实速查.md</code> §1–4、<a href="../supermod/README.md">框架</a>与<a href="SUPERMOD_ACCEPTANCE.md">验收待办</a>。 「直接」限材料明确记录的映射、调用或样本；EXT 后括号为参数个数，不证明顺序、类型或单位。以下触发点均为设计建议，实机栏为后续人工验收方案。 仪表盘指 <code>0x3330F8</code> 的共享 <code>wrap</code>，已验经理入口；个人模式须另证可达性。<code>nego</code> 的四个 <code>replace</code> 不可叠挂，谈判展示应由原处理器调用或另找新钩子。</p>
+<p>依据：<a href="./native-research-digest.html">原生摘要</a>（M/N、EXT 字典与纠错）、本地 <code>build/research_notes/2026-12-31_农场1k篇报告可用Mod成果核实速查.md</code> §1–4、<span class="ref">框架</span>与<a href="./supermod-acceptance.html">验收待办</a>。 「直接」限材料明确记录的映射、调用或样本；EXT 后括号为参数个数，不证明顺序、类型或单位。以下触发点均为设计建议，实机栏为后续人工验收方案。 仪表盘指 <code>0x3330F8</code> 的共享 <code>wrap</code>，已验经理入口；个人模式须另证可达性。<code>nego</code> 的四个 <code>replace</code> 不可叠挂，谈判展示应由原处理器调用或另找新钩子。</p>
 <div class="table-wrap"><table><thead><tr><th>候选</th><th>目标与已知语义（证据等级）</th><th>读写 / 触发点</th><th>实机核对 / 主要风险</th></tr></thead><tbody><tr><td>外卡追踪</td><td><code>DYN_team_race.0x2D03 fkIDinvitation_state</code>：直接，3 保留资格、6 排除参赛</td><td>仪表盘只读；写入须新邀请确认钩子</td><td>同队两赛核对邀请和名单；防误改另一场、界面未刷新</td></tr><tr><td>比赛指令</td><td>直接：1157 <code>GiveTacticalOrder(3)</code>、1158 <code>GiveOrderToTeamMates(3)</code> 下达战术与队友指令</td><td>写比赛状态；新比赛指令按钮钩子</td><td>对照手动指令的目标与队友响应；命令枚举、作用范围待证</td></tr><tr><td>努力度</td><td>直接：1590 <code>IRC_SetCyclistEffort(2)</code>、1591 <code>IRC_SetCyclistFutureEffort(2)</code> 当前与预定努力</td><td>写比赛状态；新比赛滑杆确认钩子</td><td>对照滑杆、1498 回读和下一指令生效时刻；值域及覆盖顺序待证</td></tr><tr><td>谈薪参考</td><td>直接：990 <code>GameManager_GetCyclistWageDemand(1)</code> 薪资诉求、1096 <code>GameManager_iGetTeamBudgetAnnual(2)</code> 年预算</td><td>只读；谈薪页或新财政页钩子</td><td>换队、换年对照合同和财政页；预算参数与薪资周期不可混用</td></tr><tr><td>技能预览</td><td>直接：<code>DYN_procyclist.0xDA01 value_i_pcomp</code> 技能点；1271 <code>GetProCyclistPcomp(0)</code>、1276 <code>GetSkillLevel(1)</code></td><td>只读；新技能树刷新钩子</td><td>原生购买前后比余额与等级；技能键、当前角色行键待证</td></tr><tr><td>技能购买</td><td>直接：1270 <code>ProCyclistAddPComp(1)</code> 增减点数、1275 <code>BuySkill(1)</code> 购买</td><td>写；新购买确认钩子</td><td>对照原生购买与取消各一次；扣点顺序待证，防双扣</td></tr><tr><td>教练与周报</td><td>直接：1060 <code>SetTrainerAndExercise(2)</code> 设置教练及训练项，1148 <code>GetWeeklyProgression(2)</code> 查周进步</td><td>周报只读走仪表盘；写需新教练确认钩子</td><td>对照换教练前后两周训练页；两参含义及结算时点待证</td></tr><tr><td>排程预览</td><td>直接：<code>DYN_procyclist.0xDA08 value_bitfield_training</code> 排程字符串</td><td>新个人训练页只读；编辑需独立确认钩子</td><td>对照逐块、逐槽和重载结果；行键与重算顺序未解决</td></tr></tbody></table></div>
 <h3 id="逐项要点">逐项要点</h3>
 <ul>

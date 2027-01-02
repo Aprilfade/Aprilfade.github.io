@@ -1,11 +1,25 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="完整安装与恢复步骤 — PCM26 研究文档">
-<link rel="stylesheet" href="articles.css">
+<meta name="description" content="使用与发布说明匹配的 Windows Steam 版 PCM2026。保存进度，退出游戏；本补丁不修改存档。可以先自行备份存档。 — PCM26 研究文档">
 <title>完整安装与恢复步骤 · PCM26 研究文档</title>
+<link rel="canonical" href="https://aprilfade.github.io/pcm26/articles/install.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="完整安装与恢复步骤 · PCM26 研究文档">
+<meta property="og:description" content="使用与发布说明匹配的 Windows Steam 版 PCM2026。保存进度，退出游戏；本补丁不修改存档。可以先自行备份存档。 — PCM26 研究文档">
+<meta property="og:url" content="https://aprilfade.github.io/pcm26/articles/install.html">
+<meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="完整安装与恢复步骤 · PCM26 研究文档">
+<meta name="twitter:description" content="使用与发布说明匹配的 Windows Steam 版 PCM2026。保存进度，退出游戏；本补丁不修改存档。可以先自行备份存档。 — PCM26 研究文档">
+<meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+<link rel="stylesheet" href="articles.css">
 </head>
 <body>
 <header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
@@ -48,7 +62,7 @@
 <p>如更新改变游戏文件，先停止使用旧补丁并等候新适配版本。若卸载提示文件发生变化，不要把旧DLL强行覆盖到新游戏：关闭游戏，把 <code>PCM\Content\Paks\pakchunk99-PCM2026ZH_P.pak</code> 移到游戏目录外，再在 Steam 中验证游戏文件完整性。Steam验证通常不会负责清理额外mod文件，所以覆盖pak应单独移出。</p>
 <h2 id="常见问题">常见问题</h2>
 <div class="table-wrap"><table><thead><tr><th>提示或现象</th><th>处理</th></tr></thead><tbody><tr><td>Close PCM2026 first</td><td>保存并彻底退出游戏后重试</td></tr><tr><td>Unsupported / Existing mod</td><td>版本不同或存在旧补丁；先恢复旧补丁，不要跳过检查</td></tr><tr><td>Payload hash mismatch</td><td>压缩包损坏或内容被修改；重新下载并完整解压</td></tr><tr><td>Original backup missing</td><td>不要猜测原文件；移出汉化pak后通过Steam恢复原版</td></tr><tr><td>选英语仍是英文</td><td>改选Dansk，汉化只挂丹麦语</td></tr><tr><td>有英文地名／提示</td><td>有明确未覆盖部分，见README；并非安装必然失败</td></tr><tr><td>空白、方框、错位、崩溃</td><td>记录游戏版本、分辨率、界面位置和截图；必要时卸载本预览版</td></tr></tbody></table></div>
-<p>本次 Build 27476508 的问号修复，使用 <strong>Repair.cmd</strong>，详细步骤见 <a href="../README.md#steam-更新后修复汉化玩家">README</a>。</p>
+<p>本次 Build 27476508 的问号修复，使用 <strong>Repair.cmd</strong>，详细步骤见 <span class="ref">README</span>。</p>
 </article>
 </main>
 <footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>

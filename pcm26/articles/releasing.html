@@ -1,18 +1,32 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="发布源码与玩家安装包 — PCM26 研究文档">
-<link rel="stylesheet" href="articles.css">
+<meta name="description" content="脚本提供打包和草稿上传能力。许可范围与已知分发风险见风险核查，技术检查不代表官方授权。 — PCM26 研究文档">
 <title>发布源码与玩家安装包 · PCM26 研究文档</title>
+<link rel="canonical" href="https://aprilfade.github.io/pcm26/articles/releasing.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="发布源码与玩家安装包 · PCM26 研究文档">
+<meta property="og:description" content="脚本提供打包和草稿上传能力。许可范围与已知分发风险见风险核查，技术检查不代表官方授权。 — PCM26 研究文档">
+<meta property="og:url" content="https://aprilfade.github.io/pcm26/articles/releasing.html">
+<meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="发布源码与玩家安装包 · PCM26 研究文档">
+<meta name="twitter:description" content="脚本提供打包和草稿上传能力。许可范围与已知分发风险见风险核查，技术检查不代表官方授权。 — PCM26 研究文档">
+<meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+<link rel="stylesheet" href="articles.css">
 </head>
 <body>
 <header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
 <main class="doc">
 <article>
 <h1 id="发布源码与玩家安装包">发布源码与玩家安装包</h1>
-<p>脚本提供打包和草稿上传能力。许可范围与已知分发风险见<a href="RIGHTS_REVIEW.md">风险核查</a>，技术检查不代表官方授权。</p>
+<p>脚本提供打包和草稿上传能力。许可范围与已知分发风险见<a href="./rights-review.html">风险核查</a>，技术检查不代表官方授权。</p>
 <h2 id="第一次上传源码">第一次上传源码</h2>
 <p>在GitHub新建空仓库，例如 <code>pcm2026-zh</code>，然后在本项目根目录执行（替换OWNER）：</p>
 <pre><code>git init -b main
