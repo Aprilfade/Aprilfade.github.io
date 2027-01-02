@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 360" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#81bcb1" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#f5f4df" stop-opacity=".16"/>
+    </linearGradient>
+    <path id="pine" d="m0 0-1-9-8 1 5-9h-3l5-11h-3l5-16 5 16H2l5 11H4l5 9-8-1-1 9Z"/>
+    <g id="grove">
+      <use href="#pine" transform="scale(.7)"/>
+      <use href="#pine" x="10" y="4"/>
+      <use href="#pine" transform="translate(22 3) scale(.54)"/>
+      <use href="#pine" transform="translate(30 5) scale(.8)"/>
+    </g>
+  </defs>
+  <path fill="url(#mist)" d="M0 130 87 194 116 189 252 266 314 259 408 282 524 264 582 235 612 240 701 184 745 194 840 139 970 204 1070 159 1193 182 1324 80 1358 91 1472 23 1509 61 1541 55 1600 98V360H0Z"/>
+  <path fill="#fffdf1" opacity=".58" d="m1382 77 90-54 37 38-36-17-14 17-4-11zm-148 74 90-71 34 11-30 1-16 23-2-14zm-488 43 94-55 43 22-52-11-16 16-3-7z"/>
+  <path fill="url(#mist)" d="M0 203 39 197 119 235 224 283 380 308 574 289 690 244 801 228 920 178 1010 215 1130 219 1292 169 1326 174 1435 123 1493 148 1600 66V360H0Z"/>
+  <path fill="#83b6aa" opacity=".39" d="m0 239 92 37 89 10 100 38 221 16 215-52 58 7 115-33 102 18 147-53 116-9 156-50 62 14 127-65v243H0Z"/>
+  <g fill="#4b8e86" opacity=".48">
+    <path d="M0 275q72 5 166 49l193 36H0Zm588 85q182-12 320-36t298-23l213-64 181-73v196Z"/>
+    <use href="#grove" x="3" y="282"/><use href="#grove" transform="translate(43 289) scale(.65)"/>
+    <use href="#grove" transform="translate(1405 246) scale(.8)"/>
+    <use href="#grove" transform="translate(1456 227) scale(-1 1)"/>
+    <use href="#grove" x="1468" y="222"/><use href="#grove" transform="translate(1500 211) scale(1.3)"/>
+    <use href="#grove" transform="translate(1568 186) scale(-.9 .9)"/><use href="#grove" x="1570" y="181"/>
+  </g>
+  <g fill="#226962" opacity=".61">
+    <path d="m0 309 65 14 101 37H0Zm1050 51 108-26 156-18 114-47 172-51v142Z"/>
+    <use href="#grove" transform="translate(36 324) scale(-1.5 1.5)"/>
+    <use href="#grove" transform="translate(41 327) scale(.9)"/>
+    <use href="#grove" transform="translate(1346 312) scale(1.1)"/>
+    <use href="#grove" transform="translate(1418 283) scale(-1.3 1.3)"/>
+    <use href="#grove" transform="translate(1427 273) scale(.8)"/>
+    <use href="#grove" transform="translate(1487 255) scale(-1.5 1.5)"/>
+    <use href="#grove" transform="translate(1546 243) scale(-1.9 1.9)"/>
+    <use href="#grove" transform="translate(1600 223) scale(-2 2.4)"/>
+  </g>
+</svg>

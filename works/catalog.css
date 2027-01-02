@@ -1,0 +1,58 @@
+/* The guide and search pages share the paper, type, focus and theme rules. */
+main { max-width: none; }
+.heading p { margin: 6px 0 0; letter-spacing: .14em; font-size: 14px; }
+p, dt, .visit { color: var(--text); }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  counter-reset: work;
+}
+article { counter-increment: work; }
+article a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px #25352a0c;
+}
+article a:hover, article:target a { border-color: var(--gold); }
+article a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
+article img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 15px 15px 0 0;
+}
+.details { display: flex; flex-direction: column; flex: 1; padding: clamp(16px, 2vw, 22px); }
+h2 { margin: 0; font: 600 28px/1.3 "Songti SC", SimSun, serif; letter-spacing: .08em; }
+h2::after {
+  content: counter(work, decimal-leading-zero);
+  float: right;
+  font: italic 20px/1.8 Georgia, serif;
+  color: var(--accent);
+  letter-spacing: normal;
+}
+.english { margin: 3px 0 0; font: italic 16px/1.5 Georgia, serif; }
+.story { margin: 14px 0 18px; font-size: 15px; line-height: 1.8; }
+dl, .visit { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+dl { margin: auto 0 14px; padding-block: 12px; border-block: 1px solid var(--line); }
+dl div + div { border-left: 1px solid var(--line); padding-left: 9%; }
+dd { margin: 2px 0 0; font: 22px/1.25 Georgia, serif; }
+.visit { flex-wrap: wrap; gap: 4px 10px; }
+.visit strong { color: var(--accent); font-size: 15px; }
+@media (max-width: 959px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 660px) and (max-width: 959px) {
+  article a { display: grid; grid-template-columns: 44% 1fr; }
+  article img { height: 100%; border-radius: 15px 0 0 15px; }
+}
+@media print {
+  article { break-inside: avoid; margin-bottom: 16pt; }
+  article img { width: 45%; }
+}

@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>链接图谱</title>
+<meta name="description" content="按标题或路径查找站内页面，查看每页的入链和出链，定位死链与没有入链的孤立页面。">
+<link rel="canonical" href="https://aprilfade.github.io/links-graph.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="链接图谱">
+<meta property="og:description" content="按标题或路径查找站内页面，查看每页的入链和出链，定位死链与没有入链的孤立页面。">
+<meta property="og:url" content="https://aprilfade.github.io/links-graph.html">
+<meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="链接图谱">
+<meta name="twitter:description" content="按标题或路径查找站内页面，查看每页的入链和出链，定位死链与没有入链的孤立页面。">
+<meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#19243d;--muted:#63718a;--line:#dfe5ef;--blue:#305fea;--red:#d72f46;--soft:#f1f5ff}
+body{margin:0;color:var(--ink);background:#f3f6fb;font:14px/1.45 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{border:0;padding:0;background:none;cursor:pointer}
+button:hover{color:var(--blue)}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #7799ff;outline-offset:1px}
+svg.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+header,.brand,.metrics,.metric,#export,.panelHead,.legend,.legend span,.controls,.note,.tabs,.switch,.search,.columns,.row,.back{display:flex;align-items:center}
+header{padding:20px 2.4vw;gap:3vw;background:white;border-bottom:1px solid var(--line)}
+.brand{gap:12px;flex:none}
+.logo{width:42px;height:42px}
+h1{font-size:23px;letter-spacing:.03em;margin:0}
+.metrics{gap:clamp(24px,3vw,64px);border-left:1px solid var(--line);padding-left:3vw}
+.metric{gap:9px;color:#52617a;font-weight:500;white-space:nowrap}
+.metric b{color:var(--ink);font-size:24px;font-weight:650;line-height:1.3}
+.metric .icon{color:#72819e}
+.metric.alert,.metric.alert b,.metric.alert .icon,.issue{color:var(--red)}
+#export{margin-left:auto;padding:10px 16px;gap:9px;background:var(--blue);color:white;border-radius:9px;font-weight:600;white-space:nowrap}
+#export:hover{background:#204dcf}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(308px,25vw,400px);gap:18px;padding:20px 2vw 24px;height:calc(100dvh - 83px);min-height:590px}
+section,aside{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 3px 8px #1b335905;min-width:0}
+section{position:relative;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(#dee5ef .85px,transparent 1px) center/19px 19px,#fff}
+.panelHead{justify-content:space-between;gap:12px;padding:18px 21px;background:linear-gradient(white 56%,transparent)}
+.legend{gap:17px;flex-wrap:wrap}
+.legend span,.note,.switch{gap:7px;color:#485872;font-size:13px}
+.dot{width:10px;height:10px;flex:none;border-radius:50%;background:var(--color)}
+.switch{flex:none;padding:4px;cursor:pointer}
+.switch:after{content:"";border-radius:16px;width:30px;height:18px;background:radial-gradient(circle at 9px,white 6px,transparent 7px),#aab4c6}
+.switch[aria-checked=true]:after{background:radial-gradient(circle at 21px,white 6px,transparent 7px),var(--blue)}
+#map{width:100%;flex:1;min-height:0;display:block;cursor:grab;touch-action:none;user-select:none}
+#map.moving{cursor:grabbing}
+.vertex{cursor:pointer}
+.vertex .core{stroke:#fff;stroke-width:2}
+.vertex.active .halo,.vertex:focus-visible .halo{stroke:var(--color);stroke-width:2;fill-opacity:.22}
+.vertex:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.vertex text{font:600 13px system-ui,"Microsoft YaHei",sans-serif;pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:white;stroke-linejoin:round;stroke-width:5px;fill:#28354f}
+.vertex.problem text{fill:var(--red)}
+.vertex.dim{opacity:.17}
+.edge{fill:none;pointer-events:none}
+footer{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 18px 17px;background:linear-gradient(transparent,white 60%)}
+.note{color:var(--muted);font-size:12px}
+.controls{background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 7px #1c36590b;padding:2px}
+.controls button{display:grid;place-items:center;width:36px;height:34px;border-radius:7px}
+.controls button:hover{background:var(--soft)}
+#scale{font-size:12px;text-align:center;width:48px}
+.controls hr{width:1px;height:18px;margin:0 4px;border:0;background:var(--line)}
+#tip{position:absolute;background:#16233d;color:white;border-radius:9px;padding:10px 13px;box-shadow:0 4px 20px #10203b25;max-width:min(290px,90%);font-size:13px;pointer-events:none;white-space:pre-line;overflow-wrap:anywhere}
+aside{display:flex;flex-direction:column;overflow:hidden}
+#browse,#detail{padding:20px 18px 14px}
+.tabs{gap:20px;margin-bottom:16px}
+.tabs button{font-size:16px;font-weight:600;color:var(--muted);padding-bottom:8px;border-bottom:2px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--blue);border-color:currentColor}
+.tabs span{font-size:12px;border-radius:6px;padding:2px 6px;background:#eff2f7;margin-left:6px}
+.tabs [aria-pressed=true] span{background:#eaf0ff}
+.search{gap:9px;padding:0 11px;color:var(--muted);background:#f7f9fc;border:1px solid var(--line);border-radius:9px}
+.search:focus-within{border-color:var(--blue)}
+.search input{width:100%;height:39px;outline:none;border:0;background:transparent;padding:0;color:var(--ink);min-width:0}
+.search input::placeholder{color:#75819a}
+.columns,.row{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;text-align:right;width:100%;padding:0 18px;gap:4px}
+.columns{border-block:1px solid #e9edf4;background:#f8fafd;height:36px;flex:none;color:var(--muted);font-size:12px}
+.columns button{text-align:right}
+.columns button[aria-pressed=true]{color:var(--blue);font-weight:600}
+.columns button[aria-pressed=true]::after{content:' ↓'}
+.columns>:first-child{text-align:left}
+#rows{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#dce2ef transparent}
+.row{font-size:13px;border-bottom:1px solid #edf0f6;padding-block:12px}
+.row:hover,.row:focus-visible{background:#f3f7ff}
+.row:focus-visible{outline-offset:-3px}
+.rowName{display:flex;gap:10px;align-items:center;text-align:left;min-width:0}
+.rowName .dot{width:9px;height:9px}
+.rowName div{min-width:0}
+.rowName strong,.rowName small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rowName strong{font-weight:600;font-size:14px}
+.rowName small,#path{font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--muted);margin-top:3px}
+.row b{font-weight:600}
+.row b:last-child{color:var(--muted)}
+.empty{padding:32px 16px;text-align:center;color:var(--muted)}
+.back{font-size:13px;gap:4px;color:var(--blue)}
+h2{font-size:18px;margin:16px 0 5px;overflow-wrap:anywhere}
+#path{overflow-wrap:anywhere;max-height:74px;overflow:auto}
+#detail .tabs{margin:18px 0 -15px}
+#detail .tabs button{font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:1080px){
+ header{gap:2vw}.metrics{gap:2vw;padding-left:2vw}.metric{gap:6px}.metric .icon{display:none}
+ main{padding:14px;gap:12px}.legend{gap:10px}.panelHead{padding:14px}.note span{display:none}
+}
+@media(max-width:850px){
+ header{flex-wrap:wrap;gap:14px;padding:14px 18px}.brand{gap:9px}.logo{width:35px;height:35px}h1{font-size:20px}
+ #export{padding:8px 12px;font-size:13px}.metrics{order:3;width:100%;justify-content:space-between;border:0;padding:0}
+ .metric{font-size:13px}.metric b{font-size:19px}
+ main{height:auto;grid-template-columns:1fr;padding:12px}
+ section{height:clamp(430px,65dvh,680px)}aside{height:min(75dvh,620px);min-height:410px}
+ .legend span,.switch{font-size:12px}.legend{gap:7px 13px}.dot{width:8px;height:8px}
+ .panelHead{align-items:flex-start}.switch{padding:0}.controls button{width:32px;height:30px}
+ footer{padding:8px 10px 10px}.note{font-size:11px}.note svg.icon{display:none}
+}
+@media(max-width:390px){.metric{font-size:12px;gap:4px}.metric b{font-size:17px}.note{max-width:105px}.legend{gap:5px 8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
+      <rect width="44" height="44" rx="13" fill="#305fea"/>
+      <path d="M12 29 19 12 33 21 12 29 27 33 33 21" fill="none" stroke="white" stroke-width="1.8"/>
+      <g fill="white"><circle cx="19" cy="12" r="4"/><circle cx="33" cy="21" r="3.5"/><circle cx="12" cy="29" r="4.5"/><circle cx="27" cy="33" r="2.6"/></g>
+    </svg>
+    <h1>链接图谱</h1>
+  </div>
+  <div class="metrics">
+    <div class="metric"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v6h5M10 13h5m-5 4h5"/></svg>页面<b id="pages"></b></div>
+    <div class="metric"><svg class="icon" viewBox="0 0 24 24"><path d="M9 15l6-6m-5-1 3-3a4.25 4.25 0 0 1 6 6l-3 3m-2 2-3 3a4.25 4.25 0 0 1-6-6l3-3"/></svg>内链<b id="edges"></b></div>
+    <div class="metric"><svg class="icon" viewBox="0 0 24 24"><path d="M12 7l2-2a4 4 0 0 1 6 6l-2 2M6 11l-2 2a4 4 0 0 0 6 6l2-2M5 4l3 3m8 10 3 3"/></svg>死链<b id="brokenLinks"></b></div>
+    <div class="metric"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3 4"/><circle cx="12" cy="12" r="3"/></svg>孤岛<b id="orphans"></b></div>
+  </div>
+  <button id="export"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出 JSON</button>
+</header>
+<main>
+  <section aria-label="全站链接关系">
+    <div class="panelHead">
+      <div class="legend" id="legend"></div>
+      <button class="switch" id="labels" role="switch" aria-checked="true">标签</button>
+    </div>
+    <svg id="map" aria-label="有向链接图，选择页面可查看来往链接">
+      <defs>
+        <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="context-stroke"/></marker>
+      </defs>
+      <g id="scene"><g id="lines"></g><g id="points"></g></g>
+    </svg>
+    <div id="tip" role="tooltip" hidden></div>
+    <footer>
+      <div class="note"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>节点大小表示入度<span>· 选中页面查看链接方向</span></div>
+      <div class="controls">
+        <button id="minus" aria-label="缩小"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <span id="scale">100%</span>
+        <button id="plus" aria-label="放大"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></button>
+        <hr>
+        <button id="fit" aria-label="重置视图" title="重置视图"><svg class="icon" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+    </footer>
+  </section>
+  <aside aria-label="页面和链接详情">
+    <div id="browse">
+      <div class="tabs">
+        <button id="all" aria-pressed="true">页面索引<span></span></button>
+        <button id="issues" aria-pressed="false">异常<span></span></button>
+      </div>
+      <label class="search">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="search" name="q" aria-label="搜索页面标题或路径" placeholder="搜索标题或路径">
+      </label>
+    </div>
+    <div id="detail" hidden>
+      <button class="back" id="back"><svg class="icon" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>返回索引</button>
+      <h2 id="name"></h2>
+      <div id="path"></div>
+      <div class="tabs">
+        <button id="incoming">入链<span></span></button>
+        <button id="outgoing">出链<span></span></button>
+      </div>
+    </div>
+    <div class="columns"><span id="columnName">页面</span><button id="inDegree">入度</button><button id="outDegree">出度</button></div>
+    <div id="rows"></div>
+  </aside>
+</main>
+<script id="data" type="application/json">{"summary":{"pages":86,"edges":522,"brokenLinks":2,"orphans":1},"nodes":[{"id":"/","title":"伴星不摸鱼 · 提瓦特旅者档案","inDegree":38,"outDegree":8,"orphan":false,"missing":false},{"id":"/404.html","title":"404 · 页面未找到 | 伴星不摸鱼","inDegree":1,"outDegree":15,"orphan":false,"missing":false},{"id":"/ai/","title":"AI 工具与自动化 · 伴星不摸鱼","inDegree":6,"outDegree":6,"orphan":false,"missing":false},{"id":"/bikes-and-teyvat-models/","title":"/bikes-and-teyvat-models/","inDegree":2,"outDegree":0,"orphan":false,"missing":true},{"id":"/bililive/","title":"biliLive-tools · 直播录制、弹幕压制与切片","inDegree":5,"outDegree":2,"orphan":false,"missing":false},{"id":"/changelog/","title":"更新志 · 伴星不摸鱼","inDegree":4,"outDegree":19,"orphan":false,"missing":false},{"id":"/colophon/","title":"这座站怎么搭的 · 伴星不摸鱼","inDegree":4,"outDegree":15,"orphan":false,"missing":false},{"id":"/ds-proxy/","title":"鱼鱼猫场控 / ds-proxy · B 站直播间场控与 AI 弹幕机器人","inDegree":7,"outDegree":2,"orphan":false,"missing":false},{"id":"/en/","title":"Traveler’s Archive · Game research, stream tools and miniatures","inDegree":0,"outDegree":18,"orphan":true,"missing":false},{"id":"/exesystem/","title":"EXEsystem · 智能在线考试与学习管理系统","inDegree":6,"outDegree":2,"orphan":false,"missing":false},{"id":"/notice/","title":"第三方致谢与许可 · 伴星不摸鱼","inDegree":3,"outDegree":4,"orphan":false,"missing":false},{"id":"/pcm26/","title":"PCM26 Research Archive · 伴星不摸鱼","inDegree":68,"outDegree":31,"orphan":false,"missing":false},{"id":"/pcm26/articles/","title":"PCM26 研究文档目录 · 伴星不摸鱼","inDegree":32,"outDegree":32,"orphan":false,"missing":false},{"id":"/pcm26/articles/adapting.html","title":"新游戏版本的适配流程（维护者） · PCM26 研究文档","inDegree":1,"outDegree":3,"orphan":false,"missing":false},{"id":"/pcm26/articles/build.html","title":"从源码构建 · PCM26 研究文档","inDegree":2,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/codex-farm-adjust-brief-2027-01-01.html","title":"给 Codex：W 路研究农场调整任务书（2027-01-01） · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/codex-farm-redirect-brief-2026-12-31.html","title":"给 Codex：原生研究农场转向任务书（2026-12-31） · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/gameplay-contracts.html","title":"个人模式合同年限随机 1–5 年（DLL 补丁） · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/handoff-riders.html","title":"自己动手：把 30 名\"刘\"姓中国车手加进游戏 · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/handover-research-reread-20270101.html","title":"交接词：PCM 2026 汉化 · 农场增量研究文章重读与整合 · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/install.html","title":"完整安装与恢复步骤 · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/national-teams.html","title":"国家队机制（已确认） · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/native-bridge-reconciliation-2026-12-31.html","title":"桥接表三方对账（可复用数据）— 2026-12-31 · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/native-m-series-deep-read-2026-12-31.html","title":"M 系列全量通读结果（2026-12-31） · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/native-n-series-deep-read-2026-12-31.html","title":"N 系列（N01–N45）全量通读报告 — 2026-12-31 · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/native-research-2026-12-31.html","title":"PCM26 原生研究全景 × nego-mod 串通清单（2026-12-31） · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/native-research-digest.html","title":"PCM26 原生研究 · 两批（M/N）结论汇总（给后续 AI 的入口文档） · PCM26 研究文档","inDegree":2,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/native-rider-edit.html","title":"rider_edit 0.1.0：车手属性静态取证 · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/native-static-review-2026-12-31.html","title":"静态复核报告 — 2026-12-31（只补他们没复核的） · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/native-training-write.html","title":"PCM 2026 个人训练排程写入取证 · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/p1-evidence-2026-12-31.html","title":"P1 取证报告（2026-12-31）——谈判/合同链 五个待验证问题 · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/race-crash-national-team.html","title":"3D 比赛崩溃排查记录 · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/release-notes.html","title":"PCM26 简体中文汉化 v0.8.7-preview · release-notes · PCM26 研究文档","inDegree":2,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/releasing.html","title":"发布源码与玩家安装包 · PCM26 研究文档","inDegree":1,"outDegree":3,"orphan":false,"missing":false},{"id":"/pcm26/articles/research-digest-20270101-supplement.html","title":"PCM26 研究增补 · 2027-01-01 尾段（12:50–21:20，W 路之外的文档整合） · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/research-digest-20270101.html","title":"PCM26 原生机制 · 农场增量精编（W 路，2027-01-01） · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/research-digest-all.html","title":"PCM26 原生机制 · 累计研究摘要 · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/research-digest-newbatch-20261231.html","title":"RESEARCH_DIGEST_NEWBATCH_20261231 · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/rights-review.html","title":"公开发布风险核查（2026-09-27） · PCM26 研究文档","inDegree":2,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/season-challenges.html","title":"赛季挑战系统（v1） · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/supermod-acceptance.html","title":"PCM26 超级 Mod v0.1.0 验收记录 · PCM26 研究文档","inDegree":3,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/articles/supermod-next-modules.html","title":"超级 Mod 下一批机制候选（Build 27476508） · PCM26 研究文档","inDegree":1,"outDegree":4,"orphan":false,"missing":false},{"id":"/pcm26/articles/supermod-usage.html","title":"超级 Mod v0.1.0 使用与实机验证手册 · PCM26 研究文档","inDegree":1,"outDegree":4,"orphan":false,"missing":false},{"id":"/pcm26/articles/validation.html","title":"PCM26 简体中文汉化 v0.8.7-preview · validation · PCM26 研究文档","inDegree":1,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/checkpoint/","title":"研究交接节点 · PCM26 Research Archive","inDegree":2,"outDegree":3,"orphan":false,"missing":false},{"id":"/pcm26/cross-references/","title":"函数—字段交叉引用 · PCM26 Research Archive","inDegree":5,"outDegree":5,"orphan":false,"missing":false},{"id":"/pcm26/database/","title":"数据库结构与访问 · PCM26 Research Archive","inDegree":7,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/fields/","title":"PCM26 Database Field Index","inDegree":8,"outDegree":7,"orphan":false,"missing":false},{"id":"/pcm26/flow/","title":"校验与发布流程 | PCM26 研究档案","inDegree":2,"outDegree":4,"orphan":false,"missing":false},{"id":"/pcm26/functions/","title":"PCM26 Function Index · Research Archive","inDegree":11,"outDegree":14,"orphan":false,"missing":false},{"id":"/pcm26/graph/","title":"PCM26 Evidence Graph · Research Archive","inDegree":21,"outDegree":12,"orphan":false,"missing":false},{"id":"/pcm26/gui/","title":"原生 GUI 与脚本绑定 · PCM26 Research Archive","inDegree":9,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/history/","title":"研究修订历史 · PCM26 Research Archive","inDegree":17,"outDegree":4,"orphan":false,"missing":false},{"id":"/pcm26/issues/","title":"未解决问题追踪 · PCM26 Research Archive","inDegree":6,"outDegree":10,"orphan":false,"missing":false},{"id":"/pcm26/mods/","title":"原生 Mod 机制 | PCM26 研究档案","inDegree":6,"outDegree":5,"orphan":false,"missing":false},{"id":"/pcm26/phases/","title":"PHASE · 汉化与 Mod 进度 | PCM26 研究档案","inDegree":6,"outDegree":8,"orphan":false,"missing":false},{"id":"/pcm26/progress/","title":"研究进度仪表盘 · PCM26 Research Archive","inDegree":6,"outDegree":18,"orphan":false,"missing":false},{"id":"/pcm26/records/gui-script-data-binding/","title":"脚本与原生界面数据绑定路径 · PCM26 Research Archive","inDegree":9,"outDegree":9,"orphan":false,"missing":false},{"id":"/pcm26/records/phase-110-method-table-scan/","title":"方法表访问模式排查 · PCM26 Research Archive","inDegree":5,"outDegree":6,"orphan":false,"missing":false},{"id":"/pcm26/records/phase-130-vm-stack-count/","title":"VM 栈槽类型与 count 写入追踪 · PCM26 Research Archive","inDegree":5,"outDegree":7,"orphan":false,"missing":false},{"id":"/pcm26/records/phase-135-join-registration/","title":"数据库 Join 注册入口定位 · PCM26 Research Archive","inDegree":8,"outDegree":8,"orphan":false,"missing":false},{"id":"/pcm26/records/phase-157-handoff/","title":"研究交接与断点确认 · PCM26 Research Archive","inDegree":7,"outDegree":5,"orphan":false,"missing":false},{"id":"/pcm26/records/phase-25-26-coach-schema/","title":"员工数据写入与数据库关系 · PCM26 Research Archive","inDegree":9,"outDegree":10,"orphan":false,"missing":false},{"id":"/pcm26/records/phase-40-pak-index/","title":"PAK 与脚本资源定位 · PCM26 Research Archive","inDegree":6,"outDegree":5,"orphan":false,"missing":false},{"id":"/pcm26/records/phase-53-vm-loader/","title":"虚拟机加载结构梳理 · PCM26 Research Archive","inDegree":7,"outDegree":7,"orphan":false,"missing":false},{"id":"/pcm26/records/phase-91-addinterface/","title":"AddInterface 容器机制还原 · PCM26 Research Archive","inDegree":7,"outDegree":7,"orphan":false,"missing":false},{"id":"/pcm26/records/staff-hire-fire-flow/","title":"员工招聘与解雇业务路径 · PCM26 Research Archive","inDegree":9,"outDegree":9,"orphan":false,"missing":false},{"id":"/pcm26/review/","title":"证据审阅中心 · PCM26 Research Archive","inDegree":6,"outDegree":6,"orphan":false,"missing":false},{"id":"/pcm26/search/","title":"统一研究搜索 · PCM26 Research Archive","inDegree":4,"outDegree":5,"orphan":false,"missing":false},{"id":"/pcm26/staff/","title":"员工系统与合同机制 · PCM26 Research Archive","inDegree":6,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/timeline/","title":"研究时间线 · PCM26 Research Archive","inDegree":6,"outDegree":14,"orphan":false,"missing":false},{"id":"/pcm26/traceability/","title":"证据溯源链 · PCM26 Research Archive","inDegree":5,"outDegree":8,"orphan":false,"missing":false},{"id":"/pcm26/vm/","title":"脚本虚拟机与资源加载 · PCM26 Research Archive","inDegree":8,"outDegree":2,"orphan":false,"missing":false},{"id":"/pcm26/workbench/","title":"研究任务工作台 · PCM26 Research Archive","inDegree":16,"outDegree":6,"orphan":false,"missing":false},{"id":"/qqbot/","title":"QQBot · 自托管的 QQ 群机器人","inDegree":6,"outDegree":2,"orphan":false,"missing":false},{"id":"/releases/","title":"PCM26 发布 / 下载 | 伴星不摸鱼","inDegree":5,"outDegree":3,"orphan":false,"missing":false},{"id":"/search.html","title":"站内搜索 · 伴星不摸鱼","inDegree":23,"outDegree":1,"orphan":false,"missing":false},{"id":"/site/health/","title":"站点健康 · 伴星不摸鱼","inDegree":1,"outDegree":3,"orphan":false,"missing":false},{"id":"/sitemap.html","title":"全站导览 · 伴星不摸鱼","inDegree":6,"outDegree":50,"orphan":false,"missing":false},{"id":"/teyvat/","title":"主线长线 · 提瓦特纪行 | 旅者档案","inDegree":11,"outDegree":6,"orphan":false,"missing":false},{"id":"/teyvat/act.html","title":"单幕阅读 · 提瓦特纪行 | 旅者档案","inDegree":2,"outDegree":5,"orphan":false,"missing":false},{"id":"/teyvat/chapters.html","title":"章节总表 · 提瓦特纪行 | 旅者档案","inDegree":6,"outDegree":4,"orphan":false,"missing":false},{"id":"/teyvat/characters.html","title":"角色档案 · 提瓦特纪行 | 旅者档案","inDegree":1,"outDegree":3,"orphan":false,"missing":false},{"id":"/teyvat/entries.html","title":"人物与世界观 · 提瓦特纪行 | 旅者档案","inDegree":5,"outDegree":4,"orphan":false,"missing":false},{"id":"/teyvat/timeline3d.html","title":"提瓦特主线 · 微缩时间线 | 旅者档案","inDegree":4,"outDegree":3,"orphan":false,"missing":false},{"id":"/works/","title":"微缩图鉴 · 代码建模作品","inDegree":7,"outDegree":2,"orphan":false,"missing":false},{"id":"/works/catalog.html","title":"作品目录 · 微缩图鉴","inDegree":3,"outDegree":4,"orphan":false,"missing":false}],"edges":[{"source":"/","target":"/ai/","count":2,"broken":false},{"source":"/","target":"/bikes-and-teyvat-models/","count":1,"broken":true},{"source":"/","target":"/ds-proxy/","count":1,"broken":false},{"source":"/","target":"/pcm26/","count":4,"broken":false},{"source":"/","target":"/qqbot/","count":2,"broken":false},{"source":"/","target":"/teyvat/","count":2,"broken":false},{"source":"/","target":"/works/","count":1,"broken":false},{"source":"/","target":"/works/catalog.html","count":1,"broken":false},{"source":"/404.html","target":"/","count":2,"broken":false},{"source":"/404.html","target":"/ai/","count":1,"broken":false},{"source":"/404.html","target":"/bililive/","count":1,"broken":false},{"source":"/404.html","target":"/changelog/","count":1,"broken":false},{"source":"/404.html","target":"/colophon/","count":1,"broken":false},{"source":"/404.html","target":"/ds-proxy/","count":1,"broken":false},{"source":"/404.html","target":"/exesystem/","count":1,"broken":false},{"source":"/404.html","target":"/notice/","count":1,"broken":false},{"source":"/404.html","target":"/pcm26/","count":1,"broken":false},{"source":"/404.html","target":"/qqbot/","count":1,"broken":false},{"source":"/404.html","target":"/releases/","count":1,"broken":false},{"source":"/404.html","target":"/search.html","count":1,"broken":false},{"source":"/404.html","target":"/sitemap.html","count":1,"broken":false},{"source":"/404.html","target":"/teyvat/","count":1,"broken":false},{"source":"/404.html","target":"/works/","count":1,"broken":false},{"source":"/ai/","target":"/","count":3,"broken":false},{"source":"/ai/","target":"/ds-proxy/","count":1,"broken":false},{"source":"/ai/","target":"/exesystem/","count":1,"broken":false},{"source":"/ai/","target":"/pcm26/records/phase-157-handoff/","count":1,"broken":false},{"source":"/ai/","target":"/pcm26/traceability/","count":1,"broken":false},{"source":"/ai/","target":"/search.html","count":1,"broken":false},{"source":"/bililive/","target":"/","count":1,"broken":false},{"source":"/bililive/","target":"/search.html","count":1,"broken":false},{"source":"/changelog/","target":"/","count":5,"broken":false},{"source":"/changelog/","target":"/ai/","count":1,"broken":false},{"source":"/changelog/","target":"/bililive/","count":1,"broken":false},{"source":"/changelog/","target":"/ds-proxy/","count":1,"broken":false},{"source":"/changelog/","target":"/exesystem/","count":1,"broken":false},{"source":"/changelog/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/changelog/","target":"/pcm26/mods/","count":1,"broken":false},{"source":"/changelog/","target":"/pcm26/phases/","count":1,"broken":false},{"source":"/changelog/","target":"/pcm26/review/","count":2,"broken":false},{"source":"/changelog/","target":"/pcm26/search/","count":1,"broken":false},{"source":"/changelog/","target":"/pcm26/workbench/","count":2,"broken":false},{"source":"/changelog/","target":"/qqbot/","count":1,"broken":false},{"source":"/changelog/","target":"/releases/","count":1,"broken":false},{"source":"/changelog/","target":"/search.html","count":2,"broken":false},{"source":"/changelog/","target":"/sitemap.html","count":1,"broken":false},{"source":"/changelog/","target":"/teyvat/","count":1,"broken":false},{"source":"/changelog/","target":"/teyvat/entries.html","count":1,"broken":false},{"source":"/changelog/","target":"/teyvat/timeline3d.html","count":1,"broken":false},{"source":"/changelog/","target":"/works/","count":1,"broken":false},{"source":"/colophon/","target":"/","count":4,"broken":false},{"source":"/colophon/","target":"/404.html","count":1,"broken":false},{"source":"/colophon/","target":"/ai/","count":1,"broken":false},{"source":"/colophon/","target":"/bililive/","count":1,"broken":false},{"source":"/colophon/","target":"/changelog/","count":3,"broken":false},{"source":"/colophon/","target":"/ds-proxy/","count":1,"broken":false},{"source":"/colophon/","target":"/exesystem/","count":1,"broken":false},{"source":"/colophon/","target":"/notice/","count":1,"broken":false},{"source":"/colophon/","target":"/pcm26/","count":1,"broken":false},{"source":"/colophon/","target":"/qqbot/","count":1,"broken":false},{"source":"/colophon/","target":"/releases/","count":1,"broken":false},{"source":"/colophon/","target":"/search.html","count":3,"broken":false},{"source":"/colophon/","target":"/sitemap.html","count":3,"broken":false},{"source":"/colophon/","target":"/teyvat/","count":1,"broken":false},{"source":"/colophon/","target":"/works/","count":1,"broken":false},{"source":"/ds-proxy/","target":"/","count":1,"broken":false},{"source":"/ds-proxy/","target":"/search.html","count":1,"broken":false},{"source":"/en/","target":"/","count":5,"broken":false},{"source":"/en/","target":"/ai/","count":1,"broken":false},{"source":"/en/","target":"/bililive/","count":1,"broken":false},{"source":"/en/","target":"/changelog/","count":1,"broken":false},{"source":"/en/","target":"/colophon/","count":1,"broken":false},{"source":"/en/","target":"/ds-proxy/","count":1,"broken":false},{"source":"/en/","target":"/exesystem/","count":1,"broken":false},{"source":"/en/","target":"/pcm26/","count":2,"broken":false},{"source":"/en/","target":"/pcm26/mods/","count":1,"broken":false},{"source":"/en/","target":"/pcm26/phases/","count":1,"broken":false},{"source":"/en/","target":"/pcm26/records/staff-hire-fire-flow/","count":1,"broken":false},{"source":"/en/","target":"/qqbot/","count":1,"broken":false},{"source":"/en/","target":"/releases/","count":1,"broken":false},{"source":"/en/","target":"/search.html","count":1,"broken":false},{"source":"/en/","target":"/sitemap.html","count":1,"broken":false},{"source":"/en/","target":"/teyvat/","count":1,"broken":false},{"source":"/en/","target":"/teyvat/timeline3d.html","count":1,"broken":false},{"source":"/en/","target":"/works/","count":1,"broken":false},{"source":"/exesystem/","target":"/","count":2,"broken":false},{"source":"/exesystem/","target":"/search.html","count":1,"broken":false},{"source":"/notice/","target":"/","count":1,"broken":false},{"source":"/notice/","target":"/colophon/","count":2,"broken":false},{"source":"/notice/","target":"/search.html","count":1,"broken":false},{"source":"/notice/","target":"/sitemap.html","count":1,"broken":false},{"source":"/pcm26/","target":"/","count":2,"broken":false},{"source":"/pcm26/","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/cross-references/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/database/","count":3,"broken":false},{"source":"/pcm26/","target":"/pcm26/fields/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/flow/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/functions/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/graph/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/gui/","count":5,"broken":false},{"source":"/pcm26/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/mods/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/phases/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/progress/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/records/gui-script-data-binding/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/records/phase-110-method-table-scan/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/records/phase-130-vm-stack-count/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/records/phase-135-join-registration/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/records/phase-157-handoff/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/records/phase-25-26-coach-schema/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/records/phase-40-pak-index/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/records/phase-53-vm-loader/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/records/phase-91-addinterface/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/records/staff-hire-fire-flow/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/review/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/search/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/staff/","count":2,"broken":false},{"source":"/pcm26/","target":"/pcm26/timeline/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/traceability/","count":1,"broken":false},{"source":"/pcm26/","target":"/pcm26/vm/","count":5,"broken":false},{"source":"/pcm26/","target":"/pcm26/workbench/","count":1,"broken":false},{"source":"/pcm26/","target":"/search.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/adapting.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/build.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/codex-farm-adjust-brief-2027-01-01.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/codex-farm-redirect-brief-2026-12-31.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/gameplay-contracts.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/handoff-riders.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/handover-research-reread-20270101.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/install.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/national-teams.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/native-bridge-reconciliation-2026-12-31.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/native-m-series-deep-read-2026-12-31.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/native-n-series-deep-read-2026-12-31.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/native-research-2026-12-31.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/native-research-digest.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/native-rider-edit.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/native-static-review-2026-12-31.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/native-training-write.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/p1-evidence-2026-12-31.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/race-crash-national-team.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/release-notes.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/releasing.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/research-digest-20270101-supplement.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/research-digest-20270101.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/research-digest-all.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/research-digest-newbatch-20261231.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/rights-review.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/season-challenges.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/supermod-acceptance.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/supermod-next-modules.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/supermod-usage.html","count":1,"broken":false},{"source":"/pcm26/articles/","target":"/pcm26/articles/validation.html","count":1,"broken":false},{"source":"/pcm26/articles/adapting.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/adapting.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/adapting.html","target":"/pcm26/articles/build.html","count":1,"broken":false},{"source":"/pcm26/articles/build.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/build.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/codex-farm-adjust-brief-2027-01-01.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/codex-farm-adjust-brief-2027-01-01.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/codex-farm-redirect-brief-2026-12-31.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/codex-farm-redirect-brief-2026-12-31.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/gameplay-contracts.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/gameplay-contracts.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/handoff-riders.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/handoff-riders.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/handover-research-reread-20270101.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/handover-research-reread-20270101.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/install.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/install.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/national-teams.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/national-teams.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/native-bridge-reconciliation-2026-12-31.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/native-bridge-reconciliation-2026-12-31.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/native-m-series-deep-read-2026-12-31.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/native-m-series-deep-read-2026-12-31.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/native-n-series-deep-read-2026-12-31.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/native-n-series-deep-read-2026-12-31.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/native-research-2026-12-31.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/native-research-2026-12-31.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/native-research-digest.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/native-research-digest.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/native-rider-edit.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/native-rider-edit.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/native-static-review-2026-12-31.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/native-static-review-2026-12-31.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/native-training-write.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/native-training-write.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/p1-evidence-2026-12-31.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/p1-evidence-2026-12-31.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/race-crash-national-team.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/race-crash-national-team.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/release-notes.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/release-notes.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/releasing.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/releasing.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/releasing.html","target":"/pcm26/articles/rights-review.html","count":1,"broken":false},{"source":"/pcm26/articles/research-digest-20270101-supplement.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/research-digest-20270101-supplement.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/research-digest-20270101.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/research-digest-20270101.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/research-digest-all.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/research-digest-all.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/research-digest-newbatch-20261231.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/research-digest-newbatch-20261231.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/rights-review.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/rights-review.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/season-challenges.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/season-challenges.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/supermod-acceptance.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/supermod-acceptance.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/supermod-next-modules.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/supermod-next-modules.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/supermod-next-modules.html","target":"/pcm26/articles/native-research-digest.html","count":1,"broken":false},{"source":"/pcm26/articles/supermod-next-modules.html","target":"/pcm26/articles/supermod-acceptance.html","count":1,"broken":false},{"source":"/pcm26/articles/supermod-usage.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/supermod-usage.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/articles/supermod-usage.html","target":"/pcm26/articles/release-notes.html","count":1,"broken":false},{"source":"/pcm26/articles/supermod-usage.html","target":"/pcm26/articles/supermod-acceptance.html","count":1,"broken":false},{"source":"/pcm26/articles/validation.html","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/articles/validation.html","target":"/pcm26/articles/","count":1,"broken":false},{"source":"/pcm26/checkpoint/","target":"/pcm26/","count":1,"broken":false},{"source":"/pcm26/checkpoint/","target":"/pcm26/issues/","count":1,"broken":false},{"source":"/pcm26/checkpoint/","target":"/pcm26/records/phase-157-handoff/","count":1,"broken":false},{"source":"/pcm26/cross-references/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/cross-references/","target":"/pcm26/fields/","count":1,"broken":false},{"source":"/pcm26/cross-references/","target":"/pcm26/functions/","count":1,"broken":false},{"source":"/pcm26/cross-references/","target":"/pcm26/review/","count":1,"broken":false},{"source":"/pcm26/cross-references/","target":"/pcm26/traceability/","count":2,"broken":false},{"source":"/pcm26/database/","target":"/","count":1,"broken":false},{"source":"/pcm26/database/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/fields/","target":"/pcm26/","count":1,"broken":false},{"source":"/pcm26/fields/","target":"/pcm26/cross-references/","count":1,"broken":false},{"source":"/pcm26/fields/","target":"/pcm26/functions/","count":5,"broken":false},{"source":"/pcm26/fields/","target":"/pcm26/graph/","count":1,"broken":false},{"source":"/pcm26/fields/","target":"/pcm26/records/phase-25-26-coach-schema/","count":5,"broken":false},{"source":"/pcm26/fields/","target":"/pcm26/records/staff-hire-fire-flow/","count":12,"broken":false},{"source":"/pcm26/fields/","target":"/pcm26/workbench/","count":17,"broken":false},{"source":"/pcm26/flow/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/flow/","target":"/pcm26/mods/","count":2,"broken":false},{"source":"/pcm26/flow/","target":"/pcm26/phases/","count":2,"broken":false},{"source":"/pcm26/flow/","target":"/search.html","count":1,"broken":false},{"source":"/pcm26/functions/","target":"/","count":1,"broken":false},{"source":"/pcm26/functions/","target":"/pcm26/","count":1,"broken":false},{"source":"/pcm26/functions/","target":"/pcm26/cross-references/","count":1,"broken":false},{"source":"/pcm26/functions/","target":"/pcm26/database/","count":2,"broken":false},{"source":"/pcm26/functions/","target":"/pcm26/fields/","count":4,"broken":false},{"source":"/pcm26/functions/","target":"/pcm26/graph/","count":1,"broken":false},{"source":"/pcm26/functions/","target":"/pcm26/gui/","count":3,"broken":false},{"source":"/pcm26/functions/","target":"/pcm26/records/gui-script-data-binding/","count":2,"broken":false},{"source":"/pcm26/functions/","target":"/pcm26/records/phase-135-join-registration/","count":1,"broken":false},{"source":"/pcm26/functions/","target":"/pcm26/records/phase-25-26-coach-schema/","count":1,"broken":false},{"source":"/pcm26/functions/","target":"/pcm26/records/phase-91-addinterface/","count":1,"broken":false},{"source":"/pcm26/functions/","target":"/pcm26/records/staff-hire-fire-flow/","count":3,"broken":false},{"source":"/pcm26/functions/","target":"/pcm26/staff/","count":3,"broken":false},{"source":"/pcm26/functions/","target":"/pcm26/workbench/","count":6,"broken":false},{"source":"/pcm26/graph/","target":"/","count":1,"broken":false},{"source":"/pcm26/graph/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/graph/","target":"/pcm26/database/","count":3,"broken":false},{"source":"/pcm26/graph/","target":"/pcm26/gui/","count":4,"broken":false},{"source":"/pcm26/graph/","target":"/pcm26/records/gui-script-data-binding/","count":3,"broken":false},{"source":"/pcm26/graph/","target":"/pcm26/records/phase-135-join-registration/","count":1,"broken":false},{"source":"/pcm26/graph/","target":"/pcm26/records/phase-25-26-coach-schema/","count":3,"broken":false},{"source":"/pcm26/graph/","target":"/pcm26/records/phase-40-pak-index/","count":1,"broken":false},{"source":"/pcm26/graph/","target":"/pcm26/records/phase-91-addinterface/","count":1,"broken":false},{"source":"/pcm26/graph/","target":"/pcm26/records/staff-hire-fire-flow/","count":1,"broken":false},{"source":"/pcm26/graph/","target":"/pcm26/staff/","count":2,"broken":false},{"source":"/pcm26/graph/","target":"/pcm26/vm/","count":1,"broken":false},{"source":"/pcm26/gui/","target":"/","count":1,"broken":false},{"source":"/pcm26/gui/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/history/","target":"/pcm26/","count":1,"broken":false},{"source":"/pcm26/history/","target":"/pcm26/issues/","count":1,"broken":false},{"source":"/pcm26/history/","target":"/pcm26/progress/","count":1,"broken":false},{"source":"/pcm26/history/","target":"/pcm26/timeline/","count":1,"broken":false},{"source":"/pcm26/issues/","target":"/pcm26/","count":1,"broken":false},{"source":"/pcm26/issues/","target":"/pcm26/graph/","count":1,"broken":false},{"source":"/pcm26/issues/","target":"/pcm26/progress/","count":2,"broken":false},{"source":"/pcm26/issues/","target":"/pcm26/records/gui-script-data-binding/","count":1,"broken":false},{"source":"/pcm26/issues/","target":"/pcm26/records/phase-110-method-table-scan/","count":1,"broken":false},{"source":"/pcm26/issues/","target":"/pcm26/records/phase-130-vm-stack-count/","count":1,"broken":false},{"source":"/pcm26/issues/","target":"/pcm26/records/phase-25-26-coach-schema/","count":1,"broken":false},{"source":"/pcm26/issues/","target":"/pcm26/records/phase-53-vm-loader/","count":1,"broken":false},{"source":"/pcm26/issues/","target":"/pcm26/records/staff-hire-fire-flow/","count":1,"broken":false},{"source":"/pcm26/issues/","target":"/pcm26/workbench/","count":1,"broken":false},{"source":"/pcm26/mods/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/mods/","target":"/pcm26/phases/","count":7,"broken":false},{"source":"/pcm26/mods/","target":"/pcm26/records/gui-script-data-binding/","count":1,"broken":false},{"source":"/pcm26/mods/","target":"/pcm26/records/phase-53-vm-loader/","count":1,"broken":false},{"source":"/pcm26/mods/","target":"/search.html","count":1,"broken":false},{"source":"/pcm26/phases/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/phases/","target":"/pcm26/mods/","count":7,"broken":false},{"source":"/pcm26/phases/","target":"/pcm26/records/phase-135-join-registration/","count":1,"broken":false},{"source":"/pcm26/phases/","target":"/pcm26/records/phase-157-handoff/","count":1,"broken":false},{"source":"/pcm26/phases/","target":"/pcm26/records/phase-40-pak-index/","count":1,"broken":false},{"source":"/pcm26/phases/","target":"/pcm26/records/phase-53-vm-loader/","count":1,"broken":false},{"source":"/pcm26/phases/","target":"/pcm26/timeline/","count":1,"broken":false},{"source":"/pcm26/phases/","target":"/search.html","count":1,"broken":false},{"source":"/pcm26/progress/","target":"/","count":1,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/graph/","count":1,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/issues/","count":1,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/records/gui-script-data-binding/","count":1,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/records/phase-110-method-table-scan/","count":2,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/records/phase-130-vm-stack-count/","count":2,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/records/phase-135-join-registration/","count":2,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/records/phase-157-handoff/","count":2,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/records/phase-25-26-coach-schema/","count":3,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/records/phase-40-pak-index/","count":2,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/records/phase-53-vm-loader/","count":2,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/records/phase-91-addinterface/","count":2,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/records/staff-hire-fire-flow/","count":1,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/review/","count":1,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/timeline/","count":1,"broken":false},{"source":"/pcm26/progress/","target":"/pcm26/workbench/","count":1,"broken":false},{"source":"/pcm26/records/gui-script-data-binding/","target":"/","count":1,"broken":false},{"source":"/pcm26/records/gui-script-data-binding/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/records/gui-script-data-binding/","target":"/pcm26/functions/","count":2,"broken":false},{"source":"/pcm26/records/gui-script-data-binding/","target":"/pcm26/graph/","count":5,"broken":false},{"source":"/pcm26/records/gui-script-data-binding/","target":"/pcm26/gui/","count":1,"broken":false},{"source":"/pcm26/records/gui-script-data-binding/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/records/gui-script-data-binding/","target":"/pcm26/records/phase-91-addinterface/","count":1,"broken":false},{"source":"/pcm26/records/gui-script-data-binding/","target":"/pcm26/vm/","count":1,"broken":false},{"source":"/pcm26/records/gui-script-data-binding/","target":"/pcm26/workbench/","count":1,"broken":false},{"source":"/pcm26/records/phase-110-method-table-scan/","target":"/","count":1,"broken":false},{"source":"/pcm26/records/phase-110-method-table-scan/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/records/phase-110-method-table-scan/","target":"/pcm26/graph/","count":2,"broken":false},{"source":"/pcm26/records/phase-110-method-table-scan/","target":"/pcm26/gui/","count":1,"broken":false},{"source":"/pcm26/records/phase-110-method-table-scan/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/records/phase-110-method-table-scan/","target":"/pcm26/workbench/","count":1,"broken":false},{"source":"/pcm26/records/phase-130-vm-stack-count/","target":"/","count":1,"broken":false},{"source":"/pcm26/records/phase-130-vm-stack-count/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/records/phase-130-vm-stack-count/","target":"/pcm26/graph/","count":2,"broken":false},{"source":"/pcm26/records/phase-130-vm-stack-count/","target":"/pcm26/gui/","count":1,"broken":false},{"source":"/pcm26/records/phase-130-vm-stack-count/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/records/phase-130-vm-stack-count/","target":"/pcm26/vm/","count":1,"broken":false},{"source":"/pcm26/records/phase-130-vm-stack-count/","target":"/pcm26/workbench/","count":1,"broken":false},{"source":"/pcm26/records/phase-135-join-registration/","target":"/","count":1,"broken":false},{"source":"/pcm26/records/phase-135-join-registration/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/records/phase-135-join-registration/","target":"/pcm26/database/","count":1,"broken":false},{"source":"/pcm26/records/phase-135-join-registration/","target":"/pcm26/functions/","count":1,"broken":false},{"source":"/pcm26/records/phase-135-join-registration/","target":"/pcm26/graph/","count":3,"broken":false},{"source":"/pcm26/records/phase-135-join-registration/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/records/phase-135-join-registration/","target":"/pcm26/records/phase-25-26-coach-schema/","count":1,"broken":false},{"source":"/pcm26/records/phase-135-join-registration/","target":"/pcm26/vm/","count":1,"broken":false},{"source":"/pcm26/records/phase-157-handoff/","target":"/","count":1,"broken":false},{"source":"/pcm26/records/phase-157-handoff/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/records/phase-157-handoff/","target":"/pcm26/checkpoint/","count":1,"broken":false},{"source":"/pcm26/records/phase-157-handoff/","target":"/pcm26/graph/","count":1,"broken":false},{"source":"/pcm26/records/phase-157-handoff/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/records/phase-25-26-coach-schema/","target":"/","count":1,"broken":false},{"source":"/pcm26/records/phase-25-26-coach-schema/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/records/phase-25-26-coach-schema/","target":"/pcm26/database/","count":1,"broken":false},{"source":"/pcm26/records/phase-25-26-coach-schema/","target":"/pcm26/fields/","count":5,"broken":false},{"source":"/pcm26/records/phase-25-26-coach-schema/","target":"/pcm26/functions/","count":1,"broken":false},{"source":"/pcm26/records/phase-25-26-coach-schema/","target":"/pcm26/graph/","count":5,"broken":false},{"source":"/pcm26/records/phase-25-26-coach-schema/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/records/phase-25-26-coach-schema/","target":"/pcm26/records/phase-135-join-registration/","count":1,"broken":false},{"source":"/pcm26/records/phase-25-26-coach-schema/","target":"/pcm26/staff/","count":1,"broken":false},{"source":"/pcm26/records/phase-25-26-coach-schema/","target":"/pcm26/workbench/","count":1,"broken":false},{"source":"/pcm26/records/phase-40-pak-index/","target":"/","count":1,"broken":false},{"source":"/pcm26/records/phase-40-pak-index/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/records/phase-40-pak-index/","target":"/pcm26/graph/","count":3,"broken":false},{"source":"/pcm26/records/phase-40-pak-index/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/records/phase-40-pak-index/","target":"/pcm26/vm/","count":1,"broken":false},{"source":"/pcm26/records/phase-53-vm-loader/","target":"/","count":1,"broken":false},{"source":"/pcm26/records/phase-53-vm-loader/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/records/phase-53-vm-loader/","target":"/pcm26/graph/","count":2,"broken":false},{"source":"/pcm26/records/phase-53-vm-loader/","target":"/pcm26/gui/","count":1,"broken":false},{"source":"/pcm26/records/phase-53-vm-loader/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/records/phase-53-vm-loader/","target":"/pcm26/vm/","count":1,"broken":false},{"source":"/pcm26/records/phase-53-vm-loader/","target":"/pcm26/workbench/","count":1,"broken":false},{"source":"/pcm26/records/phase-91-addinterface/","target":"/","count":1,"broken":false},{"source":"/pcm26/records/phase-91-addinterface/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/records/phase-91-addinterface/","target":"/pcm26/functions/","count":1,"broken":false},{"source":"/pcm26/records/phase-91-addinterface/","target":"/pcm26/graph/","count":3,"broken":false},{"source":"/pcm26/records/phase-91-addinterface/","target":"/pcm26/gui/","count":1,"broken":false},{"source":"/pcm26/records/phase-91-addinterface/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/records/phase-91-addinterface/","target":"/pcm26/records/gui-script-data-binding/","count":1,"broken":false},{"source":"/pcm26/records/staff-hire-fire-flow/","target":"/","count":1,"broken":false},{"source":"/pcm26/records/staff-hire-fire-flow/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/records/staff-hire-fire-flow/","target":"/pcm26/database/","count":1,"broken":false},{"source":"/pcm26/records/staff-hire-fire-flow/","target":"/pcm26/fields/","count":12,"broken":false},{"source":"/pcm26/records/staff-hire-fire-flow/","target":"/pcm26/functions/","count":3,"broken":false},{"source":"/pcm26/records/staff-hire-fire-flow/","target":"/pcm26/graph/","count":3,"broken":false},{"source":"/pcm26/records/staff-hire-fire-flow/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/records/staff-hire-fire-flow/","target":"/pcm26/staff/","count":1,"broken":false},{"source":"/pcm26/records/staff-hire-fire-flow/","target":"/pcm26/workbench/","count":1,"broken":false},{"source":"/pcm26/review/","target":"/pcm26/","count":1,"broken":false},{"source":"/pcm26/review/","target":"/pcm26/graph/","count":1,"broken":false},{"source":"/pcm26/review/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/review/","target":"/pcm26/progress/","count":1,"broken":false},{"source":"/pcm26/review/","target":"/pcm26/traceability/","count":1,"broken":false},{"source":"/pcm26/review/","target":"/pcm26/workbench/","count":1,"broken":false},{"source":"/pcm26/search/","target":"/pcm26/","count":1,"broken":false},{"source":"/pcm26/search/","target":"/pcm26/fields/","count":1,"broken":false},{"source":"/pcm26/search/","target":"/pcm26/functions/","count":1,"broken":false},{"source":"/pcm26/search/","target":"/pcm26/graph/","count":1,"broken":false},{"source":"/pcm26/search/","target":"/pcm26/workbench/","count":2,"broken":false},{"source":"/pcm26/staff/","target":"/","count":1,"broken":false},{"source":"/pcm26/staff/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/timeline/","target":"/pcm26/","count":1,"broken":false},{"source":"/pcm26/timeline/","target":"/pcm26/graph/","count":1,"broken":false},{"source":"/pcm26/timeline/","target":"/pcm26/issues/","count":1,"broken":false},{"source":"/pcm26/timeline/","target":"/pcm26/progress/","count":1,"broken":false},{"source":"/pcm26/timeline/","target":"/pcm26/records/gui-script-data-binding/","count":1,"broken":false},{"source":"/pcm26/timeline/","target":"/pcm26/records/phase-110-method-table-scan/","count":1,"broken":false},{"source":"/pcm26/timeline/","target":"/pcm26/records/phase-130-vm-stack-count/","count":1,"broken":false},{"source":"/pcm26/timeline/","target":"/pcm26/records/phase-135-join-registration/","count":1,"broken":false},{"source":"/pcm26/timeline/","target":"/pcm26/records/phase-157-handoff/","count":1,"broken":false},{"source":"/pcm26/timeline/","target":"/pcm26/records/phase-25-26-coach-schema/","count":1,"broken":false},{"source":"/pcm26/timeline/","target":"/pcm26/records/phase-40-pak-index/","count":1,"broken":false},{"source":"/pcm26/timeline/","target":"/pcm26/records/phase-53-vm-loader/","count":1,"broken":false},{"source":"/pcm26/timeline/","target":"/pcm26/records/phase-91-addinterface/","count":1,"broken":false},{"source":"/pcm26/timeline/","target":"/pcm26/records/staff-hire-fire-flow/","count":1,"broken":false},{"source":"/pcm26/traceability/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/traceability/","target":"/pcm26/cross-references/","count":1,"broken":false},{"source":"/pcm26/traceability/","target":"/pcm26/fields/","count":1,"broken":false},{"source":"/pcm26/traceability/","target":"/pcm26/functions/","count":1,"broken":false},{"source":"/pcm26/traceability/","target":"/pcm26/graph/","count":1,"broken":false},{"source":"/pcm26/traceability/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/traceability/","target":"/pcm26/review/","count":1,"broken":false},{"source":"/pcm26/traceability/","target":"/pcm26/workbench/","count":1,"broken":false},{"source":"/pcm26/vm/","target":"/","count":1,"broken":false},{"source":"/pcm26/vm/","target":"/pcm26/","count":2,"broken":false},{"source":"/pcm26/workbench/","target":"/pcm26/","count":1,"broken":false},{"source":"/pcm26/workbench/","target":"/pcm26/graph/","count":1,"broken":false},{"source":"/pcm26/workbench/","target":"/pcm26/history/","count":1,"broken":false},{"source":"/pcm26/workbench/","target":"/pcm26/issues/","count":1,"broken":false},{"source":"/pcm26/workbench/","target":"/pcm26/search/","count":1,"broken":false},{"source":"/pcm26/workbench/","target":"/pcm26/timeline/","count":1,"broken":false},{"source":"/qqbot/","target":"/","count":2,"broken":false},{"source":"/qqbot/","target":"/search.html","count":1,"broken":false},{"source":"/releases/","target":"/","count":2,"broken":false},{"source":"/releases/","target":"/pcm26/","count":1,"broken":false},{"source":"/releases/","target":"/search.html","count":1,"broken":false},{"source":"/search.html","target":"/","count":1,"broken":false},{"source":"/site/health/","target":"/","count":1,"broken":false},{"source":"/site/health/","target":"/search.html","count":1,"broken":false},{"source":"/site/health/","target":"/sitemap.html","count":1,"broken":false},{"source":"/sitemap.html","target":"/","count":2,"broken":false},{"source":"/sitemap.html","target":"/ai/","count":1,"broken":false},{"source":"/sitemap.html","target":"/bililive/","count":1,"broken":false},{"source":"/sitemap.html","target":"/changelog/","count":1,"broken":false},{"source":"/sitemap.html","target":"/colophon/","count":1,"broken":false},{"source":"/sitemap.html","target":"/ds-proxy/","count":1,"broken":false},{"source":"/sitemap.html","target":"/exesystem/","count":1,"broken":false},{"source":"/sitemap.html","target":"/notice/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/checkpoint/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/cross-references/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/database/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/fields/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/flow/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/functions/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/graph/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/gui/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/history/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/issues/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/mods/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/phases/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/progress/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/records/gui-script-data-binding/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/records/phase-110-method-table-scan/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/records/phase-130-vm-stack-count/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/records/phase-135-join-registration/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/records/phase-157-handoff/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/records/phase-25-26-coach-schema/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/records/phase-40-pak-index/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/records/phase-53-vm-loader/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/records/phase-91-addinterface/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/records/staff-hire-fire-flow/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/review/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/search/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/staff/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/timeline/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/traceability/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/vm/","count":1,"broken":false},{"source":"/sitemap.html","target":"/pcm26/workbench/","count":1,"broken":false},{"source":"/sitemap.html","target":"/qqbot/","count":1,"broken":false},{"source":"/sitemap.html","target":"/releases/","count":1,"broken":false},{"source":"/sitemap.html","target":"/search.html","count":3,"broken":false},{"source":"/sitemap.html","target":"/site/health/","count":1,"broken":false},{"source":"/sitemap.html","target":"/teyvat/","count":1,"broken":false},{"source":"/sitemap.html","target":"/teyvat/chapters.html","count":1,"broken":false},{"source":"/sitemap.html","target":"/teyvat/characters.html","count":1,"broken":false},{"source":"/sitemap.html","target":"/teyvat/entries.html","count":1,"broken":false},{"source":"/sitemap.html","target":"/teyvat/timeline3d.html","count":1,"broken":false},{"source":"/sitemap.html","target":"/works/","count":1,"broken":false},{"source":"/sitemap.html","target":"/works/catalog.html","count":1,"broken":false},{"source":"/teyvat/","target":"/","count":1,"broken":false},{"source":"/teyvat/","target":"/search.html","count":1,"broken":false},{"source":"/teyvat/","target":"/teyvat/act.html","count":1,"broken":false},{"source":"/teyvat/","target":"/teyvat/chapters.html","count":1,"broken":false},{"source":"/teyvat/","target":"/teyvat/entries.html","count":1,"broken":false},{"source":"/teyvat/","target":"/teyvat/timeline3d.html","count":1,"broken":false},{"source":"/teyvat/act.html","target":"/","count":1,"broken":false},{"source":"/teyvat/act.html","target":"/search.html","count":1,"broken":false},{"source":"/teyvat/act.html","target":"/teyvat/","count":2,"broken":false},{"source":"/teyvat/act.html","target":"/teyvat/chapters.html","count":1,"broken":false},{"source":"/teyvat/act.html","target":"/teyvat/entries.html","count":1,"broken":false},{"source":"/teyvat/chapters.html","target":"/","count":1,"broken":false},{"source":"/teyvat/chapters.html","target":"/search.html","count":1,"broken":false},{"source":"/teyvat/chapters.html","target":"/teyvat/","count":2,"broken":false},{"source":"/teyvat/chapters.html","target":"/teyvat/entries.html","count":1,"broken":false},{"source":"/teyvat/characters.html","target":"/search.html","count":1,"broken":false},{"source":"/teyvat/characters.html","target":"/teyvat/","count":1,"broken":false},{"source":"/teyvat/characters.html","target":"/teyvat/chapters.html","count":1,"broken":false},{"source":"/teyvat/entries.html","target":"/","count":1,"broken":false},{"source":"/teyvat/entries.html","target":"/search.html","count":1,"broken":false},{"source":"/teyvat/entries.html","target":"/teyvat/","count":2,"broken":false},{"source":"/teyvat/entries.html","target":"/teyvat/chapters.html","count":1,"broken":false},{"source":"/teyvat/timeline3d.html","target":"/teyvat/","count":1,"broken":false},{"source":"/teyvat/timeline3d.html","target":"/teyvat/act.html","count":1,"broken":false},{"source":"/teyvat/timeline3d.html","target":"/teyvat/chapters.html","count":1,"broken":false},{"source":"/works/","target":"/","count":1,"broken":false},{"source":"/works/","target":"/works/catalog.html","count":1,"broken":false},{"source":"/works/catalog.html","target":"/","count":1,"broken":false},{"source":"/works/catalog.html","target":"/bikes-and-teyvat-models/","count":1,"broken":true},{"source":"/works/catalog.html","target":"/search.html","count":1,"broken":false},{"source":"/works/catalog.html","target":"/works/","count":3,"broken":false}]}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const graph = JSON.parse($('data').textContent);
+const groups = [
+  { name:'主站', color:'#3366ed', x:.27, y:.38 },
+  { name:'PCM26', color:'#009b91', x:.63, y:.38 },
+  { name:'研究记录', color:'#8960dc', x:.73, y:.69 },
+  { name:'提瓦特', color:'#e18a20', x:.30, y:.75 },
+  { name:'死链 / 孤岛', color:'#d72f46', x:.5, y:.87 }
+];
+const aliases = new Map([
+  ['/', '首页'], ['/pcm26/', 'PCM26'], ['/teyvat/', '提瓦特纪行'],
+  ['/pcm26/graph/', '证据图谱'], ['/pcm26/functions/', '函数索引'], ['/pcm26/fields/', '字段索引']
+]);
+function displayPath(id) {
+  try { return decodeURI(id); } catch { return id; }
+}
+function make(tag, parent, attrs = {}) {
+  const el = parent instanceof SVGElement ? document.createElementNS(parent.namespaceURI, tag) : document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  parent.append(el);
+  return el;
+}
+function groupOf(n) {
+  if (n.missing || n.orphan) return groups[4];
+  if (n.id.startsWith('/teyvat/')) return groups[3];
+  if (n.id.startsWith('/pcm26/records/')) return groups[2];
+  return n.id.startsWith('/pcm26/') ? groups[1] : groups[0];
+}
+for (const [key, value] of Object.entries(graph.summary)) {
+  $(key).textContent = value;
+  if (value && ['brokenLinks','orphans'].includes(key)) $(key).parentElement.classList.add('alert');
+}
+for (const group of groups) {
+  const item = make('span', $('legend'));
+  make('i', item, {class:'dot'}).style.setProperty('--color', group.color);
+  item.append(group.name);
+}
+const nodes = graph.nodes.map(n => {
+  const group = groupOf(n);
+  const path = displayPath(n.id);
+  const label = aliases.get(n.id) || n.title.split(/\s+[·|｜]\s*/)[0] || path;
+  const status = n.missing ? '死链' : n.orphan ? '孤岛' : '';
+  const el = make('g', $('points'), {class:'vertex', role:'button', tabindex:0,
+    'aria-label': `${status} ${label} ${path}，入度 ${n.inDegree}，出度 ${n.outDegree}`});
+  el.style.setProperty('--color', group.color);
+  el.classList.toggle('problem', !!status);
+  const halo = make('circle', el, {class:'halo', fill:group.color, 'fill-opacity':.13});
+  const core = make('circle', el, {class:'core', fill:group.color});
+  const text = make('text', el);
+  text.textContent = (status ? status + ' · ' : '') + (label.length > 13 ? label.slice(0,12)+'…' : label);
+  return {...n, group, path, label, status, el, halo, core, text, incoming:new Set(), outgoing:new Set()};
+});
+const byId = new Map(nodes.map(n => [n.id,n]));
+const edges = graph.edges.map(e => {
+  const a = byId.get(e.source), b = byId.get(e.target);
+  a.outgoing.add(b);
+  b.incoming.add(a);
+  const line = make('path', $('lines'), {class:e.broken ? 'edge broken' : 'edge'});
+  if (e.broken) line.setAttribute('stroke-dasharray','5 4');
+  return {a, b, line, broken:e.broken};
+});
+const priority = [...nodes].sort((a,b) => Number(!!b.status)-Number(!!a.status) ||
+  (b.inDegree + b.outDegree * .35) - (a.inDegree + a.outDegree * .35));
+let selected = null, hovered = null, issues = false, labels = true, direction = 'incoming', sort = 'inDegree';
+let width, height, zoom = 1, dx = 0, dy = 0;
+const map = $('map');
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi,v));
+
+// Fixed spiral seeds, local repulsion, link springs and a weak pull towards each group.
+// Settle once per viewport change, so the graph stays still while it is being read.
+function layout() {
+  width = map.clientWidth;
+  height = map.clientHeight;
+  if (!width || !height) return;
+  const step = Math.min(150, Math.sqrt(width * height / Math.max(nodes.length,1)));
+  const compact = width < height;
+  const size = clamp(step / 90, .53, 1.18);
+  const maxIn = Math.max(1,...nodes.map(n => n.inDegree));
+  nodes.forEach((n,i) => {
+    const {x,y} = n.group;
+    n.cx = width * (compact ? y : x);
+    n.cy = height * (compact ? x : y);
+    n.x = n.cx + Math.cos(2.4*i) * step * .7;
+    n.y = n.cy + Math.sin(2.4*i) * step * .7;
+    n.r = (5.5 + 15 * Math.sqrt(n.inDegree / maxIn)) * size;
+    n.halo.setAttribute('r', n.r + 4 * size);
+    n.core.setAttribute('r', n.r);
+    n.text.style.fontSize = clamp(step * .14, 11, 14) + 'px';
+  });
+  function push(a,b,x,y,strength) {
+    a.fx += x * strength; b.fx -= x * strength;
+    a.fy += y * strength; b.fy -= y * strength;
+  }
+  const rounds = 160;
+  for (let round=0; round<rounds; round++) {
+    for (const n of nodes) {
+      n.fx = (n.cx - n.x) * .07;
+      n.fy = (n.cy - n.y) * .07;
+    }
+    for (let i=0; i<nodes.length; i++) {
+      const a = nodes[i];
+      for (let j=i+1; j<nodes.length; j++) {
+        const b = nodes[j];
+        const x = a.x-b.x, y = a.y-b.y;
+        const d = Math.max(1, Math.hypot(x,y));
+        const repel = .017 * (step/d)**2 * Math.min(1,step*1.7/d);
+        const gap = Math.max(0,(a.r+b.r+step*.34)/d-1);
+        push(a,b,x,y,repel + gap*.35);
+      }
+    }
+    for (const {a,b} of edges) {
+      const x = b.x-a.x, y = b.y-a.y;
+      const k = a.group === b.group ? .012 : .003;
+      push(a,b,x,y, k * (1 - step / Math.max(1,Math.hypot(x,y))));
+    }
+    const limit = step * (.12 * (1-round/rounds) + .002);
+    for (const n of nodes) {
+      const margin = step * .8;
+      n.fx += .18 * (Math.max(0,margin-n.x) - Math.max(0,margin-width+n.x));
+      n.fy += .18 * (Math.max(0,margin-n.y) - Math.max(0,margin-height+n.y));
+      const pad = n.r + 10;
+      n.x = clamp(n.x+clamp(n.fx,-limit,limit),pad,width-pad);
+      n.y = clamp(n.y+clamp(n.fy,-limit,limit),pad,height-pad);
+    }
+  }
+  for (const n of nodes) n.el.setAttribute('transform',`translate(${n.x} ${n.y})`);
+  for (const {a,b,line} of edges) {
+    const x = b.x-a.x, y = b.y-a.y;
+    const dist = Math.max(1,Math.hypot(x,y));
+    const s = (a.r+1)/dist, t = (b.r+2)/dist;
+    line.setAttribute('d',`M${a.x+x*s} ${a.y+y*s} Q${(a.x+b.x)/2-y*.08} ${(a.y+b.y)/2+x*.08} ${b.x-x*t} ${b.y-y*t}`);
+  }
+  for (const n of nodes) n.tw = n.text.getComputedTextLength();
+  resetView();
+}
+
+function matches(n) {
+  if (selected) return selected[direction].has(n);
+  const q = $('search').value.toLowerCase().trim();
+  return (!issues || n.status) && [n.title,n.label,n.id,n.path,n.status].some(s => s.toLowerCase().includes(q));
+}
+function paint() {
+  if (!width || !height) return;
+  const focus = hovered || selected;
+  const filtered = !selected && (issues || $('search').value.trim());
+  for (const {a,b,line,broken} of edges) {
+    const active = focus === a || focus === b;
+    const color = broken ? groups[4].color : active ? focus.group.color :
+      a.group === b.group ? a.group.color : '#8597b8';
+    line.setAttribute('stroke',color);
+    line.setAttribute('stroke-width',broken || active ? 1.8 : 1);
+    line.setAttribute('opacity',broken ? 1 : active ? .76 : focus || filtered ? .045 : .21);
+    if (active || broken) line.setAttribute('marker-end','url(#arrow)');
+    else line.removeAttribute('marker-end');
+  }
+  const boxes = [];
+  let count = 0;
+  for (const n of priority) {
+    const near = focus && (n === focus || focus.incoming.has(n) || focus.outgoing.has(n));
+    const dim = focus ? !near : filtered && !matches(n);
+    n.el.classList.toggle('dim',!!dim);
+    n.el.classList.toggle('active',n === focus);
+    n.el.setAttribute('aria-pressed', n === selected);
+    n.text.style.visibility = 'hidden';
+    if (!labels || dim || (count >= Math.max(6,width*height/30000)*zoom && !n.status)) continue;
+    // Prefer the space below a node. Hide a label if it would cover another node.
+    for (const side of [1,-1]) {
+      const y = n.y + side * (n.r + 15);
+      const l = n.x - n.tw/2 - 4, r = n.x + n.tw/2 + 4;
+      if (l < 0 || r > width || y < 9 || y > height-9) continue;
+      if (boxes.some(b => b.r > l && b.l < r && Math.abs(b.y-y)<20)) continue;
+      if (nodes.some(b => b!==n && b.x+b.r > l && b.x-b.r < r && Math.abs(b.y-y)<b.r+11)) continue;
+      boxes.push({l,r,y});
+      n.text.setAttribute('y',y-n.y+5);
+      n.text.style.visibility = 'visible';
+      count++;
+      break;
+    }
+  }
+}
+
+function refresh() {
+  $('browse').hidden = !!selected;
+  $('detail').hidden = !selected;
+  $('all').setAttribute('aria-pressed',!issues);
+  $('issues').setAttribute('aria-pressed',issues);
+  $('all').querySelector('span').textContent = graph.summary.pages;
+  $('issues').querySelector('span').textContent = nodes.filter(n => n.status).length;
+  if (selected) {
+    $('name').textContent = (selected.status ? selected.status+' · ' : '') + selected.title;
+    $('name').classList.toggle('issue',!!selected.status);
+    $('path').textContent = selected.path;
+    for (const key of ['incoming','outgoing']) {
+      $(key).setAttribute('aria-pressed',key===direction);
+      $(key).querySelector('span').textContent = selected[key].size;
+      $(key).disabled = !selected[key].size;
+    }
+  }
+  $('columnName').textContent = !selected ? '页面' : direction==='incoming' ? '来源页面' : '目标页面';
+  for (const key of ['inDegree','outDegree']) $(key).setAttribute('aria-pressed',sort===key);
+  const list = nodes.filter(n => matches(n) && (issues || selected || !n.missing)).sort((a,b) => b[sort]-a[sort]);
+  const rows = $('rows');
+  rows.replaceChildren();
+  rows.scrollTop = 0;
+  if (!list.length) {
+    make('div', rows, {class:'empty'}).textContent = selected ? '没有跨页链接' :
+      issues && !$('search').value ? '没有死链或孤岛页' : '没有匹配的页面';
+  }
+  for (const n of list) {
+    const row = make('button',rows,{class:'row',title:n.title+'\n'+n.path});
+    const cell = make('span',row,{class:'rowName'});
+    make('i',cell,{class:'dot'}).style.setProperty('--color',n.group.color);
+    const name = make('div',cell);
+    make('strong',name,{class:n.status ? 'issue' : ''}).textContent = (n.status ? n.status+' · ' : '') + n.label;
+    make('small',name).textContent = n.path;
+    make('b',row).textContent = n.inDegree;
+    make('b',row).textContent = n.outDegree;
+    row.onclick = () => select(n);
+    row.onpointerenter = () => { hovered = n; paint(); };
+    row.onpointerleave = () => { hovered = null; paint(); };
+  }
+  hovered = null;
+  paint();
+}
+function select(n) {
+  selected = n;
+  $('tip').hidden = true;
+  if (n) {
+    direction = n.inDegree ? 'incoming' : 'outgoing';
+    if (zoom > 1) {
+      dx = width/2 - n.x*zoom;
+      dy = height/2 - n.y*zoom;
+      transform();
+    }
+  }
+  refresh();
+  if (n) $('back').focus({preventScroll:true});
+}
+for (const key of ['incoming','outgoing']) $(key).onclick = () => { direction = key; refresh(); };
+for (const key of ['inDegree','outDegree']) $(key).onclick = () => { sort = key; refresh(); };
+for (const key of ['all','issues']) $(key).onclick = () => { issues = key === 'issues'; refresh(); };
+$('search').oninput = refresh;
+$('back').onclick = () => { select(null); $('search').focus({preventScroll:true}); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && selected) $('back').click(); });
+$('labels').onclick = () => {
+  labels = !labels;
+  $('labels').setAttribute('aria-checked',labels);
+  paint();
+};
+$('export').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(graph,null,2)+'\n'],{type:'application/json'}));
+  a.download = 'links-graph.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href),1000);
+};
+
+function transform() {
+  $('scene').setAttribute('transform',`translate(${dx} ${dy}) scale(${zoom})`);
+  $('scale').textContent = Math.round(zoom*100) + '%';
+}
+function resetView() {
+  zoom = 1;
+  dx = dy = 0;
+  transform();
+  paint();
+}
+function scale(factor,x = width/2,y = height/2) {
+  const next = clamp(zoom*factor,.5,4);
+  dx = x-(x-dx)*next/zoom;
+  dy = y-(y-dy)*next/zoom;
+  zoom = next;
+  transform();
+  paint();
+}
+$('plus').onclick = () => scale(1.25);
+$('minus').onclick = () => scale(.8);
+$('fit').onclick = resetView;
+map.addEventListener('wheel', e => {
+  e.preventDefault();
+  const rect = map.getBoundingClientRect();
+  scale(e.deltaY > 0 ? .9 : 1/.9, e.clientX-rect.left, e.clientY-rect.top);
+},{passive:false});
+
+let drag;
+map.onpointerdown = e => {
+  if (!e.isPrimary || e.button !== 0) return;
+  drag = { x:e.clientX, y:e.clientY, dx, dy, moved:false };
+  $('tip').hidden = true;
+  map.setPointerCapture(e.pointerId);
+};
+map.onpointermove = e => {
+  if (!drag || !e.isPrimary) return;
+  const x = e.clientX-drag.x, y = e.clientY-drag.y;
+  if (!drag.moved && Math.hypot(x,y)<4) return;
+  drag.moved = true;
+  map.classList.add('moving');
+  dx = drag.dx+x;
+  dy = drag.dy+y;
+  transform();
+};
+map.onpointerup = e => {
+  if (!drag || !e.isPrimary) return;
+  if (!drag.moved) {
+    const target = document.elementFromPoint(e.clientX,e.clientY)?.closest('.vertex');
+    select(nodes.find(n => n.el === target) || null);
+  }
+  drag = null;
+  map.classList.remove('moving');
+};
+map.onpointercancel = () => { drag = null; map.classList.remove('moving'); };
+for (const n of nodes) {
+  n.el.onkeydown = e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(n); }
+  };
+  n.el.onpointerenter = e => {
+    if (drag || e.pointerType === 'touch') return;
+    hovered = n;
+    paint();
+    const tip = $('tip'), rect = tip.parentElement.getBoundingClientRect();
+    tip.textContent = (n.status ? n.status+' · ' : '') + n.title+'\n'+n.path+`\n入度 ${n.inDegree}    出度 ${n.outDegree}`;
+    tip.hidden = false;
+    tip.style.left = clamp(e.clientX-rect.left+14,6,rect.width-tip.offsetWidth-6)+'px';
+    tip.style.top = clamp(e.clientY-rect.top+14,6,rect.height-tip.offsetHeight-6)+'px';
+  };
+  n.el.onpointerleave = () => { $('tip').hidden = true; hovered = null; paint(); };
+}
+refresh();
+new ResizeObserver(layout).observe(map);
+</script>
+</body>
+</html>

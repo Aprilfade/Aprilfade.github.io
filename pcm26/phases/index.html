@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <title>PHASE · 汉化与 Mod 进度 | PCM26 研究档案</title>
+  <meta name="description" content="对照 PCM26 汉化、派蒙助手、合同谈判与赛季挑战的交接版本，追踪超级 Mod 从规划到双模块本地验收的进展。">
+  <link rel="canonical" href="https://aprilfade.github.io/pcm26/phases/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PHASE · 汉化与 Mod 进度 | PCM26 研究档案">
+  <meta property="og:description" content="对照 PCM26 汉化、派蒙助手、合同谈判与赛季挑战的交接版本，追踪超级 Mod 从规划到双模块本地验收的进展。">
+  <meta property="og:url" content="https://aprilfade.github.io/pcm26/phases/">
+  <meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PHASE · 汉化与 Mod 进度 | PCM26 研究档案">
+  <meta name="twitter:description" content="对照 PCM26 汉化、派蒙助手、合同谈判与赛季挑战的交接版本，追踪超级 Mod 从规划到双模块本地验收的进展。">
+  <meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "PHASE · 汉化与 Mod 进度",
+      "description": "对照 PCM26 汉化、派蒙助手、合同谈判与赛季挑战的交接版本，追踪超级 Mod 从规划到双模块本地验收的进展。",
+      "url": "https://aprilfade.github.io/pcm26/phases/",
+      "image": "https://aprilfade.github.io/avatar.jpg",
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://aprilfade.github.io/pcm26/phases/",
+      "author": {
+        "@type": "Person",
+        "@id": "https://aprilfade.github.io/#person",
+        "name": "伴星不摸鱼",
+        "url": "https://aprilfade.github.io/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/project-notes.css">
+  <link rel="stylesheet" href="../../assets/print.css" media="print">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="shell">
+    <header class="mast">
+      <a class="brand" href="../">PCM26 / 研究档案</a>
+      <nav aria-label="项目导航">
+        <a href="./" aria-current="page">PHASE · 项目进度</a>
+        <a href="../mods/">原生 Mod 机制</a>
+        <a href="../../search.html">站内搜索</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="lead">
+        <div>
+          <div class="kicker">PRO CYCLING MANAGER 2026 / PHASE</div>
+          <h1>汉化与 Mod 进度</h1>
+          <p>汉化已覆盖九成以上文本。合同谈判和赛季挑战各有独立发布包。把两种玩法合在一起的超级 Mod 已在本地打包，尚未公开发布。</p>
+        </div>
+        <img src="../assets/ride-profile.svg" width="500" height="204" alt="" loading="eager" decoding="async">
+      </div>
+      <nav class="jump" aria-label="本页目录">
+        <a href="#snapshot">交接快照</a>
+        <a href="#versions">版本沿革</a>
+        <a href="#research">研究节点</a>
+        <a href="#plan">阶段 A–G</a>
+        <a href="#sources">查阅资料</a>
+      </nav>
+
+      <section id="snapshot" aria-labelledby="snapshot-title">
+        <div class="kicker">HANDOVER / <time datetime="2027-01-01T04:25">2027-01-01 04:25</time></div>
+        <h2 id="snapshot-title">交接时，哪些已经能用？</h2>
+        <p>下表保留交接时的版本。时间指交接文档的生成时间，各项目独立编号。<a href="#versions">后续版本和验收结果见下方</a>。</p>
+        <table aria-labelledby="snapshot-title">
+          <thead>
+            <tr><th scope="col">项目</th><th scope="col">交接版本</th><th scope="col">当时状态</th><th scope="col">玩家能看到什么</th></tr>
+          </thead>
+          <tbody>
+            <tr id="zh-snapshot">
+              <th scope="row"><a href="#translation">简体中文补丁</a><small>Dansk 文本列</small></th>
+              <td><span class="version">v0.8.6-preview</span></td>
+              <td><span class="state preview">预览版</span></td>
+              <td><strong>5435/5563</strong> 条译文 · 97.7%
+                <progress aria-label="交接时汉化覆盖率" value="5435" max="5563">97.7%</progress>
+                切换到 Dansk 即可看中文，其他语言保持原样。属性提示改用两字缩写。
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">派蒙助手<small>独立工具</small></th>
+              <td><span class="version">v2.11</span></td>
+              <td><span class="state">已发布</span></td>
+              <td>个人模式赛事悬浮窗、经理模式助手。项目 README 记载的发布包日期为 <time datetime="2026-12-07">2026-12-07</time>。</td>
+            </tr>
+            <tr id="nego-snapshot">
+              <th scope="row"><a href="#negotiation">nego-mod</a><small>个人模式</small></th>
+              <td><span class="version">v1.3.0</span></td>
+              <td><span class="state">已发布</span></td>
+              <td>在车手资料页解约或续约。谈妥工资、角色和年限后，由游戏建立新合同。</td>
+            </tr>
+            <tr id="challenge-snapshot">
+              <th scope="row"><a href="#challenge">challenge-mod</a><small>经理模式</small></th>
+              <td><span class="version">v2.0.0</span></td>
+              <td><span class="state">已发布</span></td>
+              <td>9 类赛季挑战，铜、银、金三档奖金累加。默认 6 月报进度，12 月结算。</td>
+            </tr>
+            <tr id="super-snapshot">
+              <th scope="row"><a href="#supermod">supermod</a><small>超级 Mod</small></th>
+              <td>阶段 G</td>
+              <td><span class="state plan">规划中</span></td>
+              <td>两个独立包都覆盖 <code>PCM.cxe</code>，只能二选一。计划改用一个包承载两种玩法。</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="source">依据 <code>HANDOVER.md</code>§2、§4 和项目 README。两个 Mod 的发布标签分别为
+          <a href="https://github.com/Aprilfade/pcm2026-zh/releases/tag/nego-v1.3.0" rel="noopener">nego-v1.3.0</a> 和
+          <a href="https://github.com/Aprilfade/pcm2026-zh/releases/tag/challenge-v2.0.0" rel="noopener">challenge-v2.0.0</a>。</p>
+      </section>
+
+      <section id="versions" aria-labelledby="versions-title">
+        <div class="kicker">VERSION HISTORY</div>
+        <h2 id="versions-title">按项目看关键变化</h2>
+        <p>每条线按本项目的版本顺序排列。日期旁标明了当时发生的事，未注明发布日期的版本只列改动。</p>
+        <div class="tracks">
+          <article class="track" id="translation">
+            <h3>汉化 · 从补译到字体适配</h3>
+            <ol>
+              <li><span class="version">v0.8.0-preview</span>
+                <p>Steam 于 <time datetime="2026-11-28">2026-11-28</time> 更新到 Build 26869579。文本库没变，字体补丁的位置需要重新确认。</p></li>
+              <li><span class="version">v0.8.4-preview</span>
+                <p>补译国家、地区和新闻。按英文原文匹配，避免两个文本库行序不同导致错译。</p></li>
+              <li><span class="version">v0.8.5-preview → v0.8.6-preview</span>
+                <p>先润色 92 条，再把“计时赛”等缩短为“计时”，并随包附上安装指南。</p></li>
+              <li><span class="version">v0.8.7-preview</span> · <span class="state preview">显示待验证</span>
+                <p>为 Build 27476508 更新字体映射。资源和补丁原始字节检查通过，游戏内中文显示仍待复核。</p></li>
+            </ol>
+            <p class="source"><code>CHANGELOG.md</code> 在 v0.8.4 按 LOC 表统计 5563 行，v0.8.5 构建清单验收 5560 条，其中译文 5435 条、保留原文 125 条。两种总数分开看。</p>
+          </article>
+
+          <article class="track" id="negotiation">
+            <h3>个人模式 · 从解约到多队续谈</h3>
+            <ol>
+              <li><span class="version">v1.1.0</span>
+                <p>游戏难度影响车队的初始耐心。谈崩后，同队有 30 天冷却，读档会清除冷却。</p></li>
+              <li><span class="version">v1.2.0</span>
+                <p>读取游戏给出的工资诉求和谈判次数上限。谈到一半退出，能从报价草稿接着谈。</p></li>
+              <li><span class="version">v1.3.0</span> · <span class="state">已发布</span>
+                <p>把最终报价交给游戏的签约函数。实机样例谈成月薪 340000、两年合同。</p></li>
+              <li><span class="version">v1.4.0</span> · <span class="state">独立版已发布</span>
+                <p><time datetime="2027-01-01">2027-01-01</time> 的实机记录显示，Decathlon 和 UAE 的报价可分别恢复。也修正了次年合同的读取逻辑。</p></li>
+            </ol>
+            <p class="source"><code>nego-mod/RELEASE_NOTES.md</code> · <a href="../mods/#nego">续约按钮怎样接到签约函数</a></p>
+          </article>
+
+          <article class="track" id="challenge">
+            <h3>经理模式 · 从三项挑战到分档结算</h3>
+            <ol>
+              <li><span class="version">0.1.0 → 0.3.0</span>
+                <p>从预算、积分、排名起步，加入车队成绩，再把挑战池改为配置文件。</p></li>
+              <li><span class="version">0.6.0 → 0.7.0</span>
+                <p>奖励分为铜、银、金三档。增加车手赛段胜、登台和总成绩黄衫天数。</p></li>
+              <li><span class="version">0.8.0 → 0.8.5</span>
+                <p>加入季中进度报告和离线模拟器，可以提前核对每项挑战的奖金。</p></li>
+              <li><span class="version">v2.0.0</span> · <span class="state">已发布</span>
+                <p>提供三档难度预设和主题变体。实机样例的九项奖金合计 10,100,000，与离线逐档计算一致。</p></li>
+            </ol>
+            <p class="source"><code>challenge-mod/CHANGELOG.md</code>、<code>HANDOVER.md</code> §4 · <a href="../mods/#challenge">看一笔赛段胜奖金怎么算</a></p>
+          </article>
+
+          <article class="track" id="supermod">
+            <h3>超级 Mod · 两种玩法共用一个包</h3>
+            <ol>
+              <li><span class="state plan">阶段 G · 融合规划</span>
+                <p>模块各自声明需要的脚本入口与字符串，由构建器统一分配，提前发现冲突。</p></li>
+              <li><span class="version">v0.1.0</span> · <span class="state preview">本地打包，尚未公开发布</span>
+                <p>默认包合并 challenge v2.0.0 和 nego v1.4.0。另有五个原型需要单独启用。</p></li>
+              <li><span class="state">双模块包 · 部分实机验收</span>
+                <p><time datetime="2027-01-01">2027-01-01</time> 的记录确认可进入经理仪表盘，也能恢复个人谈判草稿。该包出现过签约后报价残留、签约费记录和通知缺失。五模块测试包已跑通签约，默认双模块包仍需复验。</p></li>
+              <li><span class="state plan">跨季待复核</span>
+                <p>草稿能否跨月继续、次年合同能否生效、挑战能否按年重置，都需要更长的实机记录。</p></li>
+            </ol>
+            <p class="source"><code>docs/SUPERMOD_USAGE.md</code>、<code>docs/SUPERMOD_ACCEPTANCE.md</code> · <a href="../mods/#assembly">一个包怎样合并两套脚本</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="research" aria-labelledby="research-title">
+        <div class="kicker">RESEARCH / PHASE 40–157</div>
+        <h2 id="research-title">从找到脚本到让游戏加载它</h2>
+        <p>这里的数字是研究报告编号。前三份报告都生成于 <time datetime="2026-12-13">2026-12-13</time>，记录了三个不同的问题。</p>
+        <dl class="rows">
+          <div><dt><a href="../records/phase-40-pak-index/">Phase 40</a> · 文件在哪</dt><dd>在游戏资源包的目录里找到 <code>Content/Scripts/PCM.cxe</code>。当时只确定了文件位置，它是否承载脚本还需要验证。</dd></div>
+          <div><dt><a href="../records/phase-53-vm-loader/">Phase 53</a> · 接口怎么读</dt><dd>加载函数 <code>LoadInterface</code> 先读取接口数量，再逐个打开类型为 <code>0x30</code> 的数据块。</dd></div>
+          <div><dt><a href="../records/phase-135-join-registration/">Phase 135</a> · 怎样访问数据</dt><dd>找到 <code>Join</code>、<code>Join_iListFind</code> 和 <code>Join_iGet</code> 的外部函数注册位置。各参数怎么用仍需逐一核实。</dd></div>
+          <div><dt><a href="../records/phase-157-handoff/">Phase 157</a> · 交接</dt><dd><time datetime="2026-12-15">2026-12-15</time> 的静态交接记录中，原型只用于检查按钮显示和点击隐藏，尚未实现解约。当时预计游戏会及时加载 <code>Mod/Default</code>。</dd></div>
+          <div><dt>实机修正</dt><dd><time datetime="2026-12-30">2026-12-30</time> 的实测发现，游戏读取脚本时，<code>Mod/Default</code> 还没挂载。已验证的做法是用 <code>~mods</code> 里的包<a href="../mods/#vm">覆盖脚本</a>。</dd></div>
+        </dl>
+        <p class="source">依据 <code>PDB_Phase40_Report.md</code>、<code>PDB_Phase53_Report.md</code>、<code>PDB_Phase135_Report.md</code>、<code>CODEX_HANDOFF_Phase157.md</code> 和 <code>docs/NATIVE_RESEARCH_DIGEST.md</code> §0。更多记录见<a href="../timeline/">研究时间线</a>。</p>
+      </section>
+
+      <section id="plan" aria-labelledby="plan-title">
+        <div class="kicker">PHASE A–G</div>
+        <h2 id="plan-title">开发计划走到了哪一步？</h2>
+        <p>交接文档把开发工作分成 A 到 G。阶段日志只记到 A，另有版本说明和验收记录可以核对 B、G 的产出。</p>
+        <dl class="rows">
+          <div><dt>A · 整理研究资料</dt><dd>已生成跨专题摘要，归档 6615 份独立报告。统计的是报告份数，实机结论要逐项核对。</dd></div>
+          <div><dt>B · 多队并行谈判</dt><dd>个人模式 <a href="#negotiation">v1.4.0</a> 已有按车手和车队分别续谈的实机记录。</dd></div>
+          <div><dt>C、D · 通知与面板</dt><dd>计划加入谈判通知和合同面板。<a href="../mods/#ui">原生界面实验</a>有单独记录，不能据此认定这两项已交付。</dd></div>
+          <div><dt>E、F · 回归与研究</dt><dd>原计划扩大挑战模拟器的回归范围，并整理新机制提案。这两项缺少对应的阶段完成记录。</dd></div>
+          <div><dt>G · 超级 Mod</dt><dd>从融合方案走到<a href="#supermod">本地双模块包</a>，仍有跨季和签约收尾问题待复验。</dd></div>
+        </dl>
+        <p class="source"><code>HANDOVER.md</code> §7.1、<code>docs/HANDOVER_RESEARCH_REREAD_20270101.md</code>、<code>docs/RESEARCH_DIGEST_ALL.md</code>。</p>
+      </section>
+      <section id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">查阅资料</h2>
+        <p>可在<a href="https://github.com/Aprilfade/pcm2026-zh" rel="noopener">汉化项目仓库</a>查阅公开说明，或按标签核对<a href="https://github.com/Aprilfade/pcm2026-zh/releases" rel="noopener">发布记录</a>。本页也引用了本地交接与验收文档，文中实机样例仅对应记录中的版本和场景。</p>
+      </section>
+    </main>
+    <footer><a href="../">← PCM26 研究档案</a><a href="../mods/">继续读原生 Mod 机制 →</a></footer>
+  </div>
+</body>
+</html>

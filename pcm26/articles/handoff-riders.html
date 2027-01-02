@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="结论：改现有车手 + 改之前确认游戏进程已退出是最稳的。 — PCM26 研究文档">
+<title>自己动手：把 30 名"刘"姓中国车手加进游戏 · PCM26 研究文档</title>
+<link rel="canonical" href="https://aprilfade.github.io/pcm26/articles/handoff-riders.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="自己动手：把 30 名&quot;刘&quot;姓中国车手加进游戏 · PCM26 研究文档">
+<meta property="og:description" content="结论：改现有车手 + 改之前确认游戏进程已退出是最稳的。 — PCM26 研究文档">
+<meta property="og:url" content="https://aprilfade.github.io/pcm26/articles/handoff-riders.html">
+<meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="自己动手：把 30 名&quot;刘&quot;姓中国车手加进游戏 · PCM26 研究文档">
+<meta name="twitter:description" content="结论：改现有车手 + 改之前确认游戏进程已退出是最稳的。 — PCM26 研究文档">
+<meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body>
+<header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
+<main class="doc">
+<article>
+<h1 id="自己动手-把-30-名-刘-姓中国车手加进游戏">自己动手：把 30 名"刘"姓中国车手加进游戏</h1>
+<h2 id="文件">文件</h2>
+<ul>
+<li><code>riders-30.csv</code>：30 名车手的完整数值（可导入 Excel 或编辑器）</li>
+<li>数值规则：</li>
+<li>29 人姓 <code>Liu</code>，名见 CSV，属性随机 80–85，综合能力 80–85，潜力 87–92</li>
+<li>最后一行 <code>LKY Kai</code>：14 项属性全部 <strong>85</strong>，综合能力 <strong>85</strong>，潜力 92</li>
+<li>生日统一 <code>20130101</code>（2031 赛季 = 18 岁）</li>
+<li>地区必须是中国（<code>fkIDregion = 2501</code>）</li>
+</ul>
+<h2 id="用-lachiseditor-的做法">用 LachisEditor 的做法</h2>
+<ol>
+<li><strong>完全关闭 PCM2026</strong>（游戏运行时退出会用它内存里的数据覆盖存档，改动会丢）</li>
+<li>打开 LachisEditor，载入要改的数据（生涯存档 <code>Career_2.cdb</code> 或基础库 <code>OfficialRelease.cdb</code>）</li>
+<li>打开 <code>DYN_cyclist</code> 表</li>
+<li>两种做法任选：</li>
+<li><strong>改现有车手</strong>（推荐，保证显示）：筛 <code>fkIDregion = 2501</code>，挑 30 个，把上表的值填进去</li>
+<li><strong>加新行</strong>：需要同时满足 fkIDteam / 合同等关联，否则游戏加载时会跳过、不显示</li>
+<li>关键字段对应： | 界面 | 字段 | |---|---| | 姓 / 名 | <code>gene_sz_lastname</code> / <code>gene_sz_firstname</code> | | 显示名 | <code>gene_sz_firstlastname</code> | | 生日 | <code>gene_i_birthdate</code>（20130101） | | 国籍地区 | <code>fkIDregion</code> = 2501 | | 14 项属性 | <code>charac_i_<em></code>（plain/mountain/medium_mountain/downhilling/cobble/timetrial/prologue/sprint/acceleration/endurance/resistance/recuperation/hill/baroudeur） | | 属性上限 | <code>limit_i_</em></code> = 85 | | 综合能力 | <code>value_f_current_ability</code> = 85.0（浮点） | | 潜力 | <code>value_f_potentiel</code> = 92.0（浮点） |</li>
+<li>保存 → 导出/打包成 CDB → 放回对应位置</li>
+</ol>
+<h2 id="之前尝试为什么没显示">之前尝试为什么没显示</h2>
+<ol>
+<li><strong>插入新车手</strong>：存档里确实写进去了（10757 → 10787 行），但游戏加载时会关联体能/赛季状态等辅助表，缺这些行的车手被跳过，界面上看不到。</li>
+<li><strong>改写已有车手</strong>：字段确实改了（年龄、属性、名字都验证过），但如果游戏当时没完全退出，或者载入的是旧存档，就会看到旧数据。</li>
+</ol>
+<p>结论：<strong>改现有车手 + 改之前确认游戏进程已退出</strong>是最稳的。</p>
+<h2 id="存档现状-需要先清理的话-">存档现状（需要先清理的话）</h2>
+<p><code>Career_2.cdb</code> 里还留着两个东西：</p>
+<ul>
+<li>之前插入的 30 名"隐形"车手（id 18881–18910，游戏不显示）</li>
+<li>后来被改写的 30 名现役中国车手（名字/属性/年龄已改）</li>
+</ul>
+<p>如果想从干净状态开始，用备份回滚：</p>
+<pre><code>$cloud = "C:\Users\ice\AppData\Roaming\Pro Cycling Manager 2026\Cloud\76561198399095160"
+Copy-Item "$cloud\Career_2.cdb.bak-before-riders" "$cloud\Career_2.cdb" -Force</code></pre>
+<p>（<code>bak-before-riders</code> 是第一次插车手之前的状态，国家队的中国改动都在）</p>
+</article>
+</main>
+<footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>
+</body>
+</html>

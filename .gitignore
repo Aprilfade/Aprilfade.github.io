@@ -1,0 +1,13 @@
+# 本地测试/抓取临时产物
+.playwright/
+.print-qa/
+.404x-qa/
+.works-qa/
+.command-check/
+.colophon-qa/
+.pwa-check-*/
+playwright_chromiumdev_profile-*/
+playwright-artifacts-*/
+debug.log
+artifacts/
+tests/.pcm26-run/

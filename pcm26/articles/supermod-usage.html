@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="超级 Mod = 一个 PCM26SuperP.pak（覆盖 VM 脚本 PCM.cxe），取代互斥的独立包。 — PCM26 研究文档">
+<title>超级 Mod v0.1.0 使用与实机验证手册 · PCM26 研究文档</title>
+<link rel="canonical" href="https://aprilfade.github.io/pcm26/articles/supermod-usage.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="超级 Mod v0.1.0 使用与实机验证手册 · PCM26 研究文档">
+<meta property="og:description" content="超级 Mod = 一个 PCM26SuperP.pak（覆盖 VM 脚本 PCM.cxe），取代互斥的独立包。 — PCM26 研究文档">
+<meta property="og:url" content="https://aprilfade.github.io/pcm26/articles/supermod-usage.html">
+<meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="超级 Mod v0.1.0 使用与实机验证手册 · PCM26 研究文档">
+<meta name="twitter:description" content="超级 Mod = 一个 PCM26SuperP.pak（覆盖 VM 脚本 PCM.cxe），取代互斥的独立包。 — PCM26 研究文档">
+<meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body>
+<header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
+<main class="doc">
+<article>
+<h1 id="超级-mod-v0-1-0-使用与实机验证手册">超级 Mod v0.1.0 使用与实机验证手册</h1>
+<blockquote><p>适用 Steam Build <strong>27476508</strong>（游戏 1.12.0.706）。本地发布包：<code>build/releases/PCM26-Super-Mod-v0.1.0.zip</code>（<strong>尚未发布 GitHub Release</strong>）。 设计/构建细节见 <span class="ref"><code>supermod/README.md</code></span>、<a href="./release-notes.html"><code>supermod/RELEASE_NOTES.md</code></a>、<span class="ref"><code>supermod/AUTHORING.md</code></span> 与 <a href="./supermod-acceptance.html"><code>docs/SUPERMOD_ACCEPTANCE.md</code></a>。</p></blockquote>
+<h2 id="1-这是什么">1. 这是什么</h2>
+<p>超级 Mod = <strong>一个 <code>PCM26Super_P.pak</code></strong>（覆盖 VM 脚本 <code>PCM.cxe</code>），取代互斥的独立包。</p>
+<ul>
+<li><strong>默认包</strong>（<code>build_super.py</code> 默认）：<code>challenge</code> v2.0.0（经理模式赛季挑战）+ <code>nego</code> v1.4.0（个人模式解约与合同谈判）。</li>
+<li><strong>opt-in 原型</strong>（默认包不含，需 <code>--module</code> 启用；<code>config_tweak</code> 写 <code>GAM_config</code>、<code>rider_edit</code> 写 <code>DYN_cyclist</code> 属性，其余只读）：<code>config_tweak</code>、<code>skill_assist</code>、<code>training_assist</code>、<code>rider_radar</code>、<code>rider_edit</code>。</li>
+<li>默认双模块 pak 的 SHA-256 为 <code>6746cd2ea319739b8a917a49f99dbec1b1e2d0d629d2f3483860a03dd80585d8</code>（多次构建一致）。</li>
+</ul>
+<h2 id="2-安装-卸载">2. 安装 / 卸载</h2>
+<ol>
+<li>完全退出游戏，解压 <code>PCM26-Super-Mod-v0.1.0.zip</code> 到独立目录（8 个条目：<code>payload/PCM26Super_P.pak</code>、<code>manifest.json</code>、<code>install_super.ps1</code>、<code>uninstall_super.ps1</code>、<code>一键安装.bat</code>、<code>一键卸载.bat</code>、<code>README.md</code>、<code>LICENSE</code>）。</li>
+<li>双击 <code>一键安装.bat</code>（等价 <code>powershell -File install_super.ps1 -GamePath "&lt;游戏目录&gt;"</code>；不带 <code>-GamePath</code> 时自动探测 Steam 库）。</li>
+<li>安装器校验：Steam BuildID 必须是 <code>27476508</code>、pak 哈希必须等于 <code>manifest.json</code> 的 <code>pak_sha256</code>、游戏未运行；把已有 <code>PCM26Nego_P.pak</code> / <code>PCM26Challenge_P.pak</code> 备份到解压目录 <code>backup/</code> 后移除，只装 <code>PCM26Super_P.pak</code>，并写 <code>install_state.json</code>。</li>
+<li><strong>保留解压目录</strong>（含 <code>install_state.json</code> 与 <code>backup/</code>）：卸载时退出游戏后双击 <code>一键卸载.bat</code>（或 <code>install_super.ps1 -Uninstall</code>），只删除哈希匹配的自家 pak 并恢复备份。</li>
+</ol>
+<p>注意：不要与其它覆盖 <code>PCM.cxe</code> 的脚本 Mod（如旧 <code>PCM26VmPoc_P.pak</code>）同时放进 <code>~mods</code>。</p>
+<h2 id="3-五个-opt-in-模块怎么用">3. 五个 opt-in 模块怎么用</h2>
+<p>共同点：在 <code>supermod/&lt;模块名&gt;.json</code> 改配置 → 用 <code>--module &lt;名字&gt;</code> 重新构建 → 把新的 <code>PCM26Super_P.pak</code> 放进 <code>~mods</code>。启用后在 <code>New_Main_Page_Dashboard</code> 的 <code>0x3330F8</code> <code>wrap</code> 钩子触发（进生涯/经理主页时；按模块 id 排序串成链）。</p>
+<div class="table-wrap"><table><thead><tr><th>模块</th><th>配置</th><th>生效</th><th>写库？</th><th>实机</th></tr></thead><tbody><tr><td><code>config_tweak</code></td><td><code>supermod/config_tweak.json</code></td><td>把 <code>GAM_config</code>（表 <code>0x3BFF</code>）第 0 行的整数列改为指定档位（仅当值不同才写），随后 <code>DB_SYNC</code></td><td><strong>是</strong>（唯一写库的 opt-in）</td><td>已验（见 §4）</td></tr><tr><td><code>skill_assist</code></td><td><code>supermod/skill_assist.json</code>：<code>{"snapshot_pcomp": 0/1}</code></td><td>个人车手单人模式（<code>IsInProCyclistSoloMode</code>）下把 <code>EXT 1271 GetProCyclistPcomp</code> 结果写入私有 env 键</td><td>否（只读）</td><td>未单独验</td></tr><tr><td><code>training_assist</code></td><td><code>supermod/training_assist.json</code>：<code>{"program": "B0000I0"}</code></td><td>校验排程编码合法，把总槽数写入私有 env 键</td><td>否（不写 <code>0xDA08</code>）</td><td>未单独验</td></tr><tr><td><code>rider_radar</code></td><td><code>supermod/rider_radar.json</code>：<code>{"rider_id": 5159, "enabled": 1, "show": 1}</code></td><td>对配置的车手 ID 调 5 个只读 EXT（<code>1145</code> 疲劳 / <code>1147</code> 新鲜度 / <code>1287</code> 士气 / <code>1034</code> 人气 / <code>856</code> 满意），结果写入 5 个私有 env 键；<code>show=1</code> 时再弹原生消息框显示 5 个数值</td><td>否（只读）</td><td>未验（参数是车手 ID 属<strong>假设</strong>）</td></tr><tr><td><code>rider_edit</code></td><td><code>supermod/rider_edit.json</code>：<code>{"rider_id": 5159, "charac_i_plain": 85, "limit_i_plain": 85}</code>（或数组多车手）</td><td>进生涯主页时对配置车手按主键写 <code>DYN_cyclist</code> 的 <code>charac_i_<em></code>（当前值）/<code>limit_i_</em></code>（上限），值 0..85，不同才写，末尾 <code>DB_SYNC</code></td><td><strong>是</strong>（写车手属性列）</td><td>未验</td></tr></tbody></table></div>
+<h3 id="config_tweak">config_tweak</h3>
+<p><code>supermod/config_tweak.json</code> 是「列名 → 档位」的对象（默认 <code>{"gene_i_racePrime": 2, "gene_i_sprints": 1}</code>），允许的列与范围（来自 <code>config_tweak.py</code> 的 <code>FIELDS</code>，逐列证据偏移见其注释）：</p>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>列</th><th>范围</th><th>含义（游戏设置项）</th></tr></thead><tbody><tr><td><code>gene_i_racePrime</code></td><td><code>0x3B24</code></td><td>0–5</td><td>奖金倍率档</td></tr><tr><td><code>gene_i_sponsorsGoal</code></td><td><code>0x3B25</code></td><td>0–3</td><td>赞助目标难度</td></tr><tr><td><code>gene_i_timeTrial</code></td><td><code>0x3B26</code></td><td>0–3</td><td>计时赛难度</td></tr><tr><td><code>gene_i_sprints</code></td><td><code>0x3B27</code></td><td>0–3</td><td>冲刺难度</td></tr><tr><td><code>gene_i_transfert</code></td><td><code>0x3B28</code></td><td>0–3</td><td>转会档位</td></tr><tr><td><code>gene_i_caracProgressSpeed</code></td><td><code>0x3B2E</code></td><td>2–5</td><td>车手成长速度</td></tr></tbody></table></div>
+<ul>
+<li>省略的列保持不动（不会写）。<code>gene_f_*</code> 浮点列<strong>未解决</strong>（原版走 EXT 247 浮点写，整数位模式未证实）→ 配置里出现会直接 <code>BuildError</code> 拒绝。</li>
+<li>写入方式：对 <code>GAM_config</code> 先 <code>Join_GetNumRows</code> 确认表非空（不建行），再按 <code>0x281</code> 索引模式 <code>Join(0x3BFF, 1, 0)</code> 取第 0 行、<code>Join_iGet</code> 比较、不同则 <code>Join_iSet</code> 写回，最后 <code>DB_SYNC</code>。</li>
+<li>改完重跑：<code>python supermod/build_super.py --out build/super-dist --module challenge --module nego --module config_tweak</code>。</li>
+</ul>
+<h3 id="skill_assist">skill_assist</h3>
+<ul>
+<li>配置唯一字段 <code>snapshot_pcomp</code>，整数 <code>0</code> 或 <code>1</code>；<code>0</code> 时不占资源、不挂钩子。</li>
+<li>启用时：若 <code>IsInProCyclistSoloMode</code> 为真（<code>icall 0x92E5C</code>），调用 <code>EXT 1271</code>（0 参）读当前 PComp，经 <code>itoa</code> 写入 1 个私有 env 键。</li>
+<li><strong>未解决</strong>：<code>DYN_procyclist.value_i_pcomp (0xDA01)</code> 的行键、<code>EXT 1270</code> 参数语义、技能 ID 枚举（1275/1276）→ 不做加点/买技能/写库。</li>
+</ul>
+<h3 id="rider_radar">rider_radar</h3>
+<ul>
+<li>配置 <code>rider_id</code>（正整数）+ <code>enabled</code>（0/1）+ <code>show</code>（0/1；默认 1）。<code>enabled=0</code> 时不占槽不挂钩；<code>show=0</code> 只写环境键不弹框；<code>show=1</code> 在仪表盘写完后弹一个原生消息框（标签：疲劳/新鲜度/士气/人气/满意度）。</li>
+<li>[直接] EXT 1145/1147/1287/1034 的编号与 argc=1 来自 <code>docs/NATIVE_RESEARCH_DIGEST.md</code> §3.2；[假设] 参数是车手 ID；[未解决] <code>856</code> 属经营类、<code>1034</code> 的返回是否适合按整数读，进游戏前需要确认。只读不写库。</li>
+</ul>
+<h3 id="rider_edit">rider_edit</h3>
+<ul>
+<li>可配置 5 对列（列名↔选择器）：<code>charac_i_plain</code> <code>0xB22</code> / <code>limit_i_plain</code> <code>0xB24</code>、<code>charac_i_mountain</code> <code>0xB25</code> / <code>limit_i_mountain</code> <code>0xB27</code>、<code>charac_i_timetrial</code> <code>0xB2E</code> / <code>limit_i_timetrial</code> <code>0xB30</code>、<code>charac_i_sprint</code> <code>0xB34</code> / <code>limit_i_sprint</code> <code>0xB36</code>、<code>charac_i_hill</code> <code>0xB43</code> / <code>limit_i_hill</code> <code>0xB45</code>；值 0..85（先写上限、再写当前值）；浮点潜力 <code>0xBA1</code> 不写。</li>
+<li>行键：<code>IDcyclist</code>（<code>key</code> 模式 Join，<code>global[0x282]=1</code>），对不存在的车手行不创建。证据与未解决项见 <code>docs/NATIVE_RIDER_EDIT.md</code>。写后 <code>DB_SYNC</code>；<strong>未解决</strong>：车手资料页是否即时刷新（可能需重开车手页）。</li>
+</ul>
+<h3 id="training_assist">training_assist</h3>
+<ul>
+<li>配置唯一字段 <code>program</code>（字符串）：每组 = 头字符 <code>chr(32 + 块值*10 + 槽数)</code> + <code>槽数</code> 个槽字符 <code>chr(48 + 槽值)</code>；块值 0–4、槽数 0–9、槽值 0–12（字符 <code>'0'</code>..<code>'&lt;'</code>）。例：<code>'B0000'</code> = 块 3、4 槽全 0；<code>'I0'</code> = 块 4、1 槽值 0。空字符串 = 不启用。</li>
+<li>启用时在 <code>0x3330F8</code> 把 <code>program</code> 的总槽数写入 1 个私有 env 键；<strong>不写</strong> <code>DYN_procyclist.value_bitfield_training (0xDA08)</code>（行键与 EXT 1297–1309 参数语义未解决）。</li>
+</ul>
+<h2 id="4-构建命令">4. 构建命令</h2>
+<pre><code># 默认双模块（challenge + nego）→ build/super-dist，sha 应为 6746cd2e…80585d8
+PYTHONUTF8=1 .venv/Scripts/python.exe -X utf8 supermod/build_super.py --out build/super-dist
+
+# 启用 opt-in（--module 可重复）
+PYTHONUTF8=1 .venv/Scripts/python.exe -X utf8 supermod/build_super.py --out build/super-all-dist --module all
+
+# challenge 预设 / 自定义版本、pak 名
+... --preset easy|standard|hard  --version 0.1.0  --pak-name PCM26Super_P.pak</code></pre>
+<p>注册表在 <code>supermod/modules/__init__.py</code>（<code>DEFAULT_MODULES</code> / <code>registry()</code> / <code>create()</code> / <code>all_names()</code>）；<code>--module all</code> = challenge + nego + config_tweak + rider_edit + rider_radar + skill_assist + training_assist（七模块）。注意：<code>build/super-all-dist/PCM26Super_P.pak</code> 的 SHA-256 <code>102e1046…c4f</code> 是<strong>加 <code>rider_radar</code>/<code>rider_edit</code> 之前的旧包</strong>，换模块后需重新构建。</p>
+<h2 id="5-实机验证清单-维护者照做-">5. 实机验证清单（维护者照做）</h2>
+<p>准备：<code>build/verify_runtime/overnight.ps1 -Action backup -Tag night_xxx</code> 备份存档与 <code>~mods</code> 中的 <code>PCM26*.pak</code>（校验 SHA256）；通关后 <code>-Action restore -Tag night_xxx</code> 还原，并把 <code>~mods</code> 还原为原状。</p>
+<div class="table-wrap"><table><thead><tr><th>步骤</th><th>预期</th><th>已验</th></tr></thead><tbody><tr><td>装默认双模块包，经理模式载入 <code>Career_2</code> 进生涯主页</td><td>仪表盘 <code>0x3330F8</code> 链正常，无新增 ASSERT</td><td>是（<code>night_super</code>）</td></tr><tr><td>个人模式载入 <code>ProCyclist_NegoDemo</code> → 车手 → 续约（<code>0x3330F8</code> 之外的 nego 钩子）</td><td>选队→角色→年限→谈薪→签约弹窗，草稿可恢复</td><td>是（<code>night_super</code> 草稿恢复；<code>night_v14b</code> 独立包签约全链路）</td></tr><tr><td><strong>五模块全开包</strong> + 经理 <code>Career_2</code></td><td>生涯主页正常；退出后 <code>GAM_config</code> 对应列被改写并落盘</td><td><strong>是（<code>night_all</code>，见下）</strong></td></tr><tr><td><strong>五模块全开包</strong> + 个人 <code>ProCyclist_NegoDemo</code> 完整签约</td><td>弹「提交，把合同交回吧。」；退出后报价行清零、预算扣签约费、记录行写入、新合同 <code>iRole</code> 校准、<code>fkIDnextcontract</code> 指向新合同</td><td><strong>是（<code>night_all</code>，见下）</strong></td></tr><tr><td>日志断言</td><td>仅基线：启动 5 条（1 条 stat + 2 条 fnPostMessage + 2 条 fnGetId）、<code>folderpath does not exist</code>、车手页 <code>DIRTY FIX</code> 两行</td><td>基本是，退出期见下注</td></tr></tbody></table></div>
+<h3 id="已完成的实机-night_all-2027-01-01-14-09-14-14-五模块全开包-102e1046-">已完成的实机：<code>night_all</code>（2027-01-01 14:09–14:14，五模块全开包 <code>102e1046…</code>）</h3>
+<ul>
+<li><strong>config_tweak 生效并落盘</strong>：载入 <code>Career_2</code> 进生涯主页后退出；存档 <code>GAM_config</code> 第 0 行 <code>gene_i_racePrime</code> <strong>3 → 2</strong>、<code>gene_i_sprints</code> <strong>3 → 1</strong>，未配置的 <code>sponsorsGoal/timeTrial/transfert/caracProgressSpeed</code> 保持原值（3/3/3/1）。启动断言仅基线。</li>
+<li><strong>五模块同包完整签约链路通过</strong>：<code>ProCyclist_NegoDemo</code> → 续约 → Decathlon CMA CGM Team（预算 11,026,000、兴趣 110）→ 角色「重要车手」→ 2 年 → 谈薪 400000/340000 → 签约确认（签约费 25000）→ 弹窗「提交，把合同交回吧。」→ 确定 → 退出。存档核对：</li>
+<li><code>DYN_contract_cyclist_offer</code> 报价行 <strong>0</strong>（签约行已清）；</li>
+<li><code>DYN_team</code> id 3 预算 <strong>11,026,000 → 11,001,000</strong>（−25000）；</li>
+<li><code>GAM_procyclist_data</code> 新增行 value <strong>25000</strong>；</li>
+<li>新合同 <code>IDcontract_cyclist=4</code>：team 3、月薪 <strong>340000</strong>、<code>iRole=4</code>（重要车手）、2029–2030；车手 <code>fkIDcontract=1</code>、<code>fkIDnextcontract=4</code>；</li>
+<li>日志出现 <code>COMPLETED ACHIEVEMENT</code>（签约成就）。</li>
+<li><strong>退出期额外断言（复验后仍未定性）</strong>：三次自动化运行里，退出确认点击前前台被其它桌面程序抢走（<code>steamwebhelper.exe</code> / <code>WorkBuddy-app.exe</code> / <code>GamePP.exe</code>），随后游戏自行退出并保存，日志末尾在 <code>DestroySystem END</code> 之后多 1 条 <code>Gui_Component.cpp(0444) IsValidComponent ... will be deleted</code>。</li>
+<li><strong>复验（<code>night_all2</code>，14:19–14:30）</strong>：五模块包载入 <code>Career_2</code> → 点退出图标 → <strong>不点确认静置 30 s</strong>：游戏保持运行、无该断言，与<strong>无任何 PCM26 Mod 的基线</strong>行为一致（基线同样静置 100 s 不退出）。故断言出现在「退出对话框打开期间前台被反复抢占 / 重新置前」的自动化时序下，与 Mod 逻辑无关的可能性大；<strong>正常手动退出是否复现仍待证</strong>（记为未解决，不影响功能结论）。</li>
+</ul>
+<h2 id="6-已知限制">6. 已知限制</h2>
+<ul>
+<li>五个 opt-in 原型中，<code>skill_assist</code> / <code>training_assist</code> / <code>rider_radar</code> / <code>rider_edit</code> 尚未实机；<code>config_tweak</code> 仅验过默认配置两列。<code>rider_radar</code> 的 EXT 参数语义是假设、<code>rider_edit</code> 的行键是强推断，上机前先确认。</li>
+<li><code>config_tweak</code> 浮点列（<code>gene_f_*</code>）未解决、被拒绝；<code>training_assist</code>/<code>skill_assist</code> 未做任何写库。</li>
+<li>nego 仍有 3 处私有调用点未迁共享服务层（<code>emit_news</code>、签约预算扣款、奖金记录）。</li>
+<li>尚未发布 GitHub Release；发布前建议补完「正常确认退出复验」与「opt-in 四原型各自实机」。</li>
+<li>训练排程写入：<code>docs/NATIVE_TRAINING_WRITE.md</code> 已查清 EXT 1297–1302（argc 1/1/2/2/2/3）与 <code>0xDA08</code> 原生索引读写的证据，但直接写列可能被旧训练对象覆盖、写后重载时序未闭环 → 暂不做「训练规划器」写模块。</li>
+<li>与独立包 <code>PCM26Nego_P.pak</code> / <code>PCM26Challenge_P.pak</code> 互斥（安装器负责备份/恢复）。</li>
+</ul>
+</article>
+</main>
+<footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>
+</body>
+</html>

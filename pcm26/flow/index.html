@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <title>校验与发布流程 | PCM26 研究档案</title>
+  <meta name="description" content="从译文和模组改动出发，图解 PCM26 的单元测试、资源 SHA256 校验、汉化包构建与复验、GitHub 草稿发布，以及超级 Mod 的独立打包流程。">
+  <link rel="canonical" href="https://aprilfade.github.io/pcm26/flow/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="校验与发布流程 | PCM26 研究档案">
+  <meta property="og:description" content="从 unittest 到 GitHub 草稿，按步骤核对汉化与超级 Mod 的构建命令、产物和验证范围。">
+  <meta property="og:url" content="https://aprilfade.github.io/pcm26/flow/">
+  <meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="校验与发布流程 | PCM26 研究档案">
+  <meta name="twitter:description" content="从 unittest 到 GitHub 草稿，按步骤核对汉化与超级 Mod 的构建命令、产物和验证范围。">
+  <meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "校验与发布流程",
+      "description": "从 unittest 到 GitHub 草稿，按步骤核对汉化与超级 Mod 的构建命令、产物和验证范围。",
+      "url": "https://aprilfade.github.io/pcm26/flow/",
+      "mainEntityOfPage": "https://aprilfade.github.io/pcm26/flow/",
+      "inLanguage": "zh-CN",
+      "image": "https://aprilfade.github.io/avatar.jpg",
+      "author": {"@type": "Person", "@id": "https://aprilfade.github.io/#person", "name": "伴星不摸鱼", "url": "https://aprilfade.github.io/"}
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/project-notes.css">
+  <link rel="stylesheet" href="flow.css">
+  <link rel="stylesheet" href="../../assets/print.css" media="print">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="shell">
+    <header class="mast">
+      <a class="brand" href="../">PCM26 / 研究档案</a>
+      <nav aria-label="项目导航">
+        <a href="../phases/">PHASE · 项目进度</a>
+        <a href="../mods/">原生 Mod 机制</a>
+        <a href="./" aria-current="page">校验与发布流程</a>
+        <a href="../../search.html">站内搜索</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="lead">
+        <div>
+          <div class="kicker">PCM26 / RELEASE WORKFLOW</div>
+          <h1>校验与发布流程</h1>
+          <p>改完译文或模组，先跑单元测试。之后按产物分开走，汉化包要复验安装和卸载，超级 Mod 有自己的装配与打包脚本。</p>
+        </div>
+        <aside aria-label="文档记录的版本状态">
+          <div class="kicker">WINDOWS x64 · STEAM BUILD 27476508</div>
+          <p><strong>汉化 <code>v0.8.7-preview</code></strong><span>游戏内显示待验证</span></p>
+          <p><strong>超级 Mod <code>v0.1.0</code></strong><span>仅本地打包</span></p>
+        </aside>
+      </div>
+
+      <figure id="map" aria-labelledby="map-title">
+        <figcaption id="map-title"><strong>从改动到发布</strong>选择节点，查看命令与通过条件</figcaption>
+        <div class="diagram">
+          <div class="start">
+            <a href="#edit"><span>01 · 输入</span><strong>修改内容</strong>译文或模组</a>
+            <a href="#test"><span>02 · 共用</span><strong>单元测试</strong>unittest</a>
+          </div>
+          <div class="paths">
+            <div class="lane zh">
+              <a href="#build"><span>A1 · 汉化</span><strong>校验与构建</strong>资源 SHA256</a>
+              <a href="#package"><span>A2 · 汉化</span><strong>打包</strong>New-Release</a>
+              <a href="#verify"><span>A3 · 汉化</span><strong>复验 ZIP</strong>隔离安装与卸载</a>
+              <a href="#publish"><span>A4 · 汉化</span><strong>草稿与发布</strong>Publish-Release</a>
+            </div>
+            <div class="lane mod">
+              <a href="#assemble"><span>B1 · Mod</span><strong>校验与装配</strong>build_super.py</a>
+              <a href="#mod-zip"><span>B2 · Mod</span><strong>打包与回读</strong>build_release.py</a>
+              <div class="stop"><strong>本地 ZIP + SHA256</strong>尚未发布 GitHub Release</div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <section id="edit">
+        <h2><span>01</span>修改译文或模组</h2>
+        <ul>
+          <li><strong>译文</strong>　编辑 <code>translations/zh-CN.json</code> 的 <code>zh</code>，保留 <code>idloc</code>、<code>strid</code> 和 <code>source_sha256</code>。保留变量、链接标记和游戏识别的换行 <code>\n</code>。</li>
+          <li><strong>超级 Mod</strong>　模块用 <code>build(ctx)</code> 声明改动，新增模块登记在 <code>supermod/modules/__init__.py</code>。默认组合为 <code>challenge</code> v2.0.0 和 <code>nego</code> v1.4.0。</li>
+        </ul>
+        <p class="source">依据 <code>docs/BUILD.md</code>「译文维护」、<code>README.md</code>「超级 Mod 融合框架」和 <code>supermod/README.md</code>「模块清单」。</p>
+      </section>
+
+      <section id="test">
+        <h2><span>02</span>先跑 unittest</h2>
+        <p>在汉化仓库根目录打开 PowerShell。首次运行先用 Python 3.12 x64 准备环境，已有虚拟环境可直接测试。</p>
+        <details>
+          <summary>首次准备 Python 环境</summary>
+          <pre><code>py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt</code></pre>
+        </details>
+        <p>安装器测试用临时假游戏目录，覆盖安装、重复安装、卸载、回滚和中断恢复。全量测试还覆盖 VM 语义、模块注册表与组合装配。</p>
+        <pre><code>.\.venv\Scripts\python.exe -m unittest discover -s tests -v</code></pre>
+        <details>
+          <summary>查看 README 的 UTF-8 全量测试写法</summary>
+          <p>下面保留 README 的行内环境变量语法，适用于 Bash 等支持这种赋值的终端。Windows PowerShell 请用上面的命令。</p>
+          <pre><code>PYTHONUTF8=1 .venv/Scripts/python.exe -X utf8 -m unittest discover -s tests</code></pre>
+        </details>
+        <p>出现失败先修复再重测。通过后，改译文走 <a href="#build">A 线汉化构建</a>，改模组走 <a href="#assemble">B 线超级 Mod 装配</a>。CI 只覆盖无需游戏资源的测试。</p>
+        <p class="source"><code>docs/BUILD.md</code> 和 <code>README.md</code> 的「验证」列出两种写法。<code>docs/SUPERMOD_ACCEPTANCE.md</code> 记录的全量结果为 195/195，属于该次验收。</p>
+      </section>
+
+      <section id="build" class="zh">
+        <h2><span>A1</span>核对原版资源，构建汉化补丁</h2>
+        <p>以 <strong>Steam Build 27476508</strong> 为准。使用 Windows x64、Windows PowerShell 5.1、Microsoft YaHei UI 粗体和 Capstone 5.0.9。另备有权使用、导出 <code>OodleLZ_Decompress</code> 的 64 位解压库。</p>
+        <p>已有 <code>build</code> 目录时先改名保存，构建会拒绝覆盖。保留 Python 断言，不要加 <code>-O</code>。</p>
+        <p><code>docs/BUILD.md</code> 的完整命令中，两个路径已换成占位符。依次填入游戏目录和解压 DLL 的完整路径。</p>
+        <pre><code>.\.venv\Scripts\python.exe tools\build.py --game "&lt;游戏目录&gt;" --oodle "&lt;解压 DLL 完整路径&gt;"</code></pre>
+        <ol>
+          <li><strong>核对输入。</strong> 构建脚本读取原版 pak，校验原版 DLL 与 <code>resources.json</code> 所列 14 项资源的 SHA256。若游戏更新导致不匹配，先复查 DLL 补丁位置和资源结构，不能仅替换哈希。</li>
+          <li><strong>匹配译文。</strong> 按原文哈希核对译文，检查占位符种类和出现次数、换行数、译文状态，并排除 NUL 和 U+FFFD。</li>
+          <li><strong>生成并回读。</strong> 绘制四档字体，只改丹麦语列，生成补丁 DLL 和独立 pak。回读数据库、字库和 pak，确认其他语言列未变。检查完成后取用 <code>build/payload</code>。</li>
+        </ol>
+        <p class="source"><code>docs/BUILD.md</code>「完整命令」、<code>README.md</code>「验证」、<code>docs/VALIDATION.md</code> 的 v0.8.7-preview 记录。资源哈希检查由构建脚本执行。</p>
+      </section>
+
+      <section id="package" class="zh">
+        <h2><span>A2</span>用 New-Release.ps1 打包</h2>
+        <p>先更新版本号、<code>CHANGELOG.md</code> 和 <code>docs/RELEASE_NOTES.md</code>。以下沿用 README 的 <strong>v0.8.7-preview</strong>，复用上一步通过检查的 payload。</p>
+        <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\New-Release.ps1 `
+    -Version v0.8.7-preview -PayloadPath build\payload</code></pre>
+        <p>脚本按 <code>manifest.json</code> 校验 <code>GameCyclingDLL_Master.dll</code> 和清单指定的 pak，再把补丁与安装、校验、卸载脚本一起压缩。遇到同名版本会停止。</p>
+        <p class="output"><strong>输出</strong> <code>build/releases/PCM26-ZH-v0.8.7-preview.zip</code> 和同名 <code>.zip.sha256</code></p>
+        <p class="source">依据 <code>README.md</code>「构建发布包」、<code>docs/RELEASING.md</code>「一条命令生成安装包」及 <code>New-Release.ps1</code>。</p>
+      </section>
+
+      <section id="verify" class="zh">
+        <h2><span>A3</span>复验 ZIP，记录实机缺口</h2>
+        <p>填入原版 DLL 和已提取的 <code>PCM/Content</code> 目录。校验器检查 ZIP 结构、脚本与源码的一致性、pak 内容和两份数据库的非目标语言列，再用真实补丁在临时目录安装和卸载。</p>
+        <pre><code>.\.venv\Scripts\python.exe tools\verify_release.py `
+    build\releases\PCM26-ZH-v0.8.7-preview.zip `
+    --original-dll &lt;原版DLL路径&gt; --assets &lt;PCM/Content路径&gt;</code></pre>
+        <p>离线通过后，维护者还要在目标版本核对 Dansk 下的中文、英语原文、设置、经理模式、新闻、比赛 HUD 和卸载恢复。未测完就保留 <code>preview</code>，在发布说明里列出缺口。</p>
+        <p class="note"><strong>v0.8.7-preview 的记录</strong>　14 项资源哈希匹配，五个补丁点通过原始字节检查，游戏内显示仍待验证。</p>
+        <p class="source">命令来自 <code>README.md</code>「验证」。实机清单和版本状态见 <code>docs/RELEASING.md</code>、<code>docs/VALIDATION.md</code> 与 <code>docs/RELEASE_NOTES.md</code>。</p>
+      </section>
+
+      <section id="publish" class="zh">
+        <h2><span>A4</span>推送 tag，创建草稿，再人工发布</h2>
+        <p class="note"><strong>这里切换到发布指南的旧示例 v0.7.0-preview。</strong> 上面构建的是 v0.8.7-preview，不能直接接着运行这组命令。实际发布时，ZIP 文件名、tag 和 <code>-Version</code> 必须对应同一版本。<code>OWNER</code> 是仓库所有者占位符。</p>
+        <ol>
+          <li>先提交并推送本次源码，再创建同版本的 tag 并推送到远端。
+            <pre><code>git tag v0.7.0-preview
+git push origin v0.7.0-preview</code></pre>
+          </li>
+          <li>使用 GitHub CLI 登录，再运行 <code>Publish-Release.ps1</code>。脚本复算 ZIP 的 SHA256，要求远端已有 tag。
+            <pre><code>gh auth login</code></pre>
+            <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\Publish-Release.ps1 -Repository OWNER/pcm2026-zh -Version v0.7.0-preview</code></pre>
+          </li>
+          <li>脚本读取 <code>docs/RELEASE_NOTES.md</code>，上传 ZIP 和校验文件，创建 <strong>Draft Release</strong>。带后缀的版本会标为 <strong>Pre-release</strong>。打开草稿核对 tag、说明、预发布标记和两份附件，确认后点击 <strong>Publish release</strong> 才公开。</li>
+        </ol>
+        <p class="source">命令来自 <code>docs/RELEASING.md</code>「发布到 GitHub」。<code>Publish-Release.ps1</code> 使用 <code>--verify-tag</code> 和 <code>--draft</code>，不会代建 tag 或自动公开。</p>
+      </section>
+
+      <section id="assemble" class="mod">
+        <h2><span>B1</span>校验原版脚本，装配超级 Mod</h2>
+        <p>从<a href="#test">单元测试</a>转到这条分支时，先准备已校验的 <code>build/pcm_cxe_chk.bin</code>。以下命令默认将赛季挑战和合同谈判装入同一包。</p>
+        <pre><code>python supermod/build_super.py</code></pre>
+        <p>装配器核对原版 Chk 的 SHA256、钩子的指令边界和原字节，拒绝重叠补丁、越界字符串以及错误的分支目标。生成 pak 后还要回读，确保内容与生成的 <code>PCM.cxe</code> 一致。</p>
+        <p class="output"><strong>输出</strong> <code>build/super-dist/</code> 下的 <code>PCM26Super_P.pak</code>、<code>manifest.json</code> 和 <code>pcm_cxe_chk.modified.bin</code></p>
+        <p class="source">依据 <code>supermod/README.md</code>「装配期硬校验」和「从源码构建与打包」。另见<a href="../mods/#assembly">钩子与融合机制</a>。</p>
+      </section>
+
+      <section id="mod-zip" class="mod">
+        <h2><span>B2</span>打包默认双模块，回读本地 ZIP</h2>
+        <p>使用超级 Mod 自带的打包器。它收录默认双模块 pak、清单、安装与卸载脚本、说明和许可证，回读核对 ZIP 条目、文件内容、版本、Build、模块列表和 pak 哈希后生成校验文件。</p>
+        <pre><code>python supermod/build_release.py</code></pre>
+        <p class="output"><strong>输出</strong> <code>build/releases/PCM26-Super-Mod-v0.1.0.zip</code> 和同名 <code>.zip.sha256</code></p>
+        <p><strong>流程到此结束。</strong> 打包器不上传文件。手册将 v0.1.0 标为本地包，尚未发布 GitHub Release。上面的汉化发布脚本只处理 <code>PCM26-ZH-</code> 开头的安装包。</p>
+        <p class="source">依据 <code>supermod/README.md</code>、<code>docs/SUPERMOD_ACCEPTANCE.md</code> 和 <code>docs/SUPERMOD_USAGE.md</code>。可对照<a href="../phases/#supermod">超级 Mod 的验收进度</a>。</p>
+      </section>
+    </main>
+
+    <footer><a href="../">← PCM26 研究档案</a><a href="#map">回到流程图 ↑</a></footer>
+  </div>
+</body>
+</html>

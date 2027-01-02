@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2027-01-02T06:29:23.326Z",
+  "status": "fail",
+  "summary": {
+    "total": 5,
+    "pass": 3,
+    "warn": 0,
+    "fail": 2
+  },
+  "checks": [
+    {
+      "id": "links",
+      "label": "链接与资源",
+      "script": "tests/link-integrity.cjs",
+      "status": "pass",
+      "exitCode": 0,
+      "result": "875 个本地引用，303 个锚点引用",
+      "info": [
+        "53 个 HTML 页面，21 个 CSS 文件"
+      ]
+    },
+    {
+      "id": "search",
+      "label": "搜索索引",
+      "script": "tests/site-search-integrity.cjs",
+      "status": "pass",
+      "exitCode": 0,
+      "result": "845 条索引，覆盖 300 个地址",
+      "info": []
+    },
+    {
+      "id": "a11y",
+      "label": "无障碍",
+      "script": "scripts/audit-a11y.cjs",
+      "status": "pass",
+      "exitCode": 0,
+      "result": "53 个页面，0 处问题",
+      "info": []
+    },
+    {
+      "id": "seo",
+      "label": "SEO",
+      "script": "scripts/audit-seo.cjs",
+      "status": "fail",
+      "exitCode": 1,
+      "result": "53 个页面，2 页异常",
+      "info": [
+        "pcm26/flow/index.html · og:type 与页面类型不符",
+        "teyvat/characters.html · 缺少必要字段"
+      ]
+    },
+    {
+      "id": "html",
+      "label": "HTML 规范",
+      "script": "scripts/audit-html.cjs",
+      "status": "fail",
+      "exitCode": 1,
+      "result": "53 个页面，3 处问题",
+      "info": [
+        "form-name × 3",
+        "teyvat/characters.html:44:11",
+        "teyvat/characters.html:47:11",
+        "teyvat/characters.html:48:11"
+      ]
+    }
+  ]
+}

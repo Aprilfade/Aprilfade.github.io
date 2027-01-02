@@ -692,7 +692,9 @@ async function getWithTransientRetry(request, url, options = {}) {
         assert.ok(navChildren.every(box => box.left >= navBox.x - 1 && box.right <= navBox.x + navBox.width + 1), 'desktop navigation rows should stay within the navigation frame at ' + testCase.name);
         assert.ok(navChildren.every(box => box.top >= navBox.y - 1 && box.bottom <= navBox.y + navBox.height + 1), 'desktop navigation rows should not escape the navigation frame at ' + testCase.name);
         const links = page.locator('#primaryNavLinks a');
-        assert.equal(await links.count(), 7, 'all seven primary destinations should remain visible in the desktop navigation');
+        assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.getAttribute('href'))),
+          ['#home', '#profile', '#groups', '#archive', '#chronicle', './pcm26/', './qqbot/', './ds-proxy/', './teyvat/', './ai/', '#elements'],
+          'desktop navigation should retain all project destinations and homepage sections');
         for (let index = 0; index < await links.count(); index += 1) {
           const box = await links.nth(index).boundingBox();
           assert.ok(box && box.width > 0 && box.height > 0, 'desktop navigation destination ' + index + ' should be visible');
@@ -1248,7 +1250,11 @@ async function getWithTransientRetry(request, url, options = {}) {
     await archivePage.goto(new URL('/pcm26/#record-phase-91-addinterface', siteUrl).toString());
     assert.equal(await archivePage.locator('#record-phase-91-addinterface').isVisible(), true, 'hash navigation must reveal a record');
     await archivePage.keyboard.press('Control+k');
-    assert.equal(await archivePage.locator('#globalSearch').evaluate(node => node === document.activeElement), true, 'Ctrl+K should focus global search');
+    assert.equal(await archivePage.locator('#command-panel input:focus').count(), 1, 'Ctrl+K should open the command palette');
+    await archivePage.locator('#command-panel input').fill('跨索引检索');
+    await archivePage.locator('#command-list [aria-selected="true"]').filter({ hasText: '搜索研究档案' }).waitFor();
+    await archivePage.keyboard.press('Enter');
+    assert.equal(await archivePage.locator('#globalSearch:focus').count(), 1, 'Archive search command should focus global search');
     assert.equal(await archivePage.locator('main .unified-search').count(), 1, 'global search must remain inside main layout');
     console.log('PASS: PCM26 archive, unified cross-index search, evidence filters, empty state, topic pages and navigation');
     // Verify actual evidence links and asynchronous task deep links.

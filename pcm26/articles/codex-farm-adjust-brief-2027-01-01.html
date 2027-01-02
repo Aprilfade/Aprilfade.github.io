@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="快照时间 2027-01-01 12:25，只读统计（build/digest20270101/reverify1221.py），与精编截稿（11:53）对照： — PCM26 研究文档">
+<title>给 Codex：W 路研究农场调整任务书（2027-01-01） · PCM26 研究文档</title>
+<link rel="canonical" href="https://aprilfade.github.io/pcm26/articles/codex-farm-adjust-brief-2027-01-01.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="给 Codex：W 路研究农场调整任务书（2027-01-01） · PCM26 研究文档">
+<meta property="og:description" content="快照时间 2027-01-01 12:25，只读统计（build/digest20270101/reverify1221.py），与精编截稿（11:53）对照： — PCM26 研究文档">
+<meta property="og:url" content="https://aprilfade.github.io/pcm26/articles/codex-farm-adjust-brief-2027-01-01.html">
+<meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="给 Codex：W 路研究农场调整任务书（2027-01-01） · PCM26 研究文档">
+<meta name="twitter:description" content="快照时间 2027-01-01 12:25，只读统计（build/digest20270101/reverify1221.py），与精编截稿（11:53）对照： — PCM26 研究文档">
+<meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body>
+<header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
+<main class="doc">
+<article>
+<h1 id="给-codex-w-路研究农场调整任务书-2027-01-01-">给 Codex：W 路研究农场调整任务书（2027-01-01）</h1>
+<blockquote><p>接续 <code>docs/codex-farm-redirect-brief-2026-12-31.md</code>（M/V 期任务书）。本任务书只调 <strong>W 路</strong>（<code>cli-pair/pcm_w.py</code> + <code>pcm32/w/</code>），目标是<strong>把算力从「再产候选」转到「把候选变成可施工」</strong>。 依据：<code>docs/RESEARCH_DIGEST_20270101.md</code>（W 路 3,899 篇精编）、<code>docs/NATIVE_RESEARCH_DIGEST.md</code> §18、本文件 §0 的复核数据。 原则：<strong>不启动游戏、不装包、不写存档、不放宽只读沙箱、不改 <code>verdict</code> 的收紧方向</strong>；不动正在跑的控制器进程（改代码 + dry-run，由用户手动 DRAIN→重启）。</p></blockquote>
+<h2 id="0-复核-先看数-结论站得住才改-">0. 复核（先看数：结论站得住才改）</h2>
+<p>快照时间 2027-01-01 12:25，只读统计（<code>build/digest_20270101/reverify_1221.py</code>），与精编截稿（11:53）对照：</p>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>11:53 快照</th><th>12:25 快照</th><th>变化</th></tr></thead><tbody><tr><td>W 路文件</td><td>3,899</td><td>4,199</td><td>+300（≈10.7 篇/min，8 槽满载）</td></tr><tr><td>篇级结论「确认型」</td><td>566（14.5%）</td><td>601（14.3%）</td><td>占比不升反降</td></tr><tr><td><code>fn-*</code>（界面）</td><td>892 / 确认 0</td><td>1,110 / 确认 0</td><td><strong>仍 0</strong></td></tr><tr><td><code>point-*</code></td><td>1,737 / 确认 408</td><td>1,819 / 确认 443</td><td>24.4%，且抽样全是机械句</td></tr><tr><td><code>case-<em></code> / <code>candidate-</em></code></td><td>616 / 39，确认 0</td><td>616 / 39，确认 0</td><td>不变</td></tr><tr><td><code>EXT&lt;n&gt;</code> 档案</td><td>265 / 确认 67</td><td>265 / 确认 67</td><td>不变（295 EXT 全覆盖）</td></tr><tr><td><code>card-*</code>（施工卡）</td><td>119 / 确认 40</td><td>119 / 确认 40</td><td>不变</td></tr><tr><td>剩余待办（pending+overflow）</td><td>2,148（fn 839 / point 1,309）</td><td>2,114（fn 709 / point 1,405）</td><td>fn 降、point 涨</td></tr></tbody></table></div>
+<p>逐条复核结果：</p>
+<ol>
+<li><strong>「高价值类型已清零」成立</strong>：12:25 的 pending（1,411）+ overflow（703）里只有 <code>fn-<em></code> 与 <code>point-</em></code>，<strong>0 条</strong> <code>EXT</code>/<code>card</code>/<code>column</code>/<code>doc</code> 类待办。</li>
+<li><strong>「界面 fn 产出 0」成立</strong>：892→1,110 篇，确认型一直 0；模板「不得据名判控件可见」把结论锁死。</li>
+<li><strong>「point 的确认型是机械句」成立</strong>：随机抽 8/8 都是「EXT n 对应某某，argc 与压栈一致」这类形状断言；该比例 23.5%→24.4%，不随产量提升。</li>
+<li><strong>上稿一处措辞要更正</strong>（已改文档）：精编里写「W09/W10/W11 确认型为 0」不准——11:53 时 W10 是 1 条，12:25 是 15 条；但 15 条全是「唯一先例是 X 在 ip=… 调用 EXT n，只支持调用记录，不支持签约/解约/落盘」这种单点调用记录，仍在「单点=无新知识」结论内。<code>docs/RESEARCH_DIGEST_20270101.md</code> 与 <code>NATIVE_RESEARCH_DIGEST.md</code> §18.4 已更正。</li>
+<li><strong>待办结构在漂移</strong>：fn 在降（839→709）、point 在涨（1,309→1,405）——每篇 fn 报告的 <code>NEXT:</code> 又派生 1 个界面 point，形成「低产→派生更多低产」的自我喂料。按 10.7 篇/min，2,114 条 ≈ 3.3 小时 8 槽满载。</li>
+</ol>
+<p><strong>结论</strong>：农场该「换战场」，不是停。已完成的 295/295 EXT 档案 + 119 张卡是净增量；剩下 2,114 条是模板上就不可能闭环的类型。</p>
+<h2 id="1-必须保留-红线-不许顺手改-">1. 必须保留（红线，不许顺手改）</h2>
+<ul>
+<li>只读沙箱（<code>config.toml</code> <code>read-only</code> / <code>network_access=false</code>）与 <code>prompt()</code> 的「不得写文件、不得访问其他目录/网络/进程/存档」。</li>
+<li><code>verdict()</code> / <code>validate()</code> 的硬校验只许加严：<code>KEY_DONE</code> 结尾、引用行必须出现在 facts、<code>EXT n</code> 必须在 facts、地址必须来自本批。</li>
+<li>词典只读：<code>ref-vm-ext-safe.md</code>、<code>ref-db-columns-safe.md</code>、<code>save_columns.md</code>、<code>save_schema.md</code>、<code>EXT-295.md</code>。</li>
+<li>已产出 4,199 篇、295 份 EXT 档案、119 张卡、各 lane 的 <code>queue.json</code> 的 <code>history</code>/<code>done</code> 不删不改；不重做 done。</li>
+<li>「不能声称实机验证」这句话保留。</li>
+</ul>
+<h2 id="2-问题一句话">2. 问题一句话</h2>
+<p>高价值池（EXT 参数槽、施工卡、列/落盘边界）已 100% 做完且无剩余；剩余 2,114 条全是「候选/未证」模板产能，且 fn 每产一篇还会再多派生一个界面 point。</p>
+<h2 id="3-p0-止血-改-pcm_w-py-30-分钟内可上-">3. P0：止血（改 <code>pcm_w.py</code>，30 分钟内可上）</h2>
+<h3 id="p0-1-fn-池只留-有信息量-的子集">P0-1｜fn 池只留「有信息量」的子集</h3>
+<ul>
+<li>位置：<code>plan()</code> 里 W08 的 fn 生成循环（<code>for f in sorted(functions,key=score): ... jobs['W08'].append(item)</code>）。</li>
+<li>改法：仅当以下任一成立才生成 item，其余函数不入池：</li>
+<li><code>len({s.ext for s in functions[f]}) &gt;= 2</code>（一函数多 EXT），或</li>
+<li><code>any(s.ext in WRITE for s in functions[f])</code>（含写型/比赛内组 EXT）。</li>
+<li>连带要改：<code>require(sum(len(j.index) for j in jobs['W08']+src.extra['W08']) == sum(map(len,src.calls.values())), 'index coverage')</code> 会因过滤失败 → 改成只对过滤后函数集合断言（或删掉该 <code>require</code>，把覆盖数打进日志）。</li>
+<li>W16 镜像池由 <code>split_pool()</code> 自动缩小，不必另改。</li>
+<li>overflow 里剩余的 W08 269 + W16 434 条 fn：<strong>不删</strong>，按 P0-3 冻结。</li>
+</ul>
+<h3 id="p0-2-界面路不再派生-point">P0-2｜界面路不再派生 point</h3>
+<ul>
+<li>位置：<code>enqueue_leads()</code> 里 <code>follow = extension(dest, item, idx)</code> 之后。</li>
+<li>改法：<code>if TYPES.get(dest) == '界面': continue</code>（W08/W16 的 <code>NEXT:</code>/<code>CROSS:</code> 不再入 point 队列）。</li>
+<li>依据：12:25 时 W08 pending 674 / W16 pending 442 绝大多数是界面 point；这是「低产→派生更多低产」的主源。</li>
+</ul>
+<h3 id="p0-3-冻结低产类-不动数据-可回滚-">P0-3｜冻结低产类（不动数据，可回滚）</h3>
+<ul>
+<li>新常量：<code>FREEZE_LOW_YIELD = True</code>（或读环境变量 <code>PCM_W_FREEZE=1</code>），命中即跳过派发（不置 hold、保持原状态，重启可逆）：</li>
+<li><code>key</code> 以 <code>point-</code> 开头，或 <code>key</code> 以 <code>fn-</code> 开头；<strong>且</strong> <code>TYPES[k]</code> 为 <code>界面</code>（W08/W16）。</li>
+<li>落点（三处都要改，否则会空转或复发）：</li>
+<li><code>head(k)</code>：<code>pending.sort(...)</code> 之后<strong>跳过</strong>冻结项，只返回第一个非冻结条目；<code>POOL[k]</code> 弹出同理。</li>
+<li>注意：不要给 <code>origin</code> 塞新值——<code>pending.sort(key=lambda e:('seed','cross','overflow','NEXT').index(e['origin']))</code> 会 <code>ValueError</code>。</li>
+<li>冻结项不要从 <code>pending</code> 里真正丢弃（那是队列状态）；如要挪走，必须落到新键 <code>s['frozen']</code>，不能丢。</li>
+<li><code>eligible(k,now)</code>：<code>bool(s['pending'] or POOL[k] or share(k))</code> 要与冻结口径一致（只剩冻结项时应判「不可派」），否则调度会反复调用 <code>head()</code> 空转，且看板会把该路误显示为「共享候补」。</li>
+<li><code>share(k)</code>：备路借料时也跳过冻结项，避免 W09–W16 把冻结条目又捡回去。</li>
+<li>验收：重启后看板仍显示这些条目（不丢）但不派发；空出的槽转去跑 P2 新题池（见 §5），或落 <code>等新证据</code>。</li>
+</ul>
+<h2 id="4-p1-point-按函数合并-改-extension-">4. P1｜point 按函数合并（改 <code>extension()</code>）</h2>
+<ul>
+<li>现状：<code>extension(k,parent,idx)</code> 一 ip 一条（<code>key='point-'+ip</code>），同函数 N 个 ip → N 篇（W02 615 篇里 360 point + 188 case 是同一批函数反复叙述）。</li>
+<li>改法：</li>
+<li><code>key = 'fnpts-' + fnaddr</code>（fnaddr 取 CALL 行里的函数地址 <code>@0x…</code>）；</li>
+<li><code>rows</code> = 该函数内<strong>全部</strong> CALL 正行 + 原 <code>others[:12]</code> + 同 EXT 的其他调用点；</li>
+<li><code>goal</code> 写成「按函数核查 N 个点：ip1 EXT a / ip2 EXT b …。逐点给对齐判断，只交付一条&lt;该路类型&gt;」。</li>
+<li><code>enqueue_leads()</code> 的去重（<code>done</code>/<code>pending</code>/<code>CLAIMED</code>）逻辑不变（key 变了自然生效）。</li>
+<li>单测（<code>test_pcm_w.py</code>）补 3 项：同函数两 ip → 1 个 key；不同函数不合并；已 done 的 <code>fnpts-*</code> 不再入队。</li>
+</ul>
+<h2 id="5-p2-换战场-新开-4-个题池-推荐-w17-w20-">5. P2｜换战场：新开 4 个题池（推荐 W17–W20）</h2>
+<blockquote><p>目的：把算力从「再产 2,000 条候选」转到「把已有候选变成可施工」。池子来源都已在盘上，不要重新发明数据源。</p></blockquote>
+<h3 id="w17-drill-冲突-矛盾-ext-的-前序未解-下钻">W17 DRILL｜冲突 / 矛盾 EXT 的「前序未解」下钻</h3>
+<ul>
+<li>固定清单（12:25 复核）：</li>
+<li>逐点复核推翻汇总「压栈已对齐」的 <strong>14 个只读 EXT</strong>：<code>1092, 1113, 1137, 1207, 1236, 1247, 1272, 1663, 236, 242, 280, 81, 91, 972</code></li>
+<li>源记载自相矛盾的 <strong>4 个 EXT</strong>：<code>1270, 1306, 1323, 1605</code></li>
+<li>细节在 <code>pcm32/w/W04/Phase_W04-EXT&lt;n&gt;.md</code> 的 <code>⚠ 逐点复核</code> 行、<code>pcm32/w/W12/Phase_W12-EXT&lt;n&gt;.md</code> 的 <code>⚠ 未解决</code> 行。</li>
+<li>粒度：每个 EXT 的每个异常点（超出 / 不足 / 前序未解）1 篇；每篇只拿该 CALL 行往上 <strong>60 行左右</strong> 的 facts。</li>
+<li>必答四问：① 前序多出的项属于哪条产生指令（给 ip + 指令 + 值来源）；② 与 argc 的对齐结论（一致 / 不足 N / 超出 N）；③ 能否定槽位类型（能/不能 + 理由）；④ 还缺什么。</li>
+<li>新 <code>drill_verdict</code>（只加严）：至少 2 个 <code>0x</code> 地址来自本批 facts；<code>EXT n</code> 必须在 facts；结论行不得出现「绑定 / 实机」；缺项判「引用待补」。</li>
+</ul>
+<h3 id="w18-close-施工卡-前提闭合-">W18 CLOSE｜施工卡「前提闭合」</h3>
+<ul>
+<li>输入：119 张施工卡（W06 47 + W07 35 + W14 13 + W15 24），只筛卡内「推定压栈一致 / 对齐」的点。</li>
+<li>粒度：1 卡 1 篇（卡内多点可续篇）；每篇对每个一致点给三选一：<strong>已闭合</strong>（有来源指令链）/ <strong>部分闭合</strong> / <strong>未解</strong>，并写「可用于 Mod 的最短前提」。</li>
+<li>硬校验：每点必须带本批 facts 里的 <code>ip=0x…</code> 与 <code>CALL EXT n argc=k</code>，否则拒绝。</li>
+</ul>
+<h3 id="w19-gaps-主摘要-9-老堵点定向-4-题各-1-篇起-可续篇但要附缺口清单-">W19 GAPS｜主摘要 §9 老堵点定向（4 题各 1 篇起，可续篇但要附缺口清单）</h3>
+<ol>
+<li><strong>Q5 原生拒绝冷却写入者</strong>：列 <code>DYN_cyclist.iContract_refusal_cooldown</code>（8343 行全 0）+ 已知递减 <code>InterSeason 0x2d7c60 → DecreaseRefusalCooldown 0x2d1550</code>；要候选写者函数（名+地址）或「穷尽清单」。</li>
+<li><strong>M43 难度 config 键映射</strong>：如 <code>GAM_config.gene_i_transfert = 0x3B28</code> 这类 config 键 → 难度选项。</li>
+<li><strong>M44 星级阈值</strong>：<code>GetCyclistCategoryFromRank</code> 的等号边界 → 星级映射。</li>
+<li><strong>AI 战术规约</strong>：M01 <code>CanContinueAttack</code>、M03 <code>SynchronizeWithClients</code>、M04 <code>CanTrainReturnForStageVictory</code> 所在规约的条件面。</li>
+</ol>
+<p>每篇必须引用本批 facts 内的地址，给「已证 / 候选 / 否证」三段。</p>
+<h3 id="w20-refute-反例提纯-低优先-先跑-20-篇验收-">W20 REFUTE｜反例提纯（低优先，先跑 20 篇验收）</h3>
+<ul>
+<li>输入：W 路 7,608 条 <code>[强推断] 反例</code>（12:25 计），优先 lane：W01→iRole、W03→兴趣/冷却、W02/W10→签约落盘。</li>
+<li>产出：<code>反例对象 | 反例依据（地址/列号） | 适用范围</code> 一条一款；同对象归并。</li>
+<li>目的：沉淀「不能怎么用」的一页清单（例如 iRole 不能用 <code>DYN_contract_cyclist_offer.iRole 0xA08</code>、<code>gene_i_hierarchy 0x910</code> 顶替）。</li>
+</ul>
+<h3 id="池子挂载方式-二选一-推荐-a-">池子挂载方式（二选一，推荐 A）</h3>
+<ul>
+<li><strong>A（推荐）</strong>：新开车道 <code>W17</code>–<code>W20</code>，扩 <code>TITLES/TYPES/CHECKS</code>（<code>prepare_state</code> 里 <code>for k in TITLES</code> 会自动建 progress）；<code>MIRROR</code> 不必扩（新题池不再分镜路）；<code>pcm32_board.pyw</code> 的车道行与排序同步补齐。</li>
+<li><strong>B（省事）</strong>：W17/W18 挂进现有 <code>W04/W05/W06/W07</code> 池，用 <code>drill-<em></code> / <code>close-</em></code> 前缀 key；W19/W20 仍建议单独池（否则类型校验会打架）。</li>
+</ul>
+<h2 id="6-p3-任务模板要改-否则下轮还是-0-改-prompt-">6. P3｜任务模板要改，否则下轮还是 0（改 <code>prompt()</code>）</h2>
+<ul>
+<li>现在的模板措辞（「不得据名判控件可见」「只交付一条X」「仅列为…候选」）<strong>已经把结论锁死</strong>，所以 fn / 列 / 单点注定 0 确认。新题池要允许判定：</li>
+<li>结论行允许 <code>[直接] 结论：确认|否证|未闭合：…</code>，但<strong>必须</strong>跟「地址链」与「反例边界」；</li>
+<li>写明终止条件：「找不到前序产生指令 → 写未解，不猜」；</li>
+<li>沿用现有反例条款：同名 / 相邻 / 同值不得当绑定。</li>
+<li><code>validate</code> 相应加严：<code>drill_verdict</code> / <code>close_verdict</code> 必须含 ≥2 个本批地址、<code>EXT n</code> 清单、结论词 ∈ {确认, 否证, 未闭合}。</li>
+</ul>
+<h2 id="7-明确不做">7. 明确不做</h2>
+<ul>
+<li>❌ 放宽 sandbox / 开网络 / 写存档 / 启动游戏 / 实机验证。</li>
+<li>❌ 删旧产物、重跑 done、改词典 / 索引 / <code>EXT-295.md</code>。</li>
+<li>❌ 把「压栈已对齐」当派单或施工前提（题面必须写 ⚠ 引用冲突条）。</li>
+<li>❌ 给 W08/W16 再加新函数；不再新开「界面 fn」池。</li>
+<li>❌ 动正在跑的控制器 / 看板进程（由用户手动 DRAIN→重启；Codex 只改代码 + dry-run）。</li>
+</ul>
+<h2 id="8-完成判据-codex-自查-">8. 完成判据（Codex 自查）</h2>
+<ol>
+<li><code>test_pcm_w.py</code> 全绿，新增 ≥5 项：fn 过滤、界面不派生 point、冻结门控、<code>fnpts-*</code> 合并、<code>drill_verdict</code>/<code>close_verdict</code> 拒绝用例。</li>
+<li>dry-run（<code>python -X utf8 pcm_w.py --check</code> 或等价）输出并贴进报告：</li>
+<li>过滤后 fn 池函数数（应远小于 304）；</li>
+<li>界面 point 派生数 = 0；</li>
+<li>W17 条目数（14+4 个 EXT 的异常点总数）；</li>
+<li>W18 条目数（一致点条数）；</li>
+<li>W19 = 4；W20 首批 ≥ 20。</li>
+<li>W17/W18/W19 各跑出 1 篇样例，<code>validate</code> 通过，结论含地址链，样例贴进 <code>build/</code> 或提交说明。</li>
+<li><code>repair_interrupted()</code> / pilot.lock 行为不变；重启后不重做已有 done。</li>
+<li>不动 4,199 篇已产出、295 份 EXT 档案、119 张卡。</li>
+</ol>
+<h2 id="9-可直接粘给-codex-的开场">9. 可直接粘给 Codex 的开场</h2>
+<blockquote><p>读 <code>D:\Desktop\work\pcm2026-汉化\docs\codex-farm-adjust-brief-2027-01-01.md</code>（先看 §0 复核数），再读 <code>docs\RESEARCH_DIGEST_20270101.md</code> 与 <code>docs\NATIVE_RESEARCH_DIGEST.md</code> §18。按任务书改 <code>cli-pair\pcm_w.py</code>：P0 冻结 fn/point 与界面路派生、P1 单点按函数合并、P2 新开 W17 DRILL / W18 CLOSE / W19 GAPS / W20 REFUTE、P3 改模板与 verdict（只加严）。全程只读沙箱、不启动游戏、不写存档、不改 translations/resources；先出 dry-run 数字，再跑 1 篇样例；<strong>不要动正在运行的控制器进程</strong>。</p></blockquote>
+</article>
+</main>
+<footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>
+</body>
+</html>

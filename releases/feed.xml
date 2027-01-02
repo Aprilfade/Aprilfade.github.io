@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>PCM26 发布 / 下载 | 伴星不摸鱼</title>
+    <link>https://aprilfade.github.io/releases/</link>
+    <description>查找 Pro Cycling Manager 2026 简体中文汉化、派蒙助手、个人模式合同谈判和经理模式赛季挑战的版本、GitHub Release 与安装提示。</description>
+    <language>zh-CN</language>
+    <atom:link rel="self" type="application/rss+xml" href="https://aprilfade.github.io/releases/feed.xml"/>
+    <item>
+      <title>PCM26 简体中文汉化 v0.8.6-preview</title>
+      <link>https://aprilfade.github.io/releases/#zh</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/releases/#zh@v0.8.6-preview@v0.8.7-preview</guid>
+      <description>已翻译 5435/5563 条文本，安装后在游戏里选择 Dansk（丹麦语）即可显示中文。 后续版本：汉化 v0.8.7-preview 更新了字体映射。如果 Steam 更新后中文变成了问号，可在发布列表里查找这个版本。</description>
+    </item>
+    <item>
+      <title>派蒙助手 v2.11</title>
+      <link>https://aprilfade.github.io/releases/#paimon</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/releases/#paimon@v2.11</guid>
+      <description>比赛时用悬浮窗查看坡度和功率曲线，冲线后还能参加赛后采访。</description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>解约与合同谈判 v1.3.0</title>
+      <link>https://aprilfade.github.io/releases/#nego-mod</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/releases/#nego-mod@v1.3.0@v1.4.0</guid>
+      <description>在个人模式的车手资料页，点「解约」离队，或点「续约」跟车队谈角色、月薪和签约费。 后续版本：nego-v1.4.0 支持同时和多支车队谈判，各队的报价可以分别保存。</description>
+    </item>
+    <item>
+      <title>赛季挑战 v2.0.0</title>
+      <link>https://aprilfade.github.io/releases/#challenge-mod</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/releases/#challenge-mod@v2.0.0</guid>
+      <description>经理模式有车队排名、赛段胜场等 9 类挑战，铜、银、金三档奖金累计计入车队预算。</description>
+    </item>
+    <item>
+      <title>超级 Mod · supermod 发布规划中</title>
+      <link>https://aprilfade.github.io/releases/#supermod</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/releases/#supermod@%E5%8F%91%E5%B8%83%E8%A7%84%E5%88%92%E4%B8%AD</guid>
+      <description>把合同谈判和赛季挑战合进同一个包，目前还没有公开的 GitHub Release。</description>
+    </item>
+  </channel>
+</rss>

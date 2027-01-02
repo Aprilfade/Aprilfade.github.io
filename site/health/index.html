@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>站点健康 · 伴星不摸鱼</title>
+  <meta name="description" content="查看站内链接、搜索索引、无障碍、SEO 和 HTML 规范的最近一次审计结果，按状态筛选并查看单项检查命令。">
+  <link rel="canonical" href="https://aprilfade.github.io/site/health/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="站点健康 · 伴星不摸鱼">
+  <meta property="og:description" content="查看站内链接、搜索索引、无障碍、SEO 和 HTML 规范的最近一次审计结果。">
+  <meta property="og:url" content="https://aprilfade.github.io/site/health/">
+  <meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="站点健康 · 伴星不摸鱼">
+  <meta name="twitter:description" content="查看站内链接、搜索索引、无障碍、SEO 和 HTML 规范的最近一次审计结果。">
+  <meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="./health.css">
+  <script src="./health.js" defer></script>
+  <link rel="stylesheet" href="../../assets/print.css" media="print">
+</head>
+<body>
+  <a class="skip" href="#report">跳到审计结果</a>
+  <header>
+    <a class="brand" href="../../"><span aria-hidden="true">✦</span> 伴星不摸鱼</a>
+    <nav aria-label="站点导航">
+      <a href="../../sitemap.html">全站导览</a>
+      <a href="../../search.html">站内搜索</a>
+    </nav>
+  </header>
+  <main>
+    <div class="cover">
+      <div>
+        <p lang="en">Site health</p>
+        <h1>站点健康</h1>
+        <p id="overview" role="status" aria-atomic="true"></p>
+        <p class="stamp" hidden>最近审计 <time></time>（本地时间）</p>
+      </div>
+      <svg class="coast" viewBox="0 0 520 232" fill="none" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="325" cy="118" r="102" stroke="var(--home-gold)" stroke-dasharray="1 6"/>
+        <circle cx="325" cy="118" r="85" fill="var(--home-gold-soft)" opacity=".65"/>
+        <path d="M14 171 95 133l27 9 49-32 43 31 49-22 74 45 81-57 48 40 22-5 32 29Z" fill="var(--home-sage)" opacity=".45"/>
+        <path d="m140 130 31-20 43 31 49-22 74 45 81-57 48 40" stroke="var(--home-forest)"/>
+        <path d="m302 56-225 43 225-29m25-14 151 28-151-14" fill="var(--home-gold-soft)" opacity=".78"/>
+        <g stroke="var(--home-forest-deep)" stroke-width="2">
+          <path d="M291 152 303 76h22l12 84Z" fill="var(--paper-card)"/>
+          <path d="m301 87 25 12 3 17-31-14Zm-5 32 35 17 3 15-40-18Z" fill="var(--home-forest)"/>
+          <path d="M302 72V54h24v18Z" fill="var(--paper-card)"/>
+          <path d="M314 41V30m-17 24 17-13 17 13Zm-2 18h38v6h-38Z" fill="var(--home-forest)"/>
+          <path d="M314 59v8" stroke="var(--home-gold)" stroke-width="6"/>
+          <path d="M249 149v-19l17-12 17 12v25" fill="var(--paper-card)"/>
+          <path d="m244 133 22-16 21 16m-21 3v6"/>
+        </g>
+        <path d="M24 177q74-33 110-21l29 9 45-21 56-4 25 10 48-6 31 17 30-5 35 17 75 4Z" fill="var(--home-forest)"/>
+        <path d="m129 177 82-33 49-3 33 10 31-1-33 15-57-6-23 11Z" fill="var(--home-sage)"/>
+        <g stroke="var(--home-forest)">
+          <path d="M6 178h510M44 188h117m18 0h35m51 0h163m14 0h38M106 198h34m70 0h152m25 0h41m-272 9h53m21 0h44m27 0h31M208 217h47"/>
+          <path d="M132 63q11 0 15 7 1-10 12-12m16-13q8-1 12 5 0-6 8-10m203 57q6 0 9 4 2-7 9-8" stroke-width="2"/>
+        </g>
+        <path d="m86 86 3 10 10 3-10 3-3 10-3-10-10-3 10-3Zm349-57 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="var(--home-gold)"/>
+      </svg>
+    </div>
+    <div id="report" tabindex="-1" role="region" aria-label="审计结果">
+      <noscript>请开启 JavaScript，或直接打开同目录的 health.json 查看结果。</noscript>
+      <button id="retry" hidden>重新读取报告</button>
+      <div class="toolbar" hidden>
+        <div id="filters" role="group" aria-label="按审计状态筛选"></div>
+        <a id="download" download="health.json">下载 JSON <span aria-hidden="true">↓</span></a>
+      </div>
+      <p id="selection" role="status" aria-atomic="true"></p>
+      <div id="cards"></div>
+    </div>
+    <details class="guide">
+      <summary>如何更新与校验报告？</summary>
+      <p>页面展示最近生成的快照。刷新页面只会重新读取文件。要更新数据，请在站点根目录运行 <code>node scripts/build-site-health.cjs</code>。</p>
+      <p>运行 <code>node scripts/build-site-health.cjs --check</code> 会重跑五项审计并比对快照，忽略生成时间。快照一致时仍可能有失败项。</p>
+      <p>通过表示脚本成功并返回可识别的摘要。告警表示脚本成功但有额外提示或摘要无法识别。失败表示发现问题或脚本未正常完成。</p>
+    </details>
+  </main>
+  <svg width="0" height="0" aria-hidden="true">
+    <symbol id="links" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 1-3 3a4 4 0 0 0 5.7 5.7l3-3M16 13l3-3a4 4 0 0 0-5.7-5.7l-3 3"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 9h6m-6 3h4"/></symbol>
+    <symbol id="a11y" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M3 8q9 3 18 0m-9 2v4m-5 7 5-7 5 7"/></symbol>
+    <symbol id="seo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="html" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  </svg>
+  <template id="card">
+    <article>
+      <div class="card-head">
+        <svg width="30" height="30" aria-hidden="true"><use></use></svg>
+        <span class="badge"></span>
+      </div>
+      <h2></h2>
+      <p></p>
+      <details>
+        <summary>检查详情</summary>
+        <ul></ul>
+        <p class="exit"></p>
+        <code></code>
+      </details>
+    </article>
+  </template>
+</body>
+</html>

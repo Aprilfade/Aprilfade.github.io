@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="224" viewBox="0 0 450 224">
+  <title>两条脚本路径</title>
+  <desc>个人模式由续约进入签约流程，经理模式由仪表盘进入挑战结算。两条路径都在 PCM.cxe 中运行。</desc>
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1" fill="#7191a5" opacity=".38"/>
+    </pattern>
+  </defs>
+  <rect width="450" height="224" fill="url(#dots)"/>
+  <g fill="#132130" stroke-width="1.5">
+    <path d="M4 27H108V89H4ZM338 27H446V89H338Z" stroke="#9fcdf0"/>
+    <path d="M4 135H108V197H4ZM338 135H446V197H338Z" stroke="#8cdab7"/>
+    <path d="M156 46H274L292 64V178H156Z" stroke="#edc782"/>
+  </g>
+  <g stroke-width="2" fill="none" stroke-linejoin="round">
+    <path d="M108 58H120L139 80H156M292 80H306L326 58H337M329 51L337 58L329 65" stroke="#9fcdf0"/>
+    <path d="M108 166H120L139 144H156M292 144H306L326 166H337M329 159L337 166L329 173" stroke="#8cdab7"/>
+    <path d="M180 66H198M205 66H245M180 76H228M234 76H264M180 147H205M213 147H253M180 157H194M200 157H272" stroke="#9f8a67"/>
+    <path d="M156 88H292M156 135H292" stroke="#edc782" opacity=".35"/>
+  </g>
+  <circle cx="156" cy="80" r="4" fill="#9fcdf0"/>
+  <circle cx="156" cy="144" r="4" fill="#8cdab7"/>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="600" text-anchor="middle">
+    <g fill="#9fcdf0"><text x="56" y="66">续约</text><text x="392" y="66">签合同</text></g>
+    <g fill="#8cdab7"><text x="56" y="174">仪表盘</text><text x="392" y="174">发奖金</text></g>
+    <text x="224" y="120" font-family="Consolas, monospace" font-size="24" fill="#edc782">PCM.cxe</text>
+  </g>
+</svg>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="原生已确认的链（[直接]） — PCM26 研究文档">
+<title>P1 取证报告（2026-12-31）——谈判/合同链 五个待验证问题 · PCM26 研究文档</title>
+<link rel="canonical" href="https://aprilfade.github.io/pcm26/articles/p1-evidence-2026-12-31.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="P1 取证报告（2026-12-31）——谈判/合同链 五个待验证问题 · PCM26 研究文档">
+<meta property="og:description" content="原生已确认的链（[直接]） — PCM26 研究文档">
+<meta property="og:url" content="https://aprilfade.github.io/pcm26/articles/p1-evidence-2026-12-31.html">
+<meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="P1 取证报告（2026-12-31）——谈判/合同链 五个待验证问题 · PCM26 研究文档">
+<meta name="twitter:description" content="原生已确认的链（[直接]） — PCM26 研究文档">
+<meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body>
+<header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
+<main class="doc">
+<article>
+<h1 id="p1-取证报告-2026-12-31-谈判-合同链-五个待验证问题">P1 取证报告（2026-12-31）——谈判/合同链 五个待验证问题</h1>
+<blockquote><p>目的：为 nego-mod v1.2 选型定依据。只做静态取证与存档核对，不运行游戏、不改存档。 来源：M/N 结论与证据行（<code>pcm32/native</code>）、<code>ref-vm-ext-safe.md</code>（1574 EXT）、<code>save_schema.md</code>/<code>save_columns.md</code>、<code>DYN_contract_cyclist</code> 存档导出（<code>tools/cdb_to_sqlite.py</code> 只读转换副本）、以及本轮自己跑的 VM 调用点扫描（<code>tools/native_digest/vm_ext_scan.py</code>）。 标记：<strong>[直接]</strong> = 有指令/表列级直接证据；<strong>[强推断]</strong> = 由多条直接证据合成；<strong>[未解决]</strong> = 没取到。</p></blockquote>
+<h2 id="0-一页速览">0. 一页速览</h2>
+<div class="table-wrap"><table><thead><tr><th>问题</th><th>结论</th><th>关键证据</th><th>直接影响</th></tr></thead><tbody><tr><td>Q1 签约/解约后处理</td><td>原生有「验证 → 官方生效」链，v1.0 没走</td><td><code>LibValidateProcyclistContract 0xdd240</code> → <code>OfficializeProcyclistTransfer 0x2d6050</code>（call 0xde308）；VM 侧 <code>ValidateProcyclistContract</code>(EXT 909) 在 <code>ProCyclist_FicheContract_DialboxReturn</code>；<code>TransferValidation</code>(EXT 1166)/<code>SignContract</code>(EXT 908) 在 <code>Contract_SetOfferStatus</code></td><td>v1.2 可把"自己写行"换成"调用原生签约/校验"或至少对齐字段</td></tr><tr><td>Q2 iRole 消费端</td><td><strong>找到</strong>：士气子系统</td><td><code>GameProcess_Moral::GetAverageMoraleInBus 0x372030</code> 选表 0x9FF + 列 <strong>0x90C iRole</strong> + 0x901；<code>CMoralTrigger::fRoleCoef 0x23d360</code> 按 0..6 分派（默认 1）</td><td>v1.0 写的 iRole <strong>真的生效</strong>（影响队内士气/动机权重）</td></tr><tr><td>Q3 兴趣/报价表谁写</td><td>计算侧已清；两张 offer 表的写者只清了一张</td><td>计算：<code>GetCyclistInterestBase 0x498250</code>/<code>GetCyclistInterestValue 0x4985a0</code>、<code>ProcyclistPreContractTeamInterest 0x4948a0</code>、<code>UpdateInterestCyclsitPreContract 0x2e1ad0</code>；**另有 <code>DYN_contract_cyclist_offer</code>(0xAFF, 含 iPatienceTries/iRole/wage/years/statut) 被 VM <code>Contract_<em></code> 与 EXT 908/1165/1166 操作</em>*；<code>DYN_procyclist_contract_offer</code>(0xDDFF) 的写者仍未定位</td><td>v1.2 可直接读写 0xAFF 这张"原生报价表"，用它做耐心/状态机</td></tr><tr><td>Q4 月薪是否按月结算</td><td><strong>是</strong>（原生直接读合同表 0x904 列累加扣款）</td><td><code>GetCyclistsSalariesMonthly 0x32b3e0/0x32ad80</code> 选 0x9FF + 列 0x901/0x904/0x907/0x90E，<code>0x32b588/0x32b5ca GetIntData</code> 累加；<code>PayMonthlyOperatingCosts 0x327f70 → PayCyclists</code>（累加取负→<code>FinancialOperationWithDate</code> op 2918）</td><td>v1.0 写 <code>finan_i_period_wage(0x904)</code> 生效；但 active 标志位取值规范待清（见 Q4 未解决）</td></tr><tr><td>Q5 拒绝冷却"加"在哪</td><td>列找到了（<code>DYN_cyclist.iContract_refusal_cooldown</code>），<strong>只看到减</strong>（<code>InterSeason → DecreaseRefusalCooldown 0x2d1550</code>），没有任何加/写者证据</td><td>存档结构：<code>DYN_cyclist</code> 有 <code>iContract_refusal_cooldown</code>（当前存档全 0）与 <code>iContract_fidelity</code>（0xB88，1..5）</td><td>冷却目前只能像 v1.1 那样"mod 侧自算"，不能同步游戏原生冷却</td></tr></tbody></table></div>
+<hr>
+<h2 id="q1-签约-解约后处理-原生链路-vs-v1-0-的自我写入">Q1 签约 / 解约后处理：原生链路 vs v1.0 的自我写入</h2>
+<p><strong>原生已确认的链（[直接]）</strong></p>
+<ul>
+<li><code>LibValidateProcyclistContract</code>（0xdd240）在 call <code>0xde308</code> 直接调用 <code>GameProcess_Contract::OfficializeProcyclistTransfer</code>（0x2d6050）（N08-0001 L2）。</li>
+<li><code>LibValidateProcyclistContract</code> 在原取样里作为调用方 16 次、被调用方 0 次（N08-0002）——它的上游是外部入口（很可能就是 VM 侧的 EXT 909/1166）。</li>
+<li>赛季切换/激活：<code>Contract::Init</code>（0x2cdb00）→ <code>ActiveContract</code>（0x2d2d50）call 0x2cea8b；<code>Contract::InitYear</code>（0x2cfe90）→ <code>CleanOldInactiveContracts</code>（0x2d1d00）call 0x2d06c2（N09-0001；N15-0002）。</li>
+<li>其他官方生效：<code>OfficializeNewAITransfer 0x2d3570</code>、<code>OfficializeNewU23Transfer 0x2d3ff0</code>（N04/N07 符号表）。</li>
+<li>逐日/赛季：<code>Contract::DayTurn 0x2cf200</code> → <code>UpdateInterestCyclsitPreContract 0x2e1ad0</code> / <code>SendCareerPreContractVariationMail 0x2e40d0</code>（N10-0001）；<code>Transfer::MonthTurn 0x470790</code> → <code>ProcyclistPreContractBuild 0x492c00</code>（0x4708f3）/<code>SetProcyclistTeamContractProposal 0x48df00</code>（0x47096e）→ 后者再调 <code>ProcyclistPreContractTeamInterest 0x4948a0</code>（0x493cd8）（N08-0001/N10-0002）。</li>
+</ul>
+<p><strong>VM 侧（EXT，[直接]）</strong>——这一层 v1.0 一个都没用：</p>
+<div class="table-wrap"><table><thead><tr><th>EXT</th><th>名称(参数)</th><th>调用点</th><th>所在 VM 函数（都是游戏自己的合同脚本）</th></tr></thead><tbody><tr><td>909</td><td><code>ValidateProcyclistContract</code>(1)</td><td>1 处（无完整前序）</td><td><code>ProCyclist_FicheContract_DialboxReturn @0x41fc45</code>（个人模式资料页合同回调）</td></tr><tr><td>908</td><td><code>GameManager_SignContract</code>(1)</td><td>1 处，<code>pushframe[0]</code></td><td><code>Contract_SetOfferStatus @0x3a5a9f</code></td></tr><tr><td>1166</td><td><code>GameManager_TransferValidation</code>(2)</td><td>1 处（<code>Join(…0xA02)</code> 取值后带 1）</td><td><code>Contract_SetOfferStatus @0x3a5b10</code></td></tr><tr><td>1165</td><td><code>GameManager_IsAvailableForTransfer</code>(1)</td><td>1 处 <code>pushframe[1]</code></td><td><code>Contract_GetOfferStatus @0x3a568e</code></td></tr><tr><td>990</td><td><code>GameManager_GetCyclistWageDemand</code>(1)</td><td><strong>7 处 / 4 可解</strong>，多数 <code>pushframe[0]</code></td><td><code>CustomTeam_RightPanel_OnAddRow/OnRefreshList</code>、<code>CustomTeam_TopRightPanel_OnAddRider/OnRemoveRider</code>、<code>NewProCyclist_FicheContract</code>、<code>New_CustomTeam_LeftPanel</code></td></tr><tr><td>801</td><td><code>GameManager_GetCyclistContractWishes</code>(2)</td><td>2 处 / 1 可解（<code>pushframe[0] → pushframe[5]</code>）</td><td><code>TabRiders_ContractPanel_OnRefreshValuesDefaultAndMin</code>、<code>GetContractEvalCriterionValue</code></td></tr><tr><td>1161/1162</td><td><code>GetTransferMarketDay/Month</code>(0)</td><td>4/6 处，全 0 参</td><td><code>IsTransferActionUnavailable</code> 等</td></tr><tr><td>1171</td><td><code>RenewalU23</code>(0)</td><td>1 处</td><td><code>ScoutingDraft_OnClickId</code></td></tr></tbody></table></div>
+<p><strong>v1.0 的做法</strong>：直接 <code>DB_AddRow</code> 建合同行 + <code>Join_iSet</code> 改车手列（0xB04/0xB05/0xB8C）+ 改 <code>GAM_user</code>（0x697）+ 扣预算 + <code>DB_Sync</code>（EXT 177）+ 自建新闻。<strong>不调用</strong> <code>OfficializeProcyclistTransfer</code>，不调用 908/909/1166/990。</p>
+<p><strong>未解决</strong>：<code>OfficializeProcyclistTransfer</code> 内部具体写哪些表列（新闻/通知/历史/预算是否顺带处理）没有逐条证据；v1.0 手写行与它产物是否字段等价未比对。 <strong>风险提示</strong>：v1.0 签约只删了「明年预合同」行（<code>fkIDnextcontract</code> 指向的合同），<strong>没有把旧 current 合同行置为非 active</strong>；如果原生按月结算会把同车手两张 active 行都算进去，就会出现双月薪/旧合同残留（见 Q4）。</p>
+<hr>
+<h2 id="q2-irole-写入后谁消费-士气子系统-一处系数-">Q2 iRole 写入后谁消费：士气子系统（+ 一处系数）</h2>
+<p><strong>[直接]</strong></p>
+<ul>
+<li><code>GameProcess_Moral::GetAverageMoraleInBus</code>（0x372030，332 条指令）在开头 <code>SelectTable 0x9ff (DYN_contract_cyclist)</code> → <code>SelectColumn(0x90c = iRole)</code>、<code>SelectColumn(0x901 = fkIDcyclist)</code>、<code>SelectTable 0xbff</code>、<code>SelectColumn(0xb04)</code>、<code>SelectColumn(0xb0d)</code>（M29-0006 L411/L414 等；M29-0007/0008/0037）。</li>
+<li>该函数随后<strong>按角色编号 0..6 调 7 次 <code>GetAverageMoraleInBusForRole</code></strong>，加权合成（M29-0007/0008/0038；N35-0006 确认 7 处调用点）。</li>
+<li><code>CMoralTrigger::fRoleCoef</code>（0x23d360，128 条指令）用 <code>EBX</code> 做无符号范围判断，<code>0–6</code> 进入 7 项跳转表、其他值走默认；<code>PRG_00060::TriggerStart</code> 在 0x2454d9 直调它（M29-0093）。<strong>默认返回 1</strong>，来源为 <code>iRole</code> 是 [强推断]。</li>
+</ul>
+<p><strong>使用侧</strong>：<code>GameProcess_DayFeelings::ComputeMotivation</code>（0x2f8190）在 0x2f86a2 直接调 <code>GetAverageMoraleInBus</code>（N07-0015/N35-0006；M29-0006 结论：<code>个人记录累加×2 + 团队项</code> 再除统一浮点除数）。</p>
+<p><strong>未解决</strong>：7 个角色各对应什么系数（M29-0094 缺七项跳转表内容）；比赛战术/排阵是否读 iRole 没有直接证据（在 M/N 语料里检索 <code>iRole/0x90C</code> 只见士气两处）。</p>
+<p><strong>结论</strong>：v1.0/v1.1 把 <code>iRole</code> 写进合同是<strong>真生效</strong>的——高角色（0 绝对主将）会走 <code>fRoleCoef</code> 高权重分支（具体倍数待补），并影响队内平均士气 → 比赛日动机。</p>
+<hr>
+<h2 id="q3-兴趣-报价表-谁在写-">Q3 兴趣 / 报价表：谁在写？</h2>
+<p><strong>兴趣计算侧（[直接]）</strong></p>
+<ul>
+<li><code>GetCyclistInterestBase</code>（0x498250）：<code>FindAvailableCyclists</code> 直接调用（M42-0001）；参与"类型分类、球队等级评价、国籍偏移、自定义选项偏移"然后 <code>GetCyclistInterestValue</code>（0x4985a0）求值（M42-0001；N07-0001）。</li>
+<li><code>ComputeTeamPoints</code>（0x2df000）被 <code>GetInterestEvaluationWithReason_Team</code>（0x2de7f0）在 0x2de90a 直接调用（N07-0002/N01-0002）；<code>ComputeTeamPoints</code> 再调 <code>IsRenewal</code>（0x2ddab0）、<code>GetContractFidelity</code>、<code>GetContractPreferencePreset</code>（N01-0001/0002）。<code>ComputeContractPreferencePreset 0x2de3e0</code>、<code>GetContractFidelity 0x2de1c0</code>（N07）。</li>
+<li>预合同兴趣：<code>ProcyclistPreContractBuild</code> → <code>ProcyclistPreContractTeamInterest 0x4948a0</code>；<code>Contract::DayTurn</code> → <code>UpdateInterestCyclsitPreContract 0x2e1ad0</code>（N10-0001/0002）。</li>
+</ul>
+<p><strong>两张容易混淆的表（本轮新查清的，[直接] 来自 <code>ref-db-columns-safe.md</code>/<code>save_columns.md</code>/存档导出）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>表</th><th>表号</th><th>列（关键）</th><th>谁在动</th></tr></thead><tbody><tr><td><code>DYN_contract_cyclist_offer</code></td><td><strong>0xAFF</strong></td><td><code>fkIDcyclist 0xA01</code>、<code>fkIDteam 0xA02</code>、<code>fkIDstatut 0xA03</code>、<code>finan_i_period_wage 0xA04</code>、<code>gene_i_num_years 0xA05</code>、<code>iRole 0xA08</code>、<strong><code>iPatienceTries 0xA0C</code></strong></td><td>被 <strong>VM 脚本</strong>读写：<code>Contract_GetOfferStatus</code>（EXT 1165）、<code>Contract_SetOfferStatus</code>（EXT 1166/908，代码里 <code>Join(DYN_contract_cyclist_offer.fkIDteam 0xA02)</code>）、<code>Contract_HasProposed</code>、<code>Contract_CanSign</code>、<code>TabRiders_ContractPanel_*</code>。当前存档此表为空（导出被跳过）。</td></tr><tr><td><code>DYN_procyclist_contract_offer</code></td><td>0xDDFF</td><td><code>fkIDteam 0xDD01</code>、<code>value_i_interest 0xDD04</code>、<code>value_i_date_proposal 0xDD07</code>、<code>value_i_date_withdrawal 0xDD08</code>、<code>value_i_status 0xDD09</code>（12 行）</td><td>语料里只有 M42-0005/M42-0024 的<strong>表句柄候选</strong>，没有写入者；v1.0 mod 自己会改 <code>0xDD04</code>（谈崩 −40）。</td></tr></tbody></table></div>
+<p><strong>结论</strong>：<code>DYN_contract_cyclist_offer</code> 就是游戏原生的"合同报价/谈判状态"表（带 status、wage、years、role、<strong>patience</strong>），它的读写方在 <strong>VM 脚本层</strong>（可直接读/写）。<code>DYN_procyclist_contract_offer</code>（兴趣报价）的<strong>原生写者未定位</strong>（可能落在未收录的 AI/赛季函数里）。</p>
+<p><strong>额外发现（对 v1.2 很关键）</strong>：游戏自带一整套<strong>合同谈判面板脚本</strong>：<code>New_TabRiders_ContractPanel</code>（0x3a1e9a，经理模式 <code>GeneratePageRiders</code> 调它）、<code>TabRiders_ContractPanel_OnPropose</code>、<code>…_OnRefreshValuesDefaultAndMin</code>、<code>…_OnRefreshCriterionFeedback</code>、<code>…_OnRefreshOfferStatus</code>、<code>…_OnRefreshValidate</code>、<code>…_NegotiationBar</code>、<code>Contract_CanSign/GetOfferStatus/HasProposed/IsRenewal/SetOfferStatus</code>、<code>GetContractEvalCriterionName/Value/WeightModifier</code>、<code>GetContractPreferenceHint</code>、<code>GetContractRoleName/Level/DefaultValue_Random</code>；个人模式另有一页 <code>NewProCyclist_FicheContract</code>（0x41eb21，被 <code>NewProCyclist_FichePerso</code> 在 0x41e454 挂上，127 个调用）→ 就是资料页「合同」页。<strong>谈判判据、偏好提示、角色默认值这些公式全在原版脚本里，不用猜。</strong></p>
+<hr>
+<h2 id="q4-月薪会不会真按月结算-会-读-0x904-累加-">Q4 月薪会不会真按月结算：会（读 0x904 累加）</h2>
+<p><strong>[直接]</strong></p>
+<ul>
+<li><code>GetCyclistsSalariesMonthly</code>（0x32b3e0；另有同名 0x32ad80，两者互调，M11-0039）：选表 <code>0x9ff (DYN_contract_cyclist)</code>、列 <code>0x901 fkIDcyclist</code>、<code>0x902 fkIDteam</code>、<strong><code>0x904 finan_i_period_wage</code></strong>、<code>0x907 gene_b_active_contract</code>（"候选状态筛选，条件输入为 1"，M11-0039）、<code>0x90E iYearEnd</code>（M11-0007/0013/0031/0039）；在 <code>0x32b588</code>、<code>0x32b5ca</code> 调 <code>GetIntData</code> 并累加到 <code>r12d</code>（M11-0031）。</li>
+<li><code>ComputeBrandEvals</code> 对其返回值 ×12（年度化；M11-0013）。</li>
+<li><code>GM2_CGameProcess_Finance::PayMonthlyOperatingCosts</code>（0x327f70，349 条）由 <code>FinanceDayTurn</code>（0x327ef0）在 0x327f57 调用；内部分支 <code>PayCyclists</code> 逐行累加整数、取负后传给操作号 <strong>2918</strong> 的 <code>FinancialOperationWithDate</code>（M11-0004/0025/0026/0035）。</li>
+</ul>
+<p><strong>结论</strong>：v1.0/v1.1 写进合同的 <code>0x904</code> 会被原生按月扣款；只要合同行满足原生的筛选条件，发薪这条链是通的。</p>
+<p><strong>未解决（重要）</strong>：</p>
+<ol>
+<li><code>gene_b_active_contract</code> 的取值规范：存档里该列实际值是 <code>NULL(1851) / 255(225) / 0(43) / 204(4)</code>，而报告只说"条件输入为 1"——到底是 <code>==1</code>、<code>!=0</code> 还是按位读，没定论；<strong>v1.0 写的是 <code>1</code></strong>，要实机验一次月结（看玩家车队月账）才知道会不会被计入。</li>
+<li><strong>旧合同清理</strong>：v1.0 签约时新建合同行、删明年预合同行、改 <code>fkIDcontract</code>，但<strong>没动旧 current 合同行的 <code>active</code></strong>。若 1 的判定兼容 <code>!=0</code>，同车手会出现两行"活跃"，月薪被双计。本轮在 <code>ProCyclist_2</code>/<code>ProCyclist_NegoDemo</code> 两档里都没查到同车手重复活跃行（但这两个档里没有 v1.0 签约的残留，无法证明安全）→ <strong>需要一次"签约后导出 sqlite 看旧行"的小验证</strong>。</li>
+<li><code>ActiveContract</code>/<code>CleanOldInactiveContracts</code>（赛季初清理）会怎么处理残留行，未知。</li>
+</ol>
+<hr>
+<h2 id="q5-拒绝冷却的-加-在哪-没找到-只找到列和减">Q5 拒绝冷却的"加"在哪：没找到，只找到列和减</h2>
+<ul>
+<li><strong>列</strong>：<code>DYN_cyclist.iContract_refusal_cooldown</code>（[直接]，save_schema；当前存档全 0）。同族 <code>iContract_fidelity 0xB88</code>（取值 1..5）。</li>
+<li><strong>减</strong>：<code>GameProcess_Contract::InterSeason</code>（0x2d7c60）在 call <code>0x2d7d2b</code> 直接调 <code>DecreaseRefusalCooldown</code>（0x2d1550）；N11-0001 明确这是"本批唯一明确的拒绝冷却调用关系"，N11-0002 复核"没有第二调用方"。</li>
+<li><strong>加/写</strong>：<code>DecreaseRefusalCooldown</code> 的返回值/阈值/单位/写入表列全未取到（N11-0001 [未解决]）；<code>iContract_fidelity</code> 由 <code>InitContractFidelity</code>（0x2dd8c0）初始化，被 <code>OfficializeNewU23Transfer</code> 与 <code>InitContractPreferencesNew</code> 调用（N11-0001）；<code>GetContractFidelity</code> 在 <code>ComputeTeamPoints</code> 里被读（N01-0002 [直接]）。</li>
+<li>全语料检索 <code>refusal/cooldown</code> 只命中 N11/N15 的 <code>DecreaseRefusalCooldown</code> 及无关的锦标赛冷却（<code>CChampionshipCountry::HaveCooldown 0x378470</code>，M36-0079）。</li>
+</ul>
+<p><strong>结论</strong>：v1.1 的"谈崩 30 天冷却"只能是 mod 自算（当前实现就是这样，读档清空）；<strong>想同步进游戏原生冷却，缺"加"的那一段</strong>。</p>
+<hr>
+<h2 id="对-v1-2-的三个候选-按性价比-">对 v1.2 的三个候选（按性价比）</h2>
+<div class="table-wrap"><table><thead><tr><th>方案</th><th>内容</th><th>依赖的证据</th><th>风险/代价</th></tr></thead><tbody><tr><td><strong>A. 原生报价表接入</strong>（推荐）</td><td>候选车队/谈判状态改读 <code>DYN_contract_cyclist_offer</code>(0xAFF)：把原生 <code>iPatienceTries/iRole/wage/years/fkIDstatut</code> 当谈判状态；角色默认值可用 <code>GetContractRoleDefaultValue_Random</code>、<code>GetContractRoleLevel</code>，工资锚可用 <strong>EXT 990 <code>GetCyclistWageDemand(riderId)</code></strong>（1 参=车手 ID，7 处调用点 4 可解）</td><td>Q3/Q4 [直接]；EXT 990/801 的压栈样本（本轮扫出）</td><td>中：需先确认 0xAFF 在个人模式的行的语义与状态枚举；写坏会影响原生合同面板</td></tr><tr><td><strong>B. 走原生签约/校验</strong></td><td>签约时改调 <code>ValidateProcyclistContract</code>(909)/<code>TransferValidation</code>(1166)/<code>SignContract</code>(908)（或模仿 <code>Contract_SetOfferStatus</code> 的分支），替代手写 DB</td><td>Q1 [直接]（调用点/所在函数）</td><td>高：909/1166 只有 1 个调用点且无完整前序，参数含义未知；失败可能破坏合同状态</td></tr><tr><td><strong>C. 先补 3 个小取证</strong>（可并列做）</td><td>① <code>gene_b_active_contract</code> 判定与双计风险（存/读 0x907 的代码 + 实机月结）；② 旧 current 合同在 v1.0 签约后状态（导出 sqlite 即可）；③ <code>iPatienceTries</code> 在 0xAFF 的语义（原生面板的耐心的增减）</td><td>见 Q4/Q5 未解决</td><td>低：只读/导出为主</td></tr></tbody></table></div>
+<hr>
+<h2 id="本轮新增的可复用数据">本轮新增的可复用数据</h2>
+<ul>
+<li><code>build/vm_ext_scan.json</code> 覆盖这些 EXT（本轮追加核对）：<code>801(2点)</code>、<code>908(1)</code>、<code>909(1)</code>、<code>990(7/4)</code>、<code>1161(4)</code>、<code>1162(6)</code>、<code>1165(1)</code>、<code>1166(1)</code>、<code>1171(1)</code>。</li>
+<li>存档导出：<code>build/exports/probe.sqlite</code>（= ProCyclist_2 备份转出）、<code>build/exports/neop.sqlite</code>（NegoDemo）；<code>DYN_contract_cyclist</code> 2123 行、<code>gene_b_active_contract</code> 分布 <code>NULL 1851 / 255 225 / 0 43 / 204 4</code>，未发现同车手多活跃行。</li>
+<li>关键符号：<code>GetAverageMoraleInBus 0x372030</code>、<code>fRoleCoef 0x23d360</code>、<code>GetAverageMoraleInBusForRole</code>、<code>GetCyclistsSalariesMonthly 0x32b3e0/0x32ad80</code>、<code>PayMonthlyOperatingCosts 0x327f70</code>、<code>PayCyclists</code>、<code>OfficializeProcyclistTransfer 0x2d6050</code>、<code>LibValidateProcyclistContract 0xdd240</code>、<code>ActiveContract 0x2d2d50</code>、<code>CleanOldInactiveContracts 0x2d1d00</code>、<code>GetCyclistInterestBase 0x498250</code>、<code>GetCyclistInterestValue 0x4985a0</code>、<code>DecreaseRefusalCooldown 0x2d1550</code>。</li>
+</ul>
+</article>
+</main>
+<footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>
+</body>
+</html>

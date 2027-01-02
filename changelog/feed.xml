@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>更新志 · 伴星不摸鱼</title>
+    <link>https://aprilfade.github.io/changelog/</link>
+    <description>沿时间线回看首页、PCM26 研究档案和各子站的变化，展开每条记录查看细节、出处和相关页面。</description>
+    <language>zh-CN</language>
+    <atom:link rel="self" type="application/rss+xml" href="https://aprilfade.github.io/changelog/feed.xml"/>
+    <item>
+      <title>站点地图新增七个地址</title>
+      <link>https://aprilfade.github.io/changelog/#sitemap</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#sitemap</guid>
+      <description>这次生成的地图从 36 个地址增至 43 个，保留了所有旧地址。</description>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>v0.6.0 从图谱关系追到原始记录</title>
+      <link>https://aprilfade.github.io/changelog/#v0.6.0</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#v0.6.0</guid>
+      <description>证据审阅中心收录了 10 条图谱关系。选中一条，沿来源记录 ID 就能找到它的依据。</description>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>v0.5.0 找出搁置了两周的任务</title>
+      <link>https://aprilfade.github.io/changelog/#v0.5.0</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#v0.5.0</guid>
+      <description>工作台能筛出连续 14 天没有更新的未完成任务。没有历史记录的任务不计入停滞。</description>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>v0.4.0 给研究记录添上下一步计划</title>
+      <link>https://aprilfade.github.io/changelog/#v0.4.0</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#v0.4.0</guid>
+      <description>研究任务工作台可以记录负责人、目标日期和验证结果。完成任务不会自动改变证据状态。</description>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>v0.2.0 切换国度，派蒙也换了台词</title>
+      <link>https://aprilfade.github.io/changelog/#v0.2.0</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#v0.2.0</guid>
+      <description>从蒙德到至冬，七国各有纹样和主题色。首页会记住上次选择的国度。</description>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>v0.3.0 一次搜索查遍研究档案</title>
+      <link>https://aprilfade.github.io/changelog/#v0.3.0</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#v0.3.0</guid>
+      <description>独立研究档案把研究记录、函数和数据库字段放进了同一个搜索框。</description>
+    </item>
+    <item>
+      <title>v0.2.1 修复滚动后仍然透明的区块</title>
+      <link>https://aprilfade.github.io/changelog/#v0.2.1</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#v0.2.1</guid>
+      <description>首页有些内容已经滚入视野，却一直没有显示。</description>
+    </item>
+    <item>
+      <title>站内搜索可以按子站缩小范围</title>
+      <link>https://aprilfade.github.io/changelog/#search</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#search</guid>
+      <description>用空格隔开几个词，结果会同时匹配这些词。点子站名可以继续筛选。</description>
+    </item>
+    <item>
+      <title>微缩图鉴收录「风栖屿」和「花信」</title>
+      <link>https://aprilfade.github.io/changelog/#works</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#works</guid>
+      <description>打开图鉴可以拖拽旋转场景，也能用滚轮或双指缩放。</description>
+    </item>
+    <item>
+      <title>沿主线读剧情，按别名找人物</title>
+      <link>https://aprilfade.github.io/changelog/#teyvat</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#teyvat</guid>
+      <description>提瓦特纪行把主线按卷串起来。章节总表可以按章筛选，也能搜标题和地区。</description>
+    </item>
+    <item>
+      <title>在浮岛之间翻阅章节</title>
+      <link>https://aprilfade.github.io/changelog/#islands</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#islands</guid>
+      <description>微缩时间线把主线章节放到浮岛上。拖动可以转动视角，点击岛屿选定章节。</description>
+    </item>
+    <item>
+      <title>项目进度和原生 Mod 机制分开读</title>
+      <link>https://aprilfade.github.io/changelog/#phases</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#phases</guid>
+      <description>从阶段进度页能直接跳到原生 Mod 机制页，读完也可以回到进度页。</description>
+    </item>
+    <item>
+      <title>集中查找补丁和工具版本</title>
+      <link>https://aprilfade.github.io/changelog/#releases</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#releases</guid>
+      <description>发布与下载页把汉化、派蒙助手和各项 Mod 的版本信息放到了一起。</description>
+    </item>
+    <item>
+      <title>AI 工具页收录日常用法</title>
+      <link>https://aprilfade.github.io/changelog/#ai</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#ai</guid>
+      <description>从首页的「AI 工具与自动化」进入独立页面，看 Codex 如何协助读代码，DeepSeek API 如何整理长篇材料。</description>
+    </item>
+    <item>
+      <title>跟着一道二次函数题体验在线考试</title>
+      <link>https://aprilfade.github.io/changelog/#exam</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#exam</guid>
+      <description>EXEsystem 项目页用同一道练习串起组卷、批改与复习。</description>
+    </item>
+    <item>
+      <title>用一条群规看懂 QQBot</title>
+      <link>https://aprilfade.github.io/changelog/#qqbot</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#qqbot</guid>
+      <description>项目页从「群规」自动回复讲起，介绍如何试运行规则、查看操作审计。</description>
+    </item>
+    <item>
+      <title>在鱼鱼猫场控页模拟开播和下播</title>
+      <link>https://aprilfade.github.io/changelog/#live</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#live</guid>
+      <description>在开播与下播演示中，试着在下播后调整护主和自动接话开关，再看开播时哪些设置会恢复。</description>
+    </item>
+    <item>
+      <title>从录播到投稿，逐步了解切片流程</title>
+      <link>https://aprilfade.github.io/changelog/#clips</link>
+      <guid isPermaLink="false">https://aprilfade.github.io/changelog/#clips</guid>
+      <description>biliLive-tools 项目页把录播、转弹幕、切片、压制和投稿串成一条流程。</description>
+    </item>
+  </channel>
+</rss>

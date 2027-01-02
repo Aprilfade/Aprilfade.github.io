@@ -1,0 +1,71 @@
+/* Shared paper, type, controls and colour schemes come from site-search.css. */
+[hidden] { display: none !important; }
+main { max-width: 1080px; }
+.heading { margin-block: 24px 20px; }
+.heading svg { height: 38px; }
+form { max-width: 700px; margin-inline: auto; }
+.hint, #status { text-align: center; color: var(--text); font-size: 14px; }
+.hint { margin: 12px 0 0; }
+#status { margin: 16px 0 24px; letter-spacing: .05em; }
+#empty a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+.guide {
+  display: grid;
+  grid-template-columns: 214px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 52px);
+}
+nav {
+  display: grid;
+  padding: 8px;
+  border-block: 2px solid var(--line);
+  background: var(--card);
+}
+@media (min-width: 901px) and (min-height: 480px) {
+  nav { position: sticky; top: 20px; }
+}
+nav a, section a, h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+nav a, section a { color: var(--accent); min-height: 46px; padding: 8px 10px; border-radius: 6px; }
+nav a { font-weight: 600; }
+nav span { font: italic 18px Georgia, serif; color: var(--text); }
+nav a:hover, section a:hover, .guide a:focus-visible { background: var(--wash); text-decoration: underline; text-underline-offset: 4px; }
+nav a[aria-current] { box-shadow: inset 3px 0 var(--gold); background: var(--wash); }
+
+section { position: relative; scroll-margin-top: 20px; border-top: 2px solid var(--line); padding: 16px 0 24px; }
+section:target { border-color: var(--gold); }
+h2 { justify-content: start; margin: 0; font: 600 22px/1.5 "Songti SC", SimSun, serif; }
+h2 small {
+  background: var(--wash);
+  color: var(--accent);
+  border-radius: 16px;
+  padding: 1px 10px;
+  font: 600 14px/1.6 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+section p { margin: 5px 0 12px; color: var(--text); font-size: 15px; }
+ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; padding: 0; margin: 0; list-style: none; }
+li a { height: 100%; background: var(--card); padding-inline: 14px; font-weight: 500; }
+li a::after { content: "→"; color: var(--gold); }
+.back { position: absolute; top: 10px; right: 0; font-size: 14px; }
+
+@media (max-width: 900px) {
+  .guide { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  nav { grid-template-columns: repeat(4, minmax(0, 1fr)); border: 0; padding: 0; gap: 4px; background: none; }
+  nav a { background: var(--card); font-size: 14px; }
+}
+@media (max-width: 760px) {
+  nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .heading { margin-block: 14px; }
+  .hint { display: none; }
+  #status { margin-block: 10px 14px; }
+  #submit { letter-spacing: normal; padding-inline: 9px; font-size: 14px; }
+  #clear { padding-inline: 10px; margin: 0; }
+  nav a { padding-inline: 7px; gap: 3px; font-size: 13px; }
+  nav span { font-size: 15px; }
+  h2 { font-size: 20px; }
+  ul { grid-template-columns: minmax(0, 1fr); }
+  .back { position: static; width: fit-content; margin-left: auto; }
+  section { padding-bottom: 8px; scroll-margin-top: 8px; }
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traveler’s Archive · Game research, stream tools and miniatures</title>
+  <meta name="description" content="A Bilibili streamer’s personal collection of Pro Cycling Manager 2026 research and mods, live chat tools, Teyvat stories and 3D miniatures built with code.">
+  <link rel="canonical" href="https://aprilfade.github.io/en/">
+  <link rel="alternate" hreflang="zh-CN" href="../">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Traveler’s Archive">
+  <meta property="og:description" content="Explore my PCM26 research, tools for livestreams and miniature worlds built with code.">
+  <meta property="og:url" content="https://aprilfade.github.io/en/">
+  <meta property="og:site_name" content="Teyvat · Traveler’s Archive">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://aprilfade.github.io/works/shots/blossom.webp">
+  <meta property="og:image:alt" content="A windmill and pink trees on the floating island of Windrest">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Traveler’s Archive">
+  <meta name="twitter:description" content="Explore my PCM26 research, tools for livestreams and miniature worlds built with code.">
+  <meta name="twitter:image" content="https://aprilfade.github.io/works/shots/blossom.webp">
+  <meta name="twitter:image:alt" content="A windmill and pink trees on the floating island of Windrest">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../assets/command-palette.css"><script src="../assets/command-palette.js" defer></script>
+  <link rel="stylesheet" href="../assets/print.css" media="print">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="#top" aria-label="Teyvat, back to top">
+      <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
+        <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor"/>
+        <path fill="currentColor" d="m24 2 5 17 17 5-17 5-5 17-5-17-17-5 17-5Z"/>
+        <path fill="#b48b49" d="M9 9l15 10L39 9 29 24l10 15-15-10L9 39l10-15Z"/>
+        <path fill="var(--paper)" d="m24 13 3 8 7 3-7 3-3 8-3-8-7-3 7-3Z"/>
+      </svg>
+      Teyvat
+    </a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#worlds">Worlds</a>
+    </nav>
+    <div class="utilities">
+      <a class="search" href="../search.html" hreflang="zh-CN" aria-label="Search the site in Chinese">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        <span>Search</span>
+      </a>
+      <div class="language">
+        <a href="../" lang="zh-CN" hreflang="zh-CN" aria-label="中文首页">中文</a>
+        <span aria-hidden="true">/</span> <strong aria-current="page">EN</strong>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="hero">
+      <div class="wrap intro">
+        <div class="lead">
+          <p class="label">Field notes by <span lang="zh-CN">伴星不摸鱼</span></p>
+          <h1>Traveler’s <em>Archive</em></h1>
+          <p class="bio">Between streams on Bilibili, I dig into how games work, build tools for live chat, and make miniature worlds out of code.</p>
+          <div class="actions">
+            <a class="button" href="#projects">Browse projects <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="../pcm26/" hreflang="zh-CN">PCM26 research <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="note">This guide is in English. The linked pages are in Chinese.</p>
+        </div>
+        <div class="portrait" aria-hidden="true">
+          <svg viewBox="0 0 540 540" fill="none">
+            <defs>
+              <path id="spark" d="M0-17Q2-2 13 0 2 2 0 17-2 2-13 0-2-2 0-17Z" fill="currentColor"/>
+            </defs>
+            <g stroke="currentColor">
+              <circle cx="270" cy="270" r="223" opacity=".7"/>
+              <circle cx="270" cy="270" r="216" stroke-dasharray="1 8" stroke-width="5"/>
+              <circle cx="270" cy="270" r="196" opacity=".5"/>
+              <path d="m270 24 49 196 197 50-197 50-49 196-49-196-197-50 197-50Z" opacity=".55"/>
+              <ellipse cx="270" cy="270" rx="271" ry="91" transform="rotate(-30 270 270)" opacity=".75"/>
+              <path d="m24 164 42-25 36 15 26-56m272 322 35-25 48 6 23-60" opacity=".65"/>
+            </g>
+            <g fill="currentColor">
+              <circle cx="24" cy="164" r="2"/><circle cx="66" cy="139" r="3"/>
+              <circle cx="102" cy="154" r="3"/><circle cx="435" cy="395" r="3"/>
+              <circle cx="506" cy="341" r="2"/><circle cx="479" cy="127" r="5"/>
+            </g>
+            <use href="#spark" x="128" y="98"/><use href="#spark" x="270" y="47"/>
+            <use href="#spark" x="493" y="270"/><use href="#spark" x="483" y="401"/>
+            <use href="#spark" x="70" y="372"/><use href="#spark" x="40" y="226"/>
+          </svg>
+          <img src="../assets/lumine.webp" srcset="../assets/lumine-561.webp 561w, ../assets/lumine.webp 935w"
+               sizes="(max-width: 700px) 65vw, (max-width: 1240px) 38vw, 465px"
+               width="935" height="1200" fetchpriority="high" alt="">
+        </div>
+      </div>
+    </div>
+
+    <section id="research" class="wrap chapter">
+      <div class="feature">
+        <div>
+          <p class="label">PCM26 · Reverse engineering</p>
+          <h2>Pro Cycling Manager 2026</h2>
+          <p>What happens when you fire a coach? The game clears the coach from each rider’s record but keeps the coach in its database. My <a href="../pcm26/records/staff-hire-fire-flow/">hiring and firing notes</a> trace the code behind that change.</p>
+          <a class="text-link" href="../pcm26/">Open the research archive <span aria-hidden="true">→</span></a>
+        </div>
+        <img src="../pcm26/assets/ride-profile.svg" alt="" width="500" height="192">
+      </div>
+      <div class="routes">
+        <article>
+          <h3><a href="../pcm26/mods/">How the mods work</a></h3>
+          <p>Follow a contract offer from the rider’s profile through the game’s own dialogue boxes.</p>
+        </article>
+        <article>
+          <h3><a href="../pcm26/phases/">Development log</a></h3>
+          <p>Track the Chinese translation and see which mod builds have reached public release.</p>
+        </article>
+        <article>
+          <h3><a href="../releases/">Releases &amp; downloads</a></h3>
+          <p>Check which game versions support the Chinese translation, Paimon Assistant overlay, contract negotiations and season challenges.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap chapter">
+      <p class="label">Projects</p>
+      <h2>Tools &amp; workflows</h2>
+      <div class="tools">
+        <a href="../bililive/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="m10 9 5 3.5-5 3.5Z"/></svg>
+          <h3>biliLive-tools</h3>
+          <p>Find highlights in a recording by looking for bursts of chat. My fork lets you cut a clip and burn the comments into the video.</p>
+        </a>
+        <a href="../ds-proxy/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5q0-2 2-2h14q2 0 2 2v10q0 2-2 2H9l-6 4Z"/><path d="m8 10 3 3 5-6"/></svg>
+          <h3>ds-proxy</h3>
+          <p>Moderate a Bilibili stream from a local app, let AI answer viewers and review a report when the stream ends.</p>
+        </a>
+        <a href="../qqbot/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 7V3m-2 0h4M8 12v2m8-2v2M1 12v3m22-3v3"/></svg>
+          <h3>QQBot</h3>
+          <p>Run a bot for QQ group chats. Review join requests, set up keyword replies and schedule announcements from a web console.</p>
+        </a>
+        <a href="../exesystem/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+          <h3>EXEsystem</h3>
+          <p>Teachers build exams by topic and use AI to help grade written answers. Students can revisit missed questions and practice again.</p>
+        </a>
+        <a href="../ai/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+          <h3>AI field notes</h3>
+          <p>See how I use Codex to edit code and DeepSeek to organize research, then check the results against tests and original sources.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="worlds" class="wrap chapter">
+      <p class="label">Stories &amp; models</p>
+      <h2>Worlds to explore</h2>
+      <div class="worlds">
+        <article>
+          <div class="scene"><img src="../assets/paimon-badge.webp" alt="" width="288" height="288" loading="lazy"></div>
+          <h3><a href="../teyvat/">The Archon Quests</a></h3>
+          <p>Genshin Impact’s world of Teyvat inspired this site. Revisit the main story in order or hop between islands on the <a href="../teyvat/timeline3d.html">3D timeline</a>. This fan archive contains spoilers.</p>
+        </article>
+        <article>
+          <img src="../works/shots/blossom.webp" alt="A windmill above the pink treetops of Windrest Isle" width="1440" height="900" loading="lazy">
+          <h3><a href="../works/">Miniatures in code</a></h3>
+          <p>Turn a floating island upside down to find a crystal beneath the windmill, then zoom in on the chain and gears of the VETTA STRADA 26 road bike.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <nav aria-label="Around the site">
+      <a href="../#profile">Profile</a>
+      <a href="../#groups">Bookmarks</a>
+      <a href="../#chronicle">Research timeline</a>
+      <a href="../#elements">Element themes</a>
+      <a href="../changelog/">Changelog</a>
+      <a href="../colophon/">How the site works</a>
+      <a href="../sitemap.html">Site map</a>
+    </nav>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

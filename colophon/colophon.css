@@ -1,0 +1,126 @@
+body {
+  max-width: 70rem;
+  margin: auto;
+  padding: 0 clamp(1rem, 4vw, 3rem) 2rem;
+  color: var(--home-ink);
+  overflow-wrap: anywhere;
+  overflow-x: visible;
+}
+header, main, footer { position: relative }
+a { color: var(--home-forest-deep); text-underline-offset: .22em }
+a:hover { text-decoration: underline; text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--home-forest-deep); outline-offset: 3px }
+.skip { position: absolute; top: -8rem; padding: .75rem; background: var(--paper-card); z-index: 3 }
+.skip:focus { top: .5rem }
+header, header nav, .cover {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+header, .cover { justify-content: space-between; border-bottom: 1px solid var(--border) }
+header { padding: .75rem 0; font-size: .94rem }
+header a, .contents a, .portals a, footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.brand, h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--home-forest-deep);
+  text-wrap: balance;
+}
+.brand { font-size: 1.1rem; letter-spacing: .05em; gap: .5rem }
+.brand span { color: var(--gold); font-size: 1.35rem }
+.cover { flex-wrap: nowrap; padding: clamp(1.6rem, 4vw, 3rem) 0 }
+.cover svg { width: 42%; flex: none }
+.cover [lang], code, .contents a::before {
+  font-family: ui-monospace, Consolas, monospace;
+  color: var(--home-forest);
+}
+.cover [lang] { text-transform: uppercase; letter-spacing: .18em; font-size: .84rem; font-weight: 700 }
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.7rem); letter-spacing: .05em; margin: .25rem 0 .6rem }
+.cover p { max-width: 31em; font-size: 1.05rem; text-wrap: pretty }
+
+.book {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-top: 2.5rem;
+}
+.contents {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  display: grid;
+  border-left: 1px solid var(--home-gold-soft);
+  counter-reset: chapter;
+}
+.contents a { padding-inline: 1.25rem .25rem; gap: .9rem; font-weight: 600; counter-increment: chapter }
+.contents a::before { content: counter(chapter, decimal-leading-zero) / ""; font-size: .85rem }
+.contents a:hover, .contents a:focus-visible { background: var(--home-sage-soft) }
+section { scroll-margin-top: 1.5rem; line-height: 1.9 }
+section + section { border-top: 1px solid var(--border); margin-top: 2.35rem; padding-top: 2.35rem }
+h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); letter-spacing: .025em }
+h2::before {
+  content: "";
+  display: inline-block;
+  width: .42em;
+  height: .42em;
+  vertical-align: .14em;
+  transform: rotate(45deg);
+  margin: 0 .6em 0 .12em;
+  border: 1px solid var(--gold);
+  background: var(--home-gold-soft);
+}
+section:target h2::before { background: var(--home-forest); outline: 3px double var(--home-gold) }
+h3 { font-size: 1.16rem; margin-top: 1.6rem }
+section p { margin-top: .8rem }
+code { font-size: .94em; color: var(--home-forest-deep) }
+pre, .example { margin-top: 1rem; padding: .8rem 1rem; border-left: 3px solid var(--home-gold) }
+pre {
+  font-size: 1rem;
+  white-space: pre-wrap;
+  background: var(--home-forest-deep);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+pre code { color: var(--paper-card) }
+.example { background: var(--home-sage-soft); border-color: var(--home-forest) }
+.example a { font-weight: 700 }
+
+dl, .portals { margin-top: 1.1rem }
+.paths, .workflows {
+  padding: .3rem clamp(.85rem, 3vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--paper-card);
+}
+.paths div { display: grid; grid-template-columns: min(42%, 13rem) 1fr; gap: 0 1rem; padding: .5rem 0 }
+dt { font-weight: 600; color: var(--home-forest-deep) }
+dl div + div, .portals li { border-top: 1px solid var(--border) }
+.workflows div { padding: 1rem 0 }
+.workflows dd { margin-top: .25rem }
+.portals { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem }
+.portals a { display: flex; min-height: 50px; gap: .5rem }
+.portals code { min-width: 11ch; font-weight: 600 }
+.portals a::after { content: "↗" / ""; margin-left: auto; color: var(--home-forest) }
+.portals [aria-current]::after { content: "↑" / "" }
+footer a { font-size: .94rem; color: var(--home-forest-deep); text-decoration: underline }
+footer a::after { content: none }
+
+@media (max-width: 850px), (max-height: 360px) {
+  .book { display: block; padding-top: 0 }
+  .contents { position: static; grid-template-columns: repeat(3, 1fr); border: none; margin: .8rem 0 1.8rem }
+  .contents a { padding: 0; gap: .5rem; font-size: .92rem }
+}
+@media (max-width: 640px) {
+  header, header nav { column-gap: 1rem }
+  .cover { flex-direction: column; align-items: flex-start; padding-bottom: .6rem }
+  .cover svg { align-self: center; width: min(80%, 18rem); margin-top: .6rem }
+  .contents { grid-template-columns: repeat(2, 1fr) }
+  .portals { grid-template-columns: 1fr }
+  .paths div { grid-template-columns: 1fr }
+}

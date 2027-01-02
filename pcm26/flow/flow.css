@@ -1,0 +1,147 @@
+/* Colors and type come from the PCM26 project pages. */
+.zh { --accent: var(--blue) }
+.mod { --accent: var(--lilac) }
+.lead { padding-bottom: 1rem }
+.lead aside { border-left: 2px solid var(--gold); padding-left: 1.35rem }
+.lead aside p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+  margin-top: .7rem;
+  font-size: .92rem;
+  color: var(--muted);
+}
+aside p:last-child code { color: var(--lilac) }
+
+#map {
+  --gap: 1.65rem;
+  --accent: var(--gold);
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: clamp(.75rem, 2.3vw, 1.65rem);
+}
+#map figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .15rem 1rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: none;
+}
+figcaption strong { font-size: 1.13rem }
+.diagram, .start, .paths, .lane { display: grid; gap: var(--gap) }
+.diagram { grid-template-columns: 2fr 4.2fr; gap: calc(2 * var(--gap)); align-items: center }
+.start { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.lane { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.paths { position: relative; grid-template-rows: 1fr 1fr }
+
+/* Join the midpoint of the test node to the center of each branch. */
+.paths::before, .paths::after {
+  content: "";
+  position: absolute;
+  width: var(--gap);
+  right: calc(100% + var(--gap));
+  top: 50%;
+  border-top: 1px solid var(--muted);
+}
+.paths::after {
+  top: calc(25% - var(--gap) / 4);
+  height: calc(50% + var(--gap) / 2);
+  border: 0;
+  border-right: 1px solid var(--muted);
+}
+.diagram a, .stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: .8rem .25rem;
+  font-size: .8rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--muted);
+  text-decoration: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+}
+.diagram a:hover, .diagram a:focus-visible { border-color: var(--accent) }
+.diagram span { font: 600 .79rem/1.5 var(--mono); color: var(--accent) }
+.diagram strong { margin: .3rem 0 .15rem; font-size: 1rem }
+.stop { grid-column: span 2; border: 1px dashed var(--muted); background: none }
+.stop strong { color: var(--lilac) }
+.start a + a::before, .lane > *::before {
+  content: "→";
+  position: absolute;
+  width: var(--gap);
+  right: 100%;
+  top: calc(50% - .5em);
+  font: 1.15rem/1 var(--mono);
+  color: var(--accent);
+}
+
+section {
+  max-width: 54rem;
+  margin-inline: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+section:target { border-color: var(--accent, var(--gold)) }
+h2 { display: flex; align-items: baseline; gap: .85rem }
+h2 span { font: 600 .75em/1 var(--mono); color: var(--accent, var(--gold)) }
+section ul, section ol { padding-left: 1.35rem }
+li::marker { color: var(--accent, var(--gold)) }
+li + li { margin-top: .65rem }
+section > * + *, details { margin-top: 1rem }
+details p { padding-bottom: 0 }
+details > :last-child { margin-bottom: 1rem }
+pre {
+  margin: 1rem 0;
+  padding: .85rem 1rem;
+  background: var(--panel);
+  border-left: 2px solid var(--accent, var(--gold));
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: .9rem/1.7 var(--mono);
+}
+pre code { color: var(--ink); font: inherit }
+.output strong { color: var(--green); margin-right: .45rem }
+.source { margin-top: 1.15rem }
+
+@media (max-width: 1050px) {
+  .diagram { grid-template-columns: minmax(0, 1fr) }
+  .paths { grid-template: auto / repeat(2, minmax(0, 1fr)) }
+  .lane { display: flex; flex-direction: column }
+  .paths::before {
+    width: calc(50% + var(--gap) / 2);
+    right: calc(25% - var(--gap) / 4);
+    top: calc(-1 * var(--gap));
+  }
+  .paths::after {
+    right: calc(25% - var(--gap) / 4);
+    top: calc(-2 * var(--gap));
+    height: var(--gap);
+  }
+  .lane > *::before {
+    content: "↓";
+    height: var(--gap);
+    line-height: var(--gap);
+    top: auto;
+    bottom: 100%;
+    right: calc(50% - var(--gap) / 2);
+  }
+  .diagram a, .stop { padding: .55rem .25rem }
+}
+@media (max-width: 480px) {
+  #map { --gap: 1.35rem }
+  .lead aside { padding-left: .75rem }
+  .lead aside p, .lead aside .kicker { font-size: .8rem }
+  .diagram a, .stop { font-size: .74rem }
+  .diagram strong { font-size: .95rem }
+  pre { font-size: .82rem; padding: .8rem }
+}

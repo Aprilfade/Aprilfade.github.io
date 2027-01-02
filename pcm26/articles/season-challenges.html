@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="给经理模式加一层&quot;赛季目标&quot;玩法：每个赛季随机 3 个挑战（易 / 中 / 难）， — PCM26 研究文档">
+<title>赛季挑战系统（v1） · PCM26 研究文档</title>
+<link rel="canonical" href="https://aprilfade.github.io/pcm26/articles/season-challenges.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="赛季挑战系统（v1） · PCM26 研究文档">
+<meta property="og:description" content="给经理模式加一层&quot;赛季目标&quot;玩法：每个赛季随机 3 个挑战（易 / 中 / 难）， — PCM26 研究文档">
+<meta property="og:url" content="https://aprilfade.github.io/pcm26/articles/season-challenges.html">
+<meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="赛季挑战系统（v1） · PCM26 研究文档">
+<meta name="twitter:description" content="给经理模式加一层&quot;赛季目标&quot;玩法：每个赛季随机 3 个挑战（易 / 中 / 难）， — PCM26 研究文档">
+<meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+<meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body>
+<header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
+<main class="doc">
+<article>
+<h1 id="赛季挑战系统-v1-">赛季挑战系统（v1）</h1>
+<p>给经理模式加一层"赛季目标"玩法：每个赛季随机 3 个挑战（易 / 中 / 难）， 完成拿奖金，全部失败扣款。奖金直接写进<strong>车队预算</strong>（游戏里预算页面可见）。</p>
+<p>全部基于现有存档框架：读取比赛结果、车队/车手世界排名、车手能力、预算， 结算时只修改 <code>DYN_team.value_i_budget</code>，不碰 <code>.cdi</code> / <code>.bkp</code>。</p>
+<h2 id="使用流程">使用流程</h2>
+<blockquote><p>游戏必须先完全退出；每步都会自动备份 <code>.cdb</code>。</p></blockquote>
+<pre><code>cd D:\Desktop\work\pcm2026-汉化
+
+# 1) 赛季初（1 月最好；中途开始会按剩余月份缩放目标）
+.\.venv\Scripts\python.exe tools\season_challenge.py init --save "&lt;Career_X.cdb&gt;"
+
+# 2) 随时查看进度
+.\.venv\Scripts\python.exe tools\season_challenge.py status --save "&lt;Career_X.cdb&gt;"
+
+# 3) 赛季末（12 月、进入下一赛季之前）结算
+.\.venv\Scripts\python.exe tools\season_challenge.py settle --save "&lt;Career_X.cdb&gt;"</code></pre>
+<p>状态保存在 <code>build/challenges/&lt;存档名&gt;-&lt;赛季&gt;.json</code>，同一赛季只能结算一次。</p>
+<h2 id="挑战池">挑战池</h2>
+<div class="table-wrap"><table><thead><tr><th>难度</th><th>挑战</th><th>判定数据</th></tr></thead><tbody><tr><td>易</td><td>赛季赢得 3 个赛段</td><td><code>DYN_result_season_team.gene_i_rank_stage == 1</code></td></tr><tr><td>易</td><td>赛季登上领奖台 10 次</td><td><code>rank_stage &lt;= 3</code></td></tr><tr><td>易</td><td>车队赛季积分增加 3000</td><td><code>DYN_ranking (item_type=3, ranking_type=6)</code> 积分变化</td></tr><tr><td>易</td><td>赛季末预算不低于 500 万</td><td><code>DYN_team.value_i_budget</code></td></tr><tr><td>中</td><td>赛季赢得 8 个赛段</td><td>同上</td></tr><tr><td>中</td><td>赢得 1 个总冠军/单日赛冠军</td><td><code>rank_race == 1</code> 且该赛段是赛事最后一站（<code>STA_race.fkIDlast_stage</code>）</td></tr><tr><td>中</td><td>队内车手进入世界排名前 50</td><td><code>DYN_ranking (1,6)</code> 名次</td></tr><tr><td>中</td><td>车队世界排名进入前 10</td><td><code>DYN_ranking (3,6)</code> 名次</td></tr><tr><td>难</td><td>赛季赢得 15 个赛段</td><td>同赛段判定</td></tr><tr><td>难</td><td>队内车手进入世界排名前 10</td><td>同车手排名</td></tr><tr><td>难</td><td>车队世界排名保持第 1</td><td>同车队排名</td></tr><tr><td>难</td><td>一名 23 岁以下车手能力提升 3</td><td>基线快照对比 <code>value_f_current_ability</code></td></tr></tbody></table></div>
+<p>奖金：易 30 万、中 100 万、难 200 万 EUR；三个全部失败扣 50 万。 中途 <code>init</code> 时，赛段/领奖台/积分/成长类目标按剩余月份等比缩放（最少 1）。</p>
+<h2 id="为什么必须在赛季内结算">为什么必须在赛季内结算</h2>
+<p><code>DYN_result_season</code> / <code>DYN_result_season_team</code> 只保存<strong>当前赛季</strong>成绩， 跨年后会被清空，所以要在 12 月、进入新赛季前执行 <code>settle</code>。 <code>status</code> 可以随时跑，不影响存档。</p>
+<h2 id="已知限制-后续">已知限制 / 后续</h2>
+<ul>
+<li>v1 只在预算上给反馈，不做游戏内新闻推送（后续可复用 <code>DYN_news</code> + <code>DYN_news_tag</code> 模板给董事会消息）。</li>
+<li>挑战池目前 12 个，后续可以加：单日经典赛成绩、青年车手名次、国家锦标赛、 连胜、零伤病等。</li>
+<li>结算是"离线"的：需要你在赛季末手动跑一次，不会自动触发。</li>
+</ul>
+<h2 id="游戏内显示-收件箱通知-">游戏内显示（收件箱通知）</h2>
+<p>系统会把消息直接写进游戏的<strong>消息（收件箱）</strong>，标题为「通知」，发件人 <code>board@team.com</code>，正文是中文的挑战列表 / 进度 / 结算结果。实现方式：</p>
+<ul>
+<li>主题用 <code>LOC 16927</code>（通知）</li>
+<li>正文用 <code>LOC 10278 NewsTransferSummary</code>，它的内容就是 <code>$CUSTOMNEWS</code> 占位符， 把任意文本写进同一条消息的 <code>CUSTOMNEWS</code> 标签即可原样显示</li>
+<li>通过向存档追加 <code>DYN_news</code> + <code>DYN_news_tag</code> 行实现（<code>tools/news_inject.py</code>）， 不修改 pak/DLL，也不触碰 <code>.cdi</code> / <code>.bkp</code></li>
+</ul>
+<p><code>init</code> 会发"挑战已生成"，<code>settle</code> 会发"结算结果"；也可以随时手动发当前进度：</p>
+<pre><code>.\.venv\Scripts\python.exe tools\season_challenge.py notify --save "&lt;Career_X.cdb&gt;"</code></pre>
+<p>注意：字体图集只包含译文里出现过的字符，工具会自动去掉不在图集里的字符 （例如 <code>【】</code> 不在图集里，<code>「」：，。（）</code> 都有）。</p>
+<h2 id="自动模式-推荐-不用敲命令-">自动模式（推荐，不用敲命令）</h2>
+<p>桌面快捷方式 <strong>「PCM2026 自动挑战」</strong>（或仓库里的 <code>启动游戏-自动挑战.cmd</code>）会：</p>
+<ol>
+<li>直接启动游戏 exe（不经 Steam 启动器，也不触发云同步等待）</li>
+<li>游戏退出后自动运行 <code>season_challenge.py auto</code>：</li>
+<li>存档日期在 <strong>12 月</strong> → 自动结算（奖金入预算 + 收件箱通知）</li>
+<li>其他月份 → 记录一次进度快照（<code>last_progress</code>），防止跨年后忘结算</li>
+<li>已经跨赛季且没结算 → 用最后快照 <strong>补结算</strong>（消息标题带「补结算」）</li>
+<li>新赛季第一次退出 → 自动初始化新赛季挑战并发送通知</li>
+</ol>
+<p>也就是说：<strong>以后只从「PCM2026 自动挑战」图标进游戏，赛季结算全自动。</strong></p>
+<p>手动方式仍然保留（<code>init</code> / <code>status</code> / <code>settle</code> / <code>notify</code>），首次装好后建议先跑一次 <code>init</code>， 或者直接让首次退出游戏时自动初始化。</p>
+<h2 id="为什么不做成-完全在游戏内运行-">为什么不做成"完全在游戏内运行"</h2>
+<p>赛季挑战的逻辑不在游戏里（游戏没有这套系统）。要让它真正跑在游戏进程内，需要把 "读 10 万行成绩表 / 算挑战 / 改预算 / 写新闻"全部用 x64 汇编注入到 DLL，工作量是 几周级，且每次游戏更新（DLL 地址变化）都要重做，风险远大于收益。启动器方案在 用户体验上和"跟随游戏"一致：一个图标启动、退出自动结算。</p>
+<h2 id="连续玩多个赛季不退出怎么办-">连续玩多个赛季不退出怎么办？</h2>
+<p>可以。启动器在游戏运行期间会<strong>每 10 秒检查一次游戏的每周自动备份</strong> （<code>WeeklySaves/&lt;SteamId&gt;/Career_N-日期.cdb</code>，游戏每推进一个游戏周就会写一份完整存档）， 把当季进度记录到 <code>build/challenges/</code> 的状态文件里。</p>
+<ul>
+<li>你连续玩 3 个赛季、一直不退出 → 每个赛季的进度都被每周备份采样下来</li>
+<li>最终退出游戏时 → 一次性结算<strong>所有未结算赛季</strong>：奖金累加进预算，每个赛季发一条 收件箱通知（跨季结算的消息标题带「补结算」）</li>
+<li>下次启动游戏时就能看到预算变化和通知</li>
+<li>如果上次异常退出/崩溃没结算，启动器也会在<strong>启动前</strong>补结算</li>
+</ul>
+<p>限制：游戏运行时存档在内存里、无法从外部修改，所以奖励只能在下一次进游戏时生效； 但<strong>不需要每个赛季退出一次</strong>，玩完一整段再退出即可。</p>
+</article>
+</main>
+<footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>
+</body>
+</html>

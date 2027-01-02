@@ -1,0 +1,154 @@
+:root {
+  color-scheme: dark;
+  --paper: #101923;
+  --ink: #f3f7f9;
+  --text: #c4d3df;
+  --muted: #a2b9cc;
+  --line: #354959;
+  --mint: #90e3c2;
+  --gold: #f4ca85;
+  --mono: ui-monospace, Consolas, monospace;
+}
+
+* { box-sizing: border-box }
+body {
+  margin: 0 auto;
+  width: min(92%, 1100px);
+  background: var(--paper);
+  color: var(--text);
+  font: 1rem/1.75 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+h1, h2, p { margin: 0 }
+h1, h2, strong { color: var(--ink) }
+a { color: inherit; text-underline-offset: .3em }
+a:hover { color: var(--mint) }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+.skip { position: absolute; top: -8rem; background: var(--paper); padding: .5rem; z-index: 1 }
+.skip:focus { top: .5rem }
+.out::after { content: "↗" / ""; margin-left: .45em }
+
+header, nav, footer, .heading, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.5rem;
+}
+header, footer { justify-content: space-between; padding: .85rem 0; font-size: .92rem }
+header { border-bottom: 1px solid var(--line) }
+footer { color: var(--muted); border-top: 1px solid var(--line) }
+header a, footer a, article a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.home { color: var(--ink); font-weight: 700; letter-spacing: .06em }
+.home span { color: var(--gold); font-size: 1.35rem; margin-right: .45rem }
+
+.lead { position: relative; isolation: isolate; padding: clamp(2rem, 4vw, 3rem) 0 }
+.lead img {
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: 56%;
+  height: auto;
+  z-index: -1;
+}
+.series {
+  font: 700 .8rem/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: var(--mint);
+}
+h1 { font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.25; margin: .55rem 0 .9rem }
+h1 span { color: var(--gold); font-weight: 400 }
+.lead p:last-child { max-width: 51% }
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+article {
+  --accent: var(--mint);
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  padding: clamp(1rem, 2.25vw, 1.65rem);
+  background: #182634;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#paimon { --accent: #b4d6ff }
+#nego-mod { --accent: #d5bdf9 }
+#challenge-mod { --accent: var(--gold) }
+.heading { gap: .5rem .75rem }
+.heading svg {
+  width: 1.65rem;
+  height: 1.65rem;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+h2 { font-size: clamp(1.12rem, 2vw, 1.35rem); line-height: 1.4 }
+.heading code, .status {
+  color: var(--accent);
+  margin-left: auto;
+  font: 600 .94rem/1.6 var(--mono);
+}
+.actions { margin-top: auto; padding-top: .35rem }
+article a { font-size: .9rem }
+article a:not(.release), details a { text-decoration: underline }
+.release {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: 6px;
+  padding: .45rem 1rem;
+  font: 700 .94rem/1.5 var(--mono);
+}
+.release:hover, .release:focus-visible { background: var(--accent); color: var(--paper) }
+#supermod {
+  --accent: var(--muted);
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  background: transparent;
+  gap: .4rem 1.25rem;
+  border-style: dashed;
+}
+#supermod a { grid-area: 1 / 2 / 3 }
+.status { font-family: inherit; margin-left: .25rem }
+aside { padding: 1.35rem 0; font-size: .95rem }
+aside strong, details a { color: var(--gold) }
+details { margin-top: .45rem }
+summary { cursor: pointer; width: fit-content; color: var(--mint); padding-block: .55rem }
+details p { margin-top: .5rem; max-width: 54em }
+
+@media (max-width: 920px) {
+  .lead { padding-block: 2rem }
+  .lead img { width: 50% }
+  .heading code, .status { margin-left: 0 }
+  .heading { column-gap: .55rem }
+}
+@media (max-width: 760px) {
+  body { width: min(92%, 36rem) }
+  .lead { display: flex; flex-direction: column; padding-bottom: 0 }
+  .lead img { position: static; width: 100%; display: block; order: 1 }
+  .lead p:last-child { max-width: none }
+  .catalog { grid-template-columns: minmax(0, 1fr) }
+  #supermod { display: flex; align-items: start }
+  header, nav, footer { column-gap: 1rem; row-gap: 0 }
+  header { padding-block: .5rem }
+}
+@media (max-width: 435px), (min-width: 761px) and (max-width: 840px) {
+  .heading code, .status { width: 100% }
+}
+@media (max-width: 435px) {
+  .actions { gap: .25rem .9rem }
+  .release { font-size: .875rem; padding-inline: .65rem }
+  header { font-size: .825rem }
+}
