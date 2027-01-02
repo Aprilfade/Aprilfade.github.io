@@ -13,9 +13,11 @@ const read = path => readFileSync(path, 'utf8');
 const files = new Set();
 const models = new Set();
 const shots = new Set();
+const SUBSITE = 'https://aprilfade.github.io/bikes-and-teyvat-models/';
 
 function checkPath(parent, ref) {
   if (ref.startsWith('#')) return;
+  if (ref === SUBSITE) return;
   assert.match(ref, /^\.{1,2}\//, 'Expected a relative local path: ' + ref);
   const path = resolve(dirname(parent), ref.split(/[?#]/)[0]);
   const parts = relative(root, path).split(sep).filter(Boolean);
@@ -52,7 +54,7 @@ function checkPath(parent, ref) {
       code = code.replace(tag, '');
     }
   }
-  assert(!/https?:\/\/|["'(][ \t]*\/\//i.test(code), 'External URL in ' + ref);
+  assert(!/https?:\/\/|["'(][ \t]*\/\//i.test(code.split(SUBSITE).join('')), 'External URL in ' + ref);
   const refs = file.endsWith('.html') ? /\b(?:src|href|data-model)\s*=\s*["']([^"']+)["']/gi
     : file.endsWith('.css') ? /(?:url\(\s*|@import\s+)["']?([^'")\s]+)/gi
     : /(?:\b(?:import|export)\s+[^;'"]*?\bfrom\s+|\bimport\s*(?:\(\s*)?|\bfetch\(\s*|\bnew URL\(\s*)["']([^"']+)["']/g;
