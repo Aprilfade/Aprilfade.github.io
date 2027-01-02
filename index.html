@@ -53,7 +53,10 @@
 }
 </script>
 <link rel="icon" href="./favicon.png" type="image/png">
-<link rel="preload" as="image" href="./assets/lumine.webp" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/lumine.webp"
+      imagesrcset="./assets/lumine-561.webp 561w, ./assets/lumine.webp 935w"
+      imagesizes="(max-width: 640px) 273px, (min-width: 1800px) clamp(437px, 33.51vh, 639px), 499px"
+      fetchpriority="high">
 <link rel="apple-touch-icon" href="./avatar.jpg">
 
 <link rel="stylesheet" href="./assets/site.css?v=1009" fetchpriority="high">
@@ -180,7 +183,10 @@
       </div>
 
       <div class="art">
-        <img class="lumine" src="./assets/lumine.webp" alt="原神角色荧的全身立绘" width="935" height="1200" loading="eager" fetchpriority="high" decoding="async">
+        <img class="lumine" src="./assets/lumine.webp"
+             srcset="./assets/lumine-561.webp 561w, ./assets/lumine.webp 935w"
+             sizes="(max-width: 640px) 273px, (min-width: 1800px) clamp(437px, 33.51vh, 639px), 499px"
+             alt="原神角色荧的全身立绘" width="935" height="1200" loading="eager" fetchpriority="high" decoding="async">
         <div class="hero-art-fallback" id="heroArtFallback" role="status" hidden>主视觉暂不可用，仍可通过下方入口继续探索</div>
         <noscript><div class="hero-art-fallback hero-art-fallback-noscript" role="status">&#20027;&#35270;&#35273;&#26410;&#21152;&#36733;&#26102;&#65292;&#20173;&#21487;&#36890;&#36807;&#19979;&#26041;&#20837;&#21475;&#32487;&#32493;&#25506;&#32034;&#12290;</div></noscript>
         <img class="paimon" id="paimon" src="./assets/paimon-badge.webp" alt="" width="400" height="400" role="button" tabindex="0" aria-label="呼唤派蒙，听她说话" title="点击派蒙，听她说话" aria-controls="bubble" aria-expanded="false" loading="eager" fetchpriority="low" decoding="async">

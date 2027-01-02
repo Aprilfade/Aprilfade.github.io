@@ -39,7 +39,10 @@ const base = process.env.SITE_BASE_URL || 'http://127.0.0.1:8765/';
       assert.deepEqual(result, {
         selected: '/assets/' + expected, preloadMatches: true, initiator: 'link', sharedBadge: true,
       }, label);
-      assert.deepEqual(images.sort(), [result.selected, '/assets/paimon-badge.webp'], label);
+      // 首页资料区带一张头像（主站改版后新增），它按 loading=lazy 可能随首屏附近一起加载。
+      const loaded = [...new Set(images)].sort();
+      assert.deepEqual(loaded.filter(src => src !== '/avatar.jpg'), [result.selected, '/assets/paimon-badge.webp'].sort(), label);
+      assert.ok(loaded.every(src => src === '/avatar.jpg' || src === result.selected || src === '/assets/paimon-badge.webp'), label);
       await page.close();
     }
     console.log('Homepage image selection, preload reuse and shared badge passed at six screen settings.');
