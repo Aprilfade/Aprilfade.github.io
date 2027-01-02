@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1018">
+  <title>biliLive-tools · 直播录制、弹幕压制与切片</title>
+  <meta name="description" content="介绍 Aprilfade 的 biliLive-tools 分支。从多平台直播录制、XML 弹幕转 ASS、视频压制和切片到上传 B 站，附使用指南和并行压制实测。">
+  <link rel="canonical" href="https://aprilfade.github.io/bililive/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="biliLive-tools · 直播录制、弹幕压制与切片">
+  <meta property="og:description" content="介绍 Aprilfade 的 biliLive-tools 分支。从多平台直播录制、XML 弹幕转 ASS、视频压制和切片到上传 B 站，附使用指南和并行压制实测。">
+  <meta property="og:url" content="https://aprilfade.github.io/bililive/">
+  <meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://aprilfade.github.io/bililive/dusk.webp">
+  <meta property="og:image:alt" content="暮色中的湖面映着远山，岸边木屋亮起了灯。">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="biliLive-tools · 直播录制、弹幕压制与切片">
+  <meta name="twitter:description" content="介绍 Aprilfade 的 biliLive-tools 分支。从多平台直播录制、XML 弹幕转 ASS、视频压制和切片到上传 B 站，附使用指南和并行压制实测。">
+  <meta name="twitter:image" content="https://aprilfade.github.io/bililive/dusk.webp">
+  <meta name="twitter:image:alt" content="暮色中的湖面映着远山，岸边木屋亮起了灯。">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "biliLive-tools",
+      "applicationCategory": "MultimediaApplication",
+      "description": "介绍 Aprilfade 的 biliLive-tools 分支。从多平台直播录制、XML 弹幕转 ASS、视频压制和切片到上传 B 站，附使用指南和并行压制实测。",
+      "url": "https://aprilfade.github.io/bililive/",
+      "image": "https://aprilfade.github.io/bililive/dusk.webp",
+      "inLanguage": "zh-CN"
+    }
+  </script>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="project.css">
+  <script src="preview.js" defer></script>
+  <script src="../assets/site-search-entry.js" defer></script>
+  <link rel="stylesheet" href="../assets/command-palette.css"><script src="../assets/command-palette.js" defer></script>
+  <link rel="stylesheet" href="../assets/print.css" media="print">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="mark.svg" width="34" height="34" alt="" loading="eager" decoding="async">biliLive-tools</a>
+      <nav aria-label="项目导航">
+        <a href="#features">功能清单</a>
+        <a href="#parallel">并行压制</a>
+        <a href="#stack">技术栈</a>
+        <a href="#usage">怎么用</a>
+      </nav>
+      <a href="../search.html">站内搜索</a>
+      <a class="back" href="../#archive"><span aria-hidden="true">←</span> 返回主页</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">
+          <svg viewBox="0 0 26 22" aria-hidden="true"><path d="M2 9v4m5-8v12m6-15v18m6-14v10m5-7v4"/></svg>
+          一站式直播工具
+        </p>
+        <h1 id="title">bili<span>Live</span>-tools</h1>
+        <p class="lead">录下直播和弹幕，跟着观众的反应找到精彩瞬间。剪出片段，把弹幕压进画面，再上传到 B 站。</p>
+        <div class="actions">
+          <a class="button primary" href="#usage">快速上手 <span aria-hidden="true">↓</span></a>
+          <a class="button" href="https://github.com/Aprilfade/biliLive-tools" rel="noopener">GitHub 源码 <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="origin">基于 <a href="https://github.com/renmu123/biliLive-tools" rel="noopener">renmu123/biliLive-tools</a> 的个人 fork <span>GPL-3.0-only</span></p>
+      </div>
+
+      <figure class="preview">
+        <img src="dusk.webp" width="1440" height="900" alt="暮色中的湖面映着远山，岸边木屋亮起了灯。" srcset="dusk-720.webp 720w, dusk.webp 1440w" sizes="(max-width: 800px) min(90vw, 660px), min(47.025vw, 606px)" loading="eager" decoding="async">
+        <figcaption>弹幕示意</figcaption>
+        <div class="comments" aria-hidden="true">
+          <span>这里有流星！</span>
+          <span>好美的晚霞</span>
+          <span>这段一定要剪出来</span>
+          <span>前方高能</span>
+          <span>等一个日落</span>
+          <span>来了来了</span>
+          <span>月亮出来了</span>
+          <span>小屋的灯也亮了</span>
+          <span>想住在湖边</span>
+          <span>晚安啦</span>
+        </div>
+        <div class="controls" hidden>
+          <button type="button" class="play" aria-label="播放弹幕示意">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+          </button>
+          <span class="time">00:12 <span>/ 00:30</span></span>
+          <input type="range" min="0" max="30" value="12" step="0.1" aria-label="弹幕示意进度" name="previewTime">
+          <button type="button" class="toggle" aria-label="显示弹幕" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z M3 10h5m4 0h5M6 14h8m4 0h3"/><path d="m3 3 18 18"/></svg>
+            弹幕
+          </button>
+        </div>
+      </figure>
+    </section>
+
+    <section id="features" aria-labelledby="features-title">
+      <h2 id="features-title">功能清单</h2>
+      <div class="features">
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="currentColor" stroke="none"/><path d="M10 9a9 9 0 0 0 0 14M22 9a9 9 0 0 1 0 14M6 5a15 15 0 0 0 0 22M26 5a15 15 0 0 1 0 22"/></svg>
+          <h3>多平台直播录制</h3>
+          <p>支持斗鱼、虎牙、B 站、抖音、小红书和 TikTok，可用 FFmpeg、mesio 或录播姬录制，也能录下弹幕。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h18a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H15l-7 5v-5H7a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4ZM3 12h6m5 0h9M8 17h10m5 0h6"/></svg>
+          <h3>弹幕转换与压制</h3>
+          <p>在图形界面里用 DanmakuFactory 把 XML 弹幕转成 ASS 字幕，再将弹幕压进视频。部分设置可以预览布局。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><circle cx="8" cy="24" r="4.5"/><path d="m11 11 17 16M11 21 28 5"/></svg>
+          <h3>高能点切片</h3>
+          <p>对照弹幕和高能点粗剪录播。遇到翻唱直播，还可以用大语言模型分割歌曲、识别歌词。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="21" height="19" rx="3"/><path d="M3 10v14a4 4 0 0 0 4 4h16m-7-18 6 3.5-6 3.5Z"/></svg>
+          <h3>批量处理视频</h3>
+          <p>批量压制、转码、合并视频或修复 FLV 文件。合并默认直接复制音视频流，也可选用 CPU 重新编码为 H.264 和 AAC。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14a11 11 0 0 1 19-6l3 4m0-7v7h-7m7 6a11 11 0 0 1-19 6l-3-4m0 7v-7h7M18 10l-6 7h8l-5 6"/></svg>
+          <h3>录完自动处理</h3>
+          <p>通过 Webhook 接入录播姬、blrec、DDTV 等工具，也可以监听文件。录制后可自动压制弹幕、上传 B 站或同步到网盘。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6v14m-6-6 6 6 6-6m8 7V7m-6 6 6-6 6 6M4 24v1a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2v-1"/></svg>
+          <h3>下载回放与投稿</h3>
+          <p>错过直播，可以下载斗鱼、虎牙、B 站和快手的直播录像。斗鱼和虎牙的录播还支持自动下载并上传到 B 站。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="parallel" aria-labelledby="parallel-title">
+      <h2 id="parallel-title">弹幕压制并行化</h2>
+      <div class="benchmark">
+        <div class="method">
+          <h3>弹幕越密，时间花在哪儿？</h3>
+          <p>NVENC 负责视频编码，弹幕还得靠 libass 一帧帧画上去。弹幕密集时，单线程绘制就成了瓶颈。这个分支把视频拆成几段，交给多个 FFmpeg 进程同时渲染。</p>
+          <ol>
+            <li><strong>按关键帧分片。</strong>先看弹幕密度、视频时长和关键帧位置。符合条件才拆分，弹幕稀疏时沿用单进程。</li>
+            <li><strong>沿原时间线渲染。</strong>各进程只编码视频，跨过切点的滚动弹幕能接着走，不用从头飘一遍。</li>
+            <li><strong>拼回完整视频。</strong>无损拼接各段，再一次性复制原音轨，保留音视频原来的时间差。</li>
+          </ol>
+          <a class="text-link" href="https://github.com/Aprilfade/biliLive-tools/blob/HEAD/OPTIMIZATION.md" rel="noopener">查看 OPTIMIZATION.md <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="results">
+          <figcaption>30 秒短片的端到端耗时</figcaption>
+          <p>两组测试都用 H.264 NVENC，开启高能进度条。加速比按单进程耗时除以并行耗时计算。</p>
+          <div class="sample">
+            <h4>极密弹幕 · 合成样本</h4>
+            <p>720 条，平均同时显示 240 条</p>
+            <strong>3.59×</strong>
+            <div>单进程 <meter min="0" max="30.57" value="30.57" aria-hidden="true"></meter>30.57 秒</div>
+            <div>10 路 <meter min="0" max="30.57" value="8.51" aria-hidden="true"></meter>8.51 秒</div>
+          </div>
+          <div class="sample">
+            <h4>密集弹幕 · 真实片段</h4>
+            <p>60 条，平均同时显示 20 条</p>
+            <strong>1.33×</strong>
+            <div>单进程 <meter min="0" max="3.25" value="3.25" aria-hidden="true"></meter>3.25 秒</div>
+            <div>5 路 <meter min="0" max="3.25" value="2.44" aria-hidden="true"></meter>2.44 秒</div>
+          </div>
+          <p>每组条形单独按该组的单进程耗时缩放。另测的 60 秒稀疏真实片段用时 3.02 秒，未启用并行。</p>
+        </figure>
+      </div>
+      <details>
+        <summary>测试环境、文件大小与 15 分钟长片记录</summary>
+        <p>文档记录的短片测试使用 Windows、Ryzen 7 8845H、RTX 4060 Laptop 8 GB 和 32 GB 内存。FFmpeg 7.1.1 使用 <code>h264_nvenc</code>、预设 p1、码率 5000k，复制原音轨。测试时还有直播软件在运行。</p>
+        <p>进程启动和拼接都要花时间。分段会增加关键帧，变码率编码也要重新开始。密集真实短片的输出从 19.3 MB 增到 21.7 MB。实际收益随素材和设备而变。</p>
+        <p>另一次旧版基线测试用的是 15 分钟、1080p30 的密集弹幕视频，关闭了高能进度条。串行压制 ASS 的耗时中位数为 167.563 秒，8 路为 49.198 秒。按弹幕负载均衡分片的策略还在实验中。</p>
+        <p>后续的 8 路兼容性测试单独核对了画面和音轨。源视频、各段编码总和、输出解码均为 27,005 帧，保留 1 条 AAC 音轨。这次检查没有比较各档速度。</p>
+      </details>
+    </section>
+
+    <section id="stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">技术栈</h2>
+      <dl>
+        <div><dt>pnpm monorepo</dt><dd>多个包在同一仓库里开发。共享包里有弹幕负载分析、分片规划和 FFmpeg 任务调度。</dd></div>
+        <div><dt>TypeScript</dt><dd>现有弹幕处理流程使用 TypeScript。Windows x64 的 Rust 弹幕引擎仍在验证中。</dd></div>
+        <div><dt>Vitest</dt><dd>单测覆盖分片和任务管理。真实 FFmpeg 端到端测试需要手动开启，默认跳过。</dd></div>
+      </dl>
+    </section>
+
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">怎么用</h2>
+      <ol class="guide">
+        <li>
+          <h3>下载客户端</h3>
+          <p>从<a href="https://github.com/renmu123/biliLive-tools/releases" rel="noopener">上游 Releases</a> 下载客户端，按<a href="https://docs.irenmu.com/guide/installation.html" rel="noopener">安装指南</a>操作。这里介绍的是个人开发分支，上游发布的客户端未必包含上述并行优化。</p>
+        </li>
+        <li>
+          <h3>准备录播和弹幕</h3>
+          <p>用内置录制功能录下直播与弹幕。已有录播工具，可以接入 Webhook，或监听录制文件。手上已有视频和 XML 弹幕也可以直接处理。</p>
+        </li>
+        <li>
+          <h3>剪辑、压制和上传</h3>
+          <p>想做切片，就用弹幕和高能点挑选片段。想让观众直接看到弹幕，就将 XML 转为 ASS 并压进画面。处理好的视频可以上传到 B 站。</p>
+        </li>
+      </ol>
+      <div class="actions">
+        <a class="button primary" href="https://docs.irenmu.com/" rel="noopener">使用文档 <span aria-hidden="true">↗</span></a>
+        <a class="button" href="https://www.bilibili.com/video/BV1Hs421M755/" rel="noopener">B 站系列教程 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p><a href="https://github.com/Aprilfade/biliLive-tools" rel="noopener">Aprilfade/biliLive-tools</a> · GPL-3.0-only</p>
+    <div>
+      <a href="https://github.com/Aprilfade/biliLive-tools/blob/HEAD/README.md" rel="noopener">README</a>
+      <a href="https://github.com/Aprilfade/biliLive-tools/blob/HEAD/TODO.md" rel="noopener">TODO</a>
+      <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

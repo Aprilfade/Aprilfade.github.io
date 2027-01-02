@@ -29,6 +29,33 @@ jobs:
         run: node tests/actionable-research-tasks.cjs
       - name: Validate unified research search catalogues
         run: node tests/unified-search.cjs
+      - name: Check site-wide search index freshness and destinations
+        run: node tests/site-search-integrity.cjs
+      - name: Test accessibility audit rules and scan all HTML pages
+        run: |
+          node tests/a11y-fixtures.cjs
+          node scripts/audit-a11y.cjs
+      - name: Test language metadata and audit all public HTML pages
+        run: |
+          node tests/i18n-fixtures.cjs
+          node scripts/audit-i18n.cjs
+      - name: Check sitemap generator syntax
+        run: node --check scripts/build-sitemap.cjs
+      - name: Audit SEO metadata and sharing images on all public pages
+        run: node scripts/audit-seo.cjs
+      - name: Validate PCM26 project pages
+        run: node tests/pcm26-project-integrity.cjs
+      - name: Validate QQBot page and homepage links
+        run: node tests/qqbot-integrity.cjs
+      - name: Validate AI workflow notes and links
+        run: node tests/ai-workflow-integrity.cjs
+      # The source archive needed for export-teyvat.cjs --check is outside this repository.
+      - name: Check Teyvat exporter syntax
+        run: node --check scripts/export-teyvat.cjs
+      - name: Validate published Teyvat data and links
+        run: node tests/teyvat-integrity.cjs
+      - name: Validate Teyvat 3D chapters and geometry
+        run: node tests/teyvat3d-integrity.cjs
       - name: Check research projection preview
         run: node scripts/preview-research-projections.cjs --check
       - name: Verify projection preview never writes data

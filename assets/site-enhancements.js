@@ -131,7 +131,8 @@
  const update=()=>{const tokens=search.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);let visible=0;
   items.forEach(item=>{const cats=(item.dataset.categories||'').split(/\s+/);const hay=((item.dataset.search||'')+' '+item.textContent).normalize('NFKC').toLowerCase();const show=(category==='all'||cats.includes(category))&&tokens.every(token=>hay.includes(token));if(!show&&item.contains(document.activeElement))search.focus({preventScroll:true});item.hidden=!show;if(show)visible++});
   const message='显示 '+visible+' / '+items.length+' 条研究记录';if(count&&count.textContent!==message)count.textContent=message;empty.classList.toggle('is-visible',visible===0);
-  if(message!==lastAnnounced){clearTimeout(announceTimer);announceTimer=setTimeout(()=>{status.textContent=message;lastAnnounced=message},300)}
+  clearTimeout(announceTimer);
+  if(message!==lastAnnounced)announceTimer=setTimeout(()=>{status.textContent=message;lastAnnounced=message},300);
  };
  filters.forEach(button=>button.addEventListener('click',()=>{category=button.dataset.filter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));update()}));
  let composing=false;

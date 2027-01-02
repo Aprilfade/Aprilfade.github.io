@@ -1,0 +1,204 @@
+/* Shared only by the two static PCM26 project pages. */
+:root {
+  color-scheme: dark;
+  --ink: #edf3f6;
+  --body: #c5d2dd;
+  --muted: #a4b8c8;
+  --gold: #e9c480;
+  --blue: #9fcdf0;
+  --green: #8cdab7;
+  --lilac: #cebbef;
+  --bg: #101923;
+  --panel: #182634;
+  --line: #344958;
+  --mono: ui-monospace, Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box }
+html { scroll-padding-top: 1.5rem }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse 80% 32rem at 78% 0, #22394a, transparent), var(--bg);
+  color: var(--body);
+  font: 16px/1.78 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--gold); text-underline-offset: .24em; text-decoration-thickness: 1px }
+a:hover { color: white }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+.track:target { border-color: var(--gold) }
+section:target > h2 { color: var(--gold) }
+h1, h2, h3, strong { color: var(--ink) }
+h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0 }
+h1, h2, h3 { line-height: 1.32; text-wrap: balance }
+h1 { font-size: clamp(2rem, 5vw, 3.65rem); letter-spacing: -.04em; margin: .65rem 0 1rem }
+h2 { font-size: clamp(1.45rem, 3vw, 2rem) }
+h3 { font-size: 1.19rem }
+code { font: .92em/1.5 var(--mono); color: var(--blue) }
+time, .version { font: 600 .94rem/1.5 var(--mono); color: var(--ink) }
+p + p { margin-top: .8rem }
+svg { max-width: 100%; height: auto; display: block }
+.shell { width: min(1120px, 92%); margin-inline: auto }
+.skip { position: absolute; left: 5%; top: -6rem; background: var(--bg); padding: .5rem }
+.skip:focus { top: .5rem }
+.mast, .mast nav, .jump, footer {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.6rem;
+}
+.mast, footer { justify-content: space-between; padding-block: 1.15rem; font-size: .94rem }
+.mast { border-bottom: 1px solid var(--line) }
+.mast a, .jump a { color: var(--body); text-decoration: none; padding-block: .35rem }
+.mast a:hover, .jump a:hover, .mast [aria-current] { color: var(--gold); text-decoration: underline }
+.mast .brand, .kicker {
+  font: 700 .81rem/1.6 var(--mono); color: var(--gold); letter-spacing: .12em;
+}
+.brand::before { content: "///"; letter-spacing: -.08em; margin-right: .6em }
+.lead {
+  padding-block: clamp(2.25rem, 5vw, 4.5rem);
+  display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 5%;
+}
+.lead p { font-size: 1.07rem; max-width: 34em }
+.lead img { display: block; width: 100%; height: auto }
+.jump { padding: .55rem 0; border-block: 1px solid var(--line); font-size: .94rem }
+.jump a::after { content: " ↓"; color: var(--gold) }
+section { margin-top: clamp(2.5rem, 6vw, 4.5rem) }
+section > .kicker { margin-bottom: .55rem }
+section > h2 { margin-bottom: 1rem }
+section > p { max-width: 49em }
+.source, figcaption { font-size: .875rem; color: var(--muted); margin-top: .9rem }
+.source code, figcaption code { color: inherit }
+.note { border-left: 3px solid var(--gold); padding: .65rem 1rem; background: #e9c4800a }
+.state { color: var(--green); font-weight: 600; font-size: .92rem }
+.preview { color: var(--blue) }
+.plan { color: var(--gold) }
+.lab { color: var(--lilac) }
+footer { margin-top: 3rem; padding-bottom: 3rem; border-top: 1px solid var(--line) }
+
+/* Version snapshot and project milestones */
+table { width: 100%; border-collapse: collapse; font-size: .96rem; text-align: left; margin-top: 1.2rem }
+th, td { padding: 1rem; border-bottom: 1px solid var(--line); vertical-align: top }
+thead { color: var(--muted); font-size: .85rem; background: #213345 }
+tbody { background: var(--panel) }
+tbody th { color: var(--ink); width: 20% }
+tbody th small { display: block; color: var(--muted); font-weight: 400 }
+td:nth-child(2) { width: 20% }
+td:nth-child(3) { width: 15% }
+progress { display: block; width: min(16rem, 100%); height: .55rem; margin: .5rem 0; accent-color: var(--blue) }
+.tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; margin-top: 1.4rem }
+.track { padding: clamp(1rem, 3vw, 1.8rem); border: 1px solid var(--line); background: var(--panel) }
+.track h3 { margin-bottom: 1.3rem }
+.track ol { list-style: none; padding: 0; margin-left: .34rem }
+.track li { position: relative; padding-left: 1.45rem }
+.track li + li { margin-top: 1.2rem }
+.track li:not(:last-child)::before {
+  content: ""; position: absolute; left: 0; top: .9rem; bottom: -2.1rem; border-left: 1px solid #577189;
+}
+.track li::after {
+  content: ""; position: absolute; left: -.31rem; top: .55rem; width: .55rem; height: .55rem;
+  border: 1px solid var(--blue); background: var(--panel); border-radius: 50%;
+}
+.track li:last-child::after { background: var(--gold); border-color: var(--gold) }
+.track li p { margin-top: .22rem; font-size: .96rem }
+.track .source { border-top: 1px solid var(--line); padding-top: .85rem; margin-top: 1.25rem }
+.rows { margin-top: 1.25rem }
+.rows > div { border-top: 1px solid var(--line); padding: 1rem 0; display: grid; grid-template-columns: 25% 1fr; gap: 1rem }
+dt { color: var(--ink); font-weight: 600 }
+
+/* Diagrams and the standard challenge example */
+.plate {
+  border: 1px solid var(--line);
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(120deg, #1c2d3e, var(--panel));
+}
+figcaption { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.5rem }
+.flow, .route ol {
+  display: flex; list-style: none; padding: 0; gap: 2.5rem; font-size: .96rem;
+}
+.flow li, .route li { flex: 1; position: relative; min-width: 0 }
+.flow li + li::before, .route li + li::before {
+  content: "→"; position: absolute; left: -1.9rem; top: .1rem; color: var(--gold); font-size: 1.25rem;
+}
+.flow span { font-size: .86rem; font-weight: bold; color: var(--gold) }
+.flow strong { display: block; font-size: 1.12rem; margin: .3rem 0 }
+.route + .route { margin-top: 1.8rem }
+.route ol { margin: 1rem 0 }
+.route li { text-align: center; border: 1px solid #597287; background: #12212e; padding: .5rem; color: var(--ink) }
+.route li + li::before { top: .25rem }
+.route li:nth-child(2) { border-color: var(--blue); color: var(--blue) }
+.route + .route li:nth-child(2) { border-color: var(--green); color: var(--green) }
+details { border-block: 1px solid var(--line); margin-top: 1.5rem }
+details + details { border-top: 0; margin-top: 0 }
+summary { color: var(--gold); padding-block: .78rem; cursor: pointer }
+details p { padding-bottom: 1rem; max-width: 49em }
+
+.rewards { border: 0; margin: 0; padding: 0; min-width: 0 }
+.rewards legend { padding: 0; margin-bottom: 1rem; font-size: 1.18rem; font-weight: 600; color: var(--ink) }
+.rewards input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%) }
+.rewards label {
+  cursor: pointer; display: inline-block; padding: .45rem 1.2rem; margin-right: .5rem;
+  border: 1px solid #7790a6; color: var(--ink); background: var(--bg); font-weight: 600;
+}
+.rewards input:checked + label { background: var(--gold); color: var(--bg); border-color: var(--gold) }
+.rewards label:hover { border-color: var(--gold) }
+.rewards input:focus-visible + label { outline: 3px solid var(--gold); outline-offset: 3px }
+.tiers { display: flex; gap: .7rem; margin: 1.4rem 0 1rem }
+.tiers div {
+  flex: 1; padding: .75rem 1rem; border-top: 3px dashed #627586;
+  background: var(--bg); color: var(--muted);
+}
+.tiers strong { display: block; font-size: 1.25rem; color: inherit }
+.tiers div:first-child,
+#wins5:checked ~ .tiers div:nth-child(2),
+#wins10:checked ~ .tiers div { color: var(--green); border-top: 3px solid; background: #1c373b }
+.totals p { display: none; margin: 0 }
+.totals strong { color: var(--green) }
+#wins3:checked ~ .totals p:first-child,
+#wins5:checked ~ .totals p:nth-child(2),
+#wins10:checked ~ .totals p:last-child { display: block }
+
+.rider { display: grid; gap: 1.5rem; grid-template-columns: 1.3fr 1fr; align-items: center }
+.rider figcaption { margin: 0; padding: 0; border: 0 }
+.tabs { display: flex; align-items: center; justify-content: space-around; font-size: .93rem }
+.tabs b { padding: .45rem .8rem; color: var(--bg); background: var(--gold) }
+.panel {
+  display: flex; justify-content: center; align-items: center; gap: 8%;
+  padding: 1.3rem .7rem; border-top: 2px solid var(--gold); background: var(--bg);
+}
+.panel svg { width: 22%; max-width: 84px; flex: none }
+@media (max-width: 900px) {
+  .lead { grid-template-columns: 1.2fr 1fr; gap: 1rem }
+  .tracks, .rider { grid-template-columns: minmax(0, 1fr) }
+  .jump { gap: .3rem 1.15rem }
+  .flow, .route ol { flex-direction: column; gap: 2rem }
+  .flow li + li::before, .route li + li::before { content: "↓"; left: .1rem; top: -2rem }
+  .route li + li::before { left: calc(50% - .55em) }
+}
+@media (max-width: 760px) {
+  .lead { grid-template-columns: minmax(0, 1fr); padding-bottom: 1.5rem }
+  .lead img { max-width: 390px; margin-inline: auto }
+  .rows > div { grid-template-columns: minmax(0, 1fr); gap: .3rem }
+  .mast nav { gap: .4rem 1.1rem }
+  table, tbody { display: block }
+  thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  tbody tr {
+    display: flex; flex-wrap: wrap; align-items: center; padding: 1rem; gap: .35rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody th, td, td:nth-child(2), td:nth-child(3) { padding: 0; border: 0; width: auto }
+  tbody th, td:last-child { width: 100% }
+  tbody th small { display: inline; margin-left: .7rem }
+}
+@media (max-width: 480px) {
+  h1 { font-size: clamp(1.75rem, 8.4vw, 2rem) }
+  .lead p { font-size: 1rem }
+  .jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .1rem .6rem }
+  .tiers { flex-direction: column; gap: .4rem }
+  .tiers div { display: flex; align-items: center; justify-content: space-between; padding: .4rem .65rem }
+  .tiers strong { font-size: 1.05rem }
+  .rewards label { padding: .48rem .8rem; margin-right: .25rem }
+  .panel { font-size: .875rem; gap: 1rem }
+  .mast { font-size: .88rem }
+}
+@media (forced-colors: active) {
+  .rewards input:checked + label { border: 3px solid Highlight; text-decoration: underline }
+}

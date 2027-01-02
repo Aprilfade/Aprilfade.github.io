@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鱼鱼猫场控 / ds-proxy · B 站直播间场控与 AI 弹幕机器人</title>
+  <meta name="description" content="鱼鱼猫场控是一个在本地运行的单文件 Node.js 应用。了解它怎样管理 B 站直播间的弹幕、协助房管、用 AI 回复观众，以及如何在下播后生成复盘报告。">
+  <link rel="canonical" href="https://aprilfade.github.io/ds-proxy/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="鱼鱼猫场控 / ds-proxy · B 站直播间场控与 AI 弹幕机器人">
+  <meta property="og:description" content="鱼鱼猫场控是一个在本地运行的单文件 Node.js 应用。了解它怎样管理 B 站直播间的弹幕、协助房管、用 AI 回复观众，以及如何在下播后生成复盘报告。">
+  <meta property="og:url" content="https://aprilfade.github.io/ds-proxy/">
+  <meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="鱼鱼猫场控 / ds-proxy · B 站直播间场控与 AI 弹幕机器人">
+  <meta name="twitter:description" content="鱼鱼猫场控是一个在本地运行的单文件 Node.js 应用。了解它怎样管理 B 站直播间的弹幕、协助房管、用 AI 回复观众，以及如何在下播后生成复盘报告。">
+  <meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "鱼鱼猫场控 / ds-proxy",
+      "applicationCategory": "CommunicationApplication",
+      "softwareRequirements": "Node.js",
+      "description": "鱼鱼猫场控是一个在本地运行的单文件 Node.js 应用。了解它怎样管理 B 站直播间的弹幕、协助房管、用 AI 回复观众，以及如何在下播后生成复盘报告。",
+      "url": "https://aprilfade.github.io/ds-proxy/",
+      "image": "https://aprilfade.github.io/avatar.jpg",
+      "inLanguage": "zh-CN"
+    }
+  </script>
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="project.css">
+  <script defer src="demo.js"></script>
+  <script src="../assets/site-search-entry.js" defer></script>
+  <link rel="stylesheet" href="../assets/command-palette.css"><script src="../assets/command-palette.js" defer></script>
+  <link rel="stylesheet" href="../assets/print.css" media="print">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="#top" aria-label="ds-proxy，回到顶部">
+        <svg viewBox="0 0 42 40" aria-hidden="true">
+          <path fill="currentColor" d="M4 16 5 4Q5 1 8 3l9 5q5-1 9 0l9-5q3-2 3 2l-1 12c5 12-4 18-15 18H11l-7 4 1-10q-5-5-1-13"/>
+          <path fill="var(--surface)" d="M10 16q9-1 16 5-7 7-16 6l3-6zm15 5 7-5v11z"/>
+          <circle fill="currentColor" cx="21" cy="21" r="1.5"/>
+        </svg>
+        ds-proxy
+      </a>
+      <nav aria-label="项目目录">
+        <a href="#features">功能亮点</a>
+        <a href="#architecture">架构概览</a>
+        <a href="#stack">技术栈</a>
+        <a href="#usage">使用方式</a>
+      </nav>
+      <a href="../search.html">站内搜索</a>
+      <a class="home" href="../#archive"><span aria-hidden="true">←</span> 返回主页</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow"><i aria-hidden="true"></i>直播工具 <span> / </span> 项目档案</p>
+        <h1 id="title">鱼鱼猫场控</h1>
+        <p class="tagline">B 站直播间场控 <b>+</b> AI 弹幕机器人</p>
+        <p class="intro">ds-proxy 是一个在本地运行的单文件 Node.js 应用。直播时，它帮房管识别违规弹幕，也能用 AI 回答观众的问题。下播后，打开报告就能回顾这一场。</p>
+        <div class="actions">
+          <a class="primary" href="#usage">看看怎么用 <span aria-hidden="true">↓</span></a>
+          <a class="secondary" href="#demo">开播与下播演示 <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+      <img src="radio-cat.svg" width="560" height="436" alt="戴着耳机的鱼鱼猫在调音台前值班，身边飘着弹幕气泡" loading="eager" decoding="async">
+    </section>
+
+    <section class="wrap chapter" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">功能亮点</h2>
+      <div class="features">
+        <article>
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M7 28V9a4 4 0 0 1 4-4h17v19H11a4 4 0 0 0 0 8h18M26 24v8"/>
+            <path d="M13 12h10m-10 5h6M11 28h12"/>
+          </svg>
+          <h3>场控词库</h3>
+          <p>先用一句话测试会命中哪个广告词或违规词。直播时可开启 AI 复核，再按阶梯规则警告或禁言。误判的整句可以加入白名单。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M18 3Q12 7 5 8v9q0 10 13 16 13-6 13-16V8Q24 7 18 3Z"/>
+            <path d="M18 23l-5-5c-4-5 2-8 5-4 3-4 9-1 5 4Z"/>
+          </svg>
+          <h3>护主模式</h3>
+          <p>针对攻击主播的言论，单独维护一套护主词。增删这些词不会改动广告词库，命中后也可以先让 AI 复核。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M17 7H9a5 5 0 0 0-5 5v10a5 5 0 0 0 5 5v5l7-5h9a5 5 0 0 0 5-5v-4"/>
+            <path d="M26 2q1 7 7 7-6 1-7 7-1-6-7-7 6 0 7-7ZM11 18h1m5 0h1"/>
+          </svg>
+          <h3>AI 弹幕回复</h3>
+          <p>DeepSeek 结合对话上下文接话，尽量避免重复回复。可按粉丝牌等级和大航海身份分档互动，也能在冷场时主动找话题。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="6" y="15" width="24" height="17" rx="4"/>
+            <path d="M12 15V9a7 7 0 0 1 14 0m-12 14 3 3 6-6"/>
+          </svg>
+          <h3>房管解禁</h3>
+          <p>房管可以查禁言记录，发现误判就手动解禁。限时禁言到点会自动解禁，永久禁言则不会安排自动解禁。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M18 25H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h19a3 3 0 0 1 3 3v2M13 25l-2 5m-3 0h10M3 20h15"/>
+            <rect x="22" y="14" width="11" height="18" rx="2"/><path d="M27 28h1"/>
+          </svg>
+          <h3>监控面板与手机页</h3>
+          <p>在电脑上切换直播间、调整开关、查看操作日志。离开桌面也能用手机全屏看弹幕，打开屏幕常亮就不用反复点亮手机。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M7 5h16l6 6v20H7ZM22 5v7h7M13 25v-5m5 5V15m5 10v-7"/>
+          </svg>
+          <h3>场次复盘报告</h3>
+          <p>下播或切换房间时生成报告。想看哪段时间最热闹，可以对照各时段弹幕量，再查看参与人数、礼物、上舰和违规情况。</p>
+        </article>
+      </div>
+
+      <div class="demo" id="demo">
+        <div>
+          <h3>下播暂停，开播恢复</h3>
+          <p>下播时，鱼鱼猫保存功能开关的快照，暂停场控和回复，继续监听开播消息。休息时改了开关，下次开播就按最新选择恢复。</p>
+          <noscript><p>比如，下播前只开了护主模式，休息时又勾选了 AI 回复。下次开播时，两项功能都会开启。</p></noscript>
+        </div>
+        <div class="simulator" hidden>
+          <div class="sim-head">
+            <strong id="state">直播中</strong>
+            <span>本页模拟 · 不连接直播间</span>
+          </div>
+          <label><input type="checkbox" checked name="protectionMode"> 护主模式 <span aria-hidden="true"></span></label>
+          <label><input type="checkbox" name="aiReply"> AI 回复 <span aria-hidden="true"></span></label>
+          <div class="sim-actions">
+            <button type="button">模拟下播</button>
+            <p role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap chapter" id="architecture" aria-labelledby="architecture-title">
+      <h2 id="architecture-title">架构概览</h2>
+      <p class="lead">一条弹幕从直播间到手机，要经过哪些步骤？</p>
+      <ol class="flow">
+        <li>
+          <h3>接收直播事件</h3>
+          <p>本地服务通过 WebSocket 接收 B 站的消息，解压数据包，把普通弹幕、醒目留言、礼物和开播下播事件分开处理。</p>
+        </li>
+        <li>
+          <h3>先显示，再判断</h3>
+          <p>弹幕先进入统一的消息流。主播、房管和机器人发言照常显示，跳过普通观众的处罚和回复流程。</p>
+        </li>
+        <li>
+          <h3>同步到手机</h3>
+          <p>手机先读取最近的弹幕，再通过 SSE 接收新消息。推送断开时改用轮询，恢复后停止轮询。手机无需再连一次 B 站。</p>
+        </li>
+      </ol>
+      <details>
+        <summary>场控和 AI 回复谁先处理？</summary>
+        <p>普通观众的弹幕进入判断流程后，先识别有权限的禁言指令，再检查护主词、广告词和违规词。之后才处理提及房管、禁言咨询和关键词回复，最后按粉丝牌和大航海等级判断是否自动接话。</p>
+      </details>
+      <details>
+        <summary>弹幕存档和复盘报告有什么区别？</summary>
+        <p>存档按天保存，需主动开启，适合回看某一天的原始弹幕。复盘按场次汇总，适合看整场互动和违规情况。两者都可以在网页面板中查阅。</p>
+      </details>
+    </section>
+
+    <section class="wrap chapter" id="stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">技术栈</h2>
+      <dl>
+        <div><dt>Node.js 和 Express 5</dt><dd>单文件主程序负责直播连接、场控和状态管理。Express 提供网页和接口，词库、存档、复盘各有独立页面。</dd></div>
+        <div><dt>WebSocket 和 SSE</dt><dd>前者连接直播间，后者把服务端收到的弹幕和操作日志实时推送给网页。</dd></div>
+        <div><dt>DeepSeek</dt><dd>生成弹幕回复，复核词库命中结果，还能定时总结本场语境，给出违规词建议。</dd></div>
+        <div><dt>JSON 和 JSONL</dt><dd>本地配置保存功能开关和快照。开启弹幕存档后，服务按天写入 JSONL，每条记录占一行。</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap chapter" id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">使用方式</h2>
+      <ol class="steps">
+        <li>
+          <h3>准备本地服务</h3>
+          <p>在能稳定连接 B 站的电脑上安装 Node.js。进入项目目录，运行 <code>npm install</code> 安装依赖，按项目说明复制配置模板并设置直播间。</p>
+        </li>
+        <li>
+          <h3>先做一次演练</h3>
+          <p>在当前终端设置环境变量 <code>PROXY_DRY_RUN=1</code>，再运行 <code>npm start</code>。打开词库测试器，输入一句话查看命中结果。演练期间不会真的发弹幕或禁言。</p>
+        </li>
+        <li>
+          <h3>按需开启功能</h3>
+          <p>在本机按说明完成房管授权和 AI 配置。移除演练变量，重启服务，在监控面板确认连接状态，再开启需要的功能。手机通过局域网访问，使用 HTTPS 时需先配置证书。</p>
+        </li>
+        <li>
+          <h3>下播后看报告</h3>
+          <p>打开复盘页，选中刚结束的场次。要核对某条弹幕，可以在已开启的存档里按日期回看，再到词库页测试和调整规则。</p>
+        </li>
+      </ol>
+      <p class="note">请遵守 B 站直播规则，谨慎使用禁言功能。演练只能验证本地流程，实际操作还需要相应的房管权限。</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>鱼鱼猫场控 / ds-proxy</span>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

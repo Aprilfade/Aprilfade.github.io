@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 工具与自动化 · 伴星不摸鱼</title>
+  <meta name="description" content="我用 Codex 改代码，用 DeepSeek API 梳理研究资料。这里还记了弹幕回复、试卷批改，以及几路会话一起改网站时，怎样做对照、离线验证和交接。">
+  <meta name="author" content="Aprilfade">
+  <meta property="og:title" content="AI 工具与自动化 · 伴星不摸鱼">
+  <meta property="og:description" content="从读代码到回弹幕，哪些事我交给 AI，哪些地方还得自己核对。">
+  <meta property="og:url" content="https://aprilfade.github.io/ai/">
+  <meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://aprilfade.github.io/ai/">
+  <meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI 工具与自动化 · 伴星不摸鱼">
+  <meta name="twitter:description" content="从读代码到回弹幕，哪些事我交给 AI，哪些地方还得自己核对。">
+  <meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "AI 工具与自动化",
+      "description": "我用 Codex 改代码，用 DeepSeek API 梳理研究资料。这里还记了弹幕回复、试卷批改，以及几路会话一起改网站时，怎样做对照、离线验证和交接。",
+      "url": "https://aprilfade.github.io/ai/",
+      "image": "https://aprilfade.github.io/avatar.jpg",
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://aprilfade.github.io/ai/",
+      "author": {
+        "@type": "Person",
+        "@id": "https://aprilfade.github.io/#person",
+        "name": "伴星不摸鱼",
+        "url": "https://aprilfade.github.io/"
+      }
+    }
+  </script>
+  <link rel="icon" href="../favicon.png">
+  <script>
+    try {
+      const mode = localStorage.getItem('teyvat-mode');
+      if (mode === 'day' || mode === 'night') document.documentElement.dataset.mode = mode;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./notes.css">
+  <script src="../assets/site-search-entry.js" defer></script>
+  <link rel="stylesheet" href="../assets/command-palette.css"><script src="../assets/command-palette.js" defer></script>
+  <link rel="stylesheet" href="../assets/print.css" media="print">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="paper">
+    <header>
+      <a class="brand" href="../">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <path d="M20 1 39 20 20 39 1 20Z" stroke="currentColor" fill="none"/>
+          <circle cx="20" cy="20" r="11" fill="none" stroke="currentColor"/>
+          <path d="M20 4Q21 19 34 20Q21 21 20 36Q19 21 6 20Q19 19 20 4" fill="currentColor"/>
+        </svg>
+        伴星不摸鱼
+      </a>
+      <nav aria-label="页内目录">
+        <a href="#tools">工具清单</a>
+        <a href="#workflow">工作方式</a>
+        <a href="../search.html">站内搜索</a>
+      </nav>
+      <a class="back" href="../#archive"><span aria-hidden="true">←</span> 返回主页</a>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="hero">
+        <div>
+          <p class="eyebrow" lang="en">FIELD NOTES <span aria-hidden="true">✦</span> 03</p>
+          <h1>AI 工具与自动化</h1>
+          <p class="intro">给首页添上「AI 工具」这个入口时，导航在 1440 像素宽的窗口里排得下，换到 1600 像素反而折了行。原来宽屏下字号也跟着变大了。让 AI 帮我改完代码，我还得打开浏览器，多试几个尺寸。</p>
+        </div>
+        <img src="./notebook.svg" width="520" height="360" alt="" loading="eager" decoding="async">
+      </div>
+
+      <section id="tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">工具清单</h2>
+        <div class="tools">
+          <article>
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+              <rect x="3" y="6" width="30" height="24" rx="3"/>
+              <path d="M3 12h30M8 9h1m3 0h1m-4 8 5 4-5 4m9 0h8"/>
+            </svg>
+            <div>
+              <h3>Codex</h3>
+              <p>我用它读代码、改文件，再跑一遍测试。最省事的一步常常是先弄清文字从哪儿来。比如首页的 AI 清单和项目弹窗共用一份内容，改一处就够了。</p>
+              <a href="#workflow">我怎么复查改动 <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+          <article>
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M6 10H3v22h21v-3M9 4h23v22H9zM14 11h13m-13 5h13m-13 5h7"/>
+            </svg>
+            <div>
+              <h3>DeepSeek API</h3>
+              <p>我用它梳理长篇研究资料。摘要里我最想留下的是出处。比如 PCM26 的两个函数在同一段里出现过，究竟有没有调用关系，还得回到原记录里查。</p>
+              <a href="../pcm26/traceability/">看 PCM26 怎么追溯来源 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article>
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M9 6h18a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6H16l-8 6v-6a6 6 0 0 1-5-6v-9a6 6 0 0 1 6-6Z"/>
+              <path d="M10 14h16m-16 6h10"/>
+            </svg>
+            <div>
+              <h3>ds-proxy</h3>
+              <p>鱼鱼猫用 DeepSeek 接着前面的对话回弹幕。我更在意它什么时候该安静。房管说话时，消息照常显示，机器人就别跟着接话了。</p>
+              <a href="../ds-proxy/#architecture">看一条弹幕怎么处理 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article>
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M12 6H6v26h24V6h-6M12 4h12v5H12zM12 18l4 4 8-8m-12 13h12"/>
+            </svg>
+            <div>
+              <h3>EXEsystem</h3>
+              <p>考试系统里，AI 可以帮老师批改主观题、解释错因。我觉得，做错一道二次函数题，能知道配方时漏减了哪个常数，比只看扣了几分有用。回头还能从错题本里再做一遍。</p>
+              <a href="../exesystem/#features">看批改和错题示例 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">工作方式</h2>
+        <div class="workflow">
+          <ol>
+            <li>
+              <h3>几路会话分开做</h3>
+              <p>我会开几路会话并行做事，一路调首页图片，另几路做子站。碰到大家都要改的导航，动手前我会再读一遍最新的文件，只添自己的入口，免得把刚加的链接盖掉。</p>
+            </li>
+            <li>
+              <h3>先测基线，再动手</h3>
+              <p>我先看首页加载时浏览器下载了什么。两张图就占了一半。于是先缩小派蒙的徽章，量一次，再给荧的主图加一个小尺寸，用同样的窗口和像素密度再量。</p>
+            </li>
+            <li>
+              <h3>离线也走一遍</h3>
+              <p>先查链接和锚点，再在本机开个静态站，拦掉站外请求。我会用手机宽度展开菜单、点进子站，再从子站返回。最后用键盘走一遍，看看焦点落在哪儿。</p>
+            </li>
+            <li>
+              <h3>给下一次留份交接</h3>
+              <p>交接文档里写清改了哪些文件、怎么复测，还有什么没确认。比如 <a href="../pcm26/records/phase-157-handoff/">PCM26 的第 157 阶段</a>只记下次从哪儿接着查，研究成果里就不多算一条。</p>
+            </li>
+          </ol>
+          <figure>
+            <figcaption>首页两张图的下载量</figcaption>
+            <p>本地首次打开首页 · 1440 × 900 · 1 倍屏</p>
+            <dl>
+              <div><dt>原版</dt><dd>265,538 B</dd></div>
+              <div><dt>缩小徽章后</dt><dd>179,486 B</dd></div>
+              <div><dt>主图也换成小图后</dt><dd>89,336 B</dd></div>
+            </dl>
+            <p>同样宽的屏幕，换成 2 倍像素密度，浏览器还是会选原来的大图。所以我会看它到底下载了哪一张，再算省了多少。</p>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a href="../#archive"><span aria-hidden="true">←</span> 回到冒险记录</a>
+      <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    </footer>
+  </div>
+</body>
+</html>

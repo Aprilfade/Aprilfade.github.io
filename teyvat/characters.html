@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#132f3d">
+  <title>角色档案 · 提瓦特纪行 | 旅者档案</title>
+  <meta name="description" content="按地区、元素和身份查找角色，回看主线出场章节、语音摘录和共同任务。内容含剧透。">
+  <link rel="canonical" href="https://aprilfade.github.io/teyvat/characters.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="角色档案 · 提瓦特纪行 | 旅者档案">
+  <meta property="og:description" content="按地区、元素和身份查找角色，回看主线出场章节、语音摘录和共同任务。内容含剧透。">
+  <meta property="og:url" content="https://aprilfade.github.io/teyvat/characters.html">
+  <meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="角色档案 · 提瓦特纪行 | 旅者档案">
+  <meta name="twitter:description" content="按地区、元素和身份查找角色，回看主线出场章节、语音摘录和共同任务。内容含剧透。">
+  <meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="./characters.css">
+  <script type="module" src="./characters.mjs"></script>
+  <script src="../assets/site-search-entry.js" defer></script>
+  <link rel="stylesheet" href="../assets/print.css" media="print">
+</head>
+<body>
+  <button type="button" class="skip">跳到角色详情</button>
+  <header>
+    <div class="bar">
+      <svg class="emblem" viewBox="-24 -24 48 48" aria-hidden="true">
+        <circle r="17" stroke="currentColor" fill="none"/>
+        <path fill="currentColor" d="M0-24 4-6 15-15 6-4 24 0 6 4 15 15 4 6 0 24-4 6-15 15-6 4-24 0-6-4-15-15-4-6Z"/>
+        <path fill="#142f3b" d="M0-11 4 0 0 11-4 0Z"/>
+      </svg>
+      <h1>角色档案</h1>
+      <span class="subtitle" lang="en">Character Archive</span>
+      <nav aria-label="剧情导航">
+        <a href="./">主线长线</a>
+        <a href="./chapters.html">章节总表</a>
+        <a href="../search.html">站内搜索</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <button id="choose" type="button" aria-haspopup="dialog" disabled>角色名录</button>
+    <dialog id="drawer" aria-label="选择角色"></dialog>
+    <aside id="roster" class="paper">
+      <div class="controls">
+        <div class="heading">
+          <h2>角色名录</h2>
+          <span id="count" role="status"></span>
+          <button id="close" aria-label="收起名录">×</button>
+        </div>
+        <label class="search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="query" placeholder="搜索角色、称号或身份" aria-label="搜索角色、称号或身份">
+        </label>
+        <div class="filters">
+          <select id="region" aria-label="所属地区"><option value="">全部地区</option></select>
+          <select id="element" aria-label="元素"><option value="">全部元素</option></select>
+        </div>
+      </div>
+      <div id="list"></div>
+    </aside>
+    <main id="profile" tabindex="-1">
+      <section id="cast" class="paper" hidden></section>
+      <div id="detail"></div>
+      <noscript>请启用 JavaScript 查看档案，或直接查看<a href="./characters.json">角色数据</a>。</noscript>
+    </main>
+  </div>
+  <footer>出场与关系含剧透。非官方同人档案，游戏文本版权归米哈游所有。</footer>
+</body>
+</html>

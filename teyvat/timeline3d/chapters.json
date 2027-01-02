@@ -1,0 +1,70 @@
+{
+  "source": "teyvat-archive/原神/剧情线/主线章节总表.md",
+  "updated": "2026-12-05",
+  "chapters": [
+    {
+      "id": "mondstadt",
+      "name": "蒙德",
+      "english": "Mondstadt",
+      "chapter": "序章",
+      "motif": "风车",
+      "intro": "风穿过城门，带来吟游诗人的琴声。被称作风魔龙的巨龙，曾是守护这片土地的四风之一。"
+    },
+    {
+      "id": "liyue",
+      "name": "璃月",
+      "english": "Liyue",
+      "chapter": "第一章",
+      "motif": "岩峰",
+      "intro": "请仙典仪上，岩王帝君从天而坠。筹备送仙典仪的路上，旅行者逐渐读懂璃月港的契约。"
+    },
+    {
+      "id": "inazuma",
+      "name": "稻妻",
+      "english": "Inazuma",
+      "chapter": "第二章",
+      "motif": "雷云",
+      "intro": "越过雷暴，锁国的稻妻就在眼前。眼狩令下，失去神之眼的人也遗忘了自己的愿望。"
+    },
+    {
+      "id": "sumeru",
+      "name": "须弥",
+      "english": "Sumeru",
+      "chapter": "第三章",
+      "motif": "雨林",
+      "intro": "花神诞祭一再重来。沿着梦境留下的线索，旅行者与小吉祥草王一起寻找醒来的办法。"
+    },
+    {
+      "id": "fontaine",
+      "name": "枫丹",
+      "english": "Fontaine",
+      "chapter": "第四章",
+      "motif": "喷泉",
+      "intro": "歌剧院里，审判如戏剧般开场。少女连环失踪案与不断上涨的海水，都指向枫丹的古老预言。"
+    },
+    {
+      "id": "natlan",
+      "name": "纳塔",
+      "english": "Natlan",
+      "chapter": "第五章",
+      "motif": "火山",
+      "intro": "圣火照亮归火圣夜巡礼的赛场。胜者将踏入夜神之国，为让同伴平安归来而战。"
+    },
+    {
+      "id": "nod-krai",
+      "name": "挪德卡莱",
+      "english": "Nod-Krai",
+      "chapter": "空月之歌",
+      "motif": "新月",
+      "intro": "一封来自北方的信，把旅途引向挪德卡莱。雪浪与苍林之间，不同的来客正追寻月亮的秘密。"
+    },
+    {
+      "id": "snezhnaya",
+      "name": "至冬",
+      "english": "Snezhnaya",
+      "chapter": "第七章",
+      "motif": "冰宫",
+      "intro": "越过北境，旅人踏入至冬。雪国的剧院拉开帷幕，愚人众的计划也逐渐显露。"
+    }
+  ]
+}

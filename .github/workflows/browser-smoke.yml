@@ -14,7 +14,7 @@ jobs:
   chromium-smoke:
     name: Chromium desktop interactions and compatibility smoke
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -38,12 +38,32 @@ jobs:
           exit 1
       - name: Exercise desktop and compatibility interactions
         run: node tests/browser-smoke.cjs
+      - name: Check visible keyboard focus, Tab order and skip links
+        run: node tests/a11y-browser.cjs
       - name: Audit homepage section rhythm
         run: node tests/layout-rhythm-browser.cjs
       - name: Audit desktop navigation scale
         run: node tests/navigation-scale-browser.cjs
       - name: Audit night-mode project label contrast
         run: node tests/night-mode-contrast-browser.cjs
+      - name: Check responsive homepage images and preload reuse
+        run: node tests/home-images-browser.cjs
+      - name: Exercise site-wide search and subsite entry points
+        run: node tests/site-search-browser.cjs
+      - name: Check 404 suggestions and fallback links at missing paths
+        run: node tests/site-404-browser.cjs
+      - name: Exercise QQBot navigation and gallery
+        run: node tests/qqbot-browser.cjs
+      - name: Exercise the offline ds-proxy demo
+        run: node tests/ds-proxy-browser.cjs
+      - name: Exercise AI workflow navigation and notes
+        run: node tests/ai-workflow-browser.cjs
+      - name: Exercise Teyvat reading and cross-links
+        run: node tests/teyvat-browser.cjs
+      - name: Exercise the Teyvat 3D timeline and WebGL fallback
+        run: node tests/teyvat3d-browser.cjs
+      - name: Exercise PCM26 project pages without JavaScript
+        run: node tests/pcm26-project-browser.cjs
       - name: Exercise evidence traceability page
         run: node tests/traceability-browser.cjs
       - name: Exercise function-field coverage report
@@ -60,6 +80,10 @@ jobs:
         run: node tests/research-navigation-browser.cjs
       - name: Measure catalog payload and loading budget
         run: node tests/catalog-performance-browser.cjs
+      - name: Measure site performance and check payload consistency
+        env:
+          PERF_RUNS: '3'
+        run: node scripts/measure-site-perf.cjs
       - name: Upload desktop visual baselines
         if: always()
         uses: actions/upload-artifact@v4
@@ -68,3 +92,5 @@ jobs:
           path: artifacts/*.png
           if-no-files-found: warn
           retention-days: 14
+      - name: Check portal layouts and text across six widths and two themes
+        run: node tests/site-matrix.cjs

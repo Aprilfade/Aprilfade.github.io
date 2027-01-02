@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <title>原生 Mod 机制 | PCM26 研究档案</title>
+  <meta name="description" content="从个人模式的合同和经理模式的奖金出发，图解 PCM.cxe 字节码补丁、脚本钩子、原生函数调用、界面扩展与存档边界。">
+  <link rel="canonical" href="https://aprilfade.github.io/pcm26/mods/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="原生 Mod 机制 | PCM26 研究档案">
+  <meta property="og:description" content="从个人模式的合同和经理模式的奖金出发，图解 PCM.cxe 字节码补丁、脚本钩子、原生函数调用、界面扩展与存档边界。">
+  <meta property="og:url" content="https://aprilfade.github.io/pcm26/mods/">
+  <meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="原生 Mod 机制 | PCM26 研究档案">
+  <meta name="twitter:description" content="从个人模式的合同和经理模式的奖金出发，图解 PCM.cxe 字节码补丁、脚本钩子、原生函数调用、界面扩展与存档边界。">
+  <meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "原生 Mod 机制",
+      "description": "从个人模式的合同和经理模式的奖金出发，图解 PCM.cxe 字节码补丁、脚本钩子、原生函数调用、界面扩展与存档边界。",
+      "url": "https://aprilfade.github.io/pcm26/mods/",
+      "image": "https://aprilfade.github.io/avatar.jpg",
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://aprilfade.github.io/pcm26/mods/",
+      "author": {
+        "@type": "Person",
+        "@id": "https://aprilfade.github.io/#person",
+        "name": "伴星不摸鱼",
+        "url": "https://aprilfade.github.io/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/project-notes.css">
+  <link rel="stylesheet" href="../../assets/print.css" media="print">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="shell">
+    <header class="mast">
+      <a class="brand" href="../">PCM26 / 研究档案</a>
+      <nav aria-label="项目导航">
+        <a href="../phases/">PHASE · 项目进度</a>
+        <a href="./" aria-current="page">原生 Mod 机制</a>
+        <a href="../../search.html">站内搜索</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="lead">
+        <div>
+          <div class="kicker">PCM26 / NATIVE MODS</div>
+          <h1>原生 Mod 怎么工作？</h1>
+          <p>点一次「续约」，车队就能和你来回谈价。到年底打开仪表盘，奖金就能记进车队预算。两种玩法都从游戏已有的界面进入，背后改的是同一份脚本。</p>
+        </div>
+        <img src="../assets/vm-routes.svg" width="450" height="224" alt="续约和仪表盘分别触发 PCM.cxe 里的合同谈判与赛季挑战逻辑。" loading="eager" decoding="async">
+      </div>
+      <nav class="jump" aria-label="本页目录">
+        <a href="#vm">字节码补丁</a>
+        <a href="#nego">合同谈判</a>
+        <a href="#challenge">赛季挑战</a>
+        <a href="#assembly">钩子与融合</a>
+        <a href="#ui">界面实验</a>
+        <a href="#saves">数据与存档</a>
+      </nav>
+
+      <section id="vm" aria-labelledby="vm-title">
+        <div class="kicker">01 / PCM.CXE</div>
+        <h2 id="vm-title">脚本在什么时候接手？</h2>
+        <p>游戏把一部分界面逻辑写成一条条指令，放在 <code>PCM.cxe</code> 里。负责读指令、按顺序执行的程序叫脚本虚拟机（VM）。这些指令就是字节码。</p>
+        <p>Mod 在脚本函数的入口加一条跳转。玩家点按钮或打开页面时，VM 会先执行新增的指令。这个转向点叫<strong>钩子</strong>。新增逻辑需要查询工资或建立合同时，会通过 VM 已登记的外部函数（EXT）请游戏来做。</p>
+        <figure class="plate">
+          <ol class="flow">
+            <li><span>构建时</span><strong>检查脚本</strong>核对原版脚本、指令边界和原始字节。</li>
+            <li><span>打包时</span><strong>生成覆盖包</strong>把新指令和跳转装进同一份 <code>PCM.cxe</code>，封装为 pak。</li>
+            <li><span>加载时</span><strong>游戏读取脚本</strong>游戏从 <code>~mods</code> 加载覆盖包，原版 pak 保持原样。</li>
+            <li><span>操作时</span><strong>触发对应逻辑</strong>VM 执行钩子里的指令，调用原生函数或更新游戏界面。</li>
+          </ol>
+          <figcaption>图 1 · 从构建到运行。这里的函数钩子改在脚本层，原生 Mod 沿用游戏 DLL 提供的接口。文中例子对应 Windows 版 Steam Build 27476508。</figcaption>
+        </figure>
+        <p class="source"><code>docs/NATIVE_RESEARCH_DIGEST.md</code> §0、<code>supermod/README.md</code> §2 · <a href="../phases/#research">为什么选择 ~mods 加载脚本</a> · <a href="../records/phase-53-vm-loader/">VM 加载结构</a></p>
+      </section>
+
+      <section id="nego" aria-labelledby="nego-title">
+        <div class="kicker">02 / NEGO-MOD · 个人模式</div>
+        <h2 id="nego-title">从「续约」到一份新合同</h2>
+        <p>在「车手资料 → 概览」里点「续约」，从选队、定角色、选年限到谈月薪和签约费，看到的都是游戏原生弹窗 <code>Dialbox_MessageBox</code>。每点一次按钮，脚本就根据当前这一步决定下个弹窗问什么。</p>
+        <dl class="rows">
+          <div><dt>只读查询</dt><dd><code>EXT 990</code> 取车手的工资诉求，<code>EXT 802</code> 取谈判次数上限。Mod 用它们给谈价和初始耐心设限，最终成交价还要看双方报价。</dd></div>
+          <div><dt>保存草稿</dt><dd>谈到一半退出，报价表 <code>DYN_contract_cyclist_offer</code>（<code>0xAFF</code>）里可以留一条状态为 9 的草稿。它记录车队、年限、角色、报价和耐心，尚未生成合同。</dd></div>
+          <div><dt>确认签约</dt><dd>从 v1.3.0 起，脚本把谈妥的条款写入状态为 4 的报价行，再把这行的 ID 交给 <code>EXT 908</code>（<code>GameManager_SignContract</code>）。游戏创建合同、激活合同并更新车手的合同关联。</dd></div>
+        </dl>
+        <p class="note"><strong>为什么同一个车手能同时和两队谈？</strong> v1.4.0 按“车手 + 车队”找草稿。实机记录里，选择 Decathlon 和 UAE 会各自恢复上次谈到的报价。签下次年合同时，还要检查下一份合同的关联，当前合同可能仍指向旧队。</p>
+        <details>
+          <summary>点「解约」和取消谈判有什么区别？</summary>
+          <p>取消谈判只关闭这轮对话，尚未签约的报价可以保留为草稿。「解约」会清除当前合同和预合同的关联，删除已有的次年预合同行，把车手改为自由身，同步玩家所属车队并发出解约邮件。</p>
+        </details>
+        <details>
+          <summary>其他弹窗也会触发谈判吗？</summary>
+          <p><code>DialBoxReturn</code> 只在本次谈判进行中处理对应按钮。遇到陌生的返回码，脚本清理会话并交回原流程。下一轮对话通过 <code>Gui_Post</code> 延后打开。读档时 <code>PrepareLoadGame</code> 会清掉临时会话变量，已保存的报价草稿仍可供续谈。</p>
+        </details>
+        <p class="source"><code>nego-mod/README.md</code>「读档重置与防误触设计」、<code>nego-mod/RELEASE_NOTES.md</code> · <a href="../phases/#negotiation">对照独立版记录</a></p>
+      </section>
+
+      <section id="challenge" aria-labelledby="challenge-title">
+        <div class="kicker">03 / CHALLENGE-MOD · 经理模式</div>
+        <h2 id="challenge-title">为什么打开仪表盘就能领奖金？</h2>
+        <p>v2.0.0 把判断放在经理模式的仪表盘函数 <code>New_Main_Page_Dashboard</code> 上。脚本读取游戏日期，再检查当年是否已经发过这类通知或奖金。进度和结算各有一条年度标记，重复打开页面不会重复领钱。</p>
+        <dl class="rows">
+          <div><dt>默认 6 月 · 看进度</dt><dd>读取车队预算、排名和赛季成绩，在收件箱列出各项目标、当前成绩和已达档位。此时不动预算。</dd></div>
+          <div><dt>默认 12 月 · 结算</dt><dd>当月首次进入时，按 9 类挑战的铜、银、金门槛逐档累计，将结果计入车队预算，并发中文明细。标准预设下，如果所有项目合计奖金为零，会扣 50 万，预算最低为 0。</dd></div>
+        </dl>
+        <figure class="plate">
+          <fieldset class="rewards">
+            <legend>车队赢了几个赛段？</legend>
+            <input id="wins3" name="wins" type="radio">
+            <label for="wins3">3 胜</label>
+            <input id="wins5" name="wins" type="radio" checked>
+            <label for="wins5">5 胜</label>
+            <input id="wins10" name="wins" type="radio">
+            <label for="wins10">10 胜</label>
+            <div class="tiers" aria-hidden="true">
+              <div>铜 · 3 胜<strong>+40 万</strong></div>
+              <div>银 · 5 胜<strong>+80 万</strong></div>
+              <div>金 · 10 胜<strong>+200 万</strong></div>
+            </div>
+            <div class="totals" aria-live="polite">
+              <p>达到铜档，获得 <strong>40 万</strong>。</p>
+              <p>达到银档，铜、银相加，40 万 + 80 万 = <strong>120 万</strong>。</p>
+              <p>达到金档，三档相加，40 万 + 80 万 + 200 万 = <strong>320 万</strong>。</p>
+            </div>
+          </fieldset>
+          <figcaption>图 2 · 选择胜场数查看累计奖金。只演示标准预设的“车队赛段胜”一项，赛季总额还要合并其他项目。数值来自 <code>challenge-mod/presets/standard.json</code> 的 <code>wins</code>。</figcaption>
+        </figure>
+        <details>
+          <summary>结算时读了哪些游戏数据？</summary>
+          <p><code>DYN_team</code> 提供预算，<code>DYN_ranking</code> 提供排名与积分，<code>DYN_result_season_team</code> 和 <code>DYN_result_season</code> 分别记录车队与车手成绩。年度标记保存在 <code>GAM_procyclist_data</code>，通知通过 <code>DYN_news</code> 进入收件箱。</p>
+        </details>
+        <p class="source"><code>challenge-mod/README.md</code>、<code>challenge-mod/build_challenge_mod.py</code>、<code>HANDOVER.md</code> §4 · <a href="../phases/#challenge">查看挑战版本沿革</a></p>
+      </section>
+
+      <section id="assembly" aria-labelledby="assembly-title">
+        <div class="kicker">04 / SUPERMOD · 本地双模块包</div>
+        <h2 id="assembly-title">为什么不能把两个独立包一起放进去？</h2>
+        <p>两个包都提供完整的 <code>PCM.cxe</code>。游戏加载一份脚本时，不会替另一份合并修改。即使手工拼接，两套脚本也可能把代码放在同一位置，或用同一个变量名分别存车队和行号。</p>
+        <p>supermod v0.1.0 在构建时先给每个模块分配代码位置、环境变量名和字符串槽位，再检查各处改动是否重叠。两种钩子有不同的通行规则。</p>
+        <figure class="plate">
+          <div class="route">
+            <h3><code>wrap</code> 包裹原流程 · 可共享</h3>
+            <ol>
+              <li>进入仪表盘</li>
+              <li>运行挑战逻辑</li>
+              <li>重放原指令</li>
+              <li>回到仪表盘</li>
+            </ol>
+            <p>多个模块可按模块 ID 排队执行。最后补跑跳转占用的那几条原指令，再从后面继续。</p>
+          </div>
+          <div class="route">
+            <h3><code>replace</code> 接管入口 · 独占</h3>
+            <ol>
+              <li>弹窗返回</li>
+              <li>检查谈判状态</li>
+              <li>处理这一步或交回游戏</li>
+            </ol>
+            <p>处理器自己选择下一步。第二个模块再要求接管同一处，构建器就停止打包。</p>
+          </div>
+          <figcaption>图 3 · 默认包里，挑战使用一个仪表盘入口，谈判使用四个接管入口。图中各取一例，箭头表示执行顺序。</figcaption>
+        </figure>
+        <p>默认包合并 challenge v2.0.0 和 nego v1.4.0。记录里有进入仪表盘和恢复草稿的实机结果，签约后清理报价等细节仍需在同一包上复核。这个本地包尚未公开发布。</p>
+        <p class="source"><code>supermod/README.md</code> §1–5、<code>docs/SUPERMOD_USAGE.md</code>、<code>docs/SUPERMOD_ACCEPTANCE.md</code> · <a href="../phases/#supermod">查看验收范围</a></p>
+      </section>
+
+      <section id="ui" aria-labelledby="ui-title">
+        <div class="kicker">05 / NATIVE_UI · <span class="state lab">未发布实验</span></div>
+        <h2 id="ui-title">车手资料页怎样多出一个标签？</h2>
+        <p>独立版谈判复用了弹窗。另一个原生 UI 实验更进一步，在游戏的车手资料页加了一个「PCM26」标签。它由游戏自己的控件绘制，切换车手时会跟着更新。</p>
+        <figure class="plate rider">
+          <div class="tab-sketch" aria-hidden="true">
+            <div class="tabs"><span>概览</span><span>…</span><span>提议</span><b>PCM26</b></div>
+            <div class="panel">
+              <svg width="84" height="90" viewBox="0 0 84 90" fill="none">
+                <path d="M30 6Q42 19 54 6L70 12L81 35L66 43L61 34V81Q42 87 23 81V34L18 43L3 35L14 12Z" fill="#315372" stroke="#9fcdf0" stroke-width="2"/>
+                <path d="M24 46H60V56H24Z" fill="#edc782"/>
+                <path d="M30 6Q42 33 54 6M42 20V45M5 30L19 37M79 30L65 37" stroke="#9fcdf0" stroke-width="2"/>
+              </svg>
+              <div>当前车手<br>赛季 · 年龄 · 身高体重<br>下赛季车队</div>
+            </div>
+          </div>
+          <figcaption>图 4 · 第 9 个标签的结构示意，省略中间几个原版标签。实验面板从当前选中的车手读取资料。图为重绘，字段名代表显示内容。</figcaption>
+        </figure>
+        <p><code>GeneratePageRiders</code> 注册完原版 8 个标签后，脚本追加第 9 个，并让 <code>BuildComponentFromFile</code> 从 XML 模板创建面板。选到新标签时，<code>GetData</code> 取出当前车手 ID，再用 <code>ReplaceLocalizationTag</code> 填入文字。其余标签继续走原流程。</p>
+        <p>实验版 v0.9.0 还演示了「PCM26 还价」按钮和多轮还价。这里的“接受报价”只改变本次谈判的临时状态。玩家仍需回到原版面板，填入谈好的条件再点「报价」。这个实验未包含在超级 Mod 默认包内。</p>
+        <p class="source"><code>native-ui/README.md</code>「车手资料页原生扩展标签」「续约谈判桌」 · <a href="../records/gui-script-data-binding/">早期界面数据绑定记录</a></p>
+      </section>
+
+      <section id="saves" aria-labelledby="saves-title">
+        <div class="kicker">06 / DATA</div>
+        <h2 id="saves-title">不直接改存档，为什么合同能留下来？</h2>
+        <p><strong>读什么、写什么，要看具体操作。</strong> 静态研究只读已有材料。安装覆盖包也不直接改磁盘上的存档文件。实际游玩时，脚本可以通过游戏接口更新当前生涯，游戏保存后这些变化就会留下来。</p>
+        <dl class="rows">
+          <div><dt>只读原生数据</dt><dd>查询工资诉求、耐心上限、车队排名，或在实验面板显示车手资料，都不需要改动对应的原始值。</dd></div>
+          <div><dt>改变游戏状态</dt><dd>续谈会留下草稿，签约会建立合同，结算会写预算。即使 6 月只报进度，也会留下通知和年度标记。</dd></div>
+          <div><dt>单独启用的原型</dt><dd>超级 Mod 的可选模块中，<code>config_tweak</code> 能写游戏配置，<code>rider_edit</code> 含车手属性写入逻辑。后者的行键和实机效果仍待验证。两者均不在默认包内。</dd></div>
+        </dl>
+        <p class="note"><strong>先备份，再试用。</strong> 移除覆盖包可以让游戏恢复加载原脚本，已经随游戏保存的合同和预算不会因此自动回滚。建议用存档副本体验。</p>
+        <p class="source">依据项目 <code>AGENTS.md</code> 的只读研究约束、两个独立 Mod 的 README 和 <code>docs/SUPERMOD_ACCEPTANCE.md</code>。可对照<a href="https://github.com/Aprilfade/pcm2026-zh" rel="noopener">公开项目说明</a>与<a href="../phases/#snapshot">各版本的发布状态</a>。</p>
+      </section>
+    </main>
+    <footer><a href="../">← PCM26 研究档案</a><a href="../phases/">PHASE · 项目进度 →</a></footer>
+  </div>
+</body>
+</html>

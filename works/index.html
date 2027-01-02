@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <meta name="description" content="旋转三件代码建模作品，探访风栖屿与花信的浮岛风车，近看 VETTA STRADA 26 公路车的链条、飞轮与弯把。">
+  <title>微缩图鉴 · 代码建模作品</title>
+  <link rel="canonical" href="https://aprilfade.github.io/works/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="微缩图鉴 · 代码建模作品">
+  <meta property="og:description" content="旋转三件代码建模作品，探访风栖屿与花信的浮岛风车，近看 VETTA STRADA 26 公路车的链条、飞轮与弯把。">
+  <meta property="og:url" content="https://aprilfade.github.io/works/">
+  <meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://aprilfade.github.io/works/shots/main.webp">
+  <meta property="og:image:alt" content="风栖屿浮岛与风车全景">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="972">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="微缩图鉴 · 代码建模作品">
+  <meta name="twitter:description" content="旋转三件代码建模作品，探访风栖屿与花信的浮岛风车，近看 VETTA STRADA 26 公路车的链条、飞轮与弯把。">
+  <meta name="twitter:image" content="https://aprilfade.github.io/works/shots/main.webp">
+  <meta name="twitter:image:alt" content="风栖屿浮岛与风车全景">
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="./works.css">
+  <script src="./gallery.js" defer></script>
+  <link rel="stylesheet" href="../assets/command-palette.css"><script src="../assets/command-palette.js" defer></script>
+  <link rel="stylesheet" href="../assets/print.css" media="print">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="cube" viewBox="0 0 24 24">
+      <path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12M3 7l9 5 9-5M7.5 4.5l9 5"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+    </symbol>
+    <symbol id="shrink" viewBox="0 0 24 24">
+      <path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/>
+    </symbol>
+    <symbol id="restore" viewBox="0 0 24 24">
+      <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/>
+    </symbol>
+    <symbol id="download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+    </symbol>
+    <symbol id="picture" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="3"/>
+      <circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 2 5-6 6 7"/>
+    </symbol>
+    <symbol id="sail" viewBox="0 0 48 48">
+      <path d="m24 22-5-15 6-5 1 13Z" fill="currentColor" stroke="none"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="17" stroke="#bc9657" stroke-dasharray="1 3.45"/>
+        <g transform="rotate(30 24 24)">
+          <use href="#sail"/><use href="#sail" transform="rotate(90 24 24)"/>
+          <use href="#sail" transform="rotate(180 24 24)"/><use href="#sail" transform="rotate(270 24 24)"/>
+        </g>
+        <circle cx="24" cy="24" r="2" fill="#bc9657" stroke="none"/>
+      </svg>
+      <h1>微缩图鉴<small lang="en">MINIATURES</small></h1>
+    </div>
+    <nav aria-label="切换作品">
+      <button data-work="windrest" id="windrest" aria-pressed="true"><span>01</span>风栖屿</button>
+      <button data-work="blossom" id="blossom" aria-pressed="false"><span>02</span>花信</button>
+      <button data-work="strada" id="strada" aria-pressed="false"><span>03</span>公路车</button>
+    </nav>
+    <div class="back">
+      <a href="./catalog.html">作品目录</a>
+      <a href="../#archive">返回主页</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="viewer" aria-label="三维展台" hidden>
+      <div id="stage">
+        <canvas id="sky" aria-hidden="true"></canvas>
+        <canvas id="model" tabindex="0" aria-describedby="gestures"></canvas>
+        <img id="poster" alt="" hidden width="1440" height="972">
+        <div class="badge"><svg aria-hidden="true"><use href="#cube"/></svg>3D 交互</div>
+        <button id="fullscreen" aria-label="全屏查看" title="全屏查看">
+          <svg aria-hidden="true"><use href="#expand"/></svg>
+        </button>
+        <div class="toolbar">
+          <div class="views" role="group" aria-label="预设视角">
+            <button data-view="0" title="恢复初始全景">全景</button>
+            <button data-view="1">风车</button>
+            <button data-view="2">俯瞰</button>
+          </div>
+          <div class="zoom" role="group" aria-label="缩放">
+            <button id="out" aria-label="缩小">−</button>
+            <button id="reset" aria-label="复位到全景" aria-labelledby="scale reset" title="复位到全景（R）"><svg aria-hidden="true"><use href="#restore"/></svg><span id="scale">100%</span></button>
+            <button id="in" aria-label="放大">+</button>
+          </div>
+        </div>
+        <div id="loading">
+          <span id="status" role="status"></span>
+          <span id="amount"></span>
+          <progress id="progress" aria-label="模型下载进度"></progress>
+          <button id="retry" hidden>重试</button>
+        </div>
+      </div>
+      <p id="gestures">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M6 9l-3 3 3 3m12-6 3 3-3 3M12 3v18M9 6l3-3 3 3m-6 12 3 3 3-3"/></svg><span class="desktop">拖拽旋转</span><span class="touch">单指旋转</span></span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg><span class="desktop">滚轮或双指缩放</span><span class="touch">双指缩放</span></span>
+        <span class="desktop">方向键旋转 · R 复位</span>
+        <span class="touch"><svg aria-hidden="true"><use href="#restore"/></svg>复位</span>
+      </p>
+    </section>
+
+    <div class="notes" aria-live="polite">
+      <article data-model="./models/windrest.glb">
+        <div class="number">作品 01 <i></i> 代码建模</div>
+        <h2>风栖屿</h2>
+        <p class="english" lang="en">Windrest</p>
+        <p class="story">沿着草甸上的石径，走到云海里的小风车。塔身由十二个面围成，红瓦逐层收拢。切到风车视角，能看到四张青绿的帆在木架之间微微鼓起。</p>
+        <div class="specs">
+          <h3><svg aria-hidden="true"><use href="#cube"/></svg>模型参数</h3>
+          <a class="source" href="./models/windrest.glb" download aria-label="来源 · 本站 GLB，下载风栖屿源文件">
+            来源 · 本站 GLB <svg aria-hidden="true"><use href="#download"/></svg>
+          </a>
+        </div>
+        <dl>
+          <div><dt>三角面</dt><dd>41,297</dd></div>
+          <div><dt>网格</dt><dd>88</dd></div>
+          <div><dt>材质</dt><dd>79</dd></div>
+          <div><dt>模型大小</dt><dd>2.52 <small>MiB</small></dd></div>
+        </dl>
+        <h3><svg aria-hidden="true"><use href="#picture"/></svg>场景截图</h3>
+        <div class="shots">
+          <a href="./shots/main.webp"><img src="./shots/main.webp" alt="风栖屿全景" width="1440" height="972">云海全景</a>
+          <a href="./shots/mill.webp"><img src="./shots/mill.webp" alt="红瓦风车与四叶风帆" width="1440" height="972">风车近景</a>
+          <a href="./shots/below.webp"><img src="./shots/below.webp" alt="从下方仰望浮岛岩壁与吊坠" width="1440" height="972">岛底仰望</a>
+        </div>
+      </article>
+      <article data-model="./models/blossom.glb">
+        <div class="number">作品 02 <i></i> 代码建模</div>
+        <h2>花信</h2>
+        <p class="english" lang="en">Windrest Isle · Blossom</p>
+        <p class="story">溪水穿过木桥，从岛的边缘落进云里。这一座风栖屿有三种季相，眼前的花信版换上了青瓦、五叶风车和粉色树冠。转到岛底，还能找到金环里的悬晶。</p>
+        <div class="specs">
+          <h3><svg aria-hidden="true"><use href="#cube"/></svg>模型参数</h3>
+          <a class="source" href="./models/blossom.glb" download aria-label="来源 · 本站 GLB，下载花信源文件">
+            来源 · 本站 GLB <svg aria-hidden="true"><use href="#download"/></svg>
+          </a>
+        </div>
+        <dl>
+          <div><dt>三角面</dt><dd>50,922</dd></div>
+          <div><dt>网格</dt><dd>31</dd></div>
+          <div><dt>材质</dt><dd>6</dd></div>
+          <div><dt>模型大小</dt><dd>4.14 <small>MiB</small></dd></div>
+        </dl>
+        <h3><svg aria-hidden="true"><use href="#picture"/></svg>三季截图</h3>
+        <div class="shots">
+          <a href="./shots/blossom.webp"><img src="./shots/blossom.webp" alt="花信版的粉色树冠与五叶风车" width="1440" height="900">花信俯瞰</a>
+          <a href="./shots/harvest.webp"><img loading="lazy" src="./shots/harvest.webp" alt="麦浪版的金色草甸与背坡" width="1440" height="900">麦浪背坡</a>
+          <a href="./shots/grotto.webp"><img loading="lazy" src="./shots/grotto.webp" alt="晴风版夜色中的悬晶岩窟" width="1440" height="900">晴风岩窟</a>
+        </div>
+      </article>
+      <article data-model="./models/strada-26.glb" data-search="自行车">
+        <div class="number">作品 03 <i></i> 代码建模</div>
+        <h2>公路车</h2>
+        <p class="english" lang="en">VETTA STRADA 26</p>
+        <p class="story">沿着红色车架往下看，链条从牙盘绕向后轮，一节节咬合在飞轮上。切到传动视角，能看到后拨下方折回的链条。转到车头，弯把两端的缠带也清晰可见。</p>
+        <div class="specs">
+          <h3><svg aria-hidden="true"><use href="#cube"/></svg>模型参数</h3>
+          <a class="source" href="./models/strada-26.glb" download aria-label="来源 · 本站 GLB，下载公路车源文件">
+            来源 · 本站 GLB <svg aria-hidden="true"><use href="#download"/></svg>
+          </a>
+        </div>
+        <dl>
+          <div><dt>三角面</dt><dd>242,322</dd></div>
+          <div><dt>网格</dt><dd>80</dd></div>
+          <div><dt>材质</dt><dd>17</dd></div>
+          <div><dt>模型大小</dt><dd>3.52 <small>MiB</small></dd></div>
+        </dl>
+        <h3><svg aria-hidden="true"><use href="#picture"/></svg>车型截图</h3>
+        <div class="shots">
+          <a href="./shots/strada.webp"><img loading="lazy" src="./shots/strada.webp" alt="VETTA STRADA 26 红色车架与棕边轮胎" width="1440" height="1080">整车全景</a>
+          <a href="./shots/drive.webp"><img loading="lazy" src="./shots/drive.webp" alt="牙盘、链条与后轮飞轮" width="1440" height="1080">传动系统</a>
+          <a href="./shots/bars.webp"><img loading="lazy" src="./shots/bars.webp" alt="从车头俯看手变与缠带覆盖的弯把" width="1440" height="1080">弯把细节</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <dialog aria-labelledby="caption">
+    <form method="dialog" name="closePreview"><button aria-label="关闭截图">×</button></form>
+    <img alt="" width="1440" height="972">
+    <p id="caption"></p>
+  </dialog>
+</body>
+</html>

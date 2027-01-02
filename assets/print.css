@@ -1,0 +1,136 @@
+@media print {
+  @page { margin: 16mm; }
+
+  /* Keep the paper legible even with a dark theme and background printing on. */
+  *, *::before, *::after {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html, body {
+    background: #fff !important;
+    color-scheme: light;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  /* The homepage hero and the works title are also headers. */
+  nav, [role="navigation"], .site-nav, .nav, .topbar, .mast, footer,
+  body > header:not(:has(h1)), .paper > header, .directory, .crumb,
+  .skip, .skip-to-content, .back, .site-search-entry, .waypoint-bar,
+  button, [role="button"], input, select, textarea, form, .toolbar,
+  .bulkbar, .chronicle-tools, .advanced-search-grid, .browse .tools,
+  #filters, #roster, .task label, .command-trigger, .command-palette,
+  dialog, [role="dialog"], .site-search-panel, .codex-modal, .companion-bubble,
+  .intro-screen, .scroll-progress, .region-atmosphere, .starfield, .frame::before,
+  .corner, .wing, .art, .constellation, #elements, .portrait, .mascot,
+  .simulator, .preview:has(.controls),
+  canvas, video, iframe, .viewer, #stage, #journal .catalog,
+  svg[aria-hidden="true"], .symbols, body::before, body::after {
+    display: none !important;
+  }
+
+  /* Print all loaded sections, including those still outside the viewport. */
+  .reveal, #archive, #chronicle, .timeline-item:not([hidden]) {
+    content-visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  details::details-content { content-visibility: visible; }
+  summary { break-after: avoid; list-style: none; }
+
+  main, .frame, .wrap, .shell, .hero, .hero-text, .reader, .prose, .browse,
+  .intro, .cover, .traveler-profile, .premium-section, .chronicle {
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .frame { border: 0; overflow: visible !important; }
+  .archive-card, .timeline-card { min-height: 0 !important; }
+  .archive-card::after, .hero::before, .hero::after, .timeline::before,
+  .timeline-item::before, .link-icon, .link-arrow { display: none !important; }
+
+  main, .hero, .intro, .cover, .journal, .book, .layout, .journey, .guide,
+  .archive-grid, .repo-grid, .project-status-grid, .timeline, .timeline-item:not([hidden]),
+  .grid, .cards, .evidence-panel-grid, .quotes, .traveler-profile, .links,
+  .features, .gallery, .workflow, .tools, #journal {
+    display: block !important;
+  }
+
+  h1, h2, h3, h4, h5, h6, .volume-head, .section-head, .card-head {
+    break-after: avoid;
+    page-break-after: avoid;
+    line-height: 1.3 !important;
+  }
+  h1 { font-size: 20pt !important; }
+  h2 { font-size: 15pt !important; }
+  h3 { font-size: 12pt !important; }
+  p, li, dd { orphans: 3; widows: 3; }
+
+  a[href] {
+    color: #000 !important;
+    text-decoration: underline !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  a[href]:not([href=""]):not([href^="#"]):not([href^="javascript:" i]):not([href^="data:" i])::after {
+    content: " (" attr(href) ")" !important;
+    position: static !important;
+    font: normal 9pt/1.4 monospace;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+  }
+  .link, .repo-link, .stop, .related a, a.button {
+    display: block !important;
+    padding: 3pt 0 !important;
+    min-height: 0 !important;
+  }
+
+  /* A long table may span pages. Repeat the header and keep each row intact. */
+  .table-wrap, pre {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  table, tr, figure, img, pre, .archive-card, .timeline-card, .entries article {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    border-collapse: collapse;
+  }
+  thead {
+    display: table-header-group !important;
+    position: static !important;
+    clip-path: none !important;
+    width: auto !important;
+    height: auto !important;
+  }
+  tbody { display: table-row-group !important; }
+  tr { display: table-row !important; }
+  th, td {
+    display: table-cell !important;
+    padding: 3pt !important;
+    border: 1px solid #999 !important;
+    font-size: 9pt !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  pre, code {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+  }
+  img { max-width: 100% !important; height: auto !important; }
+  [hidden] { display: none !important; }
+}

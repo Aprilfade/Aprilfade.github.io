@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>这座站怎么搭的 · 伴星不摸鱼</title>
+  <meta name="description" content="从首页的一条链接出发，了解纯静态子站、站内搜索索引、两张站点地图、更新志和 GitHub Pages 的检查与发布流程。">
+  <link rel="canonical" href="https://aprilfade.github.io/colophon/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="这座站怎么搭的 · 伴星不摸鱼">
+  <meta property="og:description" content="从首页的一条链接出发，了解纯静态子站、站内搜索索引、两张站点地图、更新志和 GitHub Pages 的检查与发布流程。">
+  <meta property="og:url" content="https://aprilfade.github.io/colophon/">
+  <meta property="og:site_name" content="伴星不摸鱼 · 提瓦特旅者档案">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta property="og:image:alt" content="伴星不摸鱼的个人头像">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="这座站怎么搭的 · 伴星不摸鱼">
+  <meta name="twitter:description" content="从首页的一条链接出发，了解纯静态子站、站内搜索索引、两张站点地图、更新志和 GitHub Pages 的检查与发布流程。">
+  <meta name="twitter:image" content="https://aprilfade.github.io/avatar.jpg">
+  <meta name="twitter:image:alt" content="伴星不摸鱼的个人头像">
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="./colophon.css">
+  <link rel="stylesheet" href="../assets/command-palette.css"><script src="../assets/command-palette.js" defer></script>
+  <link rel="stylesheet" href="../assets/print.css" media="print">
+</head>
+<body id="page-top">
+  <a class="skip" href="#structure">跳到正文</a>
+  <header>
+    <a class="brand" href="../"><span aria-hidden="true">✦</span> 伴星不摸鱼</a>
+    <nav aria-label="站点导航">
+      <a href="../#archive">首页项目</a>
+      <a href="../sitemap.html">全站导览</a>
+      <a href="../search.html">站内搜索</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="cover">
+      <div>
+        <p lang="en">Site colophon</p>
+        <h1>这座站怎么搭的</h1>
+        <p>点开首页的一个项目，浏览器就去读另一个目录里的网页。沿着这条链接，看看一页内容怎样被找到、收进地图，再发布到 GitHub Pages。</p>
+      </div>
+      <svg viewBox="0 0 440 250" fill="none" stroke="var(--home-forest)" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="224" cy="124" r="113" stroke="var(--home-gold)" stroke-dasharray="2 5"/>
+        <path d="M22 207H418M51 217h72m197 0h52M60 81h39m-20-19v38m257-62h37m-19-18v37" stroke="var(--home-sage)"/>
+        <path d="M78 207 65 84q0-7 7-7h82l20 18h166l-11 112Z" fill="var(--home-sage)"/>
+        <rect x="118" y="43" width="232" height="151" rx="5" transform="rotate(7 234 119)" fill="var(--home-sage-soft)"/>
+        <g transform="translate(89 52) rotate(-6)">
+          <rect width="226" height="152" rx="6" fill="var(--paper-card)" stroke-width="1.6"/>
+          <path d="M0 21h226M78 11h73" stroke="var(--home-sage)"/>
+          <g fill="var(--home-gold)" stroke="none">
+            <circle cx="12" cy="11" r="2.6"/><circle cx="21" cy="11" r="2.6"/><circle cx="30" cy="11" r="2.6"/>
+            <circle cx="88" cy="60" r="17" fill="var(--home-gold-soft)"/>
+          </g>
+          <path d="M14 87 75 51l17 9 35-23 50 40 18-11 17 15v21H14Z" stroke="none" fill="var(--home-sage-soft)"/>
+          <path d="m14 95 44-27 33 15 37-30 21 18 14-8 49 32v7H14Z" fill="var(--home-sage)"/>
+          <path d="m110 68 18-15 15 13-12-3-4 6-5-6Z" fill="var(--paper-card)" stroke="none"/>
+          <path d="M14 90q35-12 78 2t120-5v15H14Z" fill="var(--home-forest)"/>
+          <path d="M15 115h58m-58 10h122m-122 9h84" stroke-width="3" stroke-linecap="round" stroke="var(--home-sage)"/>
+        </g>
+        <path d="m78 207 16-42q2-5 8-5h131l18-19h113q7 0 4 7l-23 59Z" fill="var(--home-sage-soft)" stroke-width="1.6"/>
+        <path d="M95 197h241l17-46h-97l-18 18H106Z" stroke="var(--home-sage)"/>
+        <path d="m133 176-8 6 8 6m19-12 8 6-8 6m-7-15-5 18" stroke-width="2"/>
+        <path d="M28 142q-16-39 61-45m256 83q92-42 43-91" stroke-dasharray="5 5"/>
+        <path d="m379 51 5 17 15 5-15 5-5 17-5-17-15-5 15-5Zm-348 80 3 11 10 3-10 3-3 11-3-11-10-3 10-3Z" fill="var(--home-gold-soft)" stroke="var(--gold)"/>
+      </svg>
+    </div>
+
+    <div class="book">
+      <nav class="contents" aria-label="本页目录">
+        <a href="#structure">页面与子站</a>
+        <a href="#search-index">站内搜索</a>
+        <a href="#maps">两张地图</a>
+        <a href="#journal">更新志</a>
+        <a href="#checks">检查与发布</a>
+        <a href="#directory">目录清单</a>
+      </nav>
+
+      <div class="chapters">
+        <section id="structure" tabindex="-1">
+          <h2>一座纯静态站，子站怎么挂？</h2>
+          <p>根目录的 <code>index.html</code> 就是首页。GitHub Pages 提供 HTML、CSS、JavaScript 和图片等静态文件，浏览器负责排版和交互。页面无需编译，直接打开文件就能预览首页。要一起试目录链接和搜索，可以在根目录启动静态服务器。</p>
+          <p>拿你正在读的这页来说，把它放进 <code>colophon/</code>，在<a href="../#archive">首页项目区</a>加一个相对链接，路径就接上了。</p>
+          <dl class="paths">
+            <div><dt>首页的链接</dt><dd><code>href=&quot;./colophon/&quot;</code></dd></div>
+            <div><dt>打开的文件</dt><dd><code>colophon/index.html</code></dd></div>
+            <div><dt>回到项目区</dt><dd><code>href=&quot;../#archive&quot;</code></dd></div>
+          </dl>
+          <p>子站可以自己带样式和脚本。本页先引入 <code>../assets/site.css</code>，沿用首页的纸色、墨绿和衬线字体，再用同目录的 <code>colophon.css</code> 排版。关掉脚本也能读完整页。</p>
+        </section>
+
+        <section id="search-index">
+          <h2>站内搜索索引怎么生成？</h2>
+          <p>在站点根目录运行下面这条命令，Node.js 会递归扫描 HTML 和 JSON，写出一份 <code>search-index.json</code>。新子站按一级目录名归类，无需另填一张子站表。</p>
+          <pre><code>node scripts/build-search-index.cjs</code></pre>
+          <p>脚本提取标题、描述和正文，跳过导航、页脚、脚本和标了 <code>noindex</code> 的页面。带有 <code>id</code> 的章节可以单独命中。它还把提瓦特的剧情和 PCM26 的函数等数据对应到能打开的页面或锚点。</p>
+          <p>打开<a href="../search.html">站内搜索</a>时，<code>assets/site-search.js</code> 才读取索引。浏览器按空格拆词，要求每个词都命中，再按标题、摘要、关键词等字段给结果排序。</p>
+          <p class="example"><a href="../search.html?q=站内搜索索引">试搜「站内搜索索引」</a>，点这段的标题，地址末尾就会多出 <code>#search-index</code>。</p>
+        </section>
+
+        <section id="maps">
+          <h2>同一批页面，两张地图</h2>
+          <h3>给搜索引擎的 XML</h3>
+          <p><a href="../sitemap.xml">sitemap.xml</a> 列出可索引的页面。扫描时跳过隐藏目录、<code>404.html</code>、禁止索引的页面和需要指定幕号的剧情阅读模板。目录里的 <code>index.html</code> 写成以斜杠结尾的网址。<code>lastmod</code> 取文件修改时间的 UTC 日期。</p>
+          <pre><code>node scripts/build-sitemap.cjs</code></pre>
+          <h3>给读者的全站导览</h3>
+          <p>导览脚本在内存中再跑一次同样的扫描，按路径分组，从页面取标题。它更新<a href="../sitemap.html">全站导览</a>和 <a href="../404.html">404 页</a>中预留的链接区。还没分配主题的子站会落在「更多板块」。加上 <code>--check</code> 可以只核对、不写文件。</p>
+          <pre><code>node scripts/build-site-guide.cjs</code></pre>
+          <h3>新增一页，按什么顺序更新？</h3>
+          <p>运行 <code>node scripts/build-site.cjs</code>，先核对更新志，再更新导览和 404 页，接着生成 XML 地图和搜索索引，最后刷新 RSS 订阅。导览本身也是一页 HTML，所以要先写好它，再让后面的脚本扫描。</p>
+          <p>想知道有没有漏更新的文件，可以只做比对。</p>
+          <pre><code>node scripts/build-site.cjs --check</code></pre>
+        </section>
+
+        <section id="journal">
+          <h2>更新志的日期从哪来？</h2>
+          <p><a href="../changelog/">更新志</a>里的条目直接写在 <code>changelog/index.html</code>。展开任意一条就能看到出处。版本对照 <code>CHANGELOG.md</code> 和已有的 <code>RELEASE_NOTES_*.md</code>，子站动态则对照各自的 <code>PROGRESS-site-*.md</code>。</p>
+          <p>有日期的条目按时间倒序排列。没有确切日期的版本和子站动态分开列出。例如<a href="../changelog/#sitemap">地图那条记录</a>标的是生成地图的日子，不能据此推算各子站的上线时间。</p>
+          <p>在本地运行更新志自检，可以核对出处、关键内容、日期顺序和链接。</p>
+          <pre><code>node changelog/check.cjs</code></pre>
+          <p>习惯用阅读器的话，还可以订阅<a href="../changelog/feed.xml">更新志 RSS</a>。<code>scripts/build-feeds.cjs</code> 从更新志和发布页的文章生成各自的订阅文件。</p>
+        </section>
+
+        <section id="checks">
+          <h2>从提交到上线，CI 检查什么？</h2>
+          <p>向 <code>main</code> 发起拉取请求，或推送到 <code>main</code>、<code>design/teyvat-premium</code>，会触发以下三项 GitHub Actions 检查。它们也能手动运行。</p>
+          <dl class="workflows">
+            <div>
+              <dt><code>site-quality.yml</code> · 静态检查</dt>
+              <dd>检查研究数据、SEO 和无障碍等。<code>tests/link-integrity.cjs</code> 查本地链接、片段和资源，<code>tests/site-search-integrity.cjs</code> 在内存里重建索引，和磁盘文件逐条比对。索引过期要重新生成。这里对地图生成脚本做的是语法检查。</dd>
+            </div>
+            <div>
+              <dt><code>browser-smoke.yml</code> · 浏览器回归</dt>
+              <dd>启动静态服务器，用 Playwright 驱动 Chromium 操作首页、搜索和子站。<code>tests/site-matrix.cjs</code> 自动发现一级子站，在六种宽度和浅、深两种系统配色下检查布局与可读性。</dd>
+            </div>
+            <div>
+              <dt><code>lighthouse.yml</code> · 性能审计</dt>
+              <dd>审计本地首页的桌面和 4K 视口，检查 4K 性能预算并上传报告。</dd>
+            </div>
+          </dl>
+          <h3>部署后还会再看一次</h3>
+          <p>按 README 的发布流程，合入 <code>main</code> 后查看 <code>pages build and deployment</code> 的构建和部署结果。这个工作流在主分支成功完成，或站点部署状态报告成功后，<code>live-pages-smoke.yml</code> 会在真实域名上复查首页交互、研究证据面板和导航路径。</p>
+          <p>版本发布单独处理。<code>publish-release.yml</code> 需要手动触发，创建标签和 GitHub Release。<code>release-notes-sync.yml</code> 只在推送到 <code>main</code> 且改动涉及 v0.6.0 发布说明或该工作流本身时，更新已有版本的说明。</p>
+        </section>
+
+        <section id="directory">
+          <h2>目录清单</h2>
+          <p>从根目录出发，下面这些子站都可以直接打开。要找更深一层的专题和记录，可以翻<a href="../sitemap.html">全站导览</a>。</p>
+          <ul class="portals">
+            <li><a href="../pcm26/"><code>pcm26/</code>研究档案</a></li>
+            <li><a href="../releases/"><code>releases/</code>发布与下载</a></li>
+            <li><a href="../teyvat/"><code>teyvat/</code>提瓦特纪行</a></li>
+            <li><a href="../works/"><code>works/</code>微缩图鉴</a></li>
+            <li><a href="../bililive/"><code>bililive/</code>录播与切片</a></li>
+            <li><a href="../ds-proxy/"><code>ds-proxy/</code>弹幕场控</a></li>
+            <li><a href="../qqbot/"><code>qqbot/</code>群机器人</a></li>
+            <li><a href="../exesystem/"><code>exesystem/</code>在线考试</a></li>
+            <li><a href="../ai/"><code>ai/</code>AI 工作流</a></li>
+            <li><a href="../changelog/"><code>changelog/</code>更新志</a></li>
+            <li><a href="#page-top" aria-current="page"><code>colophon/</code>本页</a></li>
+          </ul>
+          <h3>维护站点用到的目录</h3>
+          <dl class="paths">
+            <div><dt><code>assets/</code></dt><dd>共享样式、脚本和图片</dd></div>
+            <div><dt><code>docs/</code></dt><dd>研究与审计文档</dd></div>
+            <div><dt><code>scripts/</code></dt><dd>生成、同步和检查脚本</dd></div>
+            <div><dt><code>tests/</code></dt><dd>数据、链接和浏览器测试</dd></div>
+            <div><dt><code>.github/workflows/</code></dt><dd>持续集成和发布工作流</dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a href="../#archive">返回首页项目区</a>
+    <a href="../notice/">第三方致谢与许可</a>
+    <a href="#page-top">回到页首 ↑</a>
+  </footer>
+</body>
+</html>
