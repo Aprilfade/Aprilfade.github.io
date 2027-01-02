@@ -56,7 +56,7 @@ section{position:relative;overflow:hidden;display:flex;flex-direction:column;bac
 .vertex{cursor:pointer}
 .vertex .core{stroke:#fff;stroke-width:2}
 .vertex.active .halo,.vertex:focus-visible .halo{stroke:var(--color);stroke-width:2;fill-opacity:.22}
-.vertex:focus-visible{outline:none}
+.vertex:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
 .vertex text{font:600 13px system-ui,"Microsoft YaHei",sans-serif;pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:white;stroke-linejoin:round;stroke-width:5px;fill:#28354f}
 .vertex.problem text{fill:var(--red)}
 .vertex.dim{opacity:.17}

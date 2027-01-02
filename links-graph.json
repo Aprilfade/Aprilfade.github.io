@@ -1,16 +1,16 @@
 {
   "summary": {
-    "pages": 54,
-    "edges": 427,
-    "brokenLinks": 0,
-    "orphans": 0
+    "pages": 86,
+    "edges": 522,
+    "brokenLinks": 2,
+    "orphans": 1
   },
   "nodes": [
     {
       "id": "/",
       "title": "伴星不摸鱼 · 提瓦特旅者档案",
       "inDegree": 38,
-      "outDegree": 15,
+      "outDegree": 8,
       "orphan": false,
       "missing": false
     },
@@ -31,9 +31,17 @@
       "missing": false
     },
     {
+      "id": "/bikes-and-teyvat-models/",
+      "title": "/bikes-and-teyvat-models/",
+      "inDegree": 2,
+      "outDegree": 0,
+      "orphan": false,
+      "missing": true
+    },
+    {
       "id": "/bililive/",
       "title": "biliLive-tools · 直播录制、弹幕压制与切片",
-      "inDegree": 6,
+      "inDegree": 5,
       "outDegree": 2,
       "orphan": false,
       "missing": false
@@ -41,7 +49,7 @@
     {
       "id": "/changelog/",
       "title": "更新志 · 伴星不摸鱼",
-      "inDegree": 5,
+      "inDegree": 4,
       "outDegree": 19,
       "orphan": false,
       "missing": false
@@ -49,7 +57,7 @@
     {
       "id": "/colophon/",
       "title": "这座站怎么搭的 · 伴星不摸鱼",
-      "inDegree": 5,
+      "inDegree": 4,
       "outDegree": 15,
       "orphan": false,
       "missing": false
@@ -65,15 +73,15 @@
     {
       "id": "/en/",
       "title": "Traveler’s Archive · Game research, stream tools and miniatures",
-      "inDegree": 1,
+      "inDegree": 0,
       "outDegree": 18,
-      "orphan": false,
+      "orphan": true,
       "missing": false
     },
     {
       "id": "/exesystem/",
       "title": "EXEsystem · 智能在线考试与学习管理系统",
-      "inDegree": 7,
+      "inDegree": 6,
       "outDegree": 2,
       "orphan": false,
       "missing": false
@@ -89,8 +97,264 @@
     {
       "id": "/pcm26/",
       "title": "PCM26 Research Archive · 伴星不摸鱼",
-      "inDegree": 36,
-      "outDegree": 30,
+      "inDegree": 68,
+      "outDegree": 31,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/",
+      "title": "PCM26 研究文档目录 · 伴星不摸鱼",
+      "inDegree": 32,
+      "outDegree": 32,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/adapting.html",
+      "title": "新游戏版本的适配流程（维护者） · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 3,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/build.html",
+      "title": "从源码构建 · PCM26 研究文档",
+      "inDegree": 2,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/codex-farm-adjust-brief-2027-01-01.html",
+      "title": "给 Codex：W 路研究农场调整任务书（2027-01-01） · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/codex-farm-redirect-brief-2026-12-31.html",
+      "title": "给 Codex：原生研究农场转向任务书（2026-12-31） · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/gameplay-contracts.html",
+      "title": "个人模式合同年限随机 1–5 年（DLL 补丁） · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/handoff-riders.html",
+      "title": "自己动手：把 30 名\"刘\"姓中国车手加进游戏 · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/handover-research-reread-20270101.html",
+      "title": "交接词：PCM 2026 汉化 · 农场增量研究文章重读与整合 · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/install.html",
+      "title": "完整安装与恢复步骤 · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/national-teams.html",
+      "title": "国家队机制（已确认） · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/native-bridge-reconciliation-2026-12-31.html",
+      "title": "桥接表三方对账（可复用数据）— 2026-12-31 · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/native-m-series-deep-read-2026-12-31.html",
+      "title": "M 系列全量通读结果（2026-12-31） · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/native-n-series-deep-read-2026-12-31.html",
+      "title": "N 系列（N01–N45）全量通读报告 — 2026-12-31 · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/native-research-2026-12-31.html",
+      "title": "PCM26 原生研究全景 × nego-mod 串通清单（2026-12-31） · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/native-research-digest.html",
+      "title": "PCM26 原生研究 · 两批（M/N）结论汇总（给后续 AI 的入口文档） · PCM26 研究文档",
+      "inDegree": 2,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/native-rider-edit.html",
+      "title": "rider_edit 0.1.0：车手属性静态取证 · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/native-static-review-2026-12-31.html",
+      "title": "静态复核报告 — 2026-12-31（只补他们没复核的） · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/native-training-write.html",
+      "title": "PCM 2026 个人训练排程写入取证 · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/p1-evidence-2026-12-31.html",
+      "title": "P1 取证报告（2026-12-31）——谈判/合同链 五个待验证问题 · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/race-crash-national-team.html",
+      "title": "3D 比赛崩溃排查记录 · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/release-notes.html",
+      "title": "PCM26 简体中文汉化 v0.8.7-preview · release-notes · PCM26 研究文档",
+      "inDegree": 2,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/releasing.html",
+      "title": "发布源码与玩家安装包 · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 3,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/research-digest-20270101-supplement.html",
+      "title": "PCM26 研究增补 · 2027-01-01 尾段（12:50–21:20，W 路之外的文档整合） · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/research-digest-20270101.html",
+      "title": "PCM26 原生机制 · 农场增量精编（W 路，2027-01-01） · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/research-digest-all.html",
+      "title": "PCM26 原生机制 · 累计研究摘要 · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/research-digest-newbatch-20261231.html",
+      "title": "RESEARCH_DIGEST_NEWBATCH_20261231 · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/rights-review.html",
+      "title": "公开发布风险核查（2026-09-27） · PCM26 研究文档",
+      "inDegree": 2,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/season-challenges.html",
+      "title": "赛季挑战系统（v1） · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/supermod-acceptance.html",
+      "title": "PCM26 超级 Mod v0.1.0 验收记录 · PCM26 研究文档",
+      "inDegree": 3,
+      "outDegree": 2,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/supermod-next-modules.html",
+      "title": "超级 Mod 下一批机制候选（Build 27476508） · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 4,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/supermod-usage.html",
+      "title": "超级 Mod v0.1.0 使用与实机验证手册 · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 4,
+      "orphan": false,
+      "missing": false
+    },
+    {
+      "id": "/pcm26/articles/validation.html",
+      "title": "PCM26 简体中文汉化 v0.8.7-preview · validation · PCM26 研究文档",
+      "inDegree": 1,
+      "outDegree": 2,
       "orphan": false,
       "missing": false
     },
@@ -345,7 +609,7 @@
     {
       "id": "/releases/",
       "title": "PCM26 发布 / 下载 | 伴星不摸鱼",
-      "inDegree": 6,
+      "inDegree": 5,
       "outDegree": 3,
       "orphan": false,
       "missing": false
@@ -353,7 +617,7 @@
     {
       "id": "/search.html",
       "title": "站内搜索 · 伴星不摸鱼",
-      "inDegree": 24,
+      "inDegree": 23,
       "outDegree": 1,
       "orphan": false,
       "missing": false
@@ -369,7 +633,7 @@
     {
       "id": "/sitemap.html",
       "title": "全站导览 · 伴星不摸鱼",
-      "inDegree": 7,
+      "inDegree": 6,
       "outDegree": 50,
       "orphan": false,
       "missing": false
@@ -434,7 +698,7 @@
       "id": "/works/catalog.html",
       "title": "作品目录 · 微缩图鉴",
       "inDegree": 3,
-      "outDegree": 3,
+      "outDegree": 4,
       "orphan": false,
       "missing": false
     }
@@ -448,68 +712,26 @@
     },
     {
       "source": "/",
-      "target": "/bililive/",
+      "target": "/bikes-and-teyvat-models/",
       "count": 1,
-      "broken": false
-    },
-    {
-      "source": "/",
-      "target": "/changelog/",
-      "count": 1,
-      "broken": false
-    },
-    {
-      "source": "/",
-      "target": "/colophon/",
-      "count": 1,
-      "broken": false
+      "broken": true
     },
     {
       "source": "/",
       "target": "/ds-proxy/",
-      "count": 2,
-      "broken": false
-    },
-    {
-      "source": "/",
-      "target": "/en/",
-      "count": 1,
-      "broken": false
-    },
-    {
-      "source": "/",
-      "target": "/exesystem/",
       "count": 1,
       "broken": false
     },
     {
       "source": "/",
       "target": "/pcm26/",
-      "count": 2,
+      "count": 4,
       "broken": false
     },
     {
       "source": "/",
       "target": "/qqbot/",
       "count": 2,
-      "broken": false
-    },
-    {
-      "source": "/",
-      "target": "/releases/",
-      "count": 1,
-      "broken": false
-    },
-    {
-      "source": "/",
-      "target": "/search.html",
-      "count": 1,
-      "broken": false
-    },
-    {
-      "source": "/",
-      "target": "/sitemap.html",
-      "count": 1,
       "broken": false
     },
     {
@@ -1036,6 +1258,12 @@
     },
     {
       "source": "/pcm26/",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/",
       "target": "/pcm26/cross-references/",
       "count": 1,
       "broken": false
@@ -1205,6 +1433,606 @@
     {
       "source": "/pcm26/",
       "target": "/search.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/adapting.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/build.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/codex-farm-adjust-brief-2027-01-01.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/codex-farm-redirect-brief-2026-12-31.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/gameplay-contracts.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/handoff-riders.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/handover-research-reread-20270101.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/install.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/national-teams.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/native-bridge-reconciliation-2026-12-31.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/native-m-series-deep-read-2026-12-31.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/native-n-series-deep-read-2026-12-31.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/native-research-2026-12-31.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/native-research-digest.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/native-rider-edit.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/native-static-review-2026-12-31.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/native-training-write.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/p1-evidence-2026-12-31.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/race-crash-national-team.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/release-notes.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/releasing.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/research-digest-20270101-supplement.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/research-digest-20270101.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/research-digest-all.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/research-digest-newbatch-20261231.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/rights-review.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/season-challenges.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/supermod-acceptance.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/supermod-next-modules.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/supermod-usage.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/",
+      "target": "/pcm26/articles/validation.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/adapting.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/adapting.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/adapting.html",
+      "target": "/pcm26/articles/build.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/build.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/build.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/codex-farm-adjust-brief-2027-01-01.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/codex-farm-adjust-brief-2027-01-01.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/codex-farm-redirect-brief-2026-12-31.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/codex-farm-redirect-brief-2026-12-31.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/gameplay-contracts.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/gameplay-contracts.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/handoff-riders.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/handoff-riders.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/handover-research-reread-20270101.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/handover-research-reread-20270101.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/install.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/install.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/national-teams.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/national-teams.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-bridge-reconciliation-2026-12-31.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-bridge-reconciliation-2026-12-31.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-m-series-deep-read-2026-12-31.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-m-series-deep-read-2026-12-31.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-n-series-deep-read-2026-12-31.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-n-series-deep-read-2026-12-31.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-research-2026-12-31.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-research-2026-12-31.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-research-digest.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-research-digest.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-rider-edit.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-rider-edit.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-static-review-2026-12-31.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-static-review-2026-12-31.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-training-write.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/native-training-write.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/p1-evidence-2026-12-31.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/p1-evidence-2026-12-31.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/race-crash-national-team.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/race-crash-national-team.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/release-notes.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/release-notes.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/releasing.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/releasing.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/releasing.html",
+      "target": "/pcm26/articles/rights-review.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/research-digest-20270101-supplement.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/research-digest-20270101-supplement.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/research-digest-20270101.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/research-digest-20270101.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/research-digest-all.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/research-digest-all.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/research-digest-newbatch-20261231.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/research-digest-newbatch-20261231.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/rights-review.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/rights-review.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/season-challenges.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/season-challenges.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/supermod-acceptance.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/supermod-acceptance.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/supermod-next-modules.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/supermod-next-modules.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/supermod-next-modules.html",
+      "target": "/pcm26/articles/native-research-digest.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/supermod-next-modules.html",
+      "target": "/pcm26/articles/supermod-acceptance.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/supermod-usage.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/supermod-usage.html",
+      "target": "/pcm26/articles/",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/supermod-usage.html",
+      "target": "/pcm26/articles/release-notes.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/supermod-usage.html",
+      "target": "/pcm26/articles/supermod-acceptance.html",
+      "count": 1,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/validation.html",
+      "target": "/pcm26/",
+      "count": 2,
+      "broken": false
+    },
+    {
+      "source": "/pcm26/articles/validation.html",
+      "target": "/pcm26/articles/",
       "count": 1,
       "broken": false
     },
@@ -2989,6 +3817,12 @@
       "target": "/",
       "count": 1,
       "broken": false
+    },
+    {
+      "source": "/works/catalog.html",
+      "target": "/bikes-and-teyvat-models/",
+      "count": 1,
+      "broken": true
     },
     {
       "source": "/works/catalog.html",
