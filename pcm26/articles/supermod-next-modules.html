@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="超级 Mod 下一批机制候选（Build 27476508） — PCM26 研究文档">
+<link rel="stylesheet" href="articles.css">
+<title>超级 Mod 下一批机制候选（Build 27476508） · PCM26 研究文档</title>
+</head>
+<body>
+<header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
+<main class="doc">
+<article>
+<h1 id="超级-mod-下一批机制候选-build-27476508-">超级 Mod 下一批机制候选（Build 27476508）</h1>
+<h2 id="1-已接入机制">1. 已接入机制</h2>
+<p>默认 <code>challenge</code> 提供经理赛季挑战、<code>nego</code> 提供个人合同谈判；按需启用的 <code>config_tweak</code> 校验六个整数档位、<code>skill_assist</code> 只读校验 PComp、<code>training_assist</code> 编解码并校验排程，三个原型均不写库、尚待分别实机验收。</p>
+<h2 id="2-候选机制清单">2. 候选机制清单</h2>
+<p>依据：<a href="NATIVE_RESEARCH_DIGEST.md">原生摘要</a>（M/N、EXT 字典与纠错）、本地 <code>build/research_notes/2026-12-31_农场1k篇报告可用Mod成果核实速查.md</code> §1–4、<a href="../supermod/README.md">框架</a>与<a href="SUPERMOD_ACCEPTANCE.md">验收待办</a>。 「直接」限材料明确记录的映射、调用或样本；EXT 后括号为参数个数，不证明顺序、类型或单位。以下触发点均为设计建议，实机栏为后续人工验收方案。 仪表盘指 <code>0x3330F8</code> 的共享 <code>wrap</code>，已验经理入口；个人模式须另证可达性。<code>nego</code> 的四个 <code>replace</code> 不可叠挂，谈判展示应由原处理器调用或另找新钩子。</p>
+<div class="table-wrap"><table><thead><tr><th>候选</th><th>目标与已知语义（证据等级）</th><th>读写 / 触发点</th><th>实机核对 / 主要风险</th></tr></thead><tbody><tr><td>外卡追踪</td><td><code>DYN_team_race.0x2D03 fkIDinvitation_state</code>：直接，3 保留资格、6 排除参赛</td><td>仪表盘只读；写入须新邀请确认钩子</td><td>同队两赛核对邀请和名单；防误改另一场、界面未刷新</td></tr><tr><td>比赛指令</td><td>直接：1157 <code>GiveTacticalOrder(3)</code>、1158 <code>GiveOrderToTeamMates(3)</code> 下达战术与队友指令</td><td>写比赛状态；新比赛指令按钮钩子</td><td>对照手动指令的目标与队友响应；命令枚举、作用范围待证</td></tr><tr><td>努力度</td><td>直接：1590 <code>IRC_SetCyclistEffort(2)</code>、1591 <code>IRC_SetCyclistFutureEffort(2)</code> 当前与预定努力</td><td>写比赛状态；新比赛滑杆确认钩子</td><td>对照滑杆、1498 回读和下一指令生效时刻；值域及覆盖顺序待证</td></tr><tr><td>谈薪参考</td><td>直接：990 <code>GameManager_GetCyclistWageDemand(1)</code> 薪资诉求、1096 <code>GameManager_iGetTeamBudgetAnnual(2)</code> 年预算</td><td>只读；谈薪页或新财政页钩子</td><td>换队、换年对照合同和财政页；预算参数与薪资周期不可混用</td></tr><tr><td>技能预览</td><td>直接：<code>DYN_procyclist.0xDA01 value_i_pcomp</code> 技能点；1271 <code>GetProCyclistPcomp(0)</code>、1276 <code>GetSkillLevel(1)</code></td><td>只读；新技能树刷新钩子</td><td>原生购买前后比余额与等级；技能键、当前角色行键待证</td></tr><tr><td>技能购买</td><td>直接：1270 <code>ProCyclistAddPComp(1)</code> 增减点数、1275 <code>BuySkill(1)</code> 购买</td><td>写；新购买确认钩子</td><td>对照原生购买与取消各一次；扣点顺序待证，防双扣</td></tr><tr><td>教练与周报</td><td>直接：1060 <code>SetTrainerAndExercise(2)</code> 设置教练及训练项，1148 <code>GetWeeklyProgression(2)</code> 查周进步</td><td>周报只读走仪表盘；写需新教练确认钩子</td><td>对照换教练前后两周训练页；两参含义及结算时点待证</td></tr><tr><td>排程预览</td><td>直接：<code>DYN_procyclist.0xDA08 value_bitfield_training</code> 排程字符串</td><td>新个人训练页只读；编辑需独立确认钩子</td><td>对照逐块、逐槽和重载结果；行键与重算顺序未解决</td></tr></tbody></table></div>
+<h3 id="逐项要点">逐项要点</h3>
+<ul>
+<li><strong>外卡</strong>：直接，按 <code>0x2D01 fkIDteam</code> 筛选后再核 <code>0x2D02 fkIDrace</code>，无唯一匹配即停；原生写 6 还清空 <code>0x2D04 gene_ilist_roster</code>，单改状态不等价。其他码不推断。</li>
+<li><strong>指令与努力度</strong>：先用只读 1498 <code>IRC_GetCyclistEffort(1)</code> 对照当前值；它不能证明未来指令已排队。仪表盘不具备已证比赛上下文。</li>
+<li><strong>谈薪</strong>：摘要记录个人合同页 <code>0x41EC14</code> 以车手 ID 调 990，样本返回 247000；月薪量级是强推断，不是签约底价。年预算不是剩余工资额度。</li>
+<li><strong>技能与排程</strong>：速查 §2 和摘要 EXT 表记 1270 一参、1306 零参，摘要另列历史压栈冲突；接写前须逐点复核，不从旧样本推导调用顺序。</li>
+<li><strong>周报</strong>：1148 模式 0 为加权差、1 为单项差（直接）；不据此推断教练加成或下一周增幅。</li>
+</ul>
+<h2 id="3-推荐-top-3">3. 推荐 Top 3</h2>
+<ol>
+<li><strong>谈薪参考（只读，挂在 nego 的谈判页）</strong>——用 EXT 990 <code>GameManager_GetCyclistWageDemand(车手)</code> 与 EXT 1096 <code>GameManager_iGetTeamBudgetAnnual(team, 日期)</code> 在谈判窗口显示「原生薪资诉求 / 车队年预算」参考值。</li>
+<li>为什么：直接补强现有 nego v1.4.0 的体验，玩家谈薪时有对照；两接口已实测 argc，只读不改存档，风险最低。</li>
+<li>难度：小——不改 nego 的 replace 处理器，可在既有 <code>on_dashboard</code> 链或新只读展示钩子里读值写 env；需确认目标页可用的钩子（待证）。</li>
+<li>最大风险：990 返回的是「月薪量级」强推断而非签约底价；1096 的年预算与「剩余工资额度」不是同一个量，UI 文案必须写清；日期参数用 <code>EXT 1234 DateYMD_GetCurrentDate</code>。</li>
+<li>验证：换队/换年对照合同页与财政页数值；存档不变（只读）。</li>
+</ol>
+<ol>
+<li><strong>外卡/邀请状态只读面板（<code>DYN_team_race.0x2D03</code>）</strong>——在仪表盘读本队各场 <code>fkIDinvitation_state</code>（3=保留资格、6=排除参赛），只读展示。</li>
+<li>为什么：直接可见、信息型 Mod；<code>0x2D03</code> 有直接证据。</li>
+<li>难度：小～中——只读筛选 <code>0x2D01 fkIDteam</code> + <code>0x2D02 fkIDrace</code> 双键唯一匹配后取值；写入（3/6）另行设计，且原生写 6 会清 <code>0x2D04 gene_ilist_roster</code>，不能只改状态。</li>
+<li>最大风险：筛不到唯一行时要停（不猜行键）；其它状态码含义未证实。</li>
+<li>验证：同一车队两场比赛对照邀请页与名单；只读不改存档。</li>
+</ol>
+<ol>
+<li><strong>技能点/技能等级只读预览（0xDA01 / EXT 1271 / 1276）</strong>——个人模式车手页只读显示当前 PComp 与若干技能等级。</li>
+<li>为什么：<code>skill_assist</code> 已有 1271 只读读取的范本，扩展成本低；玩家能看到加点依据。</li>
+<li>难度：小——只读；<code>BuySkill/ProCyclistAddPComp</code> 写操作（1270/1275）语义未解决，先不碰。</li>
+<li>最大风险：技能 ID 枚举与 <code>0xDA01</code> 行键未证实，映射表需从原版 UI 数据补；未证实前只显示 PComp 一个值。</li>
+<li>验证：原生购买前后对比 PComp 余额（不写库）。</li>
+</ol>
+<p><strong>不建议先做</strong>：比赛指令/努力度（1157/1158/1590/1591，比赛内状态写，风险高、需要新钩子）、技能购买（1270/1275 语义与双扣风险未解决）、排程写入（0xDA08 行键未证实）。</p>
+<h2 id="4-硬规则">4. 硬规则</h2>
+<p>按 <code>AGENTS.md</code>，未注明证据等级的列号、行键、EXT 参数不得进入实现；未解决项只留研究记录。优先只读，写库型必须先在实机存档中只读核对目标行、旧值与原生联动，再决定是否实现。禁止用 SQLite 列顺序推内部编号。</p>
+</article>
+</main>
+<footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>
+</body>
+</html>

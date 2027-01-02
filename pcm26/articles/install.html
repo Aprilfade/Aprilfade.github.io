@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="完整安装与恢复步骤 — PCM26 研究文档">
+<link rel="stylesheet" href="articles.css">
+<title>完整安装与恢复步骤 · PCM26 研究文档</title>
+</head>
+<body>
+<header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
+<main class="doc">
+<article>
+<h1 id="完整安装与恢复步骤">完整安装与恢复步骤</h1>
+<h2 id="安装前">安装前</h2>
+<p>使用与发布说明匹配的 Windows Steam 版 PCM2026。保存进度，退出游戏；本补丁不修改存档。可以先自行备份存档。</p>
+<p>Steam 更新到 Build 27476508 后残留本项目旧汉化时，使用 Repair.cmd；不要恢复旧版 DLL。安装器遇到未知DLL、已有覆盖pak或游戏运行中会停止，不会强行替换。</p>
+<h2 id="安装">安装</h2>
+<ol>
+<li>在 Releases 的 Assets 中下载 <code>PCM26-ZH-v0.8.7-preview.zip</code>。<code>Source code</code>是开发源码，不是安装包。</li>
+<li>完整解压，确认有 <code>Install.cmd</code>、<code>Check.cmd</code>、<code>Uninstall.cmd</code>、<code>Install.ps1</code>、<code>Launcher.ps1</code> 和 <code>payload</code> 文件夹。</li>
+<li>双击 <code>Install.cmd</code>。自动发现一个游戏目录时确认；否则手动输入游戏根目录，不能选到 <code>PCM</code> 或 <code>Win64</code> 子目录。</li>
+<li>安装器先检查补丁哈希和游戏DLL版本，再把原版DLL备份到游戏根目录 <code>PCM26-ZH-Backup-27476508</code>。</li>
+<li>成功后启动游戏，选择 <strong>Dansk（丹麦语）</strong>。English 仍显示英文，这是预期行为。</li>
+<li>如语言未刷新，退出并重启游戏。双击 <code>Check.cmd</code> 验证文件是否与本包一致。</li>
+</ol>
+<p>需要手动指定路径时，可在解压目录打开 PowerShell：</p>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1 -GamePath "D:\SteamLibrary\steamapps\common\Pro Cycling Manager 2026" -PayloadPath .\payload</code></pre>
+<p>修改执行策略只作用于本次 PowerShell 进程，不更改系统永久设置。若遇到访问拒绝，关闭游戏后以管理员身份运行安装入口。</p>
+<h2 id="修改了什么">修改了什么</h2>
+<ul>
+<li>替换 <code>PCM\Binaries\Win64\GameCyclingDLL_Master.dll</code>，增加中文字形映射与宽度处理。</li>
+<li>添加 <code>PCM\Content\Paks\pakchunk99-PCM2026ZH_P.pak</code>，覆盖两份语言数据库的丹麦语列及四档扩展字体。</li>
+<li>原游戏pak保持不变。英语及其他非丹麦语LOC列与原版一致。</li>
+<li>安装备份位于 <code>PCM26-ZH-Backup-27476508</code>，不要删除它。</li>
+</ul>
+<h2 id="失败回滚与中断恢复">失败回滚与中断恢复</h2>
+<p>v0.4.1安装器在修改游戏前校验原版备份、保存本次操作前的DLL／pak／状态，并将新文件暂存且校验。替换使用同盘临时文件与单文件原子替换；操作日志写在 <code>PCM26-ZH-Backup-27476508/pending.json</code>。</p>
+<p>发生可捕获的写入错误时自动尝试恢复操作前状态；如果进程被结束或设备意外断电，下次操作会检测到未完成日志，停止安装，要求先运行 <strong>Recover.cmd</strong>。恢复会先核对当前文件与已知操作前／后哈希；遇到Steam更新或其他未知改动会停止，避免把新文件覆盖成旧版本。</p>
+<p>恢复和卸载只需要安装脚本及游戏目录中的备份／状态，不需要原下载包的payload。请保留脚本；若只剩脚本，在PowerShell运行：</p>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1 -GamePath "D:\SteamLibrary\steamapps\common\Pro Cycling Manager 2026" -Mode Recover</code></pre>
+<p>备份首次创建后不被覆盖；每次操作另有独立txn目录。原版备份损坏、游戏运行中、并发安装、路径指向符号链接／目录联接、空间不足时会拒绝操作。建议使用本地NTFS磁盘。</p>
+<p>这不是对所有硬件故障的绝对保证：跨多个文件无法一次原子提交，断电、磁盘损坏、杀毒软件拦截或用户同时启动游戏仍可能要求手动恢复。日志与备份用于将这些情况变为可检测、可恢复的状态；恢复失败时不要删除备份。</p>
+<h2 id="卸载与升级">卸载与升级</h2>
+<p>保存并退出游戏，双击同一安装包的 <code>Uninstall.cmd</code>。它会恢复经过哈希校验的原版DLL，将汉化pak移到备份目录，并保留备份。</p>
+<p>同一游戏 Build 升级补丁时：用旧版 Uninstall.cmd 卸载，再运行新版 Install.cmd。Steam 已更新时不要执行旧版卸载；本次适配使用 Repair.cmd，详见 README。不要直接用新包覆盖旧包；当前安装器有意拒绝未知版本。</p>
+<h2 id="steam更新之后">Steam更新之后</h2>
+<p>如更新改变游戏文件，先停止使用旧补丁并等候新适配版本。若卸载提示文件发生变化，不要把旧DLL强行覆盖到新游戏：关闭游戏，把 <code>PCM\Content\Paks\pakchunk99-PCM2026ZH_P.pak</code> 移到游戏目录外，再在 Steam 中验证游戏文件完整性。Steam验证通常不会负责清理额外mod文件，所以覆盖pak应单独移出。</p>
+<h2 id="常见问题">常见问题</h2>
+<div class="table-wrap"><table><thead><tr><th>提示或现象</th><th>处理</th></tr></thead><tbody><tr><td>Close PCM2026 first</td><td>保存并彻底退出游戏后重试</td></tr><tr><td>Unsupported / Existing mod</td><td>版本不同或存在旧补丁；先恢复旧补丁，不要跳过检查</td></tr><tr><td>Payload hash mismatch</td><td>压缩包损坏或内容被修改；重新下载并完整解压</td></tr><tr><td>Original backup missing</td><td>不要猜测原文件；移出汉化pak后通过Steam恢复原版</td></tr><tr><td>选英语仍是英文</td><td>改选Dansk，汉化只挂丹麦语</td></tr><tr><td>有英文地名／提示</td><td>有明确未覆盖部分，见README；并非安装必然失败</td></tr><tr><td>空白、方框、错位、崩溃</td><td>记录游戏版本、分辨率、界面位置和截图；必要时卸载本预览版</td></tr></tbody></table></div>
+<p>本次 Build 27476508 的问号修复，使用 <strong>Repair.cmd</strong>，详细步骤见 <a href="../README.md#steam-更新后修复汉化玩家">README</a>。</p>
+</article>
+</main>
+<footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>
+</body>
+</html>

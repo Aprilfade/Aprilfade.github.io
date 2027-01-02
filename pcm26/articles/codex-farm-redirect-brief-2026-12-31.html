@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="给 Codex：原生研究农场转向任务书（2026-12-31） — PCM26 研究文档">
+<link rel="stylesheet" href="articles.css">
+<title>给 Codex：原生研究农场转向任务书（2026-12-31） · PCM26 研究文档</title>
+</head>
+<body>
+<header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
+<main class="doc">
+<article>
+<h1 id="给-codex-原生研究农场转向任务书-2026-12-31-">给 Codex：原生研究农场转向任务书（2026-12-31）</h1>
+<blockquote><p>交给 Codex 直接改代码用。依据：<code>D:\Desktop\work\pcm2026-汉化\docs\NATIVE_RESEARCH_DIGEST.md</code>（两批 4130+ 篇结论汇总，含 295 条 EXT 全表与 1397 条符号 RVA 表）。 原则：<strong>不启动游戏、不装包、不写存档、不放宽只读沙箱</strong>；但<strong>允许读存档副本</strong>（<code>%APPDATA%\Pro Cycling Manager 2026\Cloud\&lt;id&gt;\*.cdb</code> 的拷贝 → 解压 → sqlite），它给的是列名/取值/行数的一手事实，不是运行时行为。研究目标从「继续铺覆盖面」改为「收口 + 桥接 + VM 侧反查 + 存档对表」。</p></blockquote>
+<h2 id="0-现状与问题-为什么改-">0. 现状与问题（为什么改）</h2>
+<ul>
+<li><code>pcm_native.py</code> 驱动 M01–M45 共 45 路（<code>jobs = vm.matrix</code>）：2501 篇（12:37），running 8 / waiting 35，产出 <strong>295 个去重 EXT</strong>，但 <strong>8 路没有 EXT 映射</strong>（M07/M15/M22/M25/M26/M28/M40/M42）。</li>
+<li>每篇都是 520 指令窗口的碎片：<code>[未解决]</code> 3082 &gt; <code>[直接]</code> 4935，四十几路全部带未解决，路路在「续探」、路路未收口。</li>
+<li>真正的瓶颈不是缺函数，而是： 1) EXT 的参数个数/压栈顺序大多未知（M 报告最常见的未解决）； 2) 原生 RVA 与 EXT 没并成一张「桥接表」，没法直接拿去做 VM Mod； 3) 边际产出在下降——两批 374 个符号重合、合计 1397 个 RVA 已够用。</li>
+<li>所以：<strong>别再开新道；把 45 路收口成桥接表，把新产能投到 VM 调用点反查。</strong></li>
+</ul>
+<h2 id="1-必须保留-不要动-">1. 必须保留（不要动）</h2>
+<ul>
+<li>只读 sandbox（<code>config.toml</code> 里 <code>read-only</code> / <code>network_access=false</code>）、<code>prompt()</code> 里「不得写文件、不得访问其他目录/网络/进程/存档」。</li>
+<li><code>verdict()</code> 的硬校验：引用篇号、十六进制只能来自 facts、四节结构、<code>KEY_DONE</code> 结尾；<strong>只许加严，不许放宽</strong>。</li>
+<li>词典只读：<code>ref-vm-ext-safe.md</code>、<code>ref-db-columns-safe.md</code>。</li>
+<li>「不能声称实机验证」这句话保留。</li>
+<li>已收口/归档的产物不删不改。</li>
+</ul>
+<h2 id="2-改动清单">2. 改动清单</h2>
+<h3 id="p0-a-45-路收口-冻结-桥接表-改-pcm_native-py-">P0-a｜45 路收口：冻结 + 桥接表（改 <code>pcm_native.py</code>）</h3>
+<p><strong>现状可用机制</strong>：<code>run()</code> 里 <code>(w.d/'RETIRE').exists()</code> → <code>方向归档</code>；<code>stage()</code>/<code>ready()</code> 见 <code>RETIRE</code> 就不派活（已有）。</p>
+<ol>
+<li><strong>冻结判据</strong>（满足任一，给该路写 <code>pcm32/native/Mxx/RETIRE</code>）：</li>
+<li>连续 3 篇报告里<strong>没有该路新的 EXT 编号 / 新参数个数 / 新调用点</strong>；</li>
+<li>或该路无 EXT（上述 8 路）且连续 2 篇无新候选；</li>
+<li>或该路篇数 ≥ 当前 45 路中位数 ×1.5 且无新 EXT。</li>
+<li>（判据可先用手工/脚本抽查最近 3 篇 <code>reports</code> 文本计数，不必做复杂版；关键是<strong>让路会停</strong>。）</li>
+<li><strong>收口轮</strong>：冻结前别直接 RETIRE，先跑一轮「桥接表」——建议在 <code>prompt()</code> 里对 <code>bridge=True</code> 的路追加一段： ``<code> 本轮只输出《桥接表》，不探新函数。Markdown 表格，列固定： | EXT编号 | EXT名称 | 参数个数 | 原生函数 | 原生RVA | 寄存器顺序 | 调用例/来源篇 | 可信度 | 能否进Mod | 末尾 BRIDGE_DONE。 </code>``</li>
+<li>新增 <code>bridge_verdict(ans)</code>：要求 <code>BRIDGE_DONE</code>、含表头、每行 EXT 编号必须出现在 <code>ref-vm-ext-safe.md</code>，原生 RVA 必须出现在本路已核实的报告/facts 里，否则判「引用待补」。</li>
+<li>产物落 <code>pcm32/native/Mxx/reports/Phase_Mxx-bridge.md</code>（或聚合到 <code>pcm32/native/bridges/Mxx.md</code>，二者选一，保持可追溯）。</li>
+</ol>
+<h3 id="p0-b-8-路无-ext-的改-ext-first-改-prompt-stage-的-goal-">P0-b｜8 路无 EXT 的改「EXT-first」（改 <code>prompt()</code> / <code>stage()</code> 的 goal）</h3>
+<p>对 M07/M15/M22/M25/M26/M28/M40/M42，goal 追加：</p>
+<blockquote><p>本轮只做候选 EXT 对照：先在 <code>ref-vm-ext-safe.md</code> 列出本路主题的候选 EXT（编号/名称/参数数），再与本路已核实的原生函数做同名/同义对照；对不上就明确写「无候选 EXT」。</p></blockquote>
+<p>目的：别再花几百篇探「没有 VM 出口」的原生窗口。</p>
+<h3 id="p0-c-暂停-a-路与-d-路">P0-c｜暂停 A 路与 D 路</h3>
+<ul>
+<li><code>pcm32</code> 的 32 条 A 路（<code>jobs</code> in <code>pcm32.py</code>）与 <code>development/</code> 的 D 路：通过现有暂停/停止机制停派新活，<strong>保留已有产物</strong>。</li>
+<li>理由：A 是离线设计账本、D 是 JS 离线原型，都不进游戏；等桥接表出来再决定是否恢复。</li>
+</ul>
+<h3 id="p0-d-存档事实层-允许-只读副本-">P0-d｜存档事实层（允许：只读副本）</h3>
+<p><strong>做法</strong>：本地脚本（不进 lane 沙箱）把一份存档副本导出成 sqlite（已现成：<code>tools/cdb_to_sqlite.py &lt;副本.cdb&gt; -o out.sqlite</code>，1 秒，2026-12-31 实测 124 张表 / 239,034 行 / 11.5 MB；<code>DYN_contract_cyclist</code> 2123 行 11 列、<code>DYN_cyclist_fitness</code> 1800 行、<code>DYN_team</code> 88 行、<code>DYN_news</code> 216 行）。然后从库里生成两份文本给 lane 当事实：</p>
+<ol>
+<li><code>save_schema.md</code>：每张表 → 列名/类型/行数/3 行样例（数值给 min/max）。<strong>只为文本，lane 只读</strong>。</li>
+<li><code>save_columns.md</code>：把报告里出现过的「偏移候选 / 列 ID 候选」按表-列名汇总，能对上的标「存档列存在且有值」，对不上的标「未在存档出现」。这张表是给桥接表加「列验证」一栏用的。</li>
+</ol>
+<p><strong>能直接解决的事</strong>（当前研究里反复出现的未解决）：</p>
+<ul>
+<li>列名/语义/单位/范围（<code>DYN_contract_cyclist</code> 实测列：<code>fkIDcyclist/fkIDteam/fkIDprevteam/finan_i_period_wage/iYearBegin/iYearEnd/gene_b_active_contract/iRole</code>；<code>DYN_cyclist_fitness</code>：<code>value_f_FIT/value_f_freshness/value_f_fat_phy/peak_value/...</code>）；</li>
+<li>「查列（0x9FF 等表号 / 4192 偏移）是否存在、是否在当前存档有值」；</li>
+<li>「某机制写进去的列，存档里是否真的变了」——<strong>读存档副本对比</strong>（前后两份副本 diff），不算实机、不碰运行中的游戏；</li>
+<li>「谁消费某字段」的下限判断：列在存档中有值且在多张表间有外键命名关系 → 至少能排除「死列」。</li>
+</ul>
+<p><strong>不能解决</strong>：函数行为、调用顺序、UI 可见性、参数压栈——这些仍然只能回 M/N/V 三路证据。</p>
+<p><strong>节奏</strong>：先导出一份 <code>save_schema.md</code> 作为公共事实（一次就够），后续每个需要「列验证」的桥接表再按需 diff 第二份副本。</p>
+<p><strong>边界</strong>：只读副本（先拷出 <code>%APPDATA%\...\Cloud\&lt;id&gt;\*.cdb</code> 再解压；<strong>不要</strong>在游戏运行时直接读原文件，也不写任何 <code>.cdb</code>）；存档里的玩家名/账号等敏感串不写进报告与提交。</p>
+<h3 id="p1-新开-v-系列-vm-调用点反查-真正缺的一块-">P1｜新开 V 系列：VM 调用点反查（真正缺的一块）</h3>
+<ul>
+<li>新文件 <code>pcm_vm_ext.py</code>（复用 <code>pcm_native</code> 的 control/guard/rate/verdict 骨架），<strong>jobs = EXT 列表</strong>（先 60 个高频/关键 EXT，再全量 295；清单见 DIGEST 附录 A）。</li>
+<li>每路 facts 不是原生反汇编窗口，而是「该 EXT 在 <code>PCM.cxe</code> VM 字节码里的调用点」：调用点 ip、所在函数、压栈序列（<code>push</code>/<code>pushstr</code>/<code>pusharg</code> 等）、<code>ref</code> 表里的调用示例。</li>
+<li>每路报告必须回答： 1) 该 EXT 的调用点数 + 代表调用点（函数名/RVA/ip）； 2) 由压栈序列推参数个数/顺序/类型（标「推」）； 3) 该 EXT 是被现有 VM 代码实际调用，还是只有定义； 4) 最小调用范式（伪代码）。</li>
+<li>收口同样用桥接表：<code>EXT | 调用点数 | 参数顺序(推) | 类型(推) | 典型上下文 | 可信度</code>。</li>
+<li><strong>不要</strong>让 V 路碰原生 DLL 侧（那是 N 已做完的）；V 只管 PCM.cxe 里的调用约定。</li>
+</ul>
+<h3 id="p1-b-词典路径">P1-b｜词典路径</h3>
+<ul>
+<li>目前本地 <code>find</code> 不到 <code>ref-vm-ext-safe.md</code>（Codex 运行环境里它存在）。任务书只在 Codex 侧生效，别假设本仓库有。</li>
+</ul>
+<h2 id="3-明确不做">3. 明确不做</h2>
+<ul>
+<li>❌ 启动游戏、装 <code>~mods</code> 包、写/改存档、读运行中的存档原文件——用户暂不考虑实机（个人电脑不能挂游戏）。<strong>读副本存档是允许的</strong>（见 P0-d）。</li>
+<li>❌ 放宽 sandbox 到可写、开网络。</li>
+<li>❌ 新开机制设计（A）/ 离线原型（D）。</li>
+<li>❌ 为凑篇数重跑已归档的路。</li>
+<li>❌ 把 N 批里「存在同名函数」写成「VM 可达」——N 批 1675 篇里只有 12 篇提过 VM，不能混。</li>
+</ul>
+<h2 id="4-完成判据-codex-自查-评审用-">4. 完成判据（Codex 自查/评审用）</h2>
+<ol>
+<li>45 路各出一份桥接表，且每行的 EXT 编号都能在 <code>ref-vm-ext-safe.md</code> 对上；</li>
+<li>8 路无 EXT 的路：每路给出候选 EXT 或明确写「无候选」；</li>
+<li><code>verdict</code>/<code>bridge_verdict</code> 的拒绝用例回归通过（无引用、地址不在 facts、缺章节、错结尾）；</li>
+<li>只读沙箱与词典约束未改；游戏未被启动、存档未被写入；</li>
+<li>（P1）V 系列首路跑通，至少 20 个 EXT 给出调用点与参数顺序推断表；</li>
+<li>（P0-d）产出一份 <code>save_schema.md</code>（列名/行数/样例），桥接表里「列验证」一栏已对过存档。</li>
+</ol>
+<h2 id="5-可直接粘给-codex-的开场">5. 可直接粘给 Codex 的开场</h2>
+<blockquote><p>读 <code>D:\Desktop\work\pcm2026-汉化\docs\NATIVE_RESEARCH_DIGEST.md</code>（现状与 295 条 EXT 全表）和 <code>docs\codex-farm-redirect-brief-2026-12-31.md</code>，按任务书改 pcm32 研究农场： 先做 P0（45 路收口成桥接表 + 8 路 EXT-first + 暂停 A/D），再做 P1（新开 V 系列做 PCM.cxe 里 EXT 调用点/参数顺序反查）。 全程纯静态：不改只读沙箱、不开游戏、不读存档、不加网络；<code>verdict</code> 只能加严不能放宽。</p></blockquote>
+</article>
+</main>
+<footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>
+</body>
+</html>

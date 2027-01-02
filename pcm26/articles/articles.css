@@ -1,0 +1,27 @@
+:root{color-scheme:dark;--bg:#101720;--panel:#172330;--line:#304456;--text:#e8edf1;--muted:#9eafbc;--gold:#d8b878;--code:#1a2836}
+*{box-sizing:border-box}
+body{margin:0;background:#101720;color:var(--text);font:15px/1.75 Inter,"Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--gold)}
+.bar{display:flex;gap:24px;align-items:center;padding:14px 28px;border-bottom:1px solid var(--line);background:rgba(23,35,48,.9);position:sticky;top:0}
+.bar a{color:var(--muted);text-decoration:none;font-size:13px}
+.bar a:hover{color:var(--gold)}
+.doc{max-width:960px;margin:0 auto;padding:28px 24px 60px}
+.doc h1{font-size:30px;line-height:1.3;margin:18px 0 10px}
+.doc h2{font-size:22px;margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.doc h3{font-size:18px;margin:26px 0 8px}
+.doc h4,.doc h5,.doc h6{font-size:15px;margin:20px 0 6px}
+.doc p,.doc li{color:#cfd9e0}
+.doc code{background:var(--code);padding:1px 5px;border-radius:4px;font:13px/1.5 Consolas,"Cascadia Code",monospace}
+.doc pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;border:1px solid var(--line)}
+.doc pre code{background:none;padding:0}
+.doc blockquote{margin:14px 0;padding:8px 16px;border-left:3px solid var(--gold);background:#d8b8780d;color:#b8c2cb}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#1c2b39;color:var(--gold)}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.toc{list-style:none;padding:0;margin:18px 0}
+.toc li{padding:7px 0;border-bottom:1px dashed #263646}
+.toc li span{color:var(--muted);font-size:12px;margin-left:8px}
+.foot{border-top:1px solid var(--line);padding:16px 28px;color:var(--muted);font-size:12px}
+@media(max-width:700px){.doc{padding:18px 14px 40px}.doc h1{font-size:24px}}

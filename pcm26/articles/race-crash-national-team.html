@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RACE_CRASH_NATIONAL_TEAM — PCM26 研究文档">
+<link rel="stylesheet" href="articles.css">
+<title>RACE_CRASH_NATIONAL_TEAM · PCM26 研究文档</title>
+</head>
+<body>
+<header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
+<main class="doc">
+<article>
+<p>﻿# 3D 比赛崩溃排查记录</p>
+<h2 id="症状">症状</h2>
+<p>进入 3D 比赛加载到 100% 时崩溃（不是卡死），堆栈：</p>
+<pre><code>IRC2_CAbstractRace::InitCyclists()   IRC2_Race_Abstract.cpp:873
+IRC2_CAbstractRace::IRC2_CAbstractRace()
+Game_Cycling::RunClient()</code></pre>
+<p>崩溃前触发的断言信息是 <code>team not found id=%d</code>，随后向空指针写入。</p>
+<h2 id="排查过程">排查过程</h2>
+<p>用备份二分定位：</p>
+<div class="table-wrap"><table><thead><tr><th>存档状态</th><th>进 3D 比赛</th></tr></thead><tbody><tr><td>12:49 原始状态</td><td>✅ 正常</td></tr><tr><td>12:49 + 强化 8 名中国车手</td><td>✅ 正常</td></tr><tr><td>+ 只插入 CHINA 国家队行（正确追加）</td><td>✅ 正常</td></tr><tr><td>+ 中国指向该行 + 名额</td><td>✅ 正常</td></tr><tr><td>+ 经理国家队指向中国</td><td>✅ 正常</td></tr><tr><td>13:54 ~ 15:04 期间任意状态</td><td>❌ 崩溃</td></tr></tbody></table></div>
+<h2 id="根因">根因</h2>
+<p>13:06 第一次插入国家队行时用的是"<strong>复用哨兵行</strong>"的做法 （只把行数 +1，数组没有多一项、哨兵槽被覆盖）， 破坏了 <code>DYN_national_team</code> 表的行数/哨兵不变式。 游戏读档时能容忍，但 3D 比赛初始化按球队 ID 查表时拿到错误结果， 触发 <code>team not found</code> 断言并崩溃。</p>
+<h2 id="修复">修复</h2>
+<p>用 <code>tools/append_row.py</code> 真正追加一行（每列数组扩一项、哨兵保留在末尾、 插入内容按 4 字节对齐）后，同样的国家队改动全部正常，3D 比赛可进入。</p>
+<p>结论：<strong>CDB 表必须保持"行数 + 1 个哨兵槽"的不变式</strong>， "复用哨兵行"看起来省事，但会让游戏在后续按 ID 查表时出错。</p>
+</article>
+</main>
+<footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>
+</body>
+</html>

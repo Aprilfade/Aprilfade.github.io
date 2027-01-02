@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="静态复核报告 — 2026-12-31（只补他们没复核的） — PCM26 研究文档">
+<link rel="stylesheet" href="articles.css">
+<title>静态复核报告 — 2026-12-31（只补他们没复核的） · PCM26 研究文档</title>
+</head>
+<body>
+<header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
+<main class="doc">
+<article>
+<h1 id="静态复核报告-2026-12-31-只补他们没复核的-">静态复核报告 — 2026-12-31（只补他们没复核的）</h1>
+<blockquote><p>范围：仅对 Codex M/N 批下午新增/未验证的部分做<strong>独立静态复核</strong>，不重做他们已完成的复核。 跳过的部分（他们已复核）：每篇报告 <code>## 静态复核</code> 节（有符号/无符号判据、反例、同名异址）、<code>vm_ext</code> 各 EXT 的调用点计数、桥接表的 EXT 名/参数个数/列验证、<code>BRIDGES.md</code> 结论。 本次复核的对象（他们没复核的）： ① <code>vm_ext/EXT-295.md</code> 的「参数顺序(推)」到底多可靠（全量调用点一致性，不是单点）； ② 12:24 之后新增的 <strong>24 个 EXT</strong> 的 VM 调用点与压栈（还没有 <code>Vxxxx/</code> 目录，没人碰过）； ③ 桥接表 <strong>1209 行</strong> 与 1574 条字典 / 存档结构 / N 批符号 RVA 的三方对账； ④ 抽查几个明显可疑的桥接候选（用字典「调用例」打脸）。 工具：<code>tools/native_digest/vm_ext_scan.py</code>（本轮新写，只读 <code>build/pcm_cxe_chk.bin</code>）；输出 <code>build/vm_ext_scan.json</code>。 数据源：<code>&lt;NATIVE&gt;</code> = <code>C:\Users\ice\Documents\Codex\2026-12-27\...\pcm32\native\</code>。</p></blockquote>
+<hr>
+<h2 id="一-方法-独立解码-vs-他们的-facts">一、方法：独立解码 vs 他们的 facts</h2>
+<ul>
+<li>从 <code>FUNCS</code>（6902 个函数入口）逐函数线性解码 VM 字节码（<code>phase136_vm_disasm</code> 的 <code>LEN</code>/<code>annotate</code>，<code>0x0F</code> = <code>CALL EXT idx argc</code>，<code>0x48</code> = line 跳过）。</li>
+<li>每个 <code>CALL EXT</code> 向前收集<strong>连续压栈</strong>（<code>0x02</code> 取槽 → <code>pushglobal/pushframe</code>；<code>0x04</code> 常量 → 整数/浮点），遇到非压栈指令或已够 <code>argc</code> 个即停。</li>
+<li>全码共扫出 <strong>78,819 个 ext 调用点 / 1258 个 EXT</strong>。与 <code>EXT-295.md</code> 的调用点数核对：<strong>295/295 完全一致</strong>（说明我的解码器与他们的等价，可以作为独立复核工具）。</li>
+</ul>
+<hr>
+<h2 id="二-复核结果-1-ext-295-参数顺序-推-的可靠性-是样本-不是约定">二、复核结果 1：EXT-295「参数顺序(推)」的可靠性 —— 是样本，不是约定</h2>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>数</th></tr></thead><tbody><tr><td>295 条里「无参」项</td><td>33（独立扫描：这些 EXT 全部调用点 <code>argc=0</code>，一致）</td></tr><tr><td>有参项</td><td>262</td></tr><tr><td>发布顺序 = 全量样本里的多数形态</td><td><strong>161</strong></td></tr><tr><td>发布顺序 ≠ 多数形态（仍是某真实调用点的形态）</td><td><strong>6</strong></td></tr><tr><td>完全凑不出完整前序（参数经算术/分支生成，无连续压栈）</td><td><strong>95</strong></td></tr></tbody></table></div>
+<p>6 个「发布形态不是多数」的：<code>233 Join_GetRow</code>、<code>240 Join_fGet</code>、<code>91 getbetween</code>、<code>1387 IRC_GetCyclistIDFromIndex</code>、<code>301 Join_Constructor</code>、<code>1397 IRC_GetCyclistClassificationValue</code>。 例：<code>233 Join_GetRow</code> 发布 <code>pushframe[1] → pushframe[7] → pushglobal[641] → pushglobal[642]</code>（来自 <code>GetRoomForPreSelectedCyclists @0xcfc46</code>，是真实存在的调用点），但多数是 <code>pushframe[3] → 常量 → pushglobal[643] → pushglobal[642]</code>（3/7 个可解点）。</p>
+<p><strong>「顺序可解率」天差地别</strong>（完整前序 / 全部调用点）：</p>
+<div class="table-wrap"><table><thead><tr><th>EXT</th><th>完整/全部</th><th>说明</th></tr></thead><tbody><tr><td>239 Join_iGet</td><td>61 / 2557 = 2.4%</td><td>绝大多数调用点参数来自拼接/分支</td></tr><tr><td>246 Join_iSet</td><td>0 / 390</td><td>发布行是「仅后缀」，前序完全解不出</td></tr><tr><td>526 Localize</td><td>3534 / 3791 = 93%</td><td>单参、基本都是槽位/全局</td></tr><tr><td>365 SetData</td><td>605 / 607 = 99.7%</td><td>多数 180 次 <code>frame[0] → frame[1]</code></td></tr><tr><td>233 Join_GetRow</td><td>7 / 222 = 3%</td><td>有 7 个可解，形态 2 种</td></tr></tbody></table></div>
+<p><strong>结论</strong>：<code>EXT-295.md</code> 的「参数顺序(推)」列是<strong>一个真实调用点的压栈样本</strong>，不是该 EXT 的调用约定；对 239 / 233 / 246 这类高频 EXT，95% 以上的调用点根本解不出前序，作者把一个样本写成「顺序推断」容易被误当成规范。<strong>改代码前</strong>先查 <code>build/vm_ext_scan.json</code> 里该 EXT 的 <code>top</code>（多数形态 + 样本数），样本 &lt; 3 的不要当依据。</p>
+<hr>
+<h2 id="三-复核结果-2-新增-24-个-ext-的首次调用点-压栈分析-他们还没建-v-目录-">三、复核结果 2：新增 24 个 EXT 的首次调用点/压栈分析（他们还没建 V 目录）</h2>
+<div class="table-wrap"><table><thead><tr><th>EXT</th><th>名称</th><th>调用点</th><th>完整前序</th><th>多数压栈形态（样本数）</th><th>首见函数</th></tr></thead><tbody><tr><td>1700</td><td>ComputeProgression</td><td>2</td><td>0</td><td>无（算术生成）</td><td><code>ProCyclistCaracUp_OnRefresh</code> / <code>OnClickId</code></td></tr><tr><td>1296</td><td>GameManager_GetProgressionValue</td><td>1</td><td>0</td><td>无（算术生成）</td><td><code>Popup_Progression_DrawProgression</code></td></tr><tr><td>1225</td><td>GameManager_MakeAIRoster</td><td>2</td><td>0</td><td>无</td><td><code>Dialbox_PlannerValidate_Validate</code></td></tr><tr><td>958</td><td>GameManager_UseFileToCreateRaceRoster</td><td>1</td><td>1</td><td><code>pushglobal[631]</code> (1)</td><td><code>SelectRace_StageList_CheckstartList</code></td></tr><tr><td>737</td><td>DebugAIForceFlatTire</td><td>1</td><td>1</td><td><code>pushframe[0]</code> (1)</td><td><code>I_DebugAIForceFlatTire</code>（控制台外壳）</td></tr><tr><td>1495</td><td>IRC_GetCyclistIsInSupplyZone</td><td>2</td><td>0</td><td>无</td><td><code>RoadRiderPanel_Loop</code> / <code>RoadOrderPanel_Loop</code></td></tr><tr><td>1450</td><td>IRC_SetSprintClassificationForTTT</td><td>1</td><td>1</td><td><code>frame[1] → frame[5] → frame[3]</code> (1)</td><td><code>System_CM5_OnNewSprintEvent</code></td></tr><tr><td>170</td><td>Database_Load</td><td>2</td><td>2</td><td><code>frame[1] → frame[2]</code>(1) / <code>frame[0] → frame[1]</code>(1)</td><td><code>DBManager_OnLoadDB</code> / <code>_s</code></td></tr><tr><td>519</td><td>SetEnvironmentVariable</td><td><strong>945</strong></td><td><strong>2</strong></td><td>两处且顺序相反</td><td><code>GetFormatedSplittingText</code> / <code>SetNewsEnvVariable</code></td></tr><tr><td>215</td><td>DB_IsValidColumnId</td><td>1</td><td>0</td><td>无</td><td>—</td></tr><tr><td>365</td><td>SetData</td><td>607</td><td>605</td><td><code>frame[0] → frame[1]</code> (180)</td><td><code>NewEditableComponent</code></td></tr><tr><td>526</td><td>Localize</td><td>3791</td><td>3534</td><td><code>pushglobal[7018]</code> (62)，1521 种形态</td><td><code>NewAssistant_*</code></td></tr><tr><td>78</td><td>log</td><td>1</td><td>0</td><td>无</td><td>—</td></tr><tr><td>119</td><td>FileExist</td><td>1</td><td>1</td><td><code>frame[0]</code> (1)</td><td><code>fileExist</code></td></tr><tr><td>220</td><td>Join_Destructor</td><td>39</td><td>20</td><td><code>frame[3]</code> (7)</td><td><code>GetServerString</code></td></tr><tr><td>222</td><td>Join_GetDatabase</td><td>11</td><td>1</td><td><code>frame[1]</code> (1)</td><td><code>GetTextFromId</code></td></tr><tr><td>224</td><td>Join_GetDesc</td><td>7</td><td>4</td><td><code>frame[3]</code> (3)</td><td><code>Generic_CustomCompare</code></td></tr><tr><td>226</td><td>Join_GetDataType</td><td>15</td><td>7</td><td><code>frame[3]</code> (3)</td><td><code>TextComboBoxDecorator_...</code></td></tr><tr><td>277</td><td>Operator_fAddCondition</td><td>19</td><td>0</td><td>无</td><td>—</td></tr><tr><td>911</td><td>GameManager_iGetU23TeamCost</td><td>4</td><td>0</td><td>无</td><td><code>TeamU23Management_OnCommitValue</code></td></tr><tr><td>977</td><td>GameManager_GetNumSprints</td><td>8</td><td>4</td><td><code>frame[0]</code> (2)</td><td><code>NewStageInfo</code></td></tr><tr><td>1013</td><td>GameManager_GetSplineDescriptionType</td><td>5</td><td>1</td><td><code>frame[4] → frame[21] → global[176]</code></td><td><code>NewLandmarkContentInfo</code></td></tr><tr><td>1029</td><td>GameManager_GetCobblestoneDifficulty</td><td>1</td><td>1</td><td><code>frame[4] → frame[13]</code></td><td><code>NewLandmarkContentInfo</code></td></tr><tr><td>1455</td><td>IRC_GetSprintDeltaTimeFromTTTeam</td><td>2</td><td>0</td><td>无</td><td><code>TTTRiderPanel_Loop</code> 等</td></tr></tbody></table></div>
+<p>关键三个（成长链相关的）<strong>上下文逐条看过</strong>：</p>
+<ul>
+<li><strong><code>1700 ComputeProgression(6)</code></strong>：2 个调用点都在 UI：<code>ProCyclistCaracUp_OnRefresh</code>、<code>ProCyclistCaracUp_OnClickId</code>（属性成长面板的刷新/点击回调）。参数由 <code>frame[3]</code>、三个 <code>(frame[1]−8/−7/−1)</code> 算术结果、<code>frame[4]</code> 组成，6 参里有一项前序缺失。<strong>是展示侧调用，不是升级逻辑本体</strong>；想拿它改成长，命中面很窄。</li>
+<li><strong><code>1296 GameManager_GetProgressionValue(3)</code></strong>：唯一调用点在 <code>Popup_Progression_DrawProgression</code>（成长弹窗绘制），前面紧跟 <code>Join_GetRow(233)</code> 取行。<strong>纯只读展示</strong>——真要用它读值，也只读得到 UI 当时的行为；无法证明它是写入口。</li>
+<li><strong><code>1225 GameManager_MakeAIRoster(1)</code></strong>：2 个调用点，其一在 <code>Dialbox_PlannerValidate_Validate</code>（排程校验弹窗），紧挨 internal <code>0x8aa91</code>；参数由前置分支压入。仍是 UI 侧，<strong>不能当 AI 阵容生成器本体</strong>。</li>
+<li><strong><code>519 SetEnvironmentVariable(2)</code></strong>（nego-mod 在用）：945 个调用点只有 2 个可解，且两处顺序相反（<code>frame[5]→frame[6]</code> vs <code>frame[6]→frame[5]</code>）。两个都是字符串/槽位，无法据此定 (name, value) 的先后 → <strong>这条线继续靠实机回归兜底</strong>，不能拿静态顺序当证据。</li>
+<li><code>365 SetData</code> / <code>526 Localize</code> 是 UI 通用件，调用点成千，跟机制无关。</li>
+</ul>
+<hr>
+<h2 id="四-复核结果-3-桥接表-1209-行三方对账">四、复核结果 3：桥接表 1209 行三方对账</h2>
+<p><strong>对账干净的两项</strong>（说明他们的转录可信）：</p>
+<ul>
+<li>EXT 编号/名称/参数个数 vs <code>ref-vm-ext-safe.md</code>（1574 条）：<strong>1209/1209 全一致，0 不一致、0 字典缺失</strong>。</li>
+<li>「列验证」487 行非空：解析出的列名 <strong>438 个在 <code>save_schema.md</code> 命中</strong>；3 个未命中：<code>gene_sz_name_first</code>、<code>gene_sz_name_last</code>、<code>iPatienceTries</code>（多为遮盖/未导出列，不是笔误）。</li>
+</ul>
+<p><strong>RVA vs N 批符号字典</strong>（1397 条）：577 一致、<strong>1 冲突</strong>、630 条 N 未收录。</p>
+<p>冲突条（硬伤）：</p>
+<div class="table-wrap"><table><thead><tr><th>路</th><th>EXT</th><th>原生函数</th><th>桥接 RVA</th><th>N 字典 RVA</th></tr></thead><tbody><tr><td>M20</td><td>1253 DateYMD_IsLeapYear</td><td>CDateYMD::CheckDate</td><td><strong>0x6f35c0</strong></td><td><strong>0x6f36a0</strong></td></tr></tbody></table></div>
+<ul>
+<li>同一份 M20 桥接表的另外两行（1241 → 0x6f36a0、1259 → 0x6f36a0）都写 0x6f36a0，<strong>这行自相矛盾</strong>。</li>
+<li>DLL 反汇编核对：<code>0x6f35c0</code> 是独立函数入口（<code>48 89 5C 24 08 57 48 83 EC 30</code>，<code>mov [rsp+8],rbx; push rdi; sub rsp,0x30</code>），<code>0x6f3bd0</code> 是 <code>GetMaxDayOfMonth</code> 入口（<code>48 83 EC 38</code>）。M20-0060 自己描述 0x6f35c0 是「日期校验主函数，内部调 GetMaxDayOfMonth / IsLeapYear」——所以 0x6f35c0 是另一个日期辅助函数，不是 CheckDate。<strong>结论：1253 行把「非 CheckDate 的函数」贴上 CheckDate 的符号名，属误配，建议作废。</strong></li>
+</ul>
+<p><strong>用字典「调用例」打掉的明显误配候选</strong>（他们只按词根/同名匹配，没看调用例）：</p>
+<div class="table-wrap"><table><thead><tr><th>路</th><th>EXT（字典名）</th><th>字典调用例</th><th>桥接给的候选</th><th>判断</th></tr></thead><tbody><tr><td>M41</td><td>1130 GameManager_SendNewsStageConfirmation(1)</td><td><code>Dialbox_BookStage_Click</code>（报名弹窗）</td><td><code>TrainingStage_Preparation::RemoveProgramNews</code></td><td>误配（语义、调用方都对不上）</td></tr><tr><td>M41</td><td>525 EvalFormatedString(2)</td><td><code>DashBoardNewsRow_Set</code>（新闻行渲染）</td><td><code>CAssert::fnFormatString</code></td><td>误配（是对 report/断言格式化）</td></tr><tr><td>M45</td><td>169 Database_GetNumTables(1)</td><td><code>FastListForm_BuildTitleJoin</code></td><td><code>DBS_CDatabaseSubset::SelectTable</code></td><td>误配</td></tr><tr><td>M45</td><td>271 Query_Select(2) / 273 Query_GetRootOperator(1)</td><td>无 / <code>ComputeInterseasonBudget, ComputePodiumRankings</code></td><td><code>DBS_CQuery::CreateCondition</code> / <code>DBS_CQuery::Execute</code></td><td>没调用例支撑，按 RVA/词根硬凑</td></tr><tr><td>M28</td><td>1230 GameManager_IsHierarchyTeammate(1)</td><td>无</td><td><code>CheckTeammateRequestNews</code></td><td>仅「Teammate」词根，无证据</td></tr><tr><td>M41</td><td>991 GameManager_DeleteTransferNews(none)</td><td>无</td><td><code>LibGameManager_DeleteTransferNews</code></td><td>同名，<strong>看起来最像真的一条</strong>（但无调用例佐证）</td></tr><tr><td>M15</td><td>808 GameManager_ComputeTeamValue(1)</td><td><code>GetCustomTeamRank</code></td><td><code>TeamManager::ComputeTeamValue</code></td><td>同名，合理候选</td></tr></tbody></table></div>
+<blockquote><p><strong>给后续的一个省事规则</strong>：桥接表里凡「候选 EXT 的字典调用例」与目标原生函数<strong>所属子系统不一致</strong>的，直接划掉；剩下再按 RVA 对 N 字典查重。这样 1209 行能砍掉大半，剩下的再进实机。</p></blockquote>
+<hr>
+<h2 id="五-我的复核小结-哪些可信-哪些别信-">五、我的复核小结（哪些可信、哪些别信）</h2>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>结论</th></tr></thead><tbody><tr><td>EXT-295 调用点计数</td><td><strong>可信</strong>（我独立重扫 295/295 一致）</td></tr><tr><td>EXT-295 「参数顺序(推)」列</td><td><strong>只能当样本</strong>：33 无参 + 161 多数一致 + 6 与多数不同（仍是真实点） + 95 凑不出前序；239/246 这类可解率 0–2.4%</td></tr><tr><td>新增 24 个 EXT 的调用点</td><td>已首扫：有前序的 15 个（含 365/526/220/224/226 等），无前序的 9 个；<code>1700/1296/1225</code> 全是 <strong>UI 侧调用</strong>，不是逻辑入口</td></tr><tr><td>519 SetEnvironmentVariable（nego-mod 在用）</td><td>945 点仅 2 点可解且顺序相反 → <strong>不能拿静态顺序做依据</strong></td></tr><tr><td>桥接表 1209 行</td><td>字典对账 100% 干净；RVA 1 处错（M20 1253）；列验证 438 命中/3 未命中；另有多条词根误配（见上表）</td></tr><tr><td>他们的「列验证/符号核对/计数」</td><td>我已抽查，<strong>干净</strong>，不用重做</td></tr></tbody></table></div>
+<h2 id="六-建议的下一步-按性价比-">六、建议的下一步（按性价比）</h2>
+<ol>
+<li>让 Codex 把桥接表：① 逐行加「字典调用例」列，凡语境不一致的直接删；② RVA 全部回查 <code>n_symbols_rva.json</code>（<code>M20/1253</code> 先修）；③ 把「寄存器顺序」列删掉（1209 行全是未知，留着误导）。</li>
+<li><code>vm_ext/EXT-295.md</code> 的「参数顺序(推)」列改成「样本形态(次数/总点数)」，并标注可解率；239/246 这类 &lt;5% 的标红。</li>
+<li>新增 24 EXT 里的 <code>1700/1296/1225</code>：别再当"训练成长 VM 入口"看待——它们只出现在 UI 回调；成长逻辑的真入口还得从 native 侧（<code>ComputeProgressionLevel@0x45d230</code>、<code>NewLevelTest@0x45ca60</code>、<code>GetProgressionLevelCarac</code>）反推 EXT。</li>
+<li>nego-mod 里若要用 <code>519 SetEnvironmentVariable</code> 的静态顺序，只信实机回归（现有 <code>SetNewsEnvVariable</code> 两个调用点顺序相反这一事实，已足以说明"静态顺序"不可依赖）。</li>
+</ol>
+</article>
+</main>
+<footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>
+</body>
+</html>

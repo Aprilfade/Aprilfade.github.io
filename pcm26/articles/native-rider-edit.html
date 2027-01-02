@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="rider_edit 0.1.0：车手属性静态取证 — PCM26 研究文档">
+<link rel="stylesheet" href="articles.css">
+<title>rider_edit 0.1.0：车手属性静态取证 · PCM26 研究文档</title>
+</head>
+<body>
+<header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
+<main class="doc">
+<article>
+<h1 id="rider_edit-0-1-0-车手属性静态取证">rider_edit 0.1.0：车手属性静态取证</h1>
+<p><strong>直接证据</strong>：<code>supermod/core.py</code> 绑定 Build 27476508；本地 <code>build/pcm_cxe_chk.bin</code> SHA-256 <code>3a5c8b49ecdc35830886f4d56d00854c1730343e26b8d8b0012e7a6f5c53648b</code> 与之相符。 下文 VM 地址相对代码区，文件偏移加 <code>0xF1380</code>，不是 DLL RVA。</p>
+<h2 id="表和列">表和列</h2>
+<p><strong>直接证据</strong>：<code>build/schemamap_full.json</code> 记录 <code>SETTABLE, 3071, DYN_cyclist, 6443755051</code> （VA <code>0x18013E62B</code>，RVA <code>0x13E62B</code>）。<code>build/schemamap.txt:71</code> 同址缺名，以完整映射为准。 Chk <code>global[0x377]</code> 为表选择器 <code>0x0BFF</code>。下列是列选择器，不是对象内存偏移。</p>
+<p><strong>直接证据</strong>：<code>build/_scratch/nego33/dll_col_map.json</code> 中以下十个十进制键逐一对应 <code>DYN_cyclist_</code> 加下表列名；当前值集合见 <code>nego-mod/build_nego_mod.py:73</code> 的 <code>CY_POWER_COLS</code>。</p>
+<div class="table-wrap"><table><thead><tr><th>当前值</th><th>选择器（键）</th><th>上限</th><th>选择器（键）</th></tr></thead><tbody><tr><td><code>charac_i_plain</code></td><td><code>0xB22</code> (2850)</td><td><code>limit_i_plain</code></td><td><code>0xB24</code> (2852)</td></tr><tr><td><code>charac_i_mountain</code></td><td><code>0xB25</code> (2853)</td><td><code>limit_i_mountain</code></td><td><code>0xB27</code> (2855)</td></tr><tr><td><code>charac_i_timetrial</code></td><td><code>0xB2E</code> (2862)</td><td><code>limit_i_timetrial</code></td><td><code>0xB30</code> (2864)</td></tr><tr><td><code>charac_i_sprint</code></td><td><code>0xB34</code> (2868)</td><td><code>limit_i_sprint</code></td><td><code>0xB36</code> (2870)</td></tr><tr><td><code>charac_i_hill</code></td><td><code>0xB43</code> (2883)</td><td><code>limit_i_hill</code></td><td><code>0xB45</code> (2885)</td></tr></tbody></table></div>
+<p><strong>直接证据</strong>：<code>build/research_notes/2026-12-31_农场1k篇报告可用Mod成果核实速查.md:34</code> 记载 <code>value_f_potentiel</code> (<code>0xBA1</code>) 是浮点列，不进入整数白名单。<code>tools/boost_ai.py:7</code> 记载当前属性用普通整数；0..85 是模块的输入限制，不证明 VM 会自动截断上限。</p>
+<h2 id="行定位">行定位</h2>
+<ul>
+<li><strong>直接证据</strong>：用 <code>supermod/vm_asm.py</code> 的 <code>decode_linear</code> 核对 Chk 指令边界，<code>ChkInfo.global_slot</code> 读得 <code>g[0x282]=(2,1)</code>。VM <code>0x8D557</code>（文件 <code>0x17E8D7</code>）取 <code>g[0x394]=0xB22</code>， <code>Join/2</code> 后压 <code>g[0x282]</code>、<code>frame[2]</code>，<code>0x8D579</code> 调 <code>0f ef000000 0300</code> (<code>Join_iGet</code>)。</li>
+<li><strong>直接证据</strong>：同表原写 VM <code>0x27E929</code>（文件 <code>0x36FCA9</code>）依次为 <code>g[0x2ADE]</code>、 <code>g[0x37C]=0xB04</code>、<code>0f da000000 0200</code>、<code>g[0x282]</code>、<code>frame[10]</code>、<code>frame[5]</code>、 <code>0x27E95D: 0f f6000000 0400</code>、<code>01</code>。<code>build/PDB_Phase156_Report.md:187,234</code> 确认四参为 Join、行模式、行参数、整数值；<code>build/PDB_Phase185_Report.md:15</code> 记录模式 1 的键检查。</li>
+<li><strong>强推断</strong>：<code>nego-mod/build_nego_mod.py:270</code> 用 <code>K_RIDER</code> 读取 <code>0xB04</code>，结合上述同表写和 平路读，取 <code>IDcyclist</code> 为行参数，使用 <code>ji</code> / <code>si_col</code>。<code>cjoin</code> 已按列 Join，无须先 Join 表或 套用 <code>config_tweak._join_first</code> 的模式 0、索引 0。原写是车队列，不是属性写的实测。</li>
+<li><strong>未解决</strong>：Phase 185 第 15 行显示空列或行 -1 会跳过写，外层返回值不表示成功。 不能保证任意不存在的 ID 都安全命中该分支。只配置目标生涯确有的 ID；不创建行、无索引回退。</li>
+</ul>
+<h2 id="同步与界面">同步与界面</h2>
+<ul>
+<li><strong>直接证据</strong>：Chk <code>0x24DFA9</code> 为 <code>0f b1000000 0100</code>，前取 <code>g[0x2ADE]</code>，后 <code>01</code>； <code>nego-mod/build_nego_mod.py:1114</code> 附近的 <code>emit_sign</code> 也在批写后同步。</li>
+<li><strong>强推断</strong>：沿用 <code>supermod/services.py:112</code> 的 <code>db_sync</code>。仪表盘 <code>0x3330F8</code> wrap 每次进入 都比较配置值，差异才写，本批发出写调用才同步一次。未证明同步是必要条件或足以刷新 UI。</li>
+<li><strong>直接证据</strong>：<code>nego-mod/build_nego_mod.py:1140</code> 向 <code>GetThis()</code> 发送 <code>Gui_Post/3</code>， Chk 字符串 <code>0xA4B</code> 为 <code>SetRiderId</code>。<strong>未解决</strong>：仪表盘的 <code>this</code> 未证实是车手资料页，故不发此消息。 <strong>假设</strong>：重新打开资料页会重读属性；若仍显示旧值，此假设不成立。未启动游戏验证。</li>
+</ul>
+<p><strong>直接证据（实现）</strong>：<code>supermod/modules/rider_edit.py</code> 仅显式选用时生效。<code>supermod/rider_edit.json</code> 接受单对象或对象数组，每个正整数 <code>rider_id</code> 只能出现一次，未配置的列不写。<code>enabled: 0</code> 跳过该条， 空数组或全部禁用不分配 SID、不挂钩。默认示例会反复将 5159 的平路上限和当前值设为 85。</p>
+</article>
+</main>
+<footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>
+</body>
+</html>

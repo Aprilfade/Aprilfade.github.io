@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="个人模式合同年限随机 1–5 年（DLL 补丁） — PCM26 研究文档">
+<link rel="stylesheet" href="articles.css">
+<title>个人模式合同年限随机 1–5 年（DLL 补丁） · PCM26 研究文档</title>
+</head>
+<body>
+<header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
+<main class="doc">
+<article>
+<h1 id="个人模式合同年限随机-1-5-年-dll-补丁-">个人模式合同年限随机 1–5 年（DLL 补丁）</h1>
+<p>2026-12-02 实现并验证。适用于 Build 26869579（汉化版 DLL 基础上打补丁）。</p>
+<h2 id="原理">原理</h2>
+<p>个人模式签约时，<code>GameProcess_Contract::OfficializeProcyclistTransfer</code> （RVA 0x2d6050）把同一值写入合同两次（开始年和结束年都等于"当年+1"）， 也就是固定 1 年合同：</p>
+<pre><code>0x2d6adf  45 33 c9        xor  r9d, r9d
+0x2d6ae2  44 8b 45 84     mov  r8d, [rbp-0x7c]    ; 当年 + 1
+0x2d6ae6  e8 ...          call DBS_CColumn::SetIntData</code></pre>
+<p>补丁把这处（第二处写入）改成跳到新增 <code>.gmext</code> 段里的注入代码：</p>
+<pre><code>push rcx / push rdx          ; 保存 SetIntData 需要的列指针和偏移
+call Cym5Random::s_fn_poGetRandom   ; 0xc5b70，取随机数管理器
+call CRandomUnique::GetRandom       ; 0x79a6b0，取 24 位随机数
+imul eax, eax, 5
+shr  eax, 24                 ; → 0..4
+xor  r9d, r9d
+mov  r8d, [rbp-0x7c]         ; 当年 + 1（合同开始年）
+add  r8d, eax                ; 结束年 = 开始年 + 0..4 → 1..5 年
+pop rdx / pop rcx
+jmp  0x2d6ae6                ; 回去写合同</code></pre>
+<p>注意：<strong>必须保存 rcx/rdx</strong>，否则 SetIntData 会用被 RNG 覆盖的指针崩溃 （<code>EXCEPTION_ACCESS_VIOLATION</code> in DBS_CColumn::SetIntData, Process_Contract.cpp:568）。</p>
+<h2 id="用法">用法</h2>
+<pre><code># 打补丁（先退出游戏；备份自动生成）
+.\.venv\Scripts\python.exe tools\patch_contract_years.py `
+    --dll "D:\Steam\steamapps\common\Pro Cycling Manager 2026\PCM\Binaries\Win64\GameCyclingDLL_Master.dll" `
+    --site second --mode random
+
+# 只验证写入点（固定 3 年，不调用任何函数，不会崩）
+.\.venv\Scripts\python.exe tools\patch_contract_years.py --dll &lt;dll&gt; --site second --mode fixed --years 3</code></pre>
+<h2 id="验证结果">验证结果</h2>
+<ul>
+<li>固定 3 年版：签出 2029–2031（3 年）✅ 证明改的是结束年</li>
+<li>随机版：签出 2029–2033（5 年）✅</li>
+</ul>
+<h2 id="已知风险">已知风险</h2>
+<ul>
+<li>游戏更新 / Steam 校验文件会还原 DLL，补丁失效，需重新执行。</li>
+<li>汉化安装器的 <code>Repair.cmd</code> 会从 payload 重装汉化 DLL，也会覆盖本补丁。</li>
+<li>卸载汉化（<code>Uninstall.cmd</code>）会恢复原版 DLL，补丁一起消失（备份里没有补丁版）。</li>
+<li>仅用于个人存档，未经过大量存档测试；签合同前建议先存档。</li>
+</ul>
+<h2 id="分发注意">分发注意</h2>
+<p>发布包（<code>payload/GameCyclingDLL_Master.dll</code>）里目前<strong>不含</strong>该补丁。 如果要让其他人也获得"合同随机 1–5 年"，需要：</p>
+<ol>
+<li>对 payload 里的 DLL 执行同一补丁；</li>
+<li>更新 <code>payload/manifest.json</code> 的 <code>dll_after</code>；</li>
+<li>重新跑 <code>New-Release.ps1</code> 打包。</li>
+</ol>
+</article>
+</main>
+<footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>
+</body>
+</html>

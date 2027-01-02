@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="国家队机制（已确认） — PCM26 研究文档">
+<link rel="stylesheet" href="articles.css">
+<title>国家队机制（已确认） · PCM26 研究文档</title>
+</head>
+<body>
+<header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
+<main class="doc">
+<article>
+<h1 id="国家队机制-已确认-">国家队机制（已确认）</h1>
+<p>PCM2026 的国家队不是每国一支，而是<strong>开档时生成约 25 支</strong>。</p>
+<h2 id="1-建队规则">1. 建队规则</h2>
+<p>开档时，<code>STA_country.gene_i_num_cyclist_WC &gt; 0</code>（世锦赛公路名额大于 0）的国家 各生成一支国家队。</p>
+<ul>
+<li>原版基础库：25 个国家有名额。</li>
+<li><code>DYN_national_team</code> 在任何官方数据库里都是 <strong>0 行</strong>，行由游戏在开档时生成； 往 official.cdb 里插行会被清空重建，插不进去。</li>
+<li>实测：新开档生成的国家队集合 = WC&gt;0 的国家集合（Career_4 验证，26 支 = 25 + 中国）。</li>
+</ul>
+<p><strong>要让新开档有中国</strong>：给中国的 WC 名额设 &gt;0。见 <code>tools/patch_china_slots.py</code> （当前三个数据包都设成 WC 8 / WC_ITT 2 / EC 0 / EC_ITT 0，与哈萨克斯坦等亚洲国家一致， 不设欧锦赛名额）。</p>
+<h2 id="2-邀请规则-关键-">2. 邀请规则（关键）</h2>
+<p>经理模式每年 <strong>1 月 30 日</strong>发一条"新国家队"邀请消息，<strong>邀请你执教的车队里 能力值最高的车手所属国家</strong>的国家队。邀请消息出现时， <code>GAM_user.fkIDteam_national_duplicate</code> 会<strong>立即</strong>写成该国家队，所以在 接受/拒绝之前就已经确定。</p>
+<p>判定依据是 <code>DYN_cyclist.value_f_current_ability</code>（当前能力，不是潜力）。 与以下因素<strong>无关</strong>：国家世界排名、国家队评估值、车队国籍、经理国籍、 车队里该国籍的人数、随机数。</p>
+<p>验证数据（5 个存档 / 赛季）：</p>
+<div class="table-wrap"><table><thead><tr><th>存档 / 时间</th><th>队内能力最高车手</th><th>国籍</th><th>实际邀请</th></tr></thead><tbody><tr><td>Career_1 2027</td><td>Ashlin Barry 73.8</td><td>美国</td><td>美国</td></tr><tr><td>Career_1 2030</td><td>Paul Seixas 82.0</td><td>法国</td><td>法国</td></tr><tr><td>Career_4 2026</td><td>Tadej Pogacar</td><td>斯洛文尼亚</td><td>斯洛文尼亚</td></tr><tr><td>测试 A：Pogacar 保持斯洛文尼亚，其余 29 人改中国</td><td>Pogacar</td><td>斯洛文尼亚</td><td>斯洛文尼亚</td></tr><tr><td>测试 B：只把 Pogacar 改中国</td><td>Pogacar</td><td>中国</td><td>中国</td></tr></tbody></table></div>
+<h2 id="3-指定某支国家队">3. 指定某支国家队</h2>
+<p>在 <strong>30/01 之前</strong>，把目标国家的国籍给队内能力最高的车手：</p>
+<pre><code># 先看会改谁
+.\.venv\Scripts\python.exe tools\set_national_invite.py --save &lt;Career_X.cdb&gt; --country China --dry-run
+
+# 执行（自动备份，只写 .cdb）
+.\.venv\Scripts\python.exe tools\set_national_invite.py --save &lt;Career_X.cdb&gt; --country China</code></pre>
+<p>之后推进到 30/01，邀请就是中国。如果换回原名次，下次邀请会按新的队内第一车手国籍走。</p>
+<p>如果不想改车手国籍、只想直接执教某国家队，也可以直接写 <code>GAM_user.fkIDteam_national_duplicate</code>（.cdb 与 .cdi 都含 GAM_user，两处都要改）， 但这样不会收到邀请消息。</p>
+<h2 id="4-往存档里追加一支国家队-旧方法-参考-">4. 往存档里追加一支国家队（旧方法，参考）</h2>
+<ol>
+<li><code>tools/append_row.py</code> 在 <code>DYN_national_team</code> 末尾追加一行（IDnational_team、 fkIDcountry、gene_sz_name、gene_sz_abbreviation、prerace_i_team=0xFFFFFFFF、 fkIDrace、value_f_current_evaluation）。</li>
+<li><code>STA_country.fkIDnational_team</code> 指向新行。</li>
+<li>填 <code>gene_i_num_cyclist_WC/EC</code> 名额。</li>
+<li>需要执教时把 <code>GAM_user.fkIDteam_national_duplicate</code> 指向新行。</li>
+</ol>
+<p>注意：必须真正<strong>追加</strong>一行（行数 +1、数组多一项、哨兵保留末尾），复用哨兵行会被 游戏丢弃；游戏重存会重置名额字段，名额要最后补齐。</p>
+</article>
+</main>
+<footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>
+</body>
+</html>

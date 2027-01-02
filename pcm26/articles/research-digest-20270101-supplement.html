@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PCM26 研究增补 · 2027-01-01 尾段（12:50–21:20，W 路之外的文档整合） — PCM26 研究文档">
+<link rel="stylesheet" href="articles.css">
+<title>PCM26 研究增补 · 2027-01-01 尾段（12:50–21:20，W 路之外的文档整合） · PCM26 研究文档</title>
+</head>
+<body>
+<header class="bar"><a href="../">← PCM26 研究档案</a><a href="./">文档目录</a></header>
+<main class="doc">
+<article>
+<h1 id="pcm26-研究增补-2027-01-01-尾段-12-50-21-20-w-路之外的文档整合-">PCM26 研究增补 · 2027-01-01 尾段（12:50–21:20，W 路之外的文档整合）</h1>
+<blockquote><p>配套：<code>docs/RESEARCH_DIGEST_20270101.md</code>（W 路 4,939 篇，17:26 停机终态）、<code>docs/NATIVE_RESEARCH_DIGEST.md</code> §18（§18.5 为 W17–W20 首批）。 范围：12:50 之后<strong>不在 W 路</strong>里、此前没读过的文档，逐篇读完并按主题重组：<code>docs/NATIVE_TRAINING_WRITE.md</code>、<code>docs/NATIVE_RIDER_EDIT.md</code>、<code>docs/SUPERMOD_NEXT_MODULES.md</code>、<code>build/research_notes/2027-01-01_谈薪参考_只读实机验收.md</code>、<code>mod-dev/notes/{waika,skill,native-ui}/{plan,notes,handoff}.md</code>（<code>coach</code>/<code>training</code> 两目录为 33–94 B 空壳，无内容）。 性质：二次整理，不替代原文；每条保留原文的 <code>[直接]</code>/<code>[强推断]</code>/<code>[未解决]</code> 等级与关键词（地址/列号/EXT 号）。 环境事实（先记）：农场 16:55 起 DRAIN、17:26 起 API 永久停用全面停车（<code>DRAIN×2</code>、<code>cap=1</code>），W 路归档 <strong>4,939 篇</strong>（16:45 的 4,887 之后只增 52 篇：<code>point</code> +48 / <code>fnpts</code> +4，无新类型）；<code>mod-dev/</code> 成为新的 Mod 开发区（隔离副本 + <code>dev_stage.py</code> 分阶段会话），本文件 2.1/2.4–2.6 的 0-recon 都出自那里。</p></blockquote>
+<h2 id="1-总览">1. 总览</h2>
+<div class="table-wrap"><table><thead><tr><th>主题</th><th>一句话结论</th><th>状态</th><th>原文</th></tr></thead><tbody><tr><td>谈薪参考（nego 只读增强）</td><td>EXT 990 薪资诉求 + EXT 1096 年预算 显示在谈判页；实机通过</td><td><strong>已实现+实机</strong>（<code>--salary-reference</code> 包 sha <code>fe1a95a7…</code>）</td><td><code>build/research_notes/2027-01-01_谈薪参考_只读实机验收.md</code></td></tr><tr><td>rider_edit（属性编辑 opt-in）</td><td>写 <code>DYN_cyclist</code> 5 对 charac/limit 列，键 <code>IDcyclist</code>（强推断），异值才写+DB_SYNC</td><td>已实现（9 项单测）；<strong>待实机</strong>（行键、刷新）</td><td><code>docs/NATIVE_RIDER_EDIT.md</code></td></tr><tr><td>训练排程写入取证</td><td>6 个 EXT（1297–1302）与 <code>0xDA08</code> 存储/编解码已定位；<strong>直写列会被旧向量覆盖（强推断）</strong>，不做写入</td><td>结论性否定，只留笔记</td><td><code>docs/NATIVE_TRAINING_WRITE.md</code></td></tr><tr><td>外卡追踪 <code>waika</code>（Top2）</td><td><code>DYN_team_race</code> 0x2D01/02/03(3=保留,6=排除)/04；仪表盘入口可静态到；双键唯一匹配才显示</td><td>0-recon（未实现）；下一步先验 <code>0x2ADC</code> 句柄/索引与显示容量</td><td><code>mod-dev/notes/waika/</code></td></tr><tr><td>技能预览 <code>skill</code>（Top3）</td><td>1276 参数=技能标识、返回等级（强推断，槽 0x4E4 证据最强）；行键 0xDA01↔IDcyclist 未解决</td><td>0-recon；只保留原生 PComp，暂不做等级</td><td><code>mod-dev/notes/skill/</code></td></tr><tr><td>原生 UI <code>native-ui</code></td><td><strong>强推断</strong>可在无障碍选项页用 VM 多挂一行 <code>_TitleOption</code>（复用原版模板+挂载，不改 DLL）；独立窗口/新页面未证</td><td>0-recon；已起 1-impl 会话（21:14，未验收）</td><td><code>mod-dev/notes/native-ui/</code></td></tr><tr><td>候选机制清单</td><td>9 个候选 + Top3（谈薪/外卡/技能）；7 模块已接入（challenge/nego/config_tweak/skill_assist/training_assist/rider_radar/rider_edit）</td><td>文档</td><td><code>docs/SUPERMOD_NEXT_MODULES.md</code></td></tr></tbody></table></div>
+<h2 id="2-逐主题要点">2. 逐主题要点</h2>
+<h3 id="2-1-谈薪参考-唯一实机新增功能-">2.1 谈薪参考（唯一实机新增功能）</h3>
+<ul>
+<li><code>[直接]</code> 调用点：<code>NewProCyclist_FicheContract</code> 的 <code>0x41EC0D</code> 调 <code>GetMyProCyclist 0x8AABF</code>，<code>0x41EC14</code>（文件 <code>0x50FF94</code>）<code>0fde0300000100</code> = EXT 990(1)；<code>BilanFinance_CreateFinanceGraph</code> 的 <code>0x2C5946→0x8AA91(内调 EXT 1053 0x8AAA7)</code>、<code>0x2C594D</code> 压 1 调 <code>1239 AddYear</code>、<code>0x2C5964</code>（文件 <code>0x3B6CE4</code>）<code>0f480400000200</code> = EXT 1096(2)，顺序=车队、YMD；另两处 <code>0x2BD1A2</code>、<code>0x3A11F3</code>。</li>
+<li><code>[直接]</code> 实现：<code>nego</code> 的 <code>build_full_blocks/start</code> 从 <code>frame[2][0]</code> 取 <code>K_RIDER</code>，用 990 读入 <code>K_WDEM</code>；<code>emit_show_team</code>/<code>emit_show_salary</code> 拼参考文本；<code>supermod/build_super.py --salary-reference</code> 显式开关。pak <code>build/super-salary-20270101/PCM26Super_P.pak</code> sha256 <code>fe1a95a7fd6103dd25b37d30d97b33a49b90164ba15df9bb814f8f7fbc3ee690</code>；69 tests / 197 tests OK。</li>
+<li><code>[直接]</code> 实机两轮（<code>night_salary_20270101</code>、<code>night_salary_resume_20270101</code>）：现合同 316500 €/月、原生合同页 247000 €；Decathlon 诉求 247000 / 年预算 11026000，UAE 诉求 247000 / 年预算 16285000；恢复草稿报价 400000/车队月薪 340000/耐心 40/兴趣 110；存档 29/29 还原。</li>
+<li><code>[强推断]</code> 990 返回的是「月薪量级」，不是签约底价；1096 年预算 ≠ 剩余工资额度（实现按当前日期 1234() 传，未照抄财政图里的 +1 年）。</li>
+<li><code>[未解决]</code> 个人模式菜单未找到财政页 → 财政页/跨年未实机；退出期 <code>IsValidComponent</code> 断言仍待定性；两轮都出现进入概览时的 DIRTY FIX / IconTourBehavior 断言（谈判阶段无新断言）。</li>
+<li><code>[强推断]</code> 坑：游戏退出自动保存会改 <code>DYN_cyclist</code> 能力字段（5159 平路 90→85；早期 <code>.after</code> 也是 85，疑载入期限制，未隔离）。</li>
+</ul>
+<h3 id="2-2-rider_edit-车手属性编辑-opt-in-">2.2 rider_edit（车手属性编辑，opt-in）</h3>
+<ul>
+<li><code>[直接]</code> 表 <code>DYN_cyclist</code>（SETTABLE 3071，VA <code>0x18013E62B</code> / RVA <code>0x13E62B</code>；<code>build/schemamap_full.json</code> 比 <code>schemamap.txt:71</code> 全）；表选择器 <code>global[0x377]=0x0BFF</code>。</li>
+<li><code>[直接]</code> 5 对列选择器：<code>charac_i_plain 0xB22</code>/<code>limit_i_plain 0xB24</code>、<code>mountain 0xB25/0xB27</code>、<code>timetrial 0xB2E/0xB30</code>、<code>sprint 0xB34/0xB36</code>、<code>hill 0xB43/0xB45</code>（十进制 2850/2852/2853/2855/2862/2864/2868/2870/2883/2885）；<code>value_f_potentiel 0xBA1</code> 是浮点列不进白名单；0..85 是模块输入限制（不证明 VM 截断）。</li>
+<li><code>[直接]</code> 行键：<code>global[0x282]=(2,1)</code>；平路读 VM <code>0x8D557</code>（<code>g[0x394]=0xB22</code>，Join/2，<code>0x8D579</code> 调 <code>0fef0000000300</code>=Join_iGet）；同表原写 VM <code>0x27E929</code>（<code>g[0x2ADE]</code>、<code>g[0x37C]=0xB04</code>、<code>0x27E95D: 0ff60000000400</code> 4 参 Join）——Phase156 记录 4 参为 Join/行模式/行参数/整数值。</li>
+<li><code>[强推断]</code> 行参数 = <code>IDcyclist</code>（<code>K_RIDER</code> 读 <code>0xB04</code>）；<code>cjoin</code> 已按列 Join，无须再 Join 表。</li>
+<li><code>[直接]</code> 同步：VM <code>0x24DFA9</code> 为 <code>0fb10000000100</code>（<code>g[0x2ADE]</code> 后 <code>01</code>）；批写后 <code>db_sync</code>（<code>supermod/services.py:112</code>），仅差异才写。</li>
+<li><code>[未解决]</code> 空列或行 -1 会跳过写、外层返回值不表示成功；仪表盘 <code>this</code> 未必是车手资料页 → 不发 <code>SetRiderId</code>（Chk 串 <code>0xA4B</code>）；资料页即时刷新未证（假设重开会重读）；实机未做。</li>
+<li>实现：<code>supermod/modules/rider_edit.py</code> 仅显式选用；<code>rider_edit.json</code> 单对象或数组，<code>rider_id</code> 正整数且唯一，未配置列不写，<code>enabled:0</code> 跳过。</li>
+</ul>
+<h3 id="2-3-训练排程写入取证-docs-native_training_write-md-结论-不做写入-">2.3 训练排程写入取证（<code>docs/NATIVE_TRAINING_WRITE.md</code>，结论=不做写入）</h3>
+<ul>
+<li><code>[直接]</code> 列：<code>DYN_procyclist</code> 表 <code>0xDAFF</code>、<code>value_bitfield_training 0xDA08</code>。</li>
+<li><code>[直接]</code> 6 个 EXT（包装器 RVA）：1297 <code>eGetProcyclistTrainingBlock(日期)</code> (ED050，1×6，VM 例 33245C)、1298 <code>iGetProcyclistTrainingBlockNbTimeSlot(日期)</code> (ED250，1×2，3326BE)、1299 <code>eGetProcyclistTrainingTimeSlot(日期,槽下标)</code> (ED530，2×3，332776)、1300 <code>eGetProcyclistTrainingCopyTimeSlot(块类型,槽下标)</code> (ED800，2×2，41BA2F；<strong>首参不是日期</strong>)、1301 <code>SetProcyclistTrainingBlock(日期,块类型)</code> (EDA40，2×2，4149B2/416570)、1302 <code>SetProcyclistTrainingTimeSlot(日期,槽下标,槽值)</code> (EDD30，3×2，41C6B8/41D1BF)。</li>
+<li><code>[直接]</code> 值域检查：块 0..4（EDBE6）、槽值 0..12（EDEA5）、日期 YMD（EDACA CheckDate，EDAD3 拆年月日）；<code>SetBlock 461BE0</code>、<code>SetTimeSlot</code> 写字节。</li>
+<li><code>[直接]</code> 存储两端：读 = <code>Training::NotifyLoadGame 459E48</code>（限模式 2，取常量池 <code>DA08</code> → <code>45A05E Access</code> → <code>GetStringData</code> → <code>DecodeTraining 463740</code>，是 <code>DecodeTraining</code> 唯一 E8 直调）；写 = <code>Training::NotifySaveDbServer 45A11A</code> → <code>Save 461460</code> → <code>EncodeTraining 4642A0</code> → <code>46156A Access</code> → <code>461585 SetStringData</code>。<code>globals[4AB]=(2,DA08)</code> 但代码无读取该 global。</li>
+<li><code>[强推断]</code> <strong>Dashboard 直接改 <code>0xDA08</code> 会在下次保存被内存旧向量覆盖</strong>：Compute/Clear（<code>0x1F5630/0x1F5D20</code>）不调 DecodeTraining；VM 410000–41FFFF 无 EXT 177 同步。</li>
+<li><code>[未解决]</code> 训练编辑是否必须显式同步、<code>DYN_procyclist</code> 主键列名、周范围/首组日期校验、拒绝时如何避免半写；未闭合前不注册规划器。</li>
+</ul>
+<h3 id="2-4-外卡追踪-waika-0-recon-top2-候选-未实现-">2.4 外卡追踪 <code>waika</code>（0-recon，Top2 候选；未实现）</h3>
+<ul>
+<li><code>[直接]</code> 表 <code>DYN_team_race</code>：表 <code>0x2DFF</code>、ID <code>0x2D00</code>；列 <code>fkIDteam 0x2D01</code>(g <code>0x5C1</code>)、<code>fkIDrace 0x2D02</code>(<code>0x5C2</code>)、<code>fkIDinvitation_state 0x2D03</code>(<code>0x5C3</code>)、<code>gene_ilist_roster 0x2D04</code>(<code>0x5C5</code>)；历史 DLL RVA <code>0x149ECC / 0x149F24 / 0x149F7C / 0x14A02C</code>（CheckColumn 0x139110）。</li>
+<li><code>[直接]</code> 原生日历读法：<code>Main_Page_Team_Calendar_FillNewStateTable 0x34051F–0x34053F</code> 用 <code>0x5C1</code> Join + <code>GetMySeasonTeamId()</code> → EXT 276；同式 <code>CreateFilteredRaceSubset 0x340D13–0x340D33</code>；辅助 <code>0x8AA91</code> 于 <code>0x8AAA7</code> 调 <code>0f1d0400000000</code> = EXT 1053 <code>GetHumanTeam()</code>。<code>CustomFieldPageTeamBestRank_Select 0xE462F/0xE4674</code> 用 <code>0x5C1/0x5C2</code>、同 <code>0x2ADC</code>、ref=1、frame4 行键。<code>iGetInvitationState 0x342C28</code> 分支，假支 <code>0x342C7B–0x342CA6</code> 用 <code>0x2ADC</code>+<code>0x5C3</code>+218(2)+ref=1+frame0+239(3)。</li>
+<li><code>[直接]</code> <strong>句柄坑</strong>：<code>InitDatabases 0x21363C/0x213653</code> 分别从 frame1/2 写 <code>0x2ADE</code>/<code>0x2ADC</code>；共享 <code>vm.cjoin</code> 固定 <code>0x2ADE</code>，原生日历两键读用 <code>0x2ADC</code> —— 两者来源不同，不能互换。</li>
+<li><code>[直接]</code> <code>FindTeamRaceKey 0x8B336</code>：<code>0x8B356</code> 用 <code>0x2ADC</code> 建子集，<code>0x8B458–0x8B4BB</code> 赛事、车队双条件，<code>0x8B4FC</code> 行数 0 → -1；<code>0x8B557–0x8B5C8</code> 非 1 报 <code>too many rows for query...</code>（运行时行为未核）。</li>
+<li><code>[直接]</code> 值：3 保留资格、6 排除参赛（M33-0006 记录写 3/写 6 为直接；中文释义属强推断）；<code>native 写 6 还清空 0x2D04</code> —— 单改状态不等价。</li>
+<li><code>[直接]</code> 仪表盘入口：<code>0x3330F8</code> = <code>4aaf380000</code>；<code>0x33311D</code> BuildComponentFromFile(<code>sp_career_dashboard</code>)、<code>0x33315C</code> SetInterface、<code>0x33317B</code> SetData；<code>0x3332D6</code> 调 EXT 1663 存 frame2；<code>0x3332F4/0x333409</code> 比较 <code>global 0x1E13</code>（=1）→ 真支 Squad/Planner（<code>0x333342/0x333457</code>），假支 ProcyclistPalmares/ProcyclistTraining（<code>0x333392/0x3334A7</code>）；<code>FireDoAction 0x8812F</code> 同判据（<code>STA_gamemode_Career</code> 0x88185 / <code>STA_gamemode_ProCyclist</code> 0x881E4）；<code>IsInProCyclistSoloMode 0x92E8E</code> 比较 <code>0x1E12</code>(2)。</li>
+<li><code>[未解决]</code> 入口早于原版模式查询，个人模式是否到达/返回值可靠；<code>0x2ADC</code> 上 ref=0 的跨列索引对齐与错误返回；显示容量（单框是否装得下全量）、弹框互斥、赛名映射（需另证赛事键→本地化名）。</li>
+<li>方案要点：只读；先验 <code>0x2ADC</code> 句柄上的双键匹配（ref=1 行键），无唯一匹配即整次放弃；<code>emit_open_box</code> 示例；模块名 <code>waika</code>，挂 <code>on_dashboard</code> wrap（<code>0x3330F8</code>），默认不随 <code>--module all</code> 装。</li>
+</ul>
+<h3 id="2-5-技能预览-skill-0-recon-top3-候选-未实现-">2.5 技能预览 <code>skill</code>（0-recon，Top3 候选；未实现）</h3>
+<ul>
+<li><code>[直接]</code> EXT 1271 共 5 处调用（均 <code>0ff70400000000</code>）：<code>PageFooter_OnSkillUpdate 0x3E9F1C</code>、<code>ProCyclist_SkillTree_Refresh 0x42E8EE</code>、<code>ClickId 0x42F172</code>、<code>Skill_SetSkillButtonState 0x43032B / 0x43040D</code>。</li>
+<li><code>[直接]</code> 原生余额显示：技能树 <code>Refresh 0x42E8B0</code>，<code>0x42E8EE</code> 读 1271 → frame2；<code>0x42E959</code> 取它、<code>0x42E962 itoa</code>、<code>0x42E969 ReplaceLocalizationTag 332(3)</code> 写 <code>SkillPointsValue_Tag</code>；<code>0x42E797</code> 建页与 <code>0x42F1C4</code> ClickId 也有调 Refresh(1) 的分支。</li>
+<li><code>[直接]</code> <strong>候选钩子 <code>0x42E971</code> = <code>484d000000</code>（5 字节）</strong>，在原生 pop 之后、下一条 <code>0x42E976</code>；若用 7 字节 EXT 窗口切片替换会缩短代码（<code>core.py</code> 的 wrap 应取 5 字节行号指令）。</li>
+<li><code>[直接]</code> EXT 1276 共 15 处（<code>0ffc0400000100</code>），前一条均为 glob；7 个槽初值与资源串：<code>0x4E4=1 icon-fitness</code>、<code>0x4E3=2 icon-mentalstrength</code>、<code>0x4E1=4 icon-charisma</code>、<code>0x4DC=9 icon-observation</code>、<code>0x4DB=11 icon-technic</code>、<code>0x4DA=12 icon-stealth</code>、<code>0x4D9=13 icon-superlead</code>；训练页 <code>0x41969E</code> 用 1276(槽 <code>0x4E4</code>) 后接 <code>SkillLevelValue_Tag</code> 显示；<code>SetMaterialFromSkill 0x4306A1</code> 同槽比较（<code>0x4306D8</code> 等）。</li>
+<li><code>[强推断]</code> 1276 参数 = 技能标识、返回等级（槽 <code>0x4E4</code> 证据最强）；图标串只是资源标识。</li>
+<li><code>[直接]</code> 表：<code>0xDAFF SetTable DYN_procyclist</code>、<code>0xDA01 CheckColumn value_i_pcomp</code>（DLL RVA 0x14386F）；<code>globals[0x4A9]</code> 初值 <code>0xDA01</code>，但未见直接读该槽的指令。</li>
+<li><code>[未解决]</code> <code>0xDA01</code> 行键与 <code>IDcyclist</code> 的关联（禁止猜 0/1/首行/车手 ID）；7 槽→命名行（<code>0xD700 IDskilltree</code> / <code>0xD70C gene_strID_skill_name</code> → Localize）逐项对应；1270(加/减点)/1275(购买) 语义与双扣风险（禁用）。</li>
+</ul>
+<h3 id="2-6-原生-ui-native-ui-0-recon-结论-最强路线是-b1-d-混合-">2.6 原生 UI <code>native-ui</code>（0-recon；结论=最强路线是 b1+d 混合）</h3>
+<ul>
+<li><code>[强推断]</code> <strong>可在现有选项页用 VM 多挂一行原生控件</strong>：<code>_TitleOption</code> 模板 + <code>BuildComponentFromFile</code>/<code>NewComponent</code>/<code>MountComponent</code> 原版先例齐全，首选无障碍选项页（有完整标题行先例），预计不改 DLL。</li>
+<li><code>[直接]</code> 调用链（VM / 文件偏移）：<code>NewDialbox 43481A</code> → <code>434AEC</code> NewDialbox_OptionMenu；<code>224188</code> <code>0f420100000100</code> BuildComponentFromFile（SID 2B29 → 串 <code>ho_option</code>）；<code>OptionMenu_BuildContent 224DDE</code> → <code>225200</code> OptionMenu_CreateTab；<code>OptionMenu_CreateTab 225097</code> → <code>225200</code> NewTabAccessibility；<code>NewTabAccessibility 22984F</code>：<code>229878</code> <code>0f340100000100</code> NewComponent、<code>2298D4</code> NewTitleOption、<code>2298E4</code> MountComponent、<code>22995A</code> NewDropdownOption、<code>22996A</code> MountComponent、<code>22999E</code> <code>0fb60100000300</code> MultiRes_StretchTo。</li>
+<li><code>[直接]</code> <code>NewTitleOption 227289</code>：<code>2272A9</code> BuildComponentFromFile（SID 2B40=<code>_TitleOption</code>）、<code>2272CC</code> ComponentFind（2B41=<code>Option_Caption</code>）、<code>2272E1</code> Localize（2B42=<code>Option_Tag</code>，15 字节 <code>00 05 42 2b 00 00 02 00 00 00 00 04 01 00 00</code>）、<code>2272E8</code> ReplaceLocalizationTag(3)；<code>OptionMenu_MountComponent 2271FA</code>：<code>227222</code> MountComponent、<code>22724C</code> MultiRes_MoveTo、<code>227262</code> MultiRes_RelPosYUnderCompoment；<code>RefreshAll 22699D</code> → <code>226A5E</code> SafeDeleteComponent；<code>Destroy 226FAF</code> → <code>2270CC</code> DeleteIntArray、<code>227189</code> Subset_Destructor；<code>NewButtonOption 2285BB</code> → <code>22864E</code> SetButtonBehavior。其他 SID：2B44=<code>_DescriptionOption</code>、2B52=<code>_DropdownOption</code>、C71=<code>inrace_info_popup</code>（<code>New_Inrace_Info_Popup 68DC4</code> → <code>68DE9</code> BuildComponentFromFile、<code>68E31</code> AddInterface、<code>68F14</code> ComponentFind）。</li>
+<li><code>[直接]</code> 外部函数静态调用点数（同 CHK，845,179 条指令）：306 NewObject 810、307 NewContainer 10、308 NewComponent 71（argc 1）、309 0 / 310 4 / 311 3 / 314 4、322 BuildComponentFromFile 332、336–341 各 0（含 <strong>337 SetWidgetInterface 0</strong>）、348 DeleteComponent 6、349 SetInterface 124、351 AddInterface 313、354/355/510 各 0、371 ComponentFind 3696、412 MountComponent 3276、413 MountComponentWithId 0、414 UnmountComponent 8、490 Gui_Post 12849。</li>
+<li><code>[直接]</code> 资源侧：<code>pakchunk1-Windows.pak</code> 的 <code>PCM/Content/Gui/Components/</code> 下 <code>_DescriptionOption.xml</code>(21913)、<code>_DropdownOption.xml</code>(21915)、<code>_TitleOption.xml</code>(21998)、<code>ho_option.xml</code>(22065)、<code>inrace_info_popup.xml</code>(22067)；<code>all_nor.xml</code>(3197) 是 TextureAtlas。</li>
+<li><code>[未解决]</code> 模板 XML 正文未取到、pak 清单无 Build 绑定、覆盖优先级/后缀拼接/缓存/签名；选项、员工、消息框以外的渲染宿主与 UMG 归属；独立窗口/新页面/新控件类型（需 DLL 改动，暂缓）；父子所有权/卸载/焦点/重复挂载。</li>
+<li><code>[直接]</code> <strong>DLL 散列三组互不相等、禁止平移地址</strong>：26869579 历史 <code>1ab4170a…</code>；27476508 的 M/N 索引 <code>0f636ec2…</code>；汉化原版 <code>0x7321bcef…</code>（本地 <code>build-fix-27476508/GameCyclingDLL_Master.original.dll</code> 实算相符）；Chk <code>3a5c8b49…</code> 三者共用（27476508 目标基线）。</li>
+<li>状态：21:14 已起 <code>native-ui-1-impl</code> 会话（<code>mod-dev/dev-runs/native-ui-1-impl-20270101-211438</code>），未验收。</li>
+</ul>
+<h3 id="2-7-其他-只索引-未逐条重述-">2.7 其他（只索引，未逐条重述）</h3>
+<ul>
+<li><code>docs/SUPERMOD_NEXT_MODULES.md</code>：已接入 7 模块（challenge、nego，opt-in：config_tweak、skill_assist、training_assist、rider_radar、rider_edit；<code>--module all</code> 六环链）；候选 9 项 + Top3（谈薪参考/外卡只读/技能预览）；「不建议先做」：1157/1158/1590/1591 比赛指令与努力度、1270/1275 技能购买、0xDA08 排程写入。</li>
+<li><code>build/research_notes/2027-01-01_质量升档研究.md</code>、<code>2027-01-01_交接词.md</code>（农场停机与凭据运营，非机制）；<code>docs/SUPERMOD_USAGE.md</code>/<code>ACCEPTANCE.md</code>（使用/验收手册类）。</li>
+<li><code>mod-dev/notes/coach/</code>、<code>mod-dev/notes/training/</code>：33–94 B 空壳（20:06 起的 0-recon 被手动终止，无产出）；<code>mod-dev/dev-runs/*/prompt.md</code> 为任务书。</li>
+</ul>
+<h2 id="3-与主摘要-w-路精编的对接-回填建议-">3. 与主摘要 / W 路精编的对接（回填建议）</h2>
+<ol>
+<li><strong>新增表/列号</strong>（<code>NATIVE_RESEARCH_DIGEST</code> 附录可用）：<code>DYN_team_race</code> 0x2D01 fkIDteam / 0x2D02 fkIDrace / 0x2D03 fkIDinvitation_state / 0x2D04 gene_ilist_roster；<code>DYN_procyclist</code> 0xDAFF 表 / 0xDA01 value_i_pcomp / 0xDA08 value_bitfield_training；<code>DYN_cyclist</code> 0xB22/0xB24、0xB25/0xB27、0xB2E/0xB30、0xB34/0xB36、0xB43/0xB45（charac/limit 五对）。</li>
+<li><strong>新增 EXT 参数证据</strong>：1297 argc1、1298 argc1、1299 argc2、1300 argc2、1301 argc2、1302 argc3（<code>NATIVE_TRAINING_WRITE</code> 表）；990(1)、1096(2)、1053(0)、1663(0)、1271(0)、1276(1)；与 W04/W12 EXT 参数槽档案可交叉（W04 覆盖 1271/1276 等）。</li>
+<li><strong>坑（补进 §18 / 主摘要「坑与禁忌」）</strong>：</li>
+<li>三组 DLL 散列不同（<code>1ab4170a</code> / <code>0f636ec2</code> / <code>7321bcef</code>），地址不得跨版本平移；Chk 可共用。</li>
+<li><code>0x2ADC</code>（原生日历/两键读）与 <code>0x2ADE</code>（共享 <code>cjoin</code>）不是同一个句柄来源。</li>
+<li><code>Dashboard 改 0xDA08</code> 可能被旧向量在保存时覆盖（强推断）；<code>Join</code> 写返回 0 不代表成功、行 -1/空列跳过写。</li>
+<li>技能树 1276 返回的「等级」与 7 个槽初值只是候选，不得做成枚举白名单；图标英文串不是技能名。</li>
+<li><code>native-ui</code> 的候选钩子是 5 字节 <code>484d000000</code>（<code>0x42E971</code>），别拿 7 字节 EXT 切片当 hook。</li>
+<li>退出期 <code>IsValidComponent</code> 断言、谈判前 DIRTY FIX/IconTourBehavior 断言：未定性，别当新回归。</li>
+<li><strong>可落地下一步</strong>（与 W17 的 DRILL 结论一致：缺指令窗口→现在有 <code>decode_linear</code> 逐指令手段）：外卡（补 <code>0x2ADC</code> 索引对齐+容量）、技能（<code>0x4E4→IDskilltree/0xD70C</code> 逐项闭合）、native-ui（模板 XML 正文/挂载参数）。</li>
+</ol>
+<h2 id="4-未纳入本文件者">4. 未纳入本文件者</h2>
+<ul>
+<li><code>docs/RESEARCH_DIGEST_20270101.md</code>（W 路 4,939 篇）与 <code>docs/NATIVE_RESEARCH_DIGEST.md</code> §18 已是独立交付，不重复。</li>
+<li><code>build/research_notes/2027-01-01_pirten<em>.txt</code>（申诉/日志证据，凭据运营）、<code>mod-dev/HANDOFF_PROMPT.md</code>、<code>mod-dev/WORKFLOW.md</code>、<code>dev-runs/</em>/prompt.md</code>（流程/任务书）、<code>docs/lanes/*</code>（基线归档，未变）。</li>
+</ul>
+</article>
+</main>
+<footer class="foot">PCM26 Research Archive · 研究文档 · <a href="../">返回档案首页</a></footer>
+</body>
+</html>
