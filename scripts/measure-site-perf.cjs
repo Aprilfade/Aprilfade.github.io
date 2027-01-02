@@ -29,8 +29,9 @@ async function sample(browser, route, width, height, dpr) {
     });
     await page.goto(new URL(route, origin).href, { waitUntil: 'networkidle' });
     if (route === '/') {
+      // 首页已改版：核心脚本为 integration.js 与 site.js（均带版本查询串）。
       await page.waitForFunction(() => performance.getEntriesByType('resource')
-        .some(e => e.name.endsWith('/site-enhancements.js')));
+        .some(e => /\/assets\/(?:integration|site)\.js$/.test(new URL(e.name).pathname)));
     }
     const result = await page.evaluate(() => {
       const [nav] = performance.getEntriesByType('navigation');
