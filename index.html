@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN" dir="ltr">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f6f0e1" id="themeColorMeta">
-<meta name="description" content="伴星不摸鱼的提瓦特旅者档案：原神风格个人主页，记录 PCM26 逆向研究、游戏 Mod 开发、技术探索与旅途足迹。">
+<meta name="description" content="伴星不摸鱼的提瓦特旅者档案：原神风格个人主页，记录 PCM26 逆向研究、游戏 Mod 开发、技术探索与旅行足迹。">
 <meta name="author" content="Aprilfade">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
@@ -21,11 +22,6 @@
 <meta name="twitter:title" content="伴星不摸鱼 · 提瓦特旅者档案">
 <meta name="twitter:description" content="原神风格个人空间 · PCM26 逆向研究 · 游戏机制探索">
 <link rel="canonical" href="https://aprilfade.github.io/">
-<link rel="alternate" hreflang="zh-CN" href="./">
-<link rel="alternate" hreflang="en" href="./en/">
-<link rel="alternate" type="application/rss+xml" title="全站更新 RSS" href="./feed.xml">
-<link rel="alternate" type="application/rss+xml" title="更新志 RSS" href="./changelog/feed.xml">
-<link rel="alternate" type="application/rss+xml" title="PCM26 发布与下载 RSS" href="./releases/feed.xml">
 <title>伴星不摸鱼 · 提瓦特旅者档案</title>
 <script type="application/ld+json">
 {
@@ -55,22 +51,32 @@
 }
 </script>
 <link rel="icon" href="./favicon.png" type="image/png">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="preload" as="image" href="./assets/lumine.webp"
-      imagesrcset="./assets/lumine-561.webp 561w, ./assets/lumine.webp 935w"
-      imagesizes="(max-width: 640px) 273px, (min-width: 1800px) clamp(437px, 33.51vh, 639px), 499px"
-      fetchpriority="high">
+<link rel="preload" as="image" href="./assets/lumine.webp" fetchpriority="high">
 <link rel="apple-touch-icon" href="./avatar.jpg">
 
-<link rel="stylesheet" href="./assets/site.css" fetchpriority="high">
-<script src="./assets/site.js" defer></script>
-<script src="./assets/pwa-register.js" defer></script>
-  <link rel="stylesheet" href="./assets/command-palette.css"><script src="./assets/command-palette.js" defer></script>
-  <link rel="stylesheet" href="./assets/print.css" media="print">
+<link rel="stylesheet" href="./assets/site.css?v=1009" fetchpriority="high">
+<style>
+  /* Keep the document usable even if neither external bundle arrives. */
+  #introScreen[hidden],
+  body:not([data-region]) .region-selector,
+  body:not([data-mode]) :is(.archive-actions,.chronicle-tools,.timeline-toggle,.constellation,
+    .constellation-caption,.element-dock,.mode-choice,#paimon,.paimon-hint,#paimonCompanion,
+    #companionBubble,#top,#waypointPanel,#codexModal) { display: none !important; }
+  body:not([data-mode]) .wrap { overflow-wrap: anywhere; }
+  body:not([data-mode]) img { max-width: 100%; }
+  :where(body:not([data-mode]) svg:not([width])) { width: 1em; height: 1em; }
+  :where(body:not([data-mode]) :is(#primaryNavLinks,#socials) a) { display: inline-flex; padding: 8px 4px; }
+  body:not([data-mode]) .archive-detail-link { display: flex; width: fit-content; min-height: 44px; align-items: center; }
+  body:not([data-mode]) .reveal { opacity: 1; transform: none; }
+  body:not([data-mode]) .timeline-more { grid-template-rows: 1fr; }
+  body:not([data-mode]) :is(#navMenuToggle,.mode-toggle,#waypointTrigger) { visibility: hidden; }
+</style>
+    <script src="./assets/integration.js?v=2" defer></script>
+    <script src="./assets/site.js?v=1035" defer></script>
 </head>
 <body>
 <a class="skip-to-content" href="#main-content">跳至主要内容</a>
-<div class="intro-screen" id="introScreen" aria-hidden="true"><div class="intro-inner"><div class="intro-sigil"><span>✦</span></div><div class="intro-title">提瓦特旅者档案</div><div class="intro-sub">TEYVAT · TRAVELER ARCHIVE</div><div class="intro-progress"></div></div></div>
+<div class="intro-screen" id="introScreen" hidden aria-hidden="true"><div class="intro-inner"><div class="intro-sigil"><span></span></div><div class="intro-title">提瓦特旅者档案</div><div class="intro-sub">TEYVAT · TRAVELER ARCHIVE</div><div class="intro-progress"></div></div></div>
 
 
 <div class="region-atmosphere" aria-hidden="true"></div>
@@ -116,31 +122,27 @@
 
 
     <nav class="site-nav" aria-label="主导航">
-      <div class="nav-brand"><span class="nav-brand-mark"><span>✦</span></span><span>TEYVAT · TRAVELER ARCHIVE<span style="display:flex;gap:14px;font-size:13px;line-height:1.85;letter-spacing:1px">
-        <a href="./releases/" aria-label="发布 / 下载 · PCM26" style="color:inherit;text-underline-offset:3px">发布 / 下载</a>
-        <a href="./search.html" style="color:inherit;text-underline-offset:3px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> 站内搜索</a>
-        <span style="white-space:nowrap">中 / <a href="./en/" lang="en" hreflang="en" aria-label="English" style="color:inherit;text-underline-offset:3px">EN</a></span>
-      </span></span></div>
-      <div class="nav-actions"><button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNavLinks"><span class="nav-menu-icon" aria-hidden="true">☰</span><span class="nav-menu-label">探索目录</span></button><div class="nav-links" id="primaryNavLinks">
-        <a href="#home">首页</a><a href="#profile">角色档案</a><a href="#groups">传送锚点</a><a href="#archive">冒险记录</a><a href="#chronicle">研究年表</a><a href="./pcm26/">PCM26 档案</a><a href="./qqbot/">QQBot</a><a href="./ds-proxy/">鱼鱼猫场控</a><a href="./teyvat/">提瓦特</a><a href="./ai/">AI 工具</a><a href="#elements">元素共鸣</a>
-      </div><button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>切换夜晚</span></button><button class="mode-toggle visual-mode-toggle" id="visualModeToggle" type="button" aria-pressed="false"  aria-describedby="visualModeWarning" title="高负载视觉效果：可能增加设备发热、耗电与掉帧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 16l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z"/></svg><span>极致视觉：关闭</span></button><span id="visualModeWarning" hidden>高负载视觉效果，可能增加设备发热、耗电与掉帧。再次按下可关闭。</span></div></nav>
+      <div class="nav-brand"><span class="nav-brand-mark"><span></span></span><span>TEYVAT · TRAVELER ARCHIVE</span></div>
+      <div class="nav-actions"><button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNavLinks"><span class="nav-menu-icon" aria-hidden="true"></span><span class="nav-menu-label">探索目录</span></button><div class="nav-links" id="primaryNavLinks">
+        <a href="#home">首页</a><a href="#profile">角色档案</a><a href="#groups">传送锚点</a><a href="#archive">冒险记录</a><a href="#chronicle">研究年表</a><a href="./pcm26/">PCM26 档案</a><a href="#elements">元素共鸣</a>
+      </div><button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>夜间模式</span></button><button class="mode-toggle visual-mode-toggle" id="visualModeToggle" type="button" aria-pressed="false"  aria-describedby="visualModeWarning" title="高负载视觉效果：可能增加设备发热、耗电与掉帧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 16l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z"/></svg><span>极致视觉：关闭</span></button><span id="visualModeWarning" hidden>高负载视觉效果，可能增加设备发热、耗电与掉帧，再次按下可关闭</span></div></nav>
     <div class="starfield" id="starfield" aria-hidden="true"></div>
 
 <div class="waypoint-bar">
   <button class="waypoint-trigger" id="waypointTrigger" type="button" aria-expanded="false" aria-controls="waypointPanel">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15M12 9l2 2-2 2-2-2z"/></svg>
-    <span>开启提瓦特传送地图</span><span aria-hidden="true">✦</span>
+    <span>提瓦特传送地图</span><span aria-hidden="true">✦</span>
   </button>
 </div>
 <div class="waypoint-panel" id="waypointPanel" role="navigation" aria-label="提瓦特传送锚点" aria-hidden="true">
   <div class="waypoint-heading">TEYVAT WAYPOINT ATLAS · 传送锚点</div>
   <div class="waypoint-grid">
-    <a class="waypoint-link" href="#home" data-waypoint="home"><span class="waypoint-glyph">风</span><span class="waypoint-copy"><b>蒙德 · 起始之风</b><small>旅行者首页 / 初次相遇</small></span></a>
-    <a class="waypoint-link" href="#archive" data-waypoint="archive"><span class="waypoint-glyph">岩</span><span class="waypoint-copy"><b>璃月 · 冒险委托</b><small>项目档案 / 正在进行</small></span></a>
-    <a class="waypoint-link" href="#chronicle" data-waypoint="chronicle"><span class="waypoint-glyph">雷</span><span class="waypoint-copy"><b>稻妻 · 永恒记录</b><small>研究年表 / Phase 纪事</small></span></a>
-    <a class="waypoint-link" href="#profile" data-waypoint="profile"><span class="waypoint-glyph">草</span><span class="waypoint-copy"><b>须弥 · 智慧之树</b><small>角色档案 / 探索专长</small></span></a>
-    <a class="waypoint-link" href="#groups" data-waypoint="groups"><span class="waypoint-glyph">水</span><span class="waypoint-copy"><b>枫丹 · 枢纽之城</b><small>常用链接 / 外部世界</small></span></a>
-    <a class="waypoint-link" href="#elements" data-waypoint="elements"><span class="waypoint-glyph">火</span><span class="waypoint-copy"><b>纳塔 · 元素共鸣</b><small>七元素 / 主题切换</small></span></a>
+    <a class="waypoint-link" href="#home" data-waypoint="home"><span class="waypoint-glyph"></span><span class="waypoint-copy"><b>蒙德 · 起始之风</b><small>旅行者首页 / 初次相遇</small></span></a>
+    <a class="waypoint-link" href="#archive" data-waypoint="archive"><span class="waypoint-glyph"></span><span class="waypoint-copy"><b>璃月 · 冒险委托</b><small>精选仓库 / 项目档案</small></span></a>
+    <a class="waypoint-link" href="#chronicle" data-waypoint="chronicle"><span class="waypoint-glyph"></span><span class="waypoint-copy"><b>稻妻 · 永恒记录</b><small>研究年表 / Phase 纪事</small></span></a>
+    <a class="waypoint-link" href="#profile" data-waypoint="profile"><span class="waypoint-glyph"></span><span class="waypoint-copy"><b>须弥 · 智慧之树</b><small>角色档案 / 探索专长</small></span></a>
+    <a class="waypoint-link" href="#groups" data-waypoint="groups"><span class="waypoint-glyph"></span><span class="waypoint-copy"><b>枫丹 · 枢纽之城</b><small>常用链接 / 外部世界</small></span></a>
+    <a class="waypoint-link" href="#elements" data-waypoint="elements"><span class="waypoint-glyph"></span><span class="waypoint-copy"><b>纳塔 · 元素共鸣</b><small>七元素 / 主题切换</small></span></a>
   </div>
   <div class="region-selector"><div class="region-title">NATION ATMOSPHERE · 选择国度氛围</div><div class="region-options" role="group" aria-label="切换提瓦特国度氛围">
 <button class="region-choice" type="button" data-region-choice="mondstadt" aria-pressed="true" style="--swatch:#82a98c"><i></i>蒙德</button>
@@ -150,12 +152,12 @@
 <button class="region-choice" type="button" data-region-choice="fontaine" aria-pressed="false" style="--swatch:#78a9bb"><i></i>枫丹</button>
 <button class="region-choice" type="button" data-region-choice="natlan" aria-pressed="false" style="--swatch:#c77c59"><i></i>纳塔</button>
 <button class="region-choice" type="button" data-region-choice="snezhnaya" aria-pressed="false" style="--swatch:#8caec6"><i></i>至冬</button>
-</div><p class="region-status" id="regionStatus" role="status" aria-live="polite" aria-atomic="true">当前国度氛围：蒙德</p></div><p class="waypoint-note">选择一个锚点，即刻抵达对应档案区域</p>
+ </div><p class="region-status" id="regionStatus" role="status" aria-live="polite" aria-atomic="true">当前国度氛围：蒙德</p></div><p class="waypoint-note">选择一个锚点，即刻抵达对应档案区域</p>
 </div>
 
     <!-- ==================== Hero ==================== -->
     <main id="main-content" tabindex="-1" aria-label="主要内容">
-    <header class="hero" id="home">
+    <header class="hero" id="home" tabindex="-1" aria-labelledby="name">
 
       <div class="hero-text">
         <div class="eyebrow">
@@ -164,19 +166,22 @@
           <svg style="color:#bf9c63"><use href="#ic-gem"/></svg>
         </div>
         <h1 class="name" id="name">伴星不摸鱼</h1>
-        <div class="en" id="en"></div>
+        <div class="en" id="en">PAIMON &amp; LUMINE</div>
         <div class="divider"></div>
-        <p class="bio" id="bio"></p>
-        <div class="tags" id="tags"></div>
-        <nav class="socials" id="socials" aria-label="社交链接"></nav>
+        <p class="bio" id="bio">B站主播，写代码、玩游戏，也经常摸鱼。GitHub 上叫 Aprilfade。</p>
+        <div class="tags" id="tags">
+          <a class="tag" href="#repoTranslation" aria-label="游戏汉化，定位 pcm2026-zh 仓库">游戏汉化</a>
+          <a class="tag" href="#repoLive" aria-label="直播工具，定位 ds-proxy 仓库">直播工具</a>
+          <span class="tag">牛群</span>
+        </div>
+<nav class="socials" id="socials" tabindex="-1" aria-label="站主链接"><a class="social" href="https://space.bilibili.com/277755428" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📺</span><span>B站空间</span></a><a class="social" href="https://live.bilibili.com/1868172701" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🔴</span><span>直播间</span></a><a class="social" href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🐙</span><span>GitHub</span></a></nav>
       </div>
 
       <div class="art">
-        <img class="lumine" src="./assets/lumine.webp"
-             srcset="./assets/lumine-561.webp 561w, ./assets/lumine.webp 935w"
-             sizes="(max-width: 640px) 273px, (min-width: 1800px) clamp(437px, 33.51vh, 639px), 499px"
-             alt="原神角色荧的全身立绘" width="935" height="1200" loading="eager" fetchpriority="high" decoding="async">
-        <img class="paimon" id="paimon" src="./assets/paimon-badge.webp" alt="" width="288" height="288" role="button" tabindex="0" aria-label="呼唤派蒙，听她说话" title="点击派蒙，听她说话" aria-controls="bubble" aria-expanded="false" loading="eager" fetchpriority="low" decoding="async">
+        <img class="lumine" src="./assets/lumine.webp" alt="原神角色荧的全身立绘" width="935" height="1200" loading="eager" fetchpriority="high" decoding="async">
+        <div class="hero-art-fallback" id="heroArtFallback" role="status" hidden>主视觉暂不可用，仍可通过下方入口继续探索</div>
+        <noscript><div class="hero-art-fallback hero-art-fallback-noscript" role="status">&#20027;&#35270;&#35273;&#26410;&#21152;&#36733;&#26102;&#65292;&#20173;&#21487;&#36890;&#36807;&#19979;&#26041;&#20837;&#21475;&#32487;&#32493;&#25506;&#32034;&#12290;</div></noscript>
+        <img class="paimon" id="paimon" src="./assets/paimon-badge.webp" alt="" width="400" height="400" role="button" tabindex="0" aria-label="呼唤派蒙，听她说话" title="点击派蒙，听她说话" aria-controls="bubble" aria-expanded="false" loading="eager" fetchpriority="low" decoding="async">
         <div class="paimon-hint">CLICK PAIMON · 派蒙有话说</div>
         <svg class="nation-motif" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path data-nation-motif="mondstadt" d="M8 28Q28 8 48 28T88 28 M8 48Q28 28 48 48T88 48 M24 68Q48 48 72 68"/><path data-nation-motif="liyue" d="M48 8L88 48 48 88 8 48Z M48 22L74 48 48 74 22 48Z M8 48H88 M48 8V88"/><path data-nation-motif="inazuma" d="M54 8L22 52H46L38 88 76 40H52Z M12 18L24 30 M72 66L84 78"/><path data-nation-motif="sumeru" d="M48 86V20 M48 58Q8 56 12 18Q48 18 48 58 M48 44Q88 44 84 8Q48 8 48 44 M48 76Q76 76 82 52"/><path data-nation-motif="fontaine" d="M48 8Q20 42 20 56A28 28 0 0 0 76 56Q76 42 48 8Z M8 70Q28 58 48 70T88 70 M12 82Q30 72 48 82T84 82"/><path data-nation-motif="natlan" d="M48 8L60 32 82 20 76 46 90 62 62 66 48 88 34 66 6 62 20 46 14 20 36 32Z M48 30L62 56 48 72 34 56Z"/><path data-nation-motif="snezhnaya" d="M48 6V90 M12 27L84 69 M12 69L84 27 M36 14L48 26 60 14 M36 82L48 70 60 82 M12 42L28 36 26 20 M70 76L68 60 84 54 M12 54L28 60 26 76 M70 20L68 36 84 42"/></svg>
         <div class="traveler-seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.8 6.1L21 11l-6.2 2.9L12 20l-2.8-6.1L3 11l6.2-2.9L12 2z"/><path d="M18.5 16.5l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1 1.1-2.4z"/></svg><span>TRAVELER · 提瓦特旅者</span></div>
@@ -188,88 +193,76 @@
 
     
 
-<section class="traveler-profile reveal" id="profile" aria-label="旅行者角色档案">
+<section class="traveler-profile reveal" id="profile" tabindex="-1" aria-label="旅行者角色档案">
   <div class="profile-identity">
-    <div class="profile-rarity">✦ TRAVELER DOSSIER ✦</div>
-    <h2 class="profile-name">伴星不摸鱼</h2>
+    <div class="profile-rarity">TRAVELER DOSSIER</div>
+    <h2 class="profile-name"><img class="profile-avatar" src="./avatar.jpg" alt="" width="52" height="52" loading="lazy" decoding="async">伴星不摸鱼</h2>
     <div class="profile-title">星海旅者 · Teyvat Explorer</div>
-    <p class="profile-desc">穿行于游戏世界与代码深处。以好奇心为罗盘，以证据为路标，记录每一次值得留下的探索。</p>
+    <p class="profile-desc">我是 Aprilfade，穿行于游戏世界与代码深处。以好奇心为罗盘，以证据为路标，记录每一次值得留下的探索。</p>
   </div>
   <div class="profile-details">
     <div class="profile-field"><small>ELEMENTAL AFFINITY</small><strong id="profileElement">风 · ANEMO</strong><span>当前共鸣元素</span></div>
     <div class="profile-field"><small>ADVENTURE PATH</small><strong>逆向研究</strong><span>主要探索方向</span></div>
     <div class="profile-field"><small>CRAFT</small><strong>GAME SYSTEMS</strong><span>游戏机制与底层结构</span></div>
-    <div class="profile-field"><small>COMPANION</small><strong>派蒙 & 荧</strong><span>旅途同行者</span></div>
+    <div class="profile-field"><small>COMPANION</small><strong>派蒙 &amp; 荧</strong><span>旅行同行者</span></div>
   </div>
   <div class="constellation" role="group" aria-label="命之座式探索方向">
     <div class="constellation-heading">EXPLORATION CONSTELLATION <span>探索星图</span></div>
-    <button class="constellation-node" type="button" aria-pressed="false" data-caption="数据库结构与关系" aria-label="Ⅰ · 数据库结构与关系"><span>Ⅰ</span></button>
-    <button class="constellation-node" type="button" aria-pressed="false" data-caption="C++ 与原生调用链" aria-label="Ⅱ · C++ 与原生调用链"><span>Ⅱ</span></button>
-    <button class="constellation-node" type="button" aria-pressed="false" data-caption="脚本虚拟机与字节码" aria-label="Ⅲ · 脚本虚拟机与字节码"><span>Ⅲ</span></button>
-    <button class="constellation-node" type="button" aria-pressed="false" data-caption="原生 GUI 与数据绑定" aria-label="Ⅳ · 原生 GUI 与数据绑定"><span>Ⅳ</span></button>
-    <button class="constellation-node" type="button" aria-pressed="false" data-caption="游戏 Mod 与机制扩展" aria-label="Ⅴ · 游戏 Mod 与机制扩展"><span>Ⅴ</span></button>
-    <button class="constellation-node" type="button" aria-pressed="false" data-caption="AI 工具链与自动化" aria-label="Ⅵ · AI 工具链与自动化"><span>Ⅵ</span></button>
+    <button class="constellation-node" type="button" aria-pressed="false" data-caption="数据库结构与关系" data-work="research" aria-label="数据库结构与关系"><span>✦</span></button>
+    <button class="constellation-node" type="button" aria-pressed="false" data-caption="C++ 与原生调用链" data-work="research" aria-label="C++ 与原生调用链"><span>✦</span></button>
+    <button class="constellation-node" type="button" aria-pressed="false" data-caption="脚本虚拟机与字节码" data-work="research" aria-label="脚本虚拟机与字节码"><span>✦</span></button>
+    <button class="constellation-node" type="button" aria-pressed="false" data-caption="原生 GUI 与数据绑定" data-work="research" aria-label="原生 GUI 与数据绑定"><span>✦</span></button>
+    <button class="constellation-node" type="button" aria-pressed="false" data-caption="游戏 Mod 与机制扩展" data-work="mod" aria-label="游戏 Mod 与机制扩展"><span>✦</span></button>
+    <button class="constellation-node" type="button" aria-pressed="false" data-caption="AI 工具链与自动化" data-work="ai" aria-label="AI 工具链与自动化"><span>✦</span></button>
   </div>
-  <div class="constellation-caption" id="constellationCaption" aria-live="polite">点亮一枚星座，查看探索方向</div>
+  <div class="constellation-caption" aria-live="polite" aria-atomic="true">
+    <span id="constellationCaption">点亮一枚星座，查看探索方向与相关作品</span>
+    <button type="button" id="constellationProject" hidden>查看关联项目</button>
+  </div>
 </section>
 
     <!-- ==================== 导航 ==================== -->
-    <div id="groups" tabindex="-1" aria-label="常用链接与传送锚点"></div>
+    <div id="groups" tabindex="-1" aria-label="常用链接与传送锚">
+      <section class="no-script-fallback" aria-labelledby="noScriptHeading">
+        <h2 id="noScriptHeading">常用链接与传送锚点</h2>
+        <ul>
+          <li><a href="https://space.bilibili.com/277755428">B站空间</a></li>
+          <li><a href="https://live.bilibili.com/1868172701">直播间</a></li>
+          <li><a href="https://github.com/Aprilfade">GitHub</a></li>
+          <li><a href="https://qm.qq.com/q/OmrpWdLpey">牛群</a></li>
+          <li><a href="https://live.bilibili.com/">B站直播</a></li>
+          <li><a href="https://www.bilibili.com/">B站首页</a></li>
+          <li><a href="https://www.deepseek.com/harness/">DeepSeek</a></li>
+          <li><a href="https://github.com/renmu123/biliLive-tools">biliLive-tools</a></li>
+          <li><a href="https://obsproject.com/">OBS Studio</a></li>
+          <li><a href="https://github.com/LizardByte/Sunshine">Sunshine</a></li>
+          <li><a href="https://docs.github.com/pages">GitHub Pages</a></li>
+        </ul>
+      </section>
+    </div>
 
 
-    <section class="premium-section reveal" id="archive">
+
+    <section class="premium-section reveal" id="archive" tabindex="-1" aria-labelledby="archiveHeading">
       <div class="section-kicker">ADVENTURE RECORDS · 旅者档案</div>
-      <h2 class="section-heading">正在进行的冒险</h2>
-      <p class="section-sub">每一次探索，都是通往未知的传送锚点 <a href="./qqbot/">QQBot · QQ 群机器人 <span aria-hidden="true">↗</span></a> <a href="./ds-proxy/">鱼鱼猫场控 · ds-proxy <span aria-hidden="true">↗</span></a> <a href="./teyvat/">提瓦特 · 主线剧情 <span aria-hidden="true">↗</span></a> <a href="./bililive/">biliLive-tools · 录播与切片 <span aria-hidden="true">↗</span></a> <a href="./exesystem/">EXEsystem · 在线考试 <span aria-hidden="true">↗</span></a></p>
-      <nav class="section-sub" aria-label="微缩作品"><a href="./works/catalog.html">作品目录 <span aria-hidden="true">↗</span></a>　<a href="./works/">微缩图鉴 · 代码建模 <span aria-hidden="true">↗</span></a>　<a href="https://aprilfade.github.io/bikes-and-teyvat-models/">建模子站 · 17 件 <span aria-hidden="true">↗</span></a></nav>
-      <nav class="section-sub" aria-label="站点更新" id="news">
-        <div class="news-heading"><h3>最新动态</h3><a href="./changelog/">更新志 · 版本与子站动态 <span aria-hidden="true">↗</span></a></div>
-        <!-- site-news:start -->
-        <ol>
-          <li><time datetime="2027-01-01">2027-01-01</time><span>更新志</span><a href="./changelog/#sitemap">站点地图新增七个地址</a></li>
-          <li><time datetime="2026-12-20">2026-12-20</time><span>更新志</span><a href="./changelog/#v0.6.0">v0.6.0 从图谱关系追到原始记录</a></li>
-          <li><time datetime="2026-12-19">2026-12-19</time><span>更新志</span><a href="./changelog/#v0.5.0">v0.5.0 找出搁置了两周的任务</a></li>
-          <li><time datetime="2026-12-19">2026-12-19</time><span>更新志</span><a href="./changelog/#v0.4.0">v0.4.0 给研究记录添上下一步计划</a></li>
-          <li><time datetime="2026-12-19">2026-12-19</time><span>更新志</span><a href="./changelog/#v0.2.0">v0.2.0 切换国度，派蒙也换了台词</a></li>
-        </ol>
-        <!-- site-news:end -->
-      </nav>
-      <nav class="section-sub" aria-label="站点说明"><a href="./colophon/">这座站怎么搭的 <span aria-hidden="true">↗</span></a></nav>
-      <div class="archive-grid">
-        <article class="archive-card" data-mark="風">
-          <div class="archive-type">RESEARCH · 01 / GAME SYSTEMS</div><h3 class="archive-title">PCM26 逆向研究</h3>
-          <p class="archive-desc">从符号、调用链与运行时数据出发，逐步还原游戏核心系统与脚本执行机制。</p>
-          <div class="project-meta"><span class="project-chip">PDB / DLL</span><span class="project-chip">C++ RE</span><span class="project-chip">SCRIPT VM</span></div>
-          <details><summary>展开研究方向</summary><div class="archive-more">研究覆盖 Staff / Contract 业务链、数据库表与字段关系、脚本虚拟机外部函数注册，以及 GUI 数据绑定路径。以可验证证据理解原生机制。<a class="archive-detail-link" href="./pcm26/">进入 PCM26 研究档案 ↗</a></div></details>
-          <div class="archive-actions"><button class="project-open" type="button" data-project="research" aria-label="阅读项目档案 · PCM26 逆向研究">✧ 阅读项目档案</button></div>
-        </article>
-        <article class="archive-card" data-mark="✧">
-          <div class="archive-type">DEVELOPMENT · 02 / MODDING</div><h3 class="archive-title">PCM26 新机制 Mod</h3>
-          <p class="archive-desc">以原生游戏体验为目标，探索员工招聘、能力成长与合同管理等机制扩展。</p>
-          <div class="project-meta"><span class="project-chip">UNREAL ENGINE 5.6</span><span class="project-chip">GAMEPLAY</span><span class="project-chip">NATIVE UI</span></div>
-          <details><summary>展开项目目标</summary><div class="archive-more">优先研究员工招聘、员工能力与合同系统；尽可能融入游戏原生界面，先验证原生扩展路径，再考虑辅助式方案。</div></details>
-          <div class="archive-actions"><button class="project-open" type="button" data-project="mod" aria-label="阅读项目档案 · PCM26 新机制 Mod">✧ 阅读项目档案</button></div>
-        </article>
-        <article class="archive-card" data-mark="星">
-          <div class="archive-type">EXPLORATION · 03 / AI WORKFLOW</div><h3 class="archive-title"><a href="./ai/">AI 工具与自动化 <span aria-hidden="true">↗</span></a></h3>
-          <p class="archive-desc">我用 AI 读代码、梳理研究资料。项目里的 AI 还能回复弹幕、批改试卷。</p>
-          <div class="project-meta"><span class="project-chip">CODEX</span><span class="project-chip">DEEPSEEK API</span><span class="project-chip">AUTOMATION</span></div>
-          <details>
-            <summary>展开工具清单</summary>
-            <ul class="archive-more" id="aiTools">
-              <li><strong>Codex</strong> 帮我改代码并验证结果。</li>
-              <li><strong>DeepSeek API</strong> 帮我梳理长文。</li>
-              <li><strong>ds-proxy</strong> 自动回复直播间弹幕。</li>
-              <li><strong>EXEsystem</strong> 用 AI 批改试卷。</li>
-            </ul>
-          </details>
-          <div class="archive-actions"><button class="project-open" type="button" data-project="ai" aria-label="阅读项目档案 · AI 工具与自动化">✧ 阅读项目档案</button></div>
-        </article>
+      <div class="archive-heading">
+        <h2 class="section-heading" id="archiveHeading">冒险记录</h2>
+        <a href="#projectNotes">阅读项目档案 <span aria-hidden="true"></span></a>
+      </div>
+      <div id="archiveTools" role="search" aria-label="查找仓库和项目" hidden>
+        <label for="archiveSearch">查找仓库和项目</label>
+        <div class="archive-field">
+          <input id="archiveSearch" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="名称、用途、技术或进度" aria-describedby="archiveHint">
+          <button type="button" id="archiveClear">清空</button>
+        </div>
+        <span id="archiveCount" role="status" aria-atomic="true"></span>
+        <button type="button" id="archiveMore" hidden>查看更多项目</button>
+        <span id="archiveHint">试试 Aprilfade、Aprilfade/EXEsystem 或粘贴仓库地址 · 可查星图方向和项目档案内容 · 按 / 聚焦项目查找 · 回车定位首项 · Esc 清空 · 在阅读项目档案按钮间按 ↑ ↓ 移动</span>
       </div>
       <section class="repo-shelf" aria-labelledby="repoHeading">
         <div class="repo-heading">
           <h3 id="repoHeading">精选仓库</h3>
-          <a href="https://github.com/Aprilfade?tab=repositories" target="_blank" rel="noopener noreferrer">全部 GitHub 仓库 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Aprilfade?tab=repositories" target="_blank" rel="noopener noreferrer">全部 GitHub 仓库 <span aria-hidden="true"></span></a>
         </div>
         <div class="repo-grid">
           <a class="repo-link repo-story" href="https://github.com/Aprilfade/teyvat-archive" target="_blank" rel="noopener noreferrer">
@@ -284,24 +277,80 @@
             <strong>在线考试与学习管理</strong>
             <span>支持智能组卷、AI 批改与错题追踪。</span>
           </a>
-          <a class="repo-link repo-chat" href="https://github.com/Aprilfade/ds-proxy" target="_blank" rel="noopener noreferrer">
+          <a class="repo-link repo-chat" href="https://github.com/Aprilfade/ds-proxy" target="_blank" rel="noopener noreferrer" id="repoLive">
             <svg class="repo-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H10l-5 4v-4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM7 10v2m3-4v6m4-5v4m3-3v2"/></svg>
             <span class="repo-meta"><code>ds-proxy</code><small>Node.js</small><small>DeepSeek</small></span>
             <strong>鱼鱼猫代理</strong>
-            <span>为 B 站直播间提供弹幕管理和 AI 自动回复。</span>
+            <span>为 B 站直播间提供弹幕管理与 AI 自动回复</span>
           </a>
-          <a class="repo-link repo-ride" href="https://github.com/Aprilfade/pcm2026-zh" target="_blank" rel="noopener noreferrer">
+          <a class="repo-link repo-ride" href="https://github.com/Aprilfade/pcm2026-zh" target="_blank" rel="noopener noreferrer" id="repoTranslation">
             <svg class="repo-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 4-8h7l-5 8H5Zm6 0L8 5H6m13 11L15 4h4"/></svg>
             <span class="repo-meta"><code>pcm2026-zh</code><small>Python</small><small>Pillow</small></span>
             <strong>PCM 2026 汉化与派蒙助手</strong>
-            <span>简体中文补丁，附带赛事悬浮窗和实时战术面板。</span>
+            <span>简体中文补丁，附带赛事悬浮窗和实时战术面板</span>
           </a>
         </div>
       </section>
+      <h3 class="section-heading" id="projectNotes" tabindex="-1">正在进行的冒险</h3>
+      <p class="section-sub">每一次探索，都是通往未知的传送锚</p>
+      <div id="projectShelf" hidden>
+        <div class="shelf-controls">
+          <label>查看<select id="projectView" aria-label="查看项目范围">
+            <option value="">全部项目</option>
+            <option value="favorites">我的收藏</option>
+            <option value="recent">最近浏览</option>
+          </select></label>
+          <label>排序<select id="projectOrder" aria-label="排序方式">
+            <option value="">档案顺序</option>
+            <option value="name">名称升序</option>
+            <option value="name-desc">名称降序</option>
+          </select></label>
+          <button type="button" id="clearRecent" hidden>清空最近浏览</button>
+          <span id="shelfCount" role="status" aria-atomic="true"></span>
+        </div>
+        <p id="shelfNotice" role="status"></p>
+        <details id="projectDigest">
+          <summary>更新摘要</summary>
+          <p id="digestNotice"></p>
+          <dl id="digestEntries"></dl>
+        </details>
+      </div>
+      <script type="application/json" id="projectReleases">[]</script>
+      <a id="pcm26File" class="archive-detail-link" href="./pcm26/index.html">直接阅读 PCM26 研究档案（HTML）</a>
+      <div class="archive-grid">
+        <article class="archive-card" data-mark="" data-group="PCM26">
+          <div class="archive-type">01 · RESEARCH <span class="project-state">部分机制已验证</span></div>
+          <h4 class="archive-title">PCM26 逆向研究</h4>
+          <p class="archive-desc">追踪员工招聘与解雇流程。已定位 HireStaff 和 FireStaff，玩家主动解约的完整入口仍待确认。</p>
+          <div class="project-meta"><span class="project-chip">PDB / DLL</span><span class="project-chip">C++ RE</span><span class="project-chip">SCRIPT VM</span></div>
+          <details><summary>展开研究方向</summary><div class="archive-more">研究覆盖 Staff / Contract 业务链、数据库表与字段关系、脚本虚拟机外部函数注册，以及 GUI 数据绑定路径。以可验证证据理解原生机制。<a class="archive-detail-link" href="./pcm26/">进入 PCM26 研究档案</a></div></details>
+          <div class="archive-actions"><button class="project-open" type="button" data-project="research" aria-haspopup="dialog" aria-label="阅读项目档案，PCM26 逆向研究">阅读项目档案</button></div>
+          <a class="project-evidence" id="staffEvidence" href="#timelineDetails9">查看招聘与解雇的调用证据</a>
+        </article>
+        <article class="archive-card" data-mark="" data-group="PCM26">
+          <div class="archive-type">02 · MODDING <span class="project-state">原生界面扩展待验证</span></div>
+          <h4 class="archive-title">PCM26 新机制 Mod</h4>
+          <p class="archive-desc">探索在原生界面中扩展员工招聘、能力成长与合同管理。相关逆向研究已确认 GetThis 和 GetData 的数据路径。</p>
+          <div class="project-meta"><span class="project-chip">UNREAL ENGINE 5.6</span><span class="project-chip">GAMEPLAY</span><span class="project-chip">NATIVE UI</span></div>
+          <details><summary>展开项目目标</summary><div class="archive-more">优先研究员工招聘、员工能力与合同系统；尽可能融入游戏原生界面，先验证原生扩展路径，再考虑辅助式方案。</div></details>
+          <div class="archive-actions"><button class="project-open" type="button" data-project="mod" aria-haspopup="dialog" aria-label="阅读项目档案，PCM26 新机制 Mod">阅读项目档案</button></div>
+          <a class="archive-detail-link" href="./pcm26/index.html#progress">查看 Mod 进度</a>
+          <a class="project-evidence" id="bindingEvidence" href="#timelineDetails10">查看相关研究 · 原生界面数据绑定</a>
+        </article>
+        <article class="archive-card" data-mark="" data-group="AI 工具">
+          <div class="archive-type">03 · WORKFLOW <span class="project-state">探索</span></div>
+          <h4 class="archive-title">AI 工具与自动化</h4>
+          <p class="archive-desc">比较 Codex 与 DeepSeek API 在代码分析和重复任务中的效率与成本。本页未列出实测数据。</p>
+          <div class="project-meta"><span class="project-chip">CODEX</span><span class="project-chip">DEEPSEEK API</span><span class="project-chip">AUTOMATION</span></div>
+          <details><summary>展开探索方向</summary><div class="archive-more">关注模型协作、代码研究、自动化工作流与工具链整合，并持续比较不同方案的效率与成本。</div></details>
+          <div class="archive-actions"><button class="project-open" type="button" data-project="ai" aria-haspopup="dialog" aria-label="阅读项目档案，AI 工具与自动化">阅读项目档案</button></div>
+        </article>
+        <button type="button" id="projectReset" hidden>没有匹配的项目档案，清空查找并显示全部</button>
+      </div>
       <div class="project-status-board" aria-labelledby="projectStatusHeading">
         <div class="project-status-heading">
-          <div><div class="section-kicker">FIELD NOTES · EVIDENCE STATUS</div><h3 id="projectStatusHeading">研究进度与证据状态</h3></div>
-          <p>区分已验证机制、部分闭环与仍待验证的开发目标，不用未经证实的百分比包装进度。</p>
+          <div><div class="section-kicker">FIELD NOTES · EVIDENCE STATUS</div><h3 id="projectStatusHeading">PCM26 研究进度与证据状态</h3></div>
+          <p>区分已验证机制、部分闭环与仍待验证的开发目标，不用未经证实的百分比包装进度</p>
         </div>
         <div class="project-status-grid">
           <article class="status-entry is-verified">
@@ -310,24 +359,25 @@
             <span class="status-evidence">DYN_coach · DYN_scout · contract_cyclist</span>
           </article>
           <article class="status-entry is-verified">
-            <span class="status-label">已验证 · VERIFIED</span><h4>员工招聘与解雇链路</h4>
+            <span class="status-label">已验证 · VERIFIED</span><h4>员工招聘与解雇链</h4>
             <p>已定位 HireStaff、FireStaff、ConvertToStaff 与合同到期管理调用关系；解雇路径会清理车手教练关联。</p>
             <span class="status-evidence">HireStaff · FireStaff · ManageContractEnding</span>
           </article>
           <article class="status-entry is-verified">
             <span class="status-label">已验证 · VERIFIED</span><h4>脚本虚拟机与外部函数</h4>
-            <p>已解析 PCM.cxe 加载路径，并定位员工管理脚本外部函数及其原生包装入口。</p>
+            <p>已解析 PCM.cxe 加载路径，并定位员工管理脚本外部函数及其原生包装入口</p>
             <span class="status-evidence">PCM.cxe · VM · External Functions</span>
           </article>
           <article class="status-entry is-verified">
             <span class="status-label">已验证 · VERIFIED</span><h4>GUI 数据绑定基础</h4>
-            <p>已还原 GetThis、GetData 与 AddInterface 的关键数据路径，确认接口登记与业务数据对象的关系。</p>
+            <p>已还原 GetThis、GetData 与 AddInterface 的关键数据路径，确认接口登记与业务数据对象的关系</p>
             <span class="status-evidence">GetThis · GetData · AddInterface</span>
           </article>
           <article class="status-entry is-partial">
             <span class="status-label">部分闭环 · IN PROGRESS</span><h4>合同管理完整入口</h4>
             <p>已找到合同到期处理路径；玩家主动终止合同的完整入口仍需进一步确认。</p>
             <span class="status-evidence">Contract · ManageContractEnding</span>
+            <a class="contract-evidence" href="#timelineDetails9">查看合同到期证据 <span aria-hidden="true"></span></a>
           </article>
           <article class="status-entry is-next">
             <span class="status-label">待验证 · NEXT</span><h4>原生界面扩展与 Mod 落地</h4>
@@ -335,16 +385,16 @@
             <span class="status-evidence">Native UI · UE 5.6 · In-game Validation</span>
           </article>
         </div>
-        <div class="project-status-footnote"><span aria-hidden="true">✧</span> 证据优先：已定位不等于已实现，待验证事项会明确保留。</div>
+        <div class="project-status-footnote"><span aria-hidden="true"></span> 证据优先：已定位不等于已实现，待验证事项会明确保留。</div>
       </div>
     </section>
 
-    <section class="chronicle reveal" id="chronicle">
+    <section class="chronicle reveal" id="chronicle" tabindex="-1" aria-labelledby="chronicleHeading">
       <div class="section-kicker">RESEARCH CHRONICLE · 探索纪事</div>
-      <h2 class="section-heading">逆向研究足迹</h2>
+      <h2 class="section-heading" id="chronicleHeading">逆向研究足迹</h2>
       <p class="section-sub">以证据为路标，把复杂机制一点点照亮</p>
       <div class="chronicle-tools" aria-label="研究档案筛选">
-        <label class="chronicle-search" aria-label="搜索研究档案"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="chronicleSearch" type="search" enterkeyhint="search" inputmode="search" spellcheck="false" aria-label="搜索研究档案" placeholder="搜索 Phase、技术关键词或研究内容…" autocomplete="off" name="chronicleSearch"></label><div class="chronicle-shortcut">键盘快捷键 <kbd>/</kbd> 命令面板 · <kbd>Esc</kbd> 清空</div>
+        <label class="chronicle-search" aria-label="搜索研究档案"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="chronicleSearch" type="search" enterkeyhint="search" inputmode="search" spellcheck="false" aria-label="搜索研究档案" aria-describedby="searchPrivacy" placeholder="搜索 Phase、技术关键词或研究内容…" autocomplete="off" aria-keyshortcuts="/"></label><div class="chronicle-shortcut">键盘快捷键 <kbd>/</kbd> 搜索 · <kbd>Esc</kbd> 清空搜索词<div id="searchPrivacy">搜索词会出现在网址和浏览历史中。</div></div>
         <div class="chronicle-filters" role="group" aria-label="按研究领域筛选">
           <button class="chronicle-filter" type="button" data-filter="all" aria-pressed="true">全部记录</button>
           <button class="chronicle-filter" type="button" data-filter="database" aria-pressed="false">数据库</button>
@@ -355,22 +405,22 @@
         </div><div class="chronicle-count" id="chronicleCount" aria-live="off">显示 10 / 10 条研究记录</div>
       </div>
       <div class="timeline">
-        <article class="timeline-item" data-categories="database staff" data-search="phase 25 26 convert to staff coach firstname lastname birthdate fkIDteam fkIDregion dyn coach 数据库 员工 转职"><div class="timeline-phase">PHASE 25–26</div><div class="timeline-card"><span class="timeline-status">直接验证 · 字段与关系</span><h3>员工数据写入与数据库关系</h3><p>通过 ConvertToStaff 的字段读写序列，厘清教练姓名来源，并验证 coach 表关键字段与关联关系。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails1">查看研究细节</button><div class="timeline-more" id="timelineDetails1" aria-hidden="true" inert><div><p>直接证据包括 coach firstname/lastname 写入来源、birthdate、fkIDteam 与 fkIDregion 的字段编号，以及 CheckRelation 对应的 DYN_team、STA_region 关系。Phase 25 还修正了 Access 参数中行 ID 与列选择子的理解。</p></div></div><div class="timeline-tags"><span>STAFF</span><span>DATABASE</span><span>CONVERTTOSTAFF</span></div></div></article>
-        <article class="timeline-item" data-categories="vm" data-search="phase 40 pak v11 pcm cxe mountpoint database temp local officialrelease 脚本资源"><div class="timeline-phase">PHASE 40</div><div class="timeline-card"><span class="timeline-status">直接验证 · 资源索引</span><h3>PAK 与脚本资源定位</h3><p>解析 PAK v11 索引与挂载路径，定位 PCM.cxe 及数据库资源，为脚本虚拟机研究建立入口。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails2">查看研究细节</button><div class="timeline-more" id="timelineDetails2" aria-hidden="true" inert><div><p>确认 MountPoint 为 ../../../PCM/，索引包含 Content/Scripts/PCM.cxe，以及 DatabaseTemp.cdb、Local.cdb、OfficialRelease.cdb 等数据库资源记录。</p></div></div><div class="timeline-tags"><span>PAK V11</span><span>PCM.CXE</span><span>CDB</span></div></div></article>
-        <article class="timeline-item" data-categories="vm gui" data-search="phase 53 virtual machine loader chunk 02 20 30 40 loadinterface interface 虚拟机加载"><div class="timeline-phase">PHASE 53</div><div class="timeline-card"><span class="timeline-status">直接验证 · 加载结构</span><h3>虚拟机加载结构梳理</h3><p>确认根、VM 元素、接口条目与外部函数条目的关键 chunk 类型，修正早期结构假设。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails3">查看研究细节</button><div class="timeline-more" id="timelineDetails3" aria-hidden="true" inert><div><p>确认加载流程使用 chunk 类型 0x02、0x20、0x30、0x40；LoadInterface 读取接口数量并构建接口对象链，纠正此前对 0x47EA98 的误判。</p></div></div><div class="timeline-tags"><span>VM LOADER</span><span>CHUNK</span><span>INTERFACE</span></div></div></article>
-        <article class="timeline-item" data-categories="gui" data-search="phase 91 addinterface realloc array container gui memory interface 扩容"><div class="timeline-phase">PHASE 91</div><div class="timeline-card"><span class="timeline-status">直接验证 · 容器机制</span><h3>AddInterface 容器机制还原</h3><p>通过扩容与数组迁移代码确认 AddInterface 是容器扩容和接口数据登记流程，而非对象工厂。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails4">查看研究细节</button><div class="timeline-more" id="timelineDetails4" aria-hidden="true" inert><div><p>恢复 A/B 两组数组的扩容、realloc、旧数组释放与元素迁移过程，明确 AddInterface 的职责边界，避免把容器管理误认为业务对象创建。</p></div></div><div class="timeline-tags"><span>GUI</span><span>MEMORY</span><span>ADDINTERFACE</span></div></div></article>
-        <article class="timeline-item" data-categories="gui" data-search="phase 110 method table method dispatch imul by 12 lea stride negative scan 虚函数方法表 访问模式"><div class="timeline-phase">PHASE 110</div><div class="timeline-card"><span class="timeline-status">有界阴性结果 · 扫描范围明确</span><h3>方法表访问模式排查</h3><p>对显式乘 12 指令进行全 .text 扫描，未发现可确认的方法表消费端，转向分析编译器生成的寻址模式。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails5">查看研究细节</button><div class="timeline-more" id="timelineDetails5" aria-hidden="true" inert><div><p>唯一 imul reg,reg,0xC 命中位于不连续、疑似数据或跳转表区域，不构成方法表访问证据。后续重点转向 lea 的乘三乘四组合、指针步进与访问模式；该结果仅表示当前特征扫描为阴性，不等于方法表不存在。</p></div></div><div class="timeline-tags"><span>STATIC ANALYSIS</span><span>METHOD TABLE</span><span>NEGATIVE EVIDENCE</span></div></div></article>
-        <article class="timeline-item" data-categories="gui vm" data-search="phase 130 stack slot type 06 count offset 0A pointer identity unresolved 虚拟机栈槽 类型标记 指针身份"><div class="timeline-phase">PHASE 130</div><div class="timeline-card"><span class="timeline-status">局部直接证据 · 指针身份未闭环</span><h3>VM 栈槽类型与 count 写入追踪</h3><p>取得 0x06 类型分支的后半段，并确认 count 写入目标对象偏移；对象指针身份仍保留为未解决问题。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails6">查看研究细节</button><div class="timeline-more" id="timelineDetails6" aria-hidden="true" inert><div><p>观察到从栈槽读取类型标记并测试 bit 8；当 al 为 5 时执行一次指针解引用。另确认 word [rdx+0xA] 写入 count，rdx 指向当前栈顶槽所引用对象（type 5 路径先解引用）。由于后续指针身份尚未闭环，不将其扩展解释为完整对象模型。</p></div></div><div class="timeline-tags"><span>VM STACK</span><span>TYPE TAG</span><span>OPEN QUESTION</span></div></div></article>
-        <article class="timeline-item" data-categories="database vm" data-search="phase 135 join join ilistfind iget external function registration pdb 数据库注册"><div class="timeline-phase">PHASE 135</div><div class="timeline-card"><span class="timeline-status">直接定位 · 注册入口</span><h3>数据库 Join 注册入口定位</h3><p>定位 Join、Join_iListFind 与 Join_iGet 的注册点和实现地址，为数据库访问语义研究补齐关键证据。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails7">查看研究细节</button><div class="timeline-more" id="timelineDetails7" aria-hidden="true" inert><div><p>定位 LinkExternalFunction 注册路径，取得 Join、Join_iListFind、Join_iGet 的注册点与实现 RVA，为后续追踪 VM 外部函数调用建立可复用入口。</p></div></div><div class="timeline-tags"><span>JOIN</span><span>EXTERNAL API</span><span>PDB</span></div></div></article>
-        <article class="timeline-item" data-categories="staff database" data-search="PCM26 员工招聘与解雇 HireStaff 与 FireStaff 的业务路径已定位，招聘更新现有员工记录，解雇会清理相关车手的教练关联。 FireStaff 不删除员工行；合同到期处理由 ManageContractEnding 调用。此处不将已定位的业务入口等同于已完成 Mod。 HIRESTAFF FIRESTAFF"><div class="timeline-phase">专题证据</div><div class="timeline-card"><span class="timeline-status">已确认 · 业务调用链</span><h3>员工招聘与解雇</h3><p>HireStaff 与 FireStaff 的业务路径已定位，招聘更新现有员工记录，解雇会清理相关车手的教练关联。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails9">查看研究细节</button><div class="timeline-more" id="timelineDetails9" aria-hidden="true" inert><div><p>FireStaff 不删除员工行；合同到期处理由 ManageContractEnding 调用。此处不将已定位的业务入口等同于已完成 Mod。</p></div></div><div class="timeline-tags"><span>HIRESTAFF</span><span>FIRESTAFF</span></div></div></article>
-        <article class="timeline-item" data-categories="vm gui" data-search="PCM26 脚本与原生界面数据绑定 已定位 GetThis、GetData、AddInterface 及员工招聘和解雇的脚本外部函数。 GetThis 返回当前 GUI 组件，GetData 获取当前选中数据项；AddInterface 登记业务数据与接口对象。原生界面扩展仍需验证。 SCRIPT VM GUI BINDING"><div class="timeline-phase">专题证据</div><div class="timeline-card"><span class="timeline-status">已确认 · 外部函数与数据路径</span><h3>脚本与原生界面数据绑定</h3><p>已定位 GetThis、GetData、AddInterface 及员工招聘和解雇的脚本外部函数。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails10">查看研究细节</button><div class="timeline-more" id="timelineDetails10" aria-hidden="true" inert><div><p>GetThis 返回当前 GUI 组件，GetData 获取当前选中数据项；AddInterface 登记业务数据与接口对象。原生界面扩展仍需验证。</p></div></div><div class="timeline-tags"><span>SCRIPT VM</span><span>GUI BINDING</span></div></div></article>
-        <article class="timeline-item" data-categories="checkpoint" data-search="phase 157 checkpoint handoff 交接 研究断点 证据索引"><div class="timeline-phase">PHASE 157</div><div class="timeline-card"><span class="timeline-status is-checkpoint">当前交接节点 · 非研究结论</span><h3>研究交接与断点确认</h3><p>将 Phase 157 作为后续研究的衔接位置。此条仅记录交接节点，不代表该阶段已有新的技术发现。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails8">查看记录说明</button><div class="timeline-more" id="timelineDetails8" aria-hidden="true" inert><div><p>后续更新应以实际研究报告、静态分析结果或运行时验证为依据，再补充具体结论。未取得直接证据前，不推断函数行为、字段语义或调用关系。</p></div></div><div class="timeline-tags"><span>HANDOFF</span><span>EVIDENCE FIRST</span><span>PHASE TRACKING</span></div></div></article>
+        <article class="timeline-item" data-categories="database staff" data-search="phase 25 26 convert to staff coach firstname lastname birthdate fkIDteam fkIDregion dyn coach 数据库 员工 转职"><div class="timeline-phase">PHASE 25–26</div><div class="timeline-card"><span class="timeline-status">直接验证 · 字段与关系</span><h3>员工数据写入与数据库关系</h3><p>通过 ConvertToStaff 的字段读写序列，厘清教练姓名来源，并验证 coach 表关键字段与关联关系</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails1">查看研究细节</button><div class="timeline-more" id="timelineDetails1"><div><p>直接证据包括 coach firstname/lastname 写入来源、birthdate、fkIDteam 与 fkIDregion 的字段编号，以及 CheckRelation 对应的 DYN_team、STA_region 关系。Phase 25 还修正了 Access 参数中行 ID 与列选择子的理解</p></div></div><div class="timeline-tags"><span>STAFF</span><span>DATABASE</span><span>CONVERTTOSTAFF</span></div></div></article>
+        <article class="timeline-item" data-categories="vm" data-search="phase 40 pak v11 pcm cxe mountpoint database temp local officialrelease 脚本资源"><div class="timeline-phase">PHASE 40</div><div class="timeline-card"><span class="timeline-status">直接验证 · 资源索引</span><h3>PAK 与脚本资源定位</h3><p>解析 PAK v11 索引与挂载路径，定位 PCM.cxe 及数据库资源，为脚本虚拟机研究建立入口。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails2">查看研究细节</button><div class="timeline-more" id="timelineDetails2"><div><p>确认 MountPoint 为 ../../../PCM/，索引包含 Content/Scripts/PCM.cxe，以及 DatabaseTemp.cdb、Local.cdb、OfficialRelease.cdb 等数据库资源记录</p></div></div><div class="timeline-tags"><span>PAK V11</span><span>PCM.CXE</span><span>CDB</span></div></div></article>
+        <article class="timeline-item" data-categories="vm gui" data-search="phase 53 virtual machine loader chunk 02 20 30 40 loadinterface interface 虚拟机加载"><div class="timeline-phase">PHASE 53</div><div class="timeline-card"><span class="timeline-status">直接验证 · 加载结构</span><h3>虚拟机加载结构梳理</h3><p>确认根、VM 元素、接口条目与外部函数条目的关键 chunk 类型，修正早期结构假设。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails3">查看研究细节</button><div class="timeline-more" id="timelineDetails3"><div><p>确认加载流程使用 chunk 类型 0x02、0x20、0x30、0x40；LoadInterface 读取接口数量并构建接口对象链，纠正此前对 0x47EA98 的误判。</p></div></div><div class="timeline-tags"><span>VM LOADER</span><span>CHUNK</span><span>INTERFACE</span></div></div></article>
+        <article class="timeline-item" data-categories="gui" data-search="phase 91 addinterface realloc array container gui memory interface 扩容"><div class="timeline-phase">PHASE 91</div><div class="timeline-card"><span class="timeline-status">直接验证 · 容器机制</span><h3>AddInterface 容器机制还原</h3><p>通过扩容与数组迁移代码确认 AddInterface 是容器扩容和接口数据登记流程，而非对象工厂</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails4">查看研究细节</button><div class="timeline-more" id="timelineDetails4"><div><p>恢复 A/B 两组数组的扩容、realloc、旧数组释放与元素迁移过程，明确 AddInterface 的职责边界，避免把容器管理误认为业务对象创建</p></div></div><div class="timeline-tags"><span>GUI</span><span>MEMORY</span><span>ADDINTERFACE</span></div></div></article>
+        <article class="timeline-item" data-categories="gui" data-search="phase 110 method table method dispatch imul by 12 lea stride negative scan 虚函数方法表 访问模式"><div class="timeline-phase">PHASE 110</div><div class="timeline-card"><span class="timeline-status">有界阴性结果 · 扫描范围明确</span><h3>方法表访问模式排查</h3><p>对显式乘 12 指令进行 .text 扫描，未发现可确认的方法表消费端，转向分析编译器生成的寻址模式</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails5">查看研究细节</button><div class="timeline-more" id="timelineDetails5"><div><p>唯一 imul reg,reg,0xC 命中位于不连续、疑似数据或跳转表区域，不构成方法表访问证据。后续重点转向 lea 的乘三乘四组合、指针步进与访问模式；该结果仅表示当前特征扫描为阴性，不等于方法表不存在。</p></div></div><div class="timeline-tags"><span>STATIC ANALYSIS</span><span>METHOD TABLE</span><span>NEGATIVE EVIDENCE</span></div></div></article>
+        <article class="timeline-item" data-categories="gui vm" data-search="phase 130 stack slot type 06 count offset 0A pointer identity unresolved 虚拟机栈槽 类型标记 指针身份"><div class="timeline-phase">PHASE 130</div><div class="timeline-card"><span class="timeline-status">局部直接证据 · 指针身份未闭环</span><h3>VM 栈槽类型与 count 写入追踪</h3><p>取得 0x06 类型分支的后半段，并确认 count 写入目标对象偏移；对象指针身份仍保留为未解决问题</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails6">查看研究细节</button><div class="timeline-more" id="timelineDetails6"><div><p>观察到从栈槽读取类型标记并测试 bit 8；在 type 5 路径上执行一次指针解引用。另确认 word [rdx+0xA] 写入 count，rdx 指向当前栈顶槽所引用对象（type 5 路径先解引用）。由于后续指针身份尚未闭环，不将其扩展解释为完整对象模型</p></div></div><div class="timeline-tags"><span>VM STACK</span><span>TYPE TAG</span><span>OPEN QUESTION</span></div></div></article>
+        <article class="timeline-item" data-categories="database vm" data-search="phase 135 join join ilistfind iget external function registration pdb 数据库注册"><div class="timeline-phase">PHASE 135</div><div class="timeline-card"><span class="timeline-status">直接定位 · 注册入口</span><h3>数据库 Join 注册入口定位</h3><p>定位 Join、Join_iListFind 与 Join_iGet 的注册点和实现地址，为数据库访问语义研究补齐关键证据。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails7">查看研究细节</button><div class="timeline-more" id="timelineDetails7"><div><p>定位 LinkExternalFunction 注册路径，取得 Join、Join_iListFind、Join_iGet 的注册点与实现 RVA，为后续追踪 VM 外部函数调用建立可复用入口。</p></div></div><div class="timeline-tags"><span>JOIN</span><span>EXTERNAL API</span><span>PDB</span></div></div></article>
+        <article class="timeline-item" data-categories="staff database" data-search="PCM26 员工招聘与解雇 HireStaff 与 FireStaff 的业务路径已定位，招聘更新现有员工记录，解雇会清理相关车手的教练关联。FireStaff 不删除员工行；合同到期处理由 ManageContractEnding 调用。此处不将已定位的业务入口等同于已完成 Mod。HIRESTAFF FIRESTAFF"><div class="timeline-phase">专题证据</div><div class="timeline-card"><span class="timeline-status">已确认 · 业务调用</span><h3>员工招聘与解雇</h3><p>HireStaff 与 FireStaff 的业务路径已定位，招聘更新现有员工记录，解雇会清理相关车手的教练关联</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails9">查看研究细节</button><div class="timeline-more" id="timelineDetails9"><div><p>FireStaff 不删除员工行；合同到期处理由 ManageContractEnding 调用。此处不将已定位的业务入口等同于已完成 Mod</p></div></div><div class="timeline-tags"><span>HIRESTAFF</span><span>FIRESTAFF</span></div></div></article>
+        <article class="timeline-item" data-categories="vm gui" data-search="PCM26 脚本与原生界面数据绑定 已定位 GetThis、GetData、AddInterface 及员工招聘和解雇的脚本外部函数。GetThis 返回当前 GUI 组件，GetData 获取当前选中数据项；AddInterface 登记业务数据与接口对象。原生界面扩展仍需验证。SCRIPT VM GUI BINDING"><div class="timeline-phase">专题证据</div><div class="timeline-card"><span class="timeline-status">已确认 · 外部函数与数据路径</span><h3>脚本与原生界面数据绑定</h3><p>已定位 GetThis、GetData、AddInterface 及员工招聘和解雇的脚本外部函数。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails10">查看研究细节</button><div class="timeline-more" id="timelineDetails10"><div><p>GetThis 返回当前 GUI 组件，GetData 获取当前选中数据项；AddInterface 登记业务数据与接口对象。原生界面扩展仍需验证</p></div></div><div class="timeline-tags"><span>SCRIPT VM</span><span>GUI BINDING</span></div></div></article>
+        <article class="timeline-item" data-categories="checkpoint" data-search="phase 157 checkpoint handoff 交接 研究断点 证据索引"><div class="timeline-phase">PHASE 157</div><div class="timeline-card"><span class="timeline-status is-checkpoint">当前交接节点 · 非研究结论</span><h3>研究交接与断点确认</h3><p>以 Phase 157 作为后续研究的衔接位置。此条仅记录交接节点，不代表该阶段已有新的技术发现。</p><button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timelineDetails8">查看记录说明</button><div class="timeline-more" id="timelineDetails8"><div><p>后续更新应以实际研究报告、静态分析结果或运行时验证为依据，再补充具体结论。未取得直接证据前，不推断函数行为、字段语义或调用关系</p></div></div><div class="timeline-tags"><span>HANDOFF</span><span>EVIDENCE FIRST</span><span>PHASE TRACKING</span></div></div></article>
       </div>    </section>
 
-    <section class="premium-section reveal" id="elements">
+    <section class="premium-section reveal" id="elements" tabindex="-1" aria-labelledby="elementsHeading">
       <div class="section-kicker">ELEMENTAL RESONANCE · 元素共鸣</div>
-      <h2 class="section-heading">选择你的元素</h2>
-      <p class="section-sub">切换页面的元素氛围 · 旅程由你决定</p>
+      <h2 class="section-heading" id="elementsHeading">选择你的元素</h2>
+      <p class="section-sub">当前共鸣：<strong id="elementName">风 · ANEMO</strong></p>
       <div class="element-dock" role="group" aria-label="切换元素主题">
         <button type="button" class="element-btn" data-theme="anemo" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c5-6 9 2 14-2 2-2 3-4 4-5M2 15c5-5 8 3 13-1 3-2 4-4 6-6M7 21c3-3 6 0 9-3"/></svg>风</button>
         <button type="button" class="element-btn" data-theme="hydro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 7 5 11 5 15a7 7 0 0014 0c0-4-4-8-7-13z"/><path d="M9 16a3 3 0 003 3"/></svg>水</button>
@@ -381,14 +431,25 @@
         <button type="button" class="element-btn" data-theme="cryo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M8 4l4 3 4-3M8 20l4-3 4 3M3 12l4-1-1-4m15 10-4 1 1 4M3 12l4 1-1 4m15-10-4-1 1-4"/></svg>冰</button>
 
       </div>
+      <label class="mode-choice">日夜模式
+        <select id="modePreference" aria-label="显示模式偏好">
+          <option value="system">跟随系统</option>
+          <option value="day">白昼</option>
+          <option value="night">夜晚</option>
+        </select>
+      </label>
+      <p id="themeNotice" role="status"></p>
     </section>
 
 </main>
 
 <div class="codex-modal" id="codexModal" aria-hidden="true">
   <section class="codex-panel" role="dialog" aria-modal="true" aria-labelledby="codexTitle" aria-describedby="codexLead" tabindex="-1">
-    <button class="codex-close" type="button" aria-label="关闭项目档案">×</button>
-    <div class="codex-kicker" id="codexKicker">ADVENTURE CODEX · PROJECT ARCHIVE</div>
+    <div class="codex-head">
+      <div class="codex-kicker" id="codexKicker">冒险记录</div>
+      <select id="projectReading" aria-label="阅读导航，跳至档案章节" hidden></select>
+      <button class="codex-close" type="button" aria-label="关闭项目档案">×</button>
+    </div>
     <h2 class="codex-title" id="codexTitle">项目档案</h2>
     <p class="codex-lead" id="codexLead"></p>
     <div class="codex-divider"></div>
@@ -399,19 +460,18 @@
 
     <footer>
       <span id="footerLeft"></span>
-      <a href="./sitemap.html">全站导览</a>
-      <span><a href="https://github.com/Aprilfade" target="_blank" rel="noopener">GITHUB</a></span>
+      <span><a href="https://github.com/Aprilfade" target="_blank" rel="noopener noreferrer">GITHUB</a></span>
     </footer>
 
   </div>
 </div>
 
 <button class="paimon-companion" id="paimonCompanion" type="button" aria-label="呼唤派蒙" aria-expanded="false" aria-controls="companionBubble">
-  <img src="./assets/paimon-badge.webp" alt="" width="288" height="288" loading="lazy" decoding="async">
+  <img src="./assets/paimon-badge.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
 </button>
 <div class="companion-bubble" id="companionBubble" role="status" aria-live="polite"></div>
 
-<button type="button" id="top" title="回到顶部" aria-label="回到顶部">✦</button>
+<button type="button" id="top" title="回到顶部" aria-label="回到顶部"></button>
 
 
 
@@ -438,3 +498,4 @@
 
 </body>
 </html>
+

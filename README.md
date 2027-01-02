@@ -5,6 +5,14 @@
 **线上地址：** https://aprilfade.github.io/  
 **最新正式版本：** [PCM26 Research Archive v0.6.0](https://github.com/Aprilfade/Aprilfade.github.io/releases/tag/v0.6.0)（2026-12-20，正式版）
 
+## 2026-12-27 首页更新
+
+- **打开页面就能看到个人资料。** 名称、英文副标题、简介、标签和社交链接随 HTML 一起加载。即使脚本加载缓慢或已禁用，也能直接打开 B 站空间、直播间和 GitHub。
+- **减少外部请求。** 首页使用设备上已有的字体，不再向第三方字体服务请求样式和字体文件。
+- **隐藏来源页地址。** 首页采用 `no-referrer` 策略。点击外链时，浏览器不会通过 `Referer` 请求头发送当前页面的地址。
+
+[查看线上首页](https://aprilfade.github.io/) · [查看本次改动和测试记录 #184](https://github.com/Aprilfade/Aprilfade.github.io/pull/184)
+
 ## 页面内容
 
 - **旅行者档案**：个人介绍、社交入口与荧的角色主视觉。
@@ -23,8 +31,6 @@
 - 支持键盘导航、跳至主要内容、Escape 关闭浮层，以及系统减少动态效果偏好。
 - 页面包含基础 SEO、Open Graph、Twitter Card、canonical、robots 与 sitemap 配置。
 - 纯静态页面，无构建步骤、无 JavaScript 框架或运行时依赖。
-
-页面会从 `fonts.loli.net` 请求 Noto Serif SC 字体；如果字体服务不可用，会自动回退到设备上的衬线字体。其余页面资源由仓库自身提供。
 
 ## 仓库结构
 
@@ -89,7 +95,7 @@
 
 ## 修改个人资料
 
-打开 `index.html`，找到 `const CONFIG = { ... }`。常用可编辑字段包括：
+在 `assets/site.js` 顶部的 `CONFIG` 中修改个人资料。名称、副标题、简介、标签和社交链接还需要同步更新 `index.html` 中的 `#name`、`#en`、`#bio`、`#tags` 和 `#socials`，确保脚本加载前后显示一致。浏览器测试会核对两种状态下的标签和社交链接。
 
 - `name`、`en`、`bio`：首页名称、英文副标题和简介；`bio` 按纯文本显示，不解析 HTML。
 - `tags`：个人标签。

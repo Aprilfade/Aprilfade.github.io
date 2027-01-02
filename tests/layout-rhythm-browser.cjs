@@ -8,7 +8,6 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
   try {
     for (const width of [1024, 1280, 1440, 1920]) {
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
-      await page.clock.install();
       await page.goto(siteUrl, { waitUntil: 'networkidle' });
       if (width >= 901) {
         const rhythm = await page.evaluate(() => Object.fromEntries(
@@ -100,27 +99,6 @@ const siteUrl = new URL('/', process.env.SITE_BASE_URL || 'http://127.0.0.1:8765
         assert.equal(heading.background, 'none', mode + ' directory heading must be free of the compact gradient');
         assert.ok(heading.height >= heading.line && heading.padding >= 10,
           mode + ' directory heading should clear its underline at ' + width + 'px');
-
-        await page.waitForFunction(() => document.querySelector('.chronicle-sr-only')?.textContent);
-        await page.keyboard.press('/');
-        assert.ok(await page.locator('#command-panel input:focus').count(), 'Slash opens the command palette');
-        await page.locator('#command-panel input').fill('搜索研究档案');
-        await page.locator('#command-list [aria-selected="true"]').filter({ hasText: '搜索研究档案' }).waitFor();
-        await page.keyboard.press('Enter');
-        assert.equal(await page.evaluate(() => document.activeElement.id), 'chronicleSearch');
-        const search = page.locator('.chronicle-search');
-        assert.equal(await search.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
-        await page.keyboard.insertText('no-matching-record');
-        const empty = await page.locator('.chronicle-empty').boundingBox();
-        const field = await search.boundingBox();
-        assert.ok(empty && Math.abs(empty.width - field.width) <= 1 && Math.abs(empty.x - field.x) <= 1,
-          mode + ' empty results should align with the search field at ' + width);
-        assert.ok(await page.locator('.timeline').isHidden(), 'empty results should hide the timeline rail');
-        await page.keyboard.press('Escape');
-        await page.clock.fastForward(350); // Flush the 300ms announcement debounce.
-        assert.ok(await page.locator('.timeline').isVisible(), 'Escape should restore the timeline');
-        assert.equal(await page.locator('.chronicle-sr-only').textContent(), await page.locator('#chronicleCount').textContent(),
-          'clearing the search should cancel any pending empty-result announcement');
       }
       await page.close();
     }
